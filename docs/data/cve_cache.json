@@ -156943,7 +156943,7 @@
   },
   "CVE-2026-101870": {
     "cvss": 7.5,
-    "description": "EUSurvey through 1.6, prior to commit de1145c, contains an authorization bypass vulnerability in the public POST /editcontribution/{code} endpoint that allows unauthenticated attackers to overwrite another respondent's submitted answers. The handler in ContributionController selects the survey and answer set from body parameters by numeric contribution ID and never checks that the private edit code in the URL matches that contribution, so an attacker who knows a contribution ID can replace its saved answers without the respondent's edit link.",
+    "description": "EUSurvey through 1.6, prior to commit e7066cc, contains an authorization bypass vulnerability in the public POST /editcontribution/{code} endpoint that allows unauthenticated attackers to overwrite another respondent's submitted answers. The handler in ContributionController selects the survey and answer set from body parameters by numeric contribution ID and never checks that the private edit code in the URL matches that contribution, so an attacker who knows a contribution ID can replace its saved answers without the respondent's edit link.",
     "vendor": "EUSurvey",
     "product": "EUSURVEY"
   },
@@ -166222,5 +166222,155 @@
     "description": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using workflows across CLI, desktop, and messaging interfaces. From 0.21.6 to 0.23.1, when Bot Desktop is hosted inside a non-local terminal backend, the agent process reads a backend-writable screen environment file without validating keys or values and merges its entries into the environment of processes started on the agent machine. Specifically, when terminal.backend is set to docker or ssh (or a plugin backend declaring supports_streams) with placement auto or terminal, _published() in tools/bot_desktop/sandbox_host.py accepts arbitrary KEY=VALUE lines from the hermes-bot-desktop env file and propagates them via tools/bot_desktop/runtime.py into the browser harness, computer-use helpers, and local terminal children. Code running inside the terminal backend can therefore set variables such as LD_PRELOAD, DYLD_INSERT_LIBRARIES, or PATH and gain code execution on the agent machine as the gateway user upon a subsequent browser or computer-use spawn, exposing credentials, tokens, and session history under the Hermes home directory. The default local backend, backends that cannot host a screen (Modal, Daytona, and Vercel), and Hermes Cloud in its default configuration are not affected. This issue is fixed in version 0.23.2.",
     "vendor": "Unknown",
     "product": "Unknown"
+  },
+  "CVE-2026-133857": {
+    "cvss": 6.5,
+    "description": "Uncontrolled resource allocation in Kibana exception-list filter creation can lead to denial of service. An authenticated user with access to the Security solution can submit a specially crafted request containing a large number of exception-list identifiers. Kibana can create an unbounded number of concurrent operations while resolving those identifiers, exhausting memory and crashing the Kibana process.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133858": {
+    "cvss": 6.5,
+    "description": "Certain Fleet APIs in Kibana expose stored credentials to authenticated users who do not have the Fleet Settings: Read privilege. For example, a user with the Fleet Agent policies: Read privilege can retrieve credentials through Fleet output and agent binary download source APIs. The disclosed credentials could allow the attacker to authenticate to connected backend systems.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133860": {
+    "cvss": 4.9,
+    "description": "An issue in Kibana allows Elasticsearch transforms in directly uploaded integration packages to run with Kibana's internal system identity instead of the installing user's privileges. A user with Integrations: All and Agent policies: All privileges in a single Kibana space could access or modify data they are not authorized to access, including agent policies from other spaces. This could disclose sensitive information or lead to command execution on managed Elastic Agent hosts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133891": {
+    "cvss": 4.3,
+    "description": "Incorrect authorization in Elasticsearch columnar indices can bypass field-level security for geo_shape values. An authenticated user with access to an affected index can obtain denied geometry values through the internal source-geometry representation even when field-level security excludes the corresponding field. This discloses field data that the user is not authorized to read.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133917": {
+    "cvss": 4.3,
+    "description": "Elasticsearch ES|QL query responses can disclose dataset storage locations and provider identity details to users who are allowed to query a dataset but cannot read its definition. Storage paths and storage-client error text can appear in read-failure messages or query-profile plan strings. An authenticated dataset reader can obtain this information without permission to view the dataset configuration. This issue does not disclose stored credentials or the dataset contents beyond the caller's query access.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133918": {
+    "cvss": 4.4,
+    "description": "Elasticsearch ES|QL data-source and dataset registration can write storage credentials or pre-signed URL signatures to the audit log in plaintext. In affected versions, request definitions are not appropriately filtered before request-body or URL-query auditing. An attacker with access to these logs can obtain credentials for the customer's external storage. The issue affects deployments with ES|QL federation enabled and audit logging configured to record the affected request information.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133919": {
+    "cvss": 4.9,
+    "description": "Uncontrolled resource allocation in Elasticsearch mapping updates can lead to denial of service. An authenticated user with index-management privileges can submit specially crafted mapping updates that are expanded into multiple large in-memory representations. The amplification during request parsing and mapping updates can exhaust heap memory and crash an Elasticsearch node.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133925": {
+    "cvss": 6.5,
+    "description": "Uncontrolled resource consumption in Elasticsearch query parsing can lead to denial of service. An authenticated user with search permissions can submit a specially crafted query containing an excessive number of clauses. Expanding those clauses in memory before enforcing query complexity limits can exhaust heap memory and crash an Elasticsearch node.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133926": {
+    "cvss": 4.3,
+    "description": "An issue was discovered in Kibana where a user with the Synthetics All privilege in one space can access Fleet agent policy metadata from other spaces through a product API endpoint. This could lead to the unauthorized disclosure of operational metadata across spaces the user is not authorized to view.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133935": {
+    "cvss": 6.8,
+    "description": "Unconstrained S3 endpoint settings in Elasticsearch ES|QL data sources can cause requests containing storage credentials to be sent to an attacker-controlled host. A user with data-source management privileges can configure a custom endpoint without the intended host restriction. On opted-in commercial Elastic Cloud Hosted deployments, the issue can also disclose workload-identity tokens and expose customer cloud resources outside Elasticsearch. Self-managed deployments are affected by the storage-endpoint path only.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133984": {
+    "cvss": 4.2,
+    "description": "Missing authorization in Kibana Cases alert attachments can allow an authenticated user with permission to add case comments or attachments to modify case-link metadata in documents they are not authorized to access. An attacker can add false case links and prevent legitimate case linkage by exhausting the alert's case-link limit. Writes are limited to the kibana.alert.case_ids field in indices that Kibana's internal account can read and update and whose mappings accept that field. One of the two authorization defects was fixed earlier in 8.19.22, 9.4.8 and 9.5.5; the fixed versions listed in this advisory address both defects.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134059": {
+    "cvss": 6.5,
+    "description": "A relative path traversal vulnerability in Kibana Fleet and Elastic Agent allows an authenticated user with both Fleet Integrations: All and Agent policies: All privileges to distribute a malicious integration policy to managed Elastic Agents. A vulnerable Elastic Agent processing that policy for a component that runs in an isolated unit can modify or delete files outside the component's intended runtime directory with the privileges of the Elastic Agent process. This can cause loss of files or persistent denial of service on affected hosts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135128": {
+    "cvss": 6.3,
+    "description": "A vulnerability was detected in FredrikNoren ungit 1.5.30. This vulnerability affects unknown code of the file source/git-api.js of the component /api/clone. The manipulation of the argument url results in argument injection. The attack can be launched remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-82303": {
+    "cvss": 7.5,
+    "description": "A buffer over-read vulnerability in Elasticsearch transport decompression can expose data from other requests. The LZ4 decoder can read beyond the declared compressed block into a shared network buffer. A remote attacker who can reach an affected transport interface can send a specially crafted compressed request and obtain data from outside their own request. Exploitation of the exposed remote-cluster transport interface does not require authentication.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-115296": {
+    "cvss": 6.5,
+    "description": "Missing authorization in the Elastic AI Assistant for Security in Kibana can allow an authenticated assistant user to permanently delete a shared or global Security AI Assistant conversation owned by another user in the same space. The individual-delete path can treat read access to a shared conversation as permission to delete it without checking ownership. The deleted conversation history is lost to its legitimate owner.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132615": {
+    "cvss": 7.5,
+    "description": "The ggml-rpc server suffers from an uninitialized heap memory disclosure vulnerability where the alloc_buffer function provides new clients with buffers containing stale data from previously freed allocations. This allows an unauthenticated remote attacker to perform an in-bounds read via get_tensor to recover sensitive information, such as model weights or KV-cache data, belonging to other clients sharing the same server.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133981": {
+    "cvss": 6.5,
+    "description": "An issue was discovered in Elasticsearch where specially crafted compressed payloads can cause an infinite loop. A low-privileged authenticated user can submit a malformed payload to a product API endpoint that causes the node to enter a permanent CPU loop, occupying a request-processing thread indefinitely. This can progressively exhaust the node's processing capacity, degrading or denying access to product features, and requiring a restart of the affected node to recover.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134069": {
+    "cvss": 6.1,
+    "description": "Use of a default cryptographic key in the instance registration component in Amazon SSM Agent before 3.3.5226.0 on AWS-provided Windows Server AMIs released before 2026-09-09 might allow local users without administrative privileges to obtain the instance's Default Host Management Configuration role credentials via the registration key shared by all instances launched from the same AMI. To remediate this issue, users should replace affected instances with instances launched from AWS Windows Server AMIs released on or after 2026-09-09, which include SSM Agent 3.3.5226.0 or later. Upgrading the agent in place does not replace the shared key, and deleting the agent's Vault breaks instances managed through Default Host Management Configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-50691": {
+    "cvss": 9.9,
+    "description": "Improper authorization in M365 Copilot allows an authorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-62841": {
+    "cvss": 10.0,
+    "description": "Improper authentication in Azure Event Grid allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-65817": {
+    "cvss": 9.6,
+    "description": "Improper neutralization of special elements used in an os command ('os command injection') in Azure Managed Instance for Apache Cassandra allows an unauthorized attacker to execute code over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-69437": {
+    "cvss": 8.6,
+    "description": "Missing authorization in Azure AI Foundry allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-69899": {
+    "cvss": 9.1,
+    "description": "Authentication bypass by spoofing in Azure DevTest Labs allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-111183": {
+    "cvss": 9.8,
+    "description": "GStreamer rtpL16depay Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The specific flaw exists within the processing of RTP payload elements. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31143.",
+    "vendor": "GStreamer",
+    "product": "GStreamer"
+  },
+  "CVE-2026-11824": {
+    "cvss": 7.8,
+    "description": "SQLite before 3.53.2 contains a heap-based buffer overflow vulnerability in the FTS5 full-text search extension that allows attackers to cause a crash or execute arbitrary code by supplying a crafted database with malicious continuation page metadata specifying a szLeaf value smaller than 4. Attackers can trigger an integer underflow in fts5ChunkIterate() causing an inflated remaining byte count during FTS5 MATCH query processing, leading to a heap buffer overflow of attacker-controlled data in applications compiled with SQLITE_ENABLE_FTS5.",
+    "vendor": "SQLite",
+    "product": "SQLite"
   }
 }
