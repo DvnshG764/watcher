@@ -157506,26 +157506,26 @@
     "product": "Azure Site Recovery"
   },
   "CVE-2026-136540": {
-    "cvss": null,
-    "description": "",
+    "cvss": 5.3,
+    "description": "LiteLLM Secret Manager oidc Resolver Information Disclosure Vulnerability. This vulnerability allows remote attackers to disclose sensitive information on affected installations of LiteLLM. Authentication is required to exploit this vulnerability. The specific flaw exists within the secret resolution handler. The issue results from the lack of proper validation of user-supplied input prior to using it to access environment variables. An attacker can leverage this in conjunction with other vulnerabilities to execute arbitrary code in the context of the service account. Was ZDI-CAN-31482.",
     "vendor": "Unknown",
     "product": "Unknown"
   },
   "CVE-2026-136539": {
-    "cvss": null,
-    "description": "",
+    "cvss": 7.2,
+    "description": "LiteLLM Pass-Through Endpoint Code Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of LiteLLM. Authentication is required to exploit this vulnerability. The specific flaw exists within the handling of pass_through_endpoints. The issue results from the lack of proper validation of code before it is executed via module import. An attacker can leverage this vulnerability to execute code in the context of the service account. Was ZDI-CAN-31433.",
     "vendor": "Unknown",
     "product": "Unknown"
   },
   "CVE-2026-136538": {
-    "cvss": null,
-    "description": "",
+    "cvss": 6.5,
+    "description": "LiteLLM Virtual Key Model Alias Incorrect Authorization Privilege Escalation Vulnerability. This vulnerability allows remote attackers to escalate privileges on affected installations of LiteLLM. Authentication is required to exploit this vulnerability. The specific flaw exists within the handling of virtual key model aliases. The issue results from incorrect authorization. An attacker can leverage this vulnerability to escalate privileges to resources normally protected from the user. Was ZDI-CAN-32649.",
     "vendor": "Unknown",
     "product": "Unknown"
   },
   "CVE-2026-136537": {
-    "cvss": null,
-    "description": "",
+    "cvss": 6.5,
+    "description": "LiteLLM key_management_endpoints Missing Authorization Security Feature Bypass Vulnerability. This vulnerability allows remote attackers to bypass security features on affected installations of LiteLLM. Authentication is required to exploit this vulnerability. The specific flaw exists within the key_management_endpoints module. The issue results from the lack of authorization prior to allowing access to functionality. An attacker can leverage this vulnerability to escalate privileges to resources normally protected from the user. Was ZDI-CAN-32342.",
     "vendor": "Unknown",
     "product": "Unknown"
   },
@@ -169628,6 +169628,1572 @@
   "CVE-2026-123223": {
     "cvss": 5.4,
     "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133459": {
+    "cvss": 5.3,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.6.63 before 0.11.0, the Office preview expands an embedded ZIP thumbnail without a size limit. A signed-in user with access to workspace file previews can exhaust the memory of a platform API worker with one small crafted DOCX, XLSX, or PPTX file and one preview request. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133462": {
+    "cvss": 8.7,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.6.49 before 0.11.0, the MCPToolBlock auto-lookup allows a shared agent's author to use the MCP credentials of the user who runs it. Anyone who ran a shared agent containing an MCPToolBlock node, and had already connected the MCP server URL that the node names, had that connection used for any read, write, or delete the server exposes, with the result sent to a host chosen by the author. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136136": {
+    "cvss": 10.0,
+    "description": "A vulnerability was identified in Netis WF2409E up to 20261026. Affected by this issue is some unknown functionality of the file /cgi-bin/skk_set.cgi of the component CGI Interface. The manipulation of the argument app/password/new_pwd_confirm/passwd_set/mode_name/wl_link leads to improper authentication. The attack may be initiated remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136141": {
+    "cvss": 6.3,
+    "description": "A vulnerability was identified in Backdrop CMS up to 1.35.2. Affected is the function get_argument of the file core/modules/views/plugins/views_plugin_argument_default_php.inc of the component Views Module. Such manipulation leads to incorrect authorization. The attack can be launched remotely. The exploit is publicly available and might be used. The config-import path enforces no 'use PHP for settings' check while the Views PHP-code argument plugin executes eval() without a permission check, confirming the authorization bypass. The vendor explains: \"As per our security advisory policy, no security advisory is required when an exploit requires 'advanced permissions'.\"",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16666": {
+    "cvss": 5.7,
+    "description": "When MCUboot resumes an interrupted image swap it takes the number of bytes to move straight from the flash-resident status trailer. In boot_swap_image() (boot/bootutil/src/loader.c) the fresh-swap branch recomputes copy_size from the image headers and is bounded — swap_run() in boot/bootutil/src/swap_move.c carries an explicit \"not enough free space\" check (last_idx >= first_trailer_idx) — but that check runs only inside if (boot_status_is_reset(bs)). On the resume branch the code instead does boot_read_swap_size(fap, &bs->swap_size); copy_size = bs->swap_size; and passes the value to swap_run() with no re-derivation and no bound. swap_run() turns that byte count into a sector index by summing sector sizes until it reaches the count, with no ceiling on the real sector count: find_last_idx() in swap_move.c and swap_offset.c, and find_last_sector_idx() in swap_scratch.c, are all while (1) loops. The resulting index is fed to boot_img_sector_off() / boot_img_sector_size() (boot/bootutil/src/bootutil_priv.h), which index the fixed BOOT_MAX_IMG_SECTORS sectors[] arrays with no bounds check. Past num_sectors the loop reads zero-initialised — and past BOOT_MAX_IMG_SECTORS, adjacent-struct — entries; a sector size of 0 makes the loop never terminate, and a bogus computed offset is handed to boot_erase_region() / boot_copy_region() as an out-of-bounds flash erase or copy. MCUboot itself only ever writes a validated, slot-bounded swap_size (swap_misc.c, fixup_revert()), so reaching the defect requires writing the trailer from outside. Serial recovery provides exactly that: an upload writes attacker bytes contiguously from offset 0 of the primary slot (boot/boot_serial/src/boot_serial.c, via flash_area_id_from_multi_image_slot()), bounded only by img_size <= area_size, so it controls the whole trailer — magic, swap_info, op/idx/state and swap_size. The resume gate boot_status_is_reset() keys solely on those op/idx/state fields, and boot_find_status() explicitly trusts valid magic as implying valid metadata. A forged in-progress status with an oversized swap_size therefore drives the unbounded walk during swap setup — before the primary image's signature is validated, and serial recovery is unauthenticated by design. The outcome is an out-of-bounds flash erase or copy, or a non-terminating loop, inside the bootloader: an unbootable or bricked device, with the possibility of bootloader memory corruption. That exceeds what serial recovery is designed to grant, which is only the ability to stage an image that must still pass signature verification. Exposure requires a swap-based update backend — MCUBOOT_SWAP_USING_MOVE (the default for swap builds), MCUBOOT_SWAP_USING_SCRATCH or MCUBOOT_SWAP_USING_OFFSET; overwrite-only, direct-XIP and RAM-load builds are unaffected — together with MCUBOOT_SERIAL_RECOVERY. Without serial recovery the path is only reachable by an attacker who can already write flash directly, which is outside the threat model. The fix is to treat the trailer's swap_size as untrusted: reject or clamp it in boot_swap_image() before it becomes copy_size, bounding it by the primary slot's usable image area (sector count x sector size, excluding the trailer) rather than the raw flash_area_get_size(), and aborting recovery with a non-zero error on overflow. The same guard should cover the independent boot_read_swap_size() reads in each backend's boot_read_image_header().",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16667": {
+    "cvss": 6.2,
+    "description": "The Cypress/PSoC6 flash-map backend in boot/cypress/cy_flash_pal/cy_flash_map.c guards every flash access with assert() against the wrong struct field. flash_area_read(), flash_area_write(), and flash_area_erase() check assert(off < fa->fa_off) and assert(off + len < fa->fa_off), comparing the area-relative off against the partition's absolute base address fa->fa_off instead of its length fa->fa_size. Because fa_off is a large absolute address, realistic out-of-partition offsets pass the check even in a debug build, and under NDEBUG the asserts are removed entirely. The access then proceeds as memcpy() (or a flash row op) at fa->fa_off + off with no enforcement. The MCUboot core does not bound image-region offsets itself; it relies on flash_area_read() returning an error. During pre-authentication image validation, bootutil_img_hash() in boot/bootutil/src/bootutil_img_hash.c loops over ih_hdr_size + ih_img_size + ih_protect_tlv_size — all attacker-controlled header fields of the still-unverified update image — calling flash_area_read(), and the TLV iterator in boot/bootutil/src/tlv.c reads attacker-derived offsets the same way. An attacker who can stage a crafted image in the secondary/update slot (via OTA, DFU, or serial recovery, depending on the product) declares an oversized ih_img_size, causing reads far past the partition. A correct backend would reject these and fail validation cleanly; the Cypress backend does not. The out-of-bounds access is in the source address of the copy — the destination buffer is correctly sized — so there is no memory corruption, no information disclosure to the attacker (the data is only folded into a hash that still fails the signature check), and no authentication bypass. The realistic impact is a bus fault or hang when the computed absolute address lands on an unmapped or peripheral region of the PSoC6 address map: the bootloader crashes instead of rejecting the bad image, an availability (denial-of-service) impact. The defect is specific to the Cypress/PSoC6 port; mainline Zephyr/sim/mynewt backends are unaffected. The identical broken guard in the write/erase primitives is a latent out-of-bounds-write gap, but no attacker-controlled out-of-bounds offset was found to reach those (serial-recovery uploads are bounded by the core), so the reachable memory-safety bug is the out-of-bounds read.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16669": {
+    "cvss": 2.0,
+    "description": "MCUboot's Espressif port omits zeroization of two sensitive stack buffers in boot/espressif/hal/src/flash_encrypt.c. In check_and_generate_encryption_keys(), the freshly generated XTS-AES flash-encryption key is held in the stack array keys[BLOCKS_NEEDED][32] (flash_encrypt.c:216), written to eFuse via esp_efuse_write_keys(), and the function returns (flash_encrypt.c:243) without scrubbing it. In esp_flash_encrypt_region(), the plaintext flash sector buffer buf (flash_encrypt.c:454) retains the last sector's cleartext at both the success and flash_failed returns. Neither path performs a memset/bzero/mbedtls_platform_zeroize, even though the same port already does bzero for key digests in boot/espressif/hal/src/secure_boot.c. The affected code runs only on the Espressif port with CONFIG_SECURE_FLASH_ENC_ENABLED, and only during the one-time first-boot provisioning pass when flash encryption is not yet enabled (boot/espressif/main.c); on subsequent boots the buffers are never created. Recovering the residue requires an out-of-band stack/RAM-disclosure primitive — JTAG/debug halt, UART ROM download, a core/crash dump, or a warm-boot RAM scrape — captured during that single provisioning boot. Under the recommended CONFIG_SECURE_FLASH_ENCRYPTION_MODE_RELEASE plus secure boot, those channels are fused off and no exposure exists. The practical impact is a low-severity, defense-in-depth hardening gap: a flash-encryption key (and last plaintext sector) may linger in bootloader stack memory. Because the eFuse key block is burned read+write-protected, the transient stack copy is the only readable copy, and only during one boot; in a development build where a disclosure channel is open, an attacker with that capability can usually already read the still-plaintext flash directly, so the marginal confidentiality gain is small. Confirming real-world recovery depends on a specific SoC/debug configuration not exercisable from source alone.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16670": {
+    "cvss": 4.0,
+    "description": "MCUboot's PSA-crypto ECDSA adapter parses the RFC 5480 DER signature with parse_signature_from_rfc5480_encoding() in boot/bootutil/include/bootutil/crypto/ecdsa.h, which takes no length argument. bootutil_ecdsa_verify() explicitly discards the signature length ((void)slen;) and the parser walks the encoding using length bytes read from the buffer itself (r_len = sig[3], then a derived s_len), with no check that those offsets stay within the supplied signature. Because this parsing runs before psa_verify_hash(), a malformed signature triggers the read whether or not the signature is valid. In bootutil_img_validate() (boot/bootutil/src/image_validate.c:404) the ECDSA signature TLV is gated only by len > sizeof(buf), since EXPECTED_SIG_LEN() is the constant 1 for ECDSA; len is attacker-controlled in the range 0..128 and is copied into the 128-byte stack buffer buf. With a crafted r_len (e.g. sig[3] = 255) the parser's memcpy reads roughly 130+ bytes past the end of buf, an out-of-bounds read of adjacent stack memory. Reaching the signature case only requires a key TLV that matches a trusted public key (public material), so the path is effectively pre-authentication. The defect is gated to the PSA crypto backend (MCUBOOT_USE_PSA_CRYPTO) with MCUBOOT_SIGN_EC256/MCUBOOT_SIGN_EC384 (and MCUBOOT_SIGN_EC384 always builds with PSA); the in-tree CC310, TinyCrypt, and mbedTLS adapters use different decoders and are not affected. This is not a signature bypass: the over-read bytes feed a verification that fails closed and are never returned to the attacker, so there is no information leak. The impact is bounded to a possible fault/denial-of-service on memory layouts where the read crosses an unmapped region; on typical flat-memory MCUs it reads adjacent RAM without faulting. This vulnerability was reported independently twice: by NVIDIA Project Vanessa on 2026-06-22, and by Kai Phan (@kaimandalic) on 2026-07-19 as GHSA-r44p-8v6p-hqv4, which is closed as a duplicate of this advisory. Both original reports are reproduced in full below. The second report additionally observes that bootutil_ecdsa_parse_public_key() discards its end pointer ((void)end;, ecdsa.h:446). That observation is correct, but it is not part of this vulnerability and is not counted in the severity: the buffer it parses is bootutil_keys[key_id].key, the compiled-in trusted key store (image_ecdsa.c:54-55), so no attacker-controlled data reaches that parse. It is a robustness gap on the same code path and should be closed alongside the signature-parser fix. Note also that the second report's proof-of-concept models the signature buffer as an 8-byte heap allocation and therefore reports a heap overflow; in MCUboot the buffer is the 128-byte stack array buf, gated by len > sizeof(buf), so the real over-read is of adjacent stack memory.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122093": {
+    "cvss": null,
+    "description": "Strong::Random versions through 0.96 for Perl allow every later rand output to be predicted from three earlier ones. The generator keeps its state in a single number. Each call multiplies the state by a factor derived from it, and the returned digits encode that factor, so three consecutive outputs determine the state however the generator was seeded. Outputs are also biased: the first digit after the decimal point is never zero, so rand(256) never returns 1 to 24. An attacker who sees three consecutive outputs can predict the tokens, passwords or key bytes that the same object later issues to other users.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132255": {
+    "cvss": 6.5,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.3.4 before 0.11.0, LLM and other dynamically priced blocks run without charge when a priced input is left at its schema default. An account with a credit balance of zero can make unlimited language-model, code-generation, and image-generation calls at the operator's expense while the platform records the usage at zero cost. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132256": {
+    "cvss": 6.5,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.10.0, the format Jinja filter in TextFormatter accepts an unbounded width. An authenticated user who can author or run a workflow, or supply its input, can trigger a single synchronous multi-gigabyte allocation that exhausts the executor worker's memory and degrades or denies execution for other users. There is no confidentiality or integrity impact. This issue is fixed in version 0.10.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132260": {
+    "cvss": 6.5,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.4.2 before 0.11.0, the E2B code-execution blocks ExecuteCodeBlock, InstantiateCodeSandboxBlock, and ClaudeCodeBlock can leave sandboxes running on the operator's shared E2B credential for up to the sandbox's full timeout, while users are billed only for the block's run time. Any user with a positive credit balance can keep sandboxes running for up to 24 hours on a Pro plan for a flat 1 credit, and each run adds another sandbox. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132271": {
+    "cvss": 6.5,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.11.0, template rendering is not bounded in size or time. Any signed-up user who can reach a block that takes a format string, such as Fill Text Template or Agent Output, through POST /api/blocks/{id}/execute or the external API's block-execute route, can make the REST API process allocate without bound with one request of a few dozen bytes. This can stop the process from answering any request, including its health check. There is no data read or change impact. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133461": {
+    "cvss": 5.1,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.10.0, the OAuth authorize endpoint redirects to unvalidated error redirect targets. An attacker can craft a link on the platform's own domain that redirects a signed-in user to an attacker-controlled site, which can present a lookalike consent or sign-in page to harvest credentials. This issue is fixed in version 0.10.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134875": {
+    "cvss": 4.9,
+    "description": "An unencrypted RSA private key for a default HTTPS certificate is included in GeoVision GV-EBD4700 firmware V1.11 (A02-GV-EBD4700_V1.11_2026_10_13.zip) at /program/www/ssl_cert.pem and copied to /config/ssl_cert.pem during initialization. When HTTPS is enabled using the default certificate, a network on-path attacker who obtains the firmware image can use the exposed private key to present an identical certificate and intercept HTTPS traffic. HTTPS is disabled by default . * Only impacts deployments where an administrator enables HTTPS and retains the default certificate. Because the private key is publicly distributed in the firmware image, an on-path attacker can impersonate the device with an identical certificate fingerprint, bypassing fingerprint checks and stored certificate exceptions (potentially capturing credentials if a user clicks through the expired-certificate warning).",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136146": {
+    "cvss": 5.3,
+    "description": "A security flaw has been discovered in vanna-ai vanna 2.0.0/2.0.1/2.0.2. Affected by this vulnerability is the function _load_index of the file src/vanna/integrations/faiss/agent_memory.py of the component FAISS AgentMemory Integration. Performing a manipulation results in deserialization. The attack needs to be approached locally. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136147": {
+    "cvss": 6.3,
+    "description": "A weakness has been identified in DWS Antik Browser 1.17.0. Affected by this issue is some unknown functionality of the file src/server/index.ts of the component Local API Server. Executing a manipulation can lead to origin validation error. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136444": {
+    "cvss": 6.3,
+    "description": "A vulnerability was detected in JaguarJack catch-admin up to 5.4.1. The affected element is the function Store/Update of the file modules/User/Http/Controllers/UserController.php of the component User Management. Performing a manipulation results in dynamically-determined object attributes. It is possible to initiate the attack remotely. The exploit is now public and may be used. The patch is named 3ae60d57ea6840bb33456596ad799b0a39ca94a2. Applying a patch is the recommended action to fix this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-126536": {
+    "cvss": 7.0,
+    "description": "Akaunting 3.3.0 contains a stored cross-site scripting vulnerability in the XLSX tax-import workflow. An authenticated Manager can import HTML in a tax name and associate the tax with an item. When an Administrator attempts to disable that tax, Akaunting renders the original stored name in an error notification through Vue v-html, causing attacker-controlled markup to execute within the browser of another authenticated user.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135768": {
+    "cvss": 6.8,
+    "description": "A flaw was found in the keycloak-services component of Keycloak, which is used for managing authentication and authorization flows. The issue occurs when a client policy is configured to enforce a high-assurance authentication flow requiring OTP. Due to improper validation of existing sessions, a lower-assurance password-only SSO session can be incorrectly accepted if the request does not explicitly demand a specific assurance level. This allows an attacker with access to a user's password or session to bypass the second factor and obtain tokens claiming a higher level of security.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136445": {
+    "cvss": 4.3,
+    "description": "A flaw has been found in JaguarJack catch-admin up to 5.4.1. The impacted element is the function store of the file modules/Permissions/Http/Controllers/RolesController.php. Executing a manipulation can lead to dynamically-determined object attributes. It is possible to launch the attack remotely. The exploit has been published and may be used. This patch is called 3ae60d57ea6840bb33456596ad799b0a39ca94a2. It is best practice to apply a patch to resolve this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125734": {
+    "cvss": 6.5,
+    "description": "A flaw was found in GStreamer gst-plugins-bad mxfdemux handling of MXF Index Table Segment data. Crafted index metadata can lead to an out-of-range lookup during a seek and terminate the media process. A Fedora 43 test reproduced an assertion-triggered abort. The upstream advisory also notes possible information disclosure, but an attacker-visible leak has not been demonstrated.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129832": {
+    "cvss": 5.5,
+    "description": "A flaw was found in rsyslog. When process identification (PID) rewriting is enabled in the imuxsock module, a local attacker with access to the logging socket can send a crafted log message with an empty tag. This triggers an invalid memory write, causing the logging service to crash and resulting in a Denial of Service (DoS).",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129839": {
+    "cvss": 5.3,
+    "description": "A flaw was found in rsyslog. When processing log entries using certain JSON (JavaScript Object Notation) formatting templates, the service fails to properly escape input composed entirely of quotation marks or backslashes. An attacker who can supply logged input can exploit this issue to generate malformed JSON output, which may cause downstream log ingestion systems and parsers to reject log records.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135328": {
+    "cvss": 5.8,
+    "description": "A flaw was found in kubevirt Containerized Data Importer (CDI). The CDI clone controller derives the CommonName of a CDI-CA-signed upload client certificate from the tenant-settable cdi.kubevirt.io/uploadClientName PVC annotation without validation, and the upload server authenticates clients only by certificate CA chain and CommonName string match, with no namespace or PVC binding. A namespace user can obtain a valid client certificate and write arbitrary data into any upload-ready PVC in any namespace whose upload Service is reachable from the cluster network, resulting in cross-namespace integrity impact on disk images used by virtual machines.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135813": {
+    "cvss": 6.0,
+    "description": "A flaw was found in Red Hat Enterprise Linux's qemu-kvm virtualization software. A privileged user inside a guest virtual machine could use this flaw to make the host QEMU process copy parts of its own memory into the guest's memory, where the attacker could read it. Successful exploitation could allow an attacker to view portions of the host QEMU process memory from within a guest, potentially exposing sensitive information that could aid in further attacks. The highest threat from this vulnerability is to confidentiality.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136446": {
+    "cvss": 3.8,
+    "description": "A vulnerability has been found in JaguarJack catch-admin up to 5.4.1. This affects the function update of the file modules/Permissions/Http/Controllers/RolesController.php. The manipulation leads to dynamically-determined object attributes. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. The identifier of the patch is 3ae60d57ea6840bb33456596ad799b0a39ca94a2. It is recommended to apply a patch to fix this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136447": {
+    "cvss": 5.3,
+    "description": "A vulnerability was found in browser-use 0.13.13/0.13.14. This impacts the function load_and_migrate_config of the file browser_use/config.py of the component SecurityWatchdog. The manipulation results in improper authorization. The attack requires a local approach. The exploit has been made public and could be used.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136448": {
+    "cvss": 7.3,
+    "description": "A vulnerability was identified in nliautaud pico-content-editor up to 02d5ad6c820c5050c542ab9505819b5e0a0ba1af. Affected by this vulnerability is the function Uploads::saveFile/Auth::init of the file src/Uploads.php of the component Authorization Subsystem. Such manipulation of the argument PicoContentEditorUpload leads to unrestricted upload. The attack may be launched remotely. The exploit is publicly available and might be used. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. The vendor was contacted early about this disclosure but did not respond in any way. This vulnerability only affects products that are no longer supported by the maintainer.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136451": {
+    "cvss": 6.8,
+    "description": "A flaw was found in the Keycloak Operator. Deterministic hashes derived from Kubernetes Secrets are published in generated StatefulSet metadata and in KeycloakOIDCClient status. A user with read access to those resources may be able to recover a low-entropy credential referenced by a Secret, even when Kubernetes RBAC denies the user access to the Secret itself.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136615": {
+    "cvss": 3.7,
+    "description": "league/commonmark 2.6.0 before 2.10.8 contains a denial of service vulnerability in DelimiterStack::push() that miscounts delimiter runs against the max_delimiters_per_line budget. Attackers submitting Markdown with two long emphasis character runs can produce deeply nested strong elements, causing quadratic rendering time and CPU exhaustion.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136616": {
+    "cvss": 3.1,
+    "description": "COVESA Open1722 before 0.9.8 contains an out-of-bounds read vulnerability in Avtp_Vss_CalcVssPathLength in src/avtp/acf/custom/Vss.c, which reads the INTEROP path-length prefix without checking the declared ACF message length. Attackers can send header-only 12-byte INTEROP-mode VSS frames to trigger reads past the buffer, or prefix values 0xFFFE and 0xFFFF that wrap uint16 lengths and cause Avtp_Vss_SetVssData to overwrite the path area.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136617": {
+    "cvss": 5.6,
+    "description": "Shopify async-memcached before 0.11.0 contains a command injection vulnerability in Client::validate_meta_flags that allows attackers to inject extra memcached meta protocol tokens via whitespace in flags. Attackers controlling part of a meta flag can add quiet, opaque, mode or size override tokens to alter operations and desynchronize responses on shared connections.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136618": {
+    "cvss": 4.3,
+    "description": "Karakeep before 0.35.0 contains an improper access control vulnerability in ManualList.mergeInto that allows list owners to retain collaborator bookmarks by merging shared lists without ownership checks. Owners invoking the lists.merge tRPC procedure create rows not tied to collaborator membership, preserving read access to collaborator bookmarks and assets after the collaborator's access is revoked.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136619": {
+    "cvss": 4.3,
+    "description": "Karakeep before 0.35.0 contains an information disclosure vulnerability that allows shared-list collaborators to learn other users' private favourited and archived bookmark state through filter queries. Viewer or editor collaborators can call bookmarks.getBookmarks on a shared list with favourited or archived set to true, inferring owners' private flags from which bookmarks buildCommonFilters returns.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136620": {
+    "cvss": 7.1,
+    "description": "pain001-mcp 0.0.72 before 0.0.80 contains a path traversal vulnerability in the commit_payment_batch MCP tool that allows attackers to write files outside any output directory via output_file_path. Attackers can stage a batch, reuse the self-issued confirmation_token, and supply absolute, dot-dot, or symlinked paths to create or overwrite server-writable files with generated XML.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136621": {
+    "cvss": 5.3,
+    "description": "LTplus-AG ifc-lite @ifc-lite/export before 4.13.1 and ifc-lite-export before 27.0.0 contain a STEP record injection vulnerability in the mutation writer via unescaped typed-value type names. Attackers controlling the mutations payload can place parentheses, semicolons, and newlines in typed.type to append arbitrary entity records to exported IFC files, bypassing the class-name guard.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136622": {
+    "cvss": 5.3,
+    "description": "WeKan before 12.78 contains an information disclosure vulnerability in Exporter.buildStream() that lets attackers retrieve checklists from other boards by supplying a checklistId export scope. Users able to export any board, or unauthenticated users via a public board, can read private checklists, their items and creator usernames even when anonymization is enabled.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136623": {
+    "cvss": 5.3,
+    "description": "WeKan before 12.78 contains an access control bypass in Exporter.buildCsvStream() that ignores the Disable all export and Anonymize export users settings. Board readers or unauthenticated users of public boards can request the CSV export endpoint to export all cards and reveal real usernames in member, assignee, and mention fields.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136624": {
+    "cvss": 6.5,
+    "description": "lightNVR before 0.44.3 contains an authorization bypass vulnerability in go2rtc_proxy_authorize_request() that allows authenticated users to access restricted cameras by exploiting inconsistent src parameter parsing. Attackers can percent-encode a second src parameter name or exceed the 255-byte truncation so go2rtc resolves a different camera, obtaining unauthorized snapshots and HLS live streams.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136625": {
+    "cvss": 6.6,
+    "description": "ai-memory 2.6.0 before 3.3.2 contains a symlink following vulnerability in the ai-memory-wikisync companion that allows local attackers to overwrite arbitrary files by planting symlinks at predictable temporary names. Attackers can place a .wikisync-tmp- .md symlink in a shared destination so atomic_write() truncates and overwrites its target with the victim's privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136626": {
+    "cvss": 8.2,
+    "description": "SRS 4.0.0 before 6.0.194, 7.0.0 before 7.0.214, and 8.0.0 before 8.0.73 contains a heap-based buffer overflow in SrsRtcpCommon::decode and SrsRtcpTWCC::decode that lets remote WebRTC peers write past the fixed 1500-byte payload_ array. Unauthenticated attackers opening a WHIP or WHEP session can send oversized BYE, APP, unknown-type or TWCC RTCP packets to overwrite up to 64 KB of heap memory, crashing the server.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136627": {
+    "cvss": 7.5,
+    "description": "SRS 4.0.0 before 6.0.194, 7.0.0 before 7.0.214, and 8.0.0 before 8.0.73 contains a reachable assertion in RTCP decoding that lets remote WebRTC peers crash the server. Attackers opening an unauthenticated WHIP or WHEP session can send an 8-byte RTCP packet with undersized length, triggering srs_assert aborts that stop every stream.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136628": {
+    "cvss": 7.1,
+    "description": "Wails before 2.17.1 on Linux contains an origin validation error in the sendMessageToBackend WebKitGTK handler that allows child-frame scripts to invoke the privileged IPC channel. Attackers controlling content loaded in an iframe can post messages that pass the top-level URI origin check and call bound Go methods and Wails runtime operations.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136629": {
+    "cvss": 7.8,
+    "description": "Nektos act 0.2.92 before 0.2.95 contains an argument injection vulnerability in readProjectArgsFile and projectFlag that allows malicious repositories to bypass the untrusted project .actrc flag allowlist. Attackers can commit a crafted .actrc smuggling disallowed flags like -P self-hosted or --privileged to run workflow steps on the developer's host.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136630": {
+    "cvss": 7.5,
+    "description": "Electerm before 5.9.0 contains an origin validation vulnerability in the MCP Server widget that allows remote attackers to execute commands by bypassing Host and Origin checks through DNS rebinding. Attackers can lure users to a page that rebinds to 127.0.0.1 and calls unauthenticated MCP tools on port 30837 to run OS commands locally and on open SSH sessions.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136631": {
+    "cvss": 6.8,
+    "description": "Mastodon 4.7.4 and 4.8.0-alpha.3 before 5.0.0-beta.1 contains an authentication bypass vulnerability in authenticate_with_sign_in_token that allows authenticated local users to rebind pending login attempts to other accounts. Attackers can submit sign_in_token_resend with a victim's user[email] parameter, then guess the unthrottled 6-character token to sign in as inactive accounts lacking two-factor authentication.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136632": {
+    "cvss": 8.3,
+    "description": "OpenProject 17.2.0 before 17.5.2, 17.6.0 before 17.6.1, 17.7.0 before 17.7.3, 17.8.0 before 17.8.2, and 17.9.0 before 17.9.7 contains an externally controlled method selection vulnerability in InplaceEditFieldsController via the unvalidated attribute parameter. Users who can view a project can request the inplace_edit_fields reset route with attribute destroy to delete projects and subprojects, or invoke other methods exposing restricted data.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-124606": {
+    "cvss": 7.5,
+    "description": "Improper Limitation of a Pathname to a Restricted Directory Vulnerability in Cosminexus Component Container. This issue affects Cosminexus Component Container: from 11-20 before 11-70-04.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134283": {
+    "cvss": 7.5,
+    "description": "Webmin through 2.670 contains an improper certificate validation vulnerability in the http_download function of web-lib-funcs.pl that skips TLS chain and hostname verification. Man-in-the-middle attackers can present any certificate and substitute downloaded modules, themes, or catalog content, leading to root code execution or injected HTML.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134304": {
+    "cvss": 4.7,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in apache/restart.cgi that displays the last five Apache ErrorLog lines without HTML escaping. Unauthenticated attackers can inject script into error_log via malformed requests or denied paths, executing in a Webmin user's session when Apache fails to restart.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134305": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in ldap-useradmin/raw.cgi that allows attackers with LDAP attribute write access to inject markup. Attackers can store script in user or group attributes or the dn, which executes in an administrator's browser when viewing the raw entry.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134323": {
+    "cvss": 6.5,
+    "description": "Webmin through 2.670 contains an improper certificate validation vulnerability in generic_ldap_connect in ldap-client-lib.pl that accepts any LDAPS or StartTLS server certificate. Man-in-the-middle attackers can impersonate the LDAP server to capture the bind DN password, often the root DN, and return forged directory data.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134326": {
+    "cvss": 7.5,
+    "description": "Webmin through 2.670 contains a signature verification bypass vulnerability in webmin-lib.pl that allows attackers to install unsigned module updates when GnuPG setup fails. Attackers tampering with update downloads via network position or a custom update URL can supply malicious modules that run as root when administrators apply updates.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134328": {
+    "cvss": 6.1,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in mailboxes/detach.cgi that allows unauthenticated mail senders to bypass the HTML sanitizer. Attackers can send HTML attachments with entity-obfuscated javascript: schemes or encoded script tags in iframe srcdoc to execute script in the Webmin session of users opening them.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134333": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in mysql/view_table.cgi that allows MySQL users to inject scripts via unescaped column names. Attackers with CREATE or ALTER privilege can create columns containing HTML payloads that execute in a Webmin administrator's session when the table is viewed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134336": {
+    "cvss": 6.1,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability that allows unauthenticated attackers to inject scripts by submitting malicious failed-login usernames. Attackers can repeatedly submit crafted usernames until blocked, executing script in administrator sessions viewing edit_blocked.cgi in Webmin or Usermin.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134340": {
+    "cvss": 5.2,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in the Servers Index module that allows unauthenticated adjacent attackers to inject scripts via the realhost field of UDP discovery replies. Attackers on the same broadcast domain can answer discovery scans with HTML or JavaScript stored by find_servers() and rendered unescaped by edit_serv.cgi, executing in Webmin user sessions.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134365": {
+    "cvss": 4.7,
+    "description": "Webmin through 2.670 contains a cross-site scripting vulnerability that allows on-path network attackers to inject script by tampering with plaintext HTTP search results rendered unescaped. Attackers who intercept rpmfind.net or Google responses can inject autofocus/onfocus payloads that execute in a logged-in user's browser within the Webmin origin.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134368": {
+    "cvss": 4.6,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in lpadmin/list_jobs.cgi that allows local users or network IPP clients to inject script via CUPS print-job titles. Attackers can submit a print job with a crafted title, for example using lp -t, to execute script in a Printer Administration user's Webmin session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134437": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in ldap-server/edit_browser.cgi that allows attackers with write access to LDAP entry attributes to inject script by storing markup in attribute values. When an administrator browses the entry in the LDAP Server directory browser, the unencoded script runs in the Webmin origin, letting attackers act with the administrator's session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134438": {
+    "cvss": 7.5,
+    "description": "Webmin through 2.670 contains an insecure download vulnerability in webmin/upgrade.cgi, cluster-webmin/upgrade.cgi and cluster-usermin/upgrade.cgi that fetches upgrade packages over plaintext HTTP with GnuPG signature verification disabled by default. On-path network attackers can substitute a malicious RPM, Debian or tar.gz package during a default upgrade to execute code as root on the Webmin host and managed cluster servers.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134439": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability that allows attackers to inject scripts by supplying values from managed hosts that cluster modules render unescaped. Attackers who can edit a Servers Index description, control a managed host, or intercept its RPC link can inject server descriptions, versions, user/group names, or package fields to execute JavaScript in the central administrator's session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134440": {
+    "cvss": 6.4,
+    "description": "Webmin through 2.670 contains a Perl code injection vulnerability in cluster-useradmin/sync.cgi that allows attackers to run code by placing single quotes in home directory paths. Attackers with root on one managed host can craft a home path that breaks out of remote_eval() string literals during Sync, executing Perl as root on other managed hosts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134441": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in the Upload and Download module that allows attackers to inject script via unescaped HTTP status lines from background downloads. Attackers controlling a download server can return a malicious status line stored by updown/download.pl and printed unescaped by updown/index.cgi, executing script in a higher-privileged user's session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134442": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in ldap-client/popup_browser.cgi that allows attackers to inject markup by storing it in LDAP attribute values printed without HTML encoding. Attackers with write access to an LDAP directory entry, needing no Webmin account, can execute scripts in the Webmin origin when an administrator browses that entry.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134444": {
+    "cvss": 6.5,
+    "description": "Webmin through 2.670 contains a cleartext transmission vulnerability in connect_ldap_db in ldap-server/ldap-server-lib.pl that sends the LDAP root DN password unencrypted when encryption is set to Detect automatically. Passive network attackers observing traffic between Webmin and a remote LDAP server can capture directory root credentials because the connection loop always reaches a plaintext bind attempt.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134445": {
+    "cvss": 4.7,
+    "description": "Webmin through 2.670 contains a cross-site scripting vulnerability in status/edit_mon.cgi that allows attackers to inject scripts through unescaped monitor status descriptions. Malicious HTTP or FTPS server operators, on-path attackers, or local users creating crafted filenames in wildcard-monitored directories can execute JavaScript in a Webmin user's session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134446": {
+    "cvss": 4.8,
+    "description": "Webmin through 2.670 contains a weak random password generation vulnerability in generate_random_password() that allows attackers to predict generated account passwords because seed_random() effectively seeds Perl rand() with only time XOR process ID. When the non-default random_password option is enabled and administrators keep the pre-filled password in edit_user.cgi, attackers can enumerate time and PID seeds to recover passwords and authenticate as new accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134447": {
+    "cvss": 6.1,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in postfix/view_mailq.cgi and sendmail/view_mailq.cgi that allows unauthenticated attackers to inject script via unsanitized MIME attachment filenames. Attackers can send a message with a crafted Content-Disposition or Content-Type filename that remains queued, executing script in the Webmin session of users viewing it.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134462": {
+    "cvss": 4.7,
+    "description": "Webmin through 2.670 contains a cross-site scripting vulnerability in mount/nfs_export.cgi that allows malicious NFS servers to inject scripts through unescaped export paths. Attackers controlling or spoofing an NFS server's mountd replies can return crafted export paths that execute JavaScript in the session of a Webmin user browsing exports.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134463": {
+    "cvss": 6.5,
+    "description": "Webmin through 2.670 contains an improper certificate validation vulnerability in switch_smtp_to_ssl in mailboxes/boxes-lib.pl and status/smtp-monitor.pl, which calls Net::SSLeay::connect without certificate verification or a hostname check. Man-in-the-middle attackers can present any certificate when SMTP with SSL or STARTTLS is configured to capture SMTP AUTH credentials and message content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134627": {
+    "cvss": 5.4,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability that allows local users or directory writers to inject script by placing markup in user names, group names or GECOS fields. Attackers can set GECOS via chfn or modify LDAP, NIS or SSSD entries so unescaped values in my_user_chooser.cgi, my_group_chooser.cgi, user_chooser.cgi and group_chooser.cgi execute in a Webmin user's browser.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134628": {
+    "cvss": 4.8,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in the Disk Quotas module that allows directory administrators to inject markup via NSS user names. Attackers who can create or rename LDAP, NIS or SSSD identities owning blocks on XFS quota filesystems can execute script in the browser of administrators viewing quota/list_users.cgi.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134629": {
+    "cvss": 4.7,
+    "description": "Webmin through 2.670 contains a cross-site scripting vulnerability in mysql/index.cgi that renders MySQL connection error text and server version strings without escaping. Malicious MySQL server operators or on-path attackers on plaintext connections can return markup in error packets or version strings to execute JavaScript in Webmin user sessions.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134630": {
+    "cvss": 7.5,
+    "description": "Webmin through 2.670 contains a remote code execution vulnerability in the Perl Modules (cpan) module, which downloads CPAN indexes and module archives over plaintext HTTP without checksum or signature verification. On-path network attackers can answer the outbound fetch while an administrator installs a CPAN module, supplying a malicious Makefile.PL that cpan/download.cgi runs as root before confirmation.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123224": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123225": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123226": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123227": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123228": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123229": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123230": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123231": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123233": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123236": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123237": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123240": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123241": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123242": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123243": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123244": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123245": {
+    "cvss": 4.4,
+    "description": "Adobe Experience Manager is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Exploit depends on conditions beyond the attacker's control. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123246": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123248": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123249": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123250": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123251": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123252": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123253": {
+    "cvss": 8.7,
+    "description": "Adobe Experience Manager is affected by an Improper Neutralization of Special Elements Used in a Template Engine vulnerability that could result in a Security feature bypass. An attacker with high privileges could leverage this vulnerability to bypass security measures and gain unauthorized read and write access. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123255": {
+    "cvss": 3.4,
+    "description": "Adobe Experience Manager is affected by an Incorrect Authorization vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized limited write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123256": {
+    "cvss": 7.1,
+    "description": "Adobe Experience Manager is affected by an Incorrect Authorization vulnerability that could result in a Security feature bypass. A low-privileged attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123264": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim's browser when they browse to the page containing the vulnerable field. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123266": {
+    "cvss": 9.9,
+    "description": "Adobe Experience Manager is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129959": {
+    "cvss": 8.8,
+    "description": "When sftpEnabled=true (the default configuration in etc/org.apache.karaf.shell.cfg), the SSH server exposes the karaf.base directory tree through the MINA SSHD SFTP subsystem and SCP command factory without verifying the authenticated user's roles beyond the initial sshRole login check. Consequently, an authenticated user with only low-privileged roles (such as viewer and ssh) can read sensitive configuration and key files (including etc/users.properties and etc/host.key) or write arbitrary bundles/configurations into monitored directories (such as deploy/ or etc/), leading to privilege escalation and arbitrary code execution. Apache Karaf 4.4.13 and 4.5.0 introduce the sftpRole configuration property in org.apache.karaf.shell (defaulting to admin) and enforce role-based access control on SFTP subsystem creation, SCP command execution, and virtual filesystem access. Mitigation / WorkaroundUsers are recommended to upgrade to Apache Karaf 4.4.13 or 4.5.0. On earlier versions where SFTP/SCP access is not required, set sftpEnabled=false in etc/org.apache.karaf.shell.cfg and restart the SSH server bundle (or Karaf instance).",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132877": {
+    "cvss": 9.9,
+    "description": "Adobe Experience Manager is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134066": {
+    "cvss": 7.3,
+    "description": "Improper neutralization of special elements in data query logic in the query construction of AWS Graph Explorer before 3.2.1 might allow an authenticated remote user with write access to the connected graph database to access and modify data in that database with Graph Explorer's privileges via a crafted property key or label that is used when another user performs a search. To remediate this issue, users should upgrade to Graph Explorer version 3.2.1 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134068": {
+    "cvss": 7.5,
+    "description": "A stack-based buffer overflow in the replication origin name parsing component in AWS pgactive before 2.1.10 might allow an authenticated remote user to execute arbitrary operating system commands as the database operating system user via a crafted replication origin name. To remediate this issue, users should upgrade to pgactive version 2.1.10 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135614": {
+    "cvss": 5.5,
+    "description": "Improper removal of sensitive information in the troubleshooting tool in the Amazon ECS MCP Server (awslabs.ecs-mcp-server) before 0.1.36 might allow a remote actor who can influence the agent's input to obtain cleartext container environment variable values and secret references from ECS task definitions, which the server's sensitive data setting is intended to redact, via prompt injection that causes the agent to request troubleshooting guidance. To remediate this issue, users should upgrade to version 0.1.36 or later and rotate any credentials stored as plaintext task definition environment variables.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135794": {
+    "cvss": 9.9,
+    "description": "A vulnerability was determined in Panabit Smart Application Gateway TANGr7p10. The affected element is the function add_crontab of the file admin/cgi-bin/sac/ajax_sac_crontab of the component SAC. Executing a manipulation of the argument cmd can lead to code injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135798": {
+    "cvss": 7.3,
+    "description": "A security flaw has been discovered in Volans NGFW Next-Generation Firewall r5.1. The affected element is an unknown function of the file include/sqlite3.inc of the component Web Management Interface. Performing a manipulation results in sql injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136406": {
+    "cvss": 5.4,
+    "description": "Canvas 7.0.0 before 7.2.11 contains a stored cross-site scripting vulnerability that allows authenticated Contributors to inject scripts by exploiting a libxml2 parser differential in PostBody::clean(). Attackers can publish posts with slash-separated event handler attributes rendered unescaped in show.blade.php, hijacking Editor or Admin sessions to escalate their role to Admin.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136409": {
+    "cvss": 5.3,
+    "description": "Obtainium before 1.7.5 trusts the allowIdChange field in imported app data, allowing attackers to bypass the package ID mismatch check by delivering crafted obtainium://app deep links. Once a victim confirms the import, attackers can silently replace a tracked app with an attacker-controlled source and install a different APK, prompt-free when Shizuku or root is authorized.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136410": {
+    "cvss": 9.0,
+    "description": "Thymeleaf before 3.1.6.RELEASE contains a restricted expression mode bypass vulnerability that allows unauthenticated remote attackers to perform forbidden actions through improperly scoped expression objects. Attackers can inject input into restricted contexts like preprocessing, th:utext, th:on* handlers, fragment names, or TEXT templates to escalate server-side template injection.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136414": {
+    "cvss": 5.5,
+    "description": "AppStream 0.14.5 before 1.2.3 contains a division by zero vulnerability in asc_read_translation_status() in compose/asc-utils-l10n.c that allows attackers to crash compose runs via crafted Qt .qm files. Attackers can supply a valid .qm file with no TRANSLATION records, triggering SIGFPE that terminates the entire appstreamcli compose or libappstream-compose process.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136422": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop PDF File Parsing Memory Corruption Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of PDF files. The issue results from the lack of proper validation of user-supplied data, which can result in a memory corruption condition. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31995.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136423": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop PDF File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of PDF files. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31960.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136424": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop PDF File Parsing Memory Corruption Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of PDF files. The issue results from the lack of proper validation of user-supplied data, which can result in a memory corruption condition. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31961.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136425": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop App Object Use-After-Free Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the handling of App objects. The issue results from the lack of validating the existence of an object prior to performing operations on the object. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31959.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136426": {
+    "cvss": 7.8,
+    "description": "PyTorch Foundation PyTorch PT2 File Parsing Code Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The specific flaw exists within the parsing of PT2 files. The issue results from the lack of proper validation of a user-supplied string before using it to execute Python code. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32602.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136427": {
+    "cvss": 7.8,
+    "description": "PyTorch Foundation PyTorch AOTIModelPackageLoader Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The specific flaw exists within the AOTIModelPackageLoader. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-32262.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136429": {
+    "cvss": 7.0,
+    "description": "PyTorch Foundation PyTorch PT2 File Parsing Exposed Dangerous Method Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch Foundation PyTorch. User interaction is required to exploit this vulnerability in that the target must open a malicious file. The specific flaw exists within the parsing of PT2 archive files. The issue results from an exposed dangerous function. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32653.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136432": {
+    "cvss": 7.8,
+    "description": "PyTorch Foundation PyTorch FileSystemReader Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of PyTorch. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The specific flaw exists within the FileSystemReader class. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-32600.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-48401": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-48403": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-71355": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75630": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75641": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75648": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75653": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75654": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75662": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75664": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75673": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75688": {
+    "cvss": 5.4,
+    "description": "Adobe Experience Manager is affected by a DOM-based Cross-Site Scripting (XSS) vulnerability. An attacker could exploit this issue by manipulating the DOM environment to execute malicious JavaScript within the context of the victim's browser. Exploitation of this issue requires user interaction in that a victim must visit a crafted webpage. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-86154": {
+    "cvss": null,
+    "description": "A vulnerability in Apache Jena allows arbitrary stack usage when parsing RDF Turtle-family languages. This issue affects Apache Jena: through 6.2.0. Users are recommended to upgrade to version 6.3.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-86155": {
+    "cvss": 10.0,
+    "description": "A vulnerability in Apache Jena Fuseki in the SHACL validation functionality cause server side request forgery (SSRF). This issue affects Apache Jena Fuseki: through 6.2.0. Users are recommended to upgrade to version 6.3.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112732": {
+    "cvss": 9.8,
+    "description": "Double free in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123215": {
+    "cvss": 9.8,
+    "description": "Copeland XWEB Pro contains a missing authentication vulnerability. Fixed in 1.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123216": {
+    "cvss": 9.6,
+    "description": "Copeland XWEB Pro contains an OS command injection vulnerability that allows a remote, authenticated attacker to execute arbitrary commands as the root user. Fixed in 1.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123217": {
+    "cvss": 4.2,
+    "description": "Copeland XWEB Pro allows a remote, authenticated attacker to inject additional arguments into the wireless interface configuration command. Impact is limited to modification of the wireless interface state. Fixed in 1.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123340": {
+    "cvss": 9.6,
+    "description": "Copeland XWEB Pro contains an OS command injection vulnerability that allows a remote, authenticated attacker to execute arbitrary commands as the root user. Fixed in 1.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-126695": {
+    "cvss": 8.7,
+    "description": "Use of hard-coded password vulnerability in Tibco Control Plane and Tibco Control Tower. This issue affects Control Plane: 1.22.0; Control Tower: 1.22.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135046": {
+    "cvss": 8.8,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Rymera Web Co Store Exporter woocommerce-exporter allows Cross Site Request Forgery.This issue affects Store Exporter: from n/a through 2.8.2.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135414": {
+    "cvss": 5.5,
+    "description": "Server-side request forgery in Amazon OpenSearch Service service software before R20260720 might allow an authenticated user with permission to manage snapshots to make the service send requests to network destinations of their choosing via the snapshot repository endpoint setting. This issue is addressed in service software R20260720. Customers should update their domains to R20260720 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135799": {
+    "cvss": 4.7,
+    "description": "A vulnerability was detected in flowable flowable-engine 8.0.0. This impacts the function createElContext/importFunctions of the file modules/flowable-engine/src/main/java/org/flowable/engine/impl/scripting/JuelScriptEngine.java of the component JuelScriptEngine. The manipulation results in code injection. It is possible to launch the attack remotely. The exploit is now public and may be used. The patch is identified as 51a9c65bae4a43dfb952f433dcfd2ad8f5eac36a. A patch should be applied to remediate this issue.",
+    "vendor": "F5",
+    "product": "Unknown"
+  },
+  "CVE-2026-135800": {
+    "cvss": 7.3,
+    "description": "A flaw has been found in hiyouga LLaMA-Factory up to 0.9.5. Affected is the function save_args/load_args of the file src/llamafactory/webui/runner.py of the component WebUI. This manipulation of the argument config_path causes path traversal. The attack can be initiated remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136328": {
+    "cvss": 7.8,
+    "description": "A flaw was found in the file-psd plugin in GIMP. When processing a specially crafted PSD (Photoshop Document) image file in LAB color mode, the plugin does not properly validate that a fourth channel is present when the transparency flag is set. This mismatch causes the merged-image path to allocate buffers for three components while performing color conversion with four-component formats, resulting in a heap-based buffer overflow. This issue can result in an application crash, leading to a denial of service, or potentially allow for arbitrary code execution.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136452": {
+    "cvss": 6.1,
+    "description": "browser-use before 1.0.0 contains a URL parser differential vulnerability in SecurityWatchdog that allows attackers to bypass allowed_domains, prohibited_domains, and block_ip_addresses checks by crafting a URL with a backslash before the allowed host, exploiting the mismatch between urllib.parse hostname extraction and Chromium's WHATWG-style URL parsing. Attackers can influence an LLM-controlled navigate action, such as through prompt injection, to send requests to loopback or private addresses or arbitrary external hosts before the browser redirects to about:blank, enabling SSRF and persistent state changes on the target server.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136453": {
+    "cvss": 6.5,
+    "description": "browser-use before 1.0.0 contains an allowlist bypass vulnerability in the SecurityWatchdog's _is_url_match function that allows attackers to bypass domain restrictions by exploiting a raw-string startswith() comparison instead of parsed hostname validation. Attackers can craft URLs using userinfo injection or domain prefix confusion (e.g. example.com@attacker.com or example.com.attacker.com) to redirect an LLM-controlled navigation to an arbitrary host, exfiltrating sensitive data such as secrets embedded in the URL to an attacker-controlled endpoint.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136455": {
+    "cvss": 8.8,
+    "description": "borg-ui before 2.4.1 contains a privilege escalation vulnerability that allows a repository-scoped operator to escalate to full administrator by exploiting an unrestricted source_directories field in the backup-plan API that lacks path allow-listing. Attackers can configure a backup plan to archive the application's data directory, download the resulting archive to extract the static HS256 .secret_key, and use it to forge a JWT with sub\":\"admin\" to access admin-only endpoints like GET /api/auth/users, achieving full application takeover without admin credentials, XSS, or CSRF.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-121725": {
+    "cvss": 5.5,
+    "description": "A maliciously crafted IFCZIP file, when imported through Autodesk Revit or Autodesk IFC for Revit Add-in, can exploit a path traversal flaw to write attacker-controlled files outside the intended extraction directory. Depending on the destination, a written file may later be loaded or executed, potentially resulting in code execution in the context of the current user. Exploitation requires user interaction to open or import the file.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129969": {
+    "cvss": 5.5,
+    "description": "A maliciously crafted PDF file, when imported into Autodesk Revit, can trigger a Memory Allocation with Excessive Size Value vulnerability. A malicious actor may leverage this vulnerability to cause excessive memory consumption, potentially resulting in the application terminating unexpectedly.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129970": {
+    "cvss": 5.5,
+    "description": "A maliciously crafted PNG file, when imported into Autodesk Revit, can trigger a NULL Pointer Dereference vulnerability. A malicious actor may leverage this vulnerability to cause the application to terminate unexpectedly, resulting in a denial-of-service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132254": {
+    "cvss": 4.3,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.67 through 0.11.2, an External API key created while a user was a member of an organization keeps working in that organization after the user is removed. A former member holding such a key with the WRITE_GRAPH and WRITE_LIBRARY scopes, or USE_TOOLS for schedules, can add workflows, library entries, and schedules to the organization, where remaining members can see them. The key gives no read access to the organization's data. This issue is fixed in version 0.11.3.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132264": {
+    "cvss": 8.1,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.63 through 0.10.0, an external API key or OAuth token that has only the EXECUTE_BLOCK permission can run AutoPilotBlock through the external API and receive a full, unattended AutoPilot turn. This lets the holder use the account owner's stored third-party credentials, library agents, and workspace files, and run AutoPilot's sandboxed shell, which the same key is refused when it requests those directly. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133449": {
+    "cvss": 5.3,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.1 through 0.10.0, credentials are sent to a third party when a redirect's Location header hides the new host behind a backslash. A signed-in user who connects an MCP server URL, or runs a shared or marketplace workflow with a host-scoped credential, can have that credential delivered to a third party if the host responds with a redirect whose Location the other party influenced. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133453": {
+    "cvss": 9.1,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.7.1 through 0.10.0, a user can add a version under another user's workflow ID and take over its Marketplace listing. An attacker with an account and the target's workflow ID can replace the creator's pending Marketplace submission with their own, so that approval installs the attacker's workflow under the creator's listing. Without reviewer involvement, the attacker can also stop the owner from saving new versions and break runs that name no version. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135809": {
+    "cvss": 5.3,
+    "description": "A vulnerability has been found in javahuang SurveyKing up to 0.3.0-beta.3. Affected by this vulnerability is the function resolvePath of the file server/shared/src/main/java/cn/surveyking/server/storage/LocalStorageService.java of the component File Upload. Such manipulation of the argument basePath leads to path traversal. The attack can be launched remotely. The name of the patch is d469ef73d935ff64fd0cf603cf91b76877af02b6. It is advisable to implement a patch to correct this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135810": {
+    "cvss": 7.3,
+    "description": "A vulnerability was identified in GongShengyue OnlineBooks up to dfc5eacc08d3b0396c266049548618f6fb9587ea. This vulnerability affects the function insert of the file src/cn/ylcto/book/filter/AdminLoginFilter.java of the component BooksServlet. The manipulation leads to missing authorization. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. This product follows a rolling release approach for continuous delivery, so version details for affected or updated releases are not provided. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135811": {
+    "cvss": 5.3,
+    "description": "A security flaw has been discovered in GongShengyue OnlineBooks up to dfc5eacc08d3b0396c266049548618f6fb9587ea. This issue affects the function listSplit of the file src/cn/ylcto/book/servlet/BooksServlet.java of the component BooksServlet. The manipulation results in missing authentication. The attack can be executed remotely. The exploit has been released to the public and may be used for attacks. This product implements a rolling release for ongoing delivery, which means version information for affected or updated releases is unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135812": {
+    "cvss": 4.3,
+    "description": "A weakness has been identified in GongShengyue OnlineBooks up to dfc5eacc08d3b0396c266049548618f6fb9587ea. Impacted is an unknown function. This manipulation causes cross-site request forgery. The attack is possible to be carried out remotely. This product adopts a rolling release strategy to maintain continuous delivery. Therefore, version details for affected or updated releases cannot be specified. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136522": {
+    "cvss": 9.6,
+    "description": "CubeWP Forms before 1.1.13 contains an unauthenticated stored cross-site scripting vulnerability that allows attackers to inject malicious JavaScript by submitting unregistered field names through the public REST route cubewp-custom-form/v1/submit/, which bypasses its own nonce check and saves unsanitized values due to a missing default case in the sanitizer, later rendered unescaped on the admin Leads detail page. Attackers can send a single crafted GET request containing a script payload in a custom form field to execute arbitrary JavaScript in an administrator's wp-admin session when the lead is viewed, enabling full site takeover such as creating a new administrator account.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136534": {
+    "cvss": 7.3,
+    "description": "Devin Desktop Uncontrolled Search Path Element Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Devin Desktop. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The specific flaw exists within the configuration of the Electron framework. The product loads a script file from an unsecured location. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of a target user. Was ZDI-CAN-33385.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136535": {
+    "cvss": 7.2,
+    "description": "LiteLLM MCP Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of LiteLLM. Authentication is required to exploit this vulnerability. The specific flaw exists within the handling of MCP stdio configurations. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the service account. Was ZDI-CAN-31815.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-61512": {
+    "cvss": 7.0,
+    "description": "VeraCrypt before 1.26.30 on Linux contains a command injection vulnerability in CoreUnix::CheckFilesystem that allows a local attacker with same-UID access and an active elevated CoreService session to execute arbitrary commands by injecting an unsanitized VirtualDevice value into a shell command string. Attackers can reopen the request pipe through /proc/ /fd/ and supply a crafted VirtualDevice value such as /dev/null; to achieve arbitrary command execution as root.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-61513": {
+    "cvss": 7.0,
+    "description": "VeraCrypt through 1.26.31 on Linux contains an improper path restriction vulnerability in the elevated CoreService, which passes the path and owner UID from a SetFileOwnerRequest directly to chown() in CoreUnix::SetFileOwner without target validation on Linux. An attacker with an active elevated CoreService session and same-UID access who reopens the request pipe through /proc/ /fd/ can take ownership of arbitrary system files such as /etc/passwd and /etc/shadow, achieving full root compromise.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-124284": {
+    "cvss": 9.8,
+    "description": "A critical security vulnerability affects certain authentication methods in Genetec Security Center, including external identity providers using OpenID Connect (OIDC) or SAML 2.0, and Active Directory Federation Services (AD FS) using WS-Trust or WS-Federation. Under specific conditions, successful exploitation may allow an unauthenticated attacker to gain unauthorized access to the system with the privileges of an affected user. Successful exploitation requires a specific combination of conditions to be met, which reduces the likelihood of a successful attack.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133456": {
+    "cvss": 7.5,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.11.1 before 0.11.3, anyone with an Exa Search Monitor trigger's URL can start one run of the owner's workflow per request with fake event data, even when a secret is set. The workflow runs with the owner's saved credentials and credits, and nothing is returned to the attacker. This issue is fixed in version 0.11.3.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135814": {
+    "cvss": 7.4,
+    "description": "A vulnerability has been found in zhblue hustoj up to 26.08.19. This impacts an unknown function of the file trunk/core/judged/judged.cc of the component Judge Daemon Sandbox. The manipulation leads to execution with unnecessary privileges. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 26.10.31 will fix this issue. The identifier of the patch is 07c73e1434c4c8e49094396c7d93bb09d6f159a4/b5488154c7842fbfa0c38af93a737a85622cdf86. The affected component should be upgraded.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135815": {
+    "cvss": 4.7,
+    "description": "A vulnerability was found in zhblue hustoj up to 26.08.19. Affected is the function prepare_files of the file trunk/core/judge_client/judge_client.cc. The manipulation results in os command injection. The attack can be launched remotely. The exploit has been made public and could be used. Upgrading to version 26.10.31 is able to address this issue. The patch is identified as 07c73e1434c4c8e49094396c7d93bb09d6f159a4. It is suggested to upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135816": {
+    "cvss": 4.7,
+    "description": "A flaw has been found in GouguCMS up to 4.08.18. This affects the function detail of the file app/home/controller/Pages.php. Executing a manipulation can lead to code injection. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16663": {
+    "cvss": 8.4,
+    "description": "MCUboot's encrypted serial-recovery path contains an attacker-controlled out-of-bounds stack write in decrypt_region_inplace() in boot/boot_serial/src/boot_serial_encryption.c. The routine decrypts an uploaded encrypted image one flash sector at a time into a sector-sized stack VLA buf[sz], but when the current sector is still inside the image header it sets the destination index to the absolute header size (idx = hdr->ih_hdr_size; at boot/boot_serial/src/boot_serial_encryption.c:156) and then decrypts into &buf[idx]. The correct sibling routine boot/bootutil/src/loader.c:876 uses the sector-relative idx = hdr->ih_hdr_size - abs_off; the serial path is missing the - abs_off term, so for any sector after the first the index runs past the end of the stack buffer. The ih_hdr_size field is a uint16_t taken verbatim from the uploaded image header. On the second sector onward, when ih_hdr_size exceeds the sector size, &buf[idx] points beyond buf and boot_enc_decrypt() writes attacker-controlled plaintext into adjacent stack frames. The path is reached pre-authentication: bs_upload() calls boot_handle_enc_fw() (boot/boot_serial/src/boot_serial.c:1208) after upload, and the pre-decryption signature gate in decrypt_image_inplace() is compiled out (#if 0 at boot/boot_serial/src/boot_serial_encryption.c:226-233), so the header is never validated before decryption. A second error in the same window computation affects the first sector. When a sector holds both the end of the header and the start of the TLV area, the decrypt length is clamped to tlv_off - (off + bytes_copied), measured from the start of the sector rather than from idx (boot/boot_serial/src/boot_serial_encryption.c:166). An encrypted image whose header and payload end within the first sector is therefore decrypted for ih_hdr_size bytes more than it should be: into the TLV area and, when the image ends near the end of the sector, past buf. This form needs no oversized header, so even an ordinary small encrypted image can trigger it, and it reaches devices with sectors of up to about 128 KiB rather than only those whose sector is smaller than the 16-bit ih_hdr_size. Reaching the sink requires a build with MCUBOOT_ENC_IMAGES and serial recovery enabled, and access to the device's serial/USB recovery interface (unauthenticated by design). With the public-key encryption schemes the AES content key is wrapped to the device's public encryption key, so an attacker can author a fully crafted encrypted image — including a malicious ih_hdr_size — without the image-signing private key. The result is a controllable stack memory-corruption inside the bootloader before any signature check, providing a path to code execution in the secure-boot root of trust that bypasses image authentication, as well as a denial-of-service. A 2048-byte out-of-bounds write was reproduced under AddressSanitizer (sz=4096, off=4096, ih_hdr_size=6144). On releases before v2.0.0 (v1.9.0 and v1.10.0) the destination is a file-scope static uint8_t buf[SOC_FLASH_ERASE_BLK_SZ] in .bss rather than the stack VLA described above — the code then lived in boot/zephyr/single_loader.c, before commit c9fa6088 relocated it to boot/boot_serial/src/boot_serial_encryption.c and changed the buffer's storage class. The out-of-bounds write is equally real and equally pre-authentication on those releases, but it corrupts adjacent static data rather than the stack, so a stack-smashing proof of concept written against a current release will not reproduce as-is there.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16665": {
+    "cvss": 7.4,
+    "description": "Summary MCUboot enforces several security-critical invariants on the boot, image-swap, and validation paths using assert(). In a standard release/production build (NDEBUG defined) assert() expands to a no-op, so an invariant the code intends to halt on instead falls through, and execution continues with the bad or inconsistent state. Where the guarded condition is attacker-influenceable through the flash-write boundary (serial-recovery / DFU), this is a security check that is simply absent in release builds. This is one root cause (assert-as-security-guard, no-op under NDEBUG) with one fix approach (replace the security-critical asserts with real fail-closed checks), so it is filed as a single advisory covering the enumerated sites. Worst reachable instance — inconsistent swap status completes the swap without validation In the swap-resume status read, an inconsistent status (erased_sections > 1) is detected, logged, and — when MCUBOOT_VALIDATE_PRIMARY_SLOT is disabled — is meant to abort, because \"there is no way to be sure the swapped primary slot is OK.\" The abort is assert(0): boot/bootutil/src/swap_move.c:181-194 — if (erased_sections > 1) { ... #if !defined(MCUBOOT_VALIDATE_PRIMARY_SLOT) / ... abort! / assert(0); #endif }, then execution falls through to compute bs->op/idx/state from the inconsistent status (lines 197-208) and return 0 (success). boot/bootutil/src/swap_offset.c:266-280 — identical pattern; falls through to bs->op/idx/state and return 0. boot/bootutil/src/swap_scratch.c:227-241 — same invalid/assert(0) pattern for the scratch backend. Under NDEBUG with primary-slot validation off, the inconsistent status is neither aborted (assert is a no-op) nor re-validated (validation off), so boot_complete_partial_swap() finishes the swap on inconsistent metadata and the primary slot is booted without a signature check. An attacker who can write the swap-status trailer can craft the inconsistent status. Reachability (threat model). Secondary slot + scratch trailers are A2-writable by definition (that is what a DFU upload is). Under MCUBOOT_SERIAL_RECOVERY the primary trailer is A2-writable too: boot/boot_serial/src/boot_serial.c:978 opens flash_area_id_from_multi_image_slot(img_num, 0) (== primary) and writes from offset 0 bounded by area_size, so it can paint the primary swap-status/magic. This is how the A2 (recovery/DFU, unauthenticated by design) attacker influences the guarded condition. Property violated: P1 (image authenticity / secure-boot bypass) when un-revalidated content is booted, and P6 (boot/recovery availability). Second reachable instance — resume-path swap_size from an unguarded trailer boot/bootutil/src/loader.c:1190-1193: the swap resume branch does fap = boot_find_status(...); assert(fap != NULL); rc = boot_read_swap_size(fap, &bs->swap_size); assert(rc == 0);. boot_find_status() (boot/bootutil/src/bootutil_misc.c:166-204) searches {scratch, primary} and, on no-valid-magic-match, returns the last-iterated area (primary), not NULL — so assert(fap != NULL) cannot fire even in debug, and under NDEBUG neither assert fires. swap_size is then read from an A2-writable (serial-recovery primary, or scratch) trailer with no fail-closed handling. This is the same swap-metadata-trust family as the recorded resume/swap_size disclosure. Reachable-security sites (center the fix here) 1. boot/bootutil/src/swap_move.c:193 — inconsistent-status assert(0), falls through to complete swap. A2 + !VALIDATE_PRIMARY. [worst] 2. boot/bootutil/src/swap_offset.c:278 — same, swap-offset backend. 3. boot/bootutil/src/swap_scratch.c:239 — same, swap-scratch backend. 4. boot/bootutil/src/loader.c:1191 and :1193 — resume assert(fap != NULL) / assert(rc == 0) guarding swap_size read from an A2-writable trailer; compounded by boot_find_status() never returning NULL. (Truncated. The full description is in the advisory: https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-cr9j-p626-pwcc)",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-57837": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-57838": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-57840": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-66734": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123626": {
+    "cvss": 7.0,
+    "description": "Akaunting 3.3.0 contains a stored cross-site scripting vulnerability in the company localisation date format. An authenticated Manager can store an arbitrary date format. When another authenticated user opens a recurring invoice, Akaunting formats dates with that value and sends the result to a raw HTML schedule description, causing attacker-controlled markup to execute in the victim's Akaunting origin.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132657": {
+    "cvss": 5.1,
+    "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Title/Title.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132669": {
+    "cvss": 9.3,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - EditAccount Extension.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132670": {
+    "cvss": 8.7,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiQueryRevisionsBase.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132671": {
+    "cvss": 5.1,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/View/AbuseFilterViewTestBatch.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132672": {
+    "cvss": 6.5,
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Search/SearchHighlighter.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132673": {
+    "cvss": 4.3,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Specials/SpecialChangeCredentials.php, includes/Specials/SpecialLinkAccounts.php, includes/Specials/SpecialUnlinkAccounts.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132674": {
+    "cvss": 6.5,
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Media/PNGMetadataExtractor.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132675": {
+    "cvss": 5.1,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/Rest/Handler/BatchTemporaryAccountHandler.php. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132676": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/SuggestedInvestigations/Formatters/StatusReasonFormatter.php. This issue affects MediaWiki - CheckUser Extension: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132677": {
+    "cvss": 5.1,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/CheckUser/ApiQueryCheckUserActionsResponse.php, src/CheckUser/Pagers/CheckUserGetActionsPager.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132678": {
+    "cvss": 6.9,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - GlobalBlocking Extension. This vulnerability is associated with program files extension.json, includes/Api/ApiQueryGlobalBlocks.php. This issue affects MediaWiki - GlobalBlocking Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132679": {
+    "cvss": 5.1,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GlobalBlocking Extension. This vulnerability is associated with program files includes/Api/ApiGlobalBlock.php. This issue affects MediaWiki - GlobalBlocking Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132681": {
+    "cvss": 5.1,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/View/AbuseFilterViewRevert.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132682": {
+    "cvss": 5.1,
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/Parser/AbuseFilterTokenizer.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132683": {
+    "cvss": 6.9,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - AntiSpoof Extension. This vulnerability is associated with program files includes/AntiSpoof.php. This issue affects MediaWiki - AntiSpoof Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132684": {
+    "cvss": 5.3,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - CentralNotice Extension. This vulnerability is associated with program files includes/specials/SpecialCentralNoticeBanners.php. This issue affects MediaWiki - CentralNotice Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132685": {
+    "cvss": 5.1,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/ApiQueryCheckUserLog.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132686": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files modules/ext.checkUser/checkuser/checkUserHelper/buildUserElement.js. This issue affects MediaWiki - CheckUser Extension: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132687": {
+    "cvss": 5.1,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files src/Api/ApiQueryCheckUser.php. This issue affects MediaWiki - CheckUser Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132688": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CheckUser Extension. This vulnerability is associated with program files modules/ext.checkUser.tempAccounts/ipReveal.js. This issue affects MediaWiki - CheckUser Extension: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132689": {
+    "cvss": 5.3,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files includes/Pages/TranslatePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132690": {
+    "cvss": 5.1,
+    "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files includes/Pages/CreatePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132691": {
+    "cvss": 5.3,
+    "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Pages/VotePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132692": {
+    "cvss": 5.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files modules/ext.securepoll.htmlform/translation/pages/ResultPage.js. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132693": {
+    "cvss": 5.3,
+    "description": "Improper Authentication vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/SpecialPage/FormSpecialPage.php, includes/SpecialPage/SpecialPage.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132694": {
+    "cvss": 9.1,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - OATHAuth Extension. This vulnerability is associated with program files src/Key/WebAuthnKey.php. This issue affects MediaWiki - OATHAuth Extension: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132695": {
+    "cvss": 5.3,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Pages/DetailsPage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132696": {
+    "cvss": 5.3,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - OATHAuth Extension. This vulnerability is associated with program files src/HTMLForm/RecoveryCodesRemoveTemporaryForm.php, src/HTMLForm/RecoveryCodesStatusForm.php, src/Module/RecoveryCodes.php, src/Special/OATHManage.php. This issue affects MediaWiki - OATHAuth Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132697": {
+    "cvss": 9.1,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - EmailAuth Extension. This vulnerability is associated with program files includes/EmailAuthSecondaryAuthenticationProvider.php. This issue affects MediaWiki - EmailAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132698": {
+    "cvss": 5.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/Special/SpecialAutomaticTranslation.php, minT/src/mintHome.js, minT/src/useUrlHelper.js. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132699": {
+    "cvss": 6.9,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/ActionApi/ApiSectionTranslationDelete.php, includes/Store/SectionTranslationStore.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132700": {
+    "cvss": 5.3,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/ActionApi/ApiContentTranslationPublish.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132701": {
+    "cvss": 6.9,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - ContentTranslation Extension. This vulnerability is associated with program files includes/ActionApi/ApiSectionTranslationPublish.php, includes/Store/SectionTranslationStore.php. This issue affects MediaWiki - ContentTranslation Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132702": {
+    "cvss": 5.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CommunityRequests Extension. This vulnerability is associated with program files includes/EntityDataRenderer.php. This issue affects MediaWiki - CommunityRequests Extension: 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132703": {
+    "cvss": 5.3,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - CommunityRequests Extension. This vulnerability is associated with program files includes/AbstractWishlistSpecialPage.php. This issue affects MediaWiki - CommunityRequests Extension: 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132705": {
+    "cvss": 2.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - UrlShortener Extension. This vulnerability is associated with program files includes/SpecialUrlShortener.php. This issue affects MediaWiki - UrlShortener Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132706": {
+    "cvss": 6.9,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiQueryPageProps.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132707": {
+    "cvss": 5.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki, MediaWiki - Translate Extension. This vulnerability is associated with program files includes/Output/OutputPage.php. This issue affects MediaWiki, MediaWiki - Translate Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132708": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Core/Sanitizer.php. This issue affects mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132709": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Wt2Html/DOM/Handlers/TableFixups.php. This issue affects mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132710": {
+    "cvss": 8.7,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Rest/Handler/ParsoidHandler.php. This issue affects MediaWiki: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132711": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Wt2Html/TT/AttributeExpander.php. This issue affects mediawiki/services/parsoid: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132712": {
+    "cvss": 5.3,
+    "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki, mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Core/Sanitizer.php. This issue affects MediaWiki, mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132713": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files extension.json, modules/ve-mw/dm/nodes/ve.dm.MWLanguageVariantNode.js, modules/ve-mw/ui/contextitems/ve.ui.MWLanguageVariantNodeContextItem.js, modules/ve-mw/ui/inspectors/ve.ui.MWLanguageVariantInspector.js. This issue affects MediaWiki - VisualEditor Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132714": {
+    "cvss": 6.9,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiBlock.php, includes/Api/ApiUnblock.php, includes/ParamValidator/TypeDef/UserDef.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132715": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files includes/SpecialEditChecks.php. This issue affects MediaWiki - VisualEditor Extension: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132716": {
+    "cvss": 6.9,
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - MobileFrontend Extension. This vulnerability is associated with program files includes/Transforms/QuickFactsTransform.php. This issue affects MediaWiki - MobileFrontend Extension: 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132717": {
+    "cvss": 4.6,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - WikimediaMessages Extension, MediaWiki - MinervaNeue Skin. This vulnerability is associated with program files i18n/wikimediaoverrides/en.json. This issue affects MediaWiki - WikimediaMessages Extension, MediaWiki - MinervaNeue Skin: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132718": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - MobileFrontend Extension, MediaWiki - MinervaNeue Skin. This vulnerability is associated with program files resources/skins.minerva.scripts/page-issues/overlay/pageIssuesOverlay.js. This issue affects MediaWiki - MobileFrontend Extension, MediaWiki - MinervaNeue Skin: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132719": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/parser/Sanitizer.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132720": {
+    "cvss": 6.9,
+    "description": "Allocation of Resources Without Limits or Throttling vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files includes/ApiVisualEditorEdit.php. This issue affects MediaWiki - VisualEditor Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132721": {
+    "cvss": 6.9,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files extension.json, includes/Api/ApiSetMentor.php, includes/MentorDashboard/MenteeOverview/StarredMenteesStore.php, includes/Mentorship/ChangeMentor.php, includes/Rest/Handler/UserImpactHandler.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132722": {
+    "cvss": 5.3,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files includes/Mentorship/Provider/CommunityStructuredMentorProvider.php, includes/Specials/SpecialEnrollAsMentor.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132723": {
+    "cvss": 6.9,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files includes/Api/ApiInvalidateImageRecommendation.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132724": {
+    "cvss": 8.7,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - EasyTimeline Extension. This vulnerability is associated with program files scripts/EasyTimeline.pl. This issue affects MediaWiki - EasyTimeline Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132725": {
+    "cvss": 5.1,
+    "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki - OAuth Extension. This vulnerability is associated with program files src/Frontend/SpecialPages/SpecialMWOAuth.php. This issue affects MediaWiki - OAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132726": {
+    "cvss": 9.2,
+    "description": "Deserialization of Untrusted Data vulnerability in Wikimedia Foundation MediaWiki - Echo Extension. This vulnerability is associated with program files includes/Model/Event.php. This issue affects MediaWiki - Echo Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132727": {
+    "cvss": 5.3,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Ballots/BallotStatus.php, includes/Pages/VotePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132728": {
+    "cvss": 5.1,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - AbuseFilter Extension. This vulnerability is associated with program files includes/Special/SpecialAbuseFilter.php, includes/View/AbuseFilterViewTestBatch.php. This issue affects MediaWiki - AbuseFilter Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132729": {
+    "cvss": 2.1,
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - Score Extension. This vulnerability is associated with program files includes/Score.php. This issue affects MediaWiki - Score Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132730": {
+    "cvss": 6.9,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Specials/SpecialUserRights.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132731": {
+    "cvss": 4.6,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GuidedTour Extension. This vulnerability is associated with program files modules/ext.guidedTour.lib.internal.js. This issue affects MediaWiki - GuidedTour Extension: 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132732": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Math Extension. This vulnerability is associated with program files extension.json, modules/ext.math.popup.js. This issue affects MediaWiki - Math Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132733": {
+    "cvss": 5.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Math Extension. This vulnerability is associated with program files src/SpecialMathWikibase.php. This issue affects MediaWiki - Math Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132734": {
+    "cvss": 8.7,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki - ExternalData Extension. This vulnerability is associated with program files includes/connectors/EDConnectorDb.php, includes/connectors/EDConnectorLdap.php, includes/presets/Test.php, includes/presets/docker-compose.yml. This issue affects MediaWiki - ExternalData Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132735": {
+    "cvss": 7.6,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - OATHAuth Extension. This vulnerability is associated with program files src/Auth/ReauthPrimaryAuthenticationProvider.php, src/Auth/SecondaryAuthenticationProvider.php. This issue affects MediaWiki - OATHAuth Extension: 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132736": {
+    "cvss": 8.7,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Rest/Handler.php, includes/Rest/Handler/ParsoidHandler.php, includes/Rest/Module/Module.php, includes/Rest/Validator/UnsupportedContentTypeBodyValidator.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132737": {
+    "cvss": 4.6,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - BetaFeatures Extension. This vulnerability is associated with program files includes/HTMLFeatureField.php. This issue affects MediaWiki - BetaFeatures Extension: 1.43, 1.45, 1.46.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132738": {
+    "cvss": 6.9,
+    "description": "Uncontrolled Resource Consumption vulnerability in Wikimedia Foundation MediaWiki - CentralNotice Extension. This vulnerability is associated with program files includes/api/ApiCentralNoticeQueryCampaign.php. This issue affects MediaWiki - CentralNotice Extension: 1.43, 1.45, 1.46.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132739": {
+    "cvss": 5.3,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - CentralNotice Extension. This vulnerability is associated with program files includes/specials/SpecialHideBanners.php. This issue affects MediaWiki - CentralNotice Extension: 1.43, 1.45, 1.46.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132740": {
+    "cvss": 2.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CentralNotice Extension. This issue affects MediaWiki - CentralNotice Extension: 1.43, 1.45, 1.46.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132741": {
+    "cvss": 5.3,
+    "description": "Improper Access Control vulnerability in Wikimedia Foundation MediaWiki - WikiLambda Extension. This vulnerability is associated with program files extension.json, includes/HookHandler/PageEditingHandler.php, includes/HookHandler/RepoHooks.php.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132742": {
+    "cvss": 6.9,
+    "description": "Acceptance of Extraneous Untrusted Data With Trusted Data vulnerability in Wikimedia Foundation MediaWiki - WikiLambda Extension. This vulnerability is associated with program files includes/AWStorage/AWFragment.php, includes/AWStorage/AWFragmentStore.php, includes/AWStorage/MainStashAWFragmentStore.php, includes/AbstractContent/AbstractContentUtils.php, includes/ClientStorage/MainStashWikifunctionsFragmentStore.php, includes/ClientStorage/WikifunctionsFragmentStore.php, includes/OrchestratorRequest.php, includes/ZObjectUtils.php.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132743": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - WikiLambda Extension. This vulnerability is associated with program files includes/Special/SpecialPreviewAbstract.php.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133438": {
+    "cvss": 8.3,
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/libs/Http/MultiHttpClient.php, includes/libs/Mime/MimeAnalyzer.php. This issue affects MediaWiki: 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133458": {
+    "cvss": 4.8,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From versions 0.6.15 through 0.10.0, the value of a host-scoped credential header was exposed to other hosts via HTTP redirects. SendAuthenticatedWebRequestBlock attaches a host-scoped credential's headers to a request, but once a redirect took that request to a different origin, only three fixed header names (Authorization, Proxy-Authorization, Cookie) were removed. A host-scoped credential's header names are free-form (the UI suggests X-API-Key), so a credential carried under any other name followed the redirect to the new origin. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133460": {
+    "cvss": 8.7,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. Prior to 0.11.0, public webhook endpoints woould buffer request bodies in full before verifying them. Anyone with network access to the API ccould exhaust the memory of platform API workers without an account or a valid signature. The chat-bot webhook routes were reachable only where that chat platform was configured. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136135": {
+    "cvss": 5.4,
+    "description": "A vulnerability has been found in louislam uptime-kuma up to e7420f8fa546a8baa7ac4bf9d10a32545d4346e0. Affected by this vulnerability is the function disableAPIKey/enableAPIKey of the file server/socket-handlers/api-key-socket-handler.js of the component API Key Management. The manipulation leads to authorization bypass. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. The researcher claims to have submitted a GHSA on the repository of the project.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136613": {
+    "cvss": 7.5,
+    "description": "GNU Inetutils FTP Client File Retrieval Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GNU Inetutils FTP Client. User interaction is required to exploit this vulnerability in that the target must interact with a malicious FTP server. The specific flaw exists within the processing of filenames. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-29119.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136614": {
+    "cvss": 5.9,
+    "description": "GNU Inetutils talkd Stack-based Buffer Overflow Denial-of-Service Vulnerability. This vulnerability allows remote attackers to create a denial-of-service condition on affected installations of GNU Inetutils. Authentication is not required to exploit this vulnerability. The specific flaw exists within the processing of announce requests. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a fixed-length stack-based buffer. An attacker can leverage this vulnerability to create a denial-of-service condition on the system. Was ZDI-CAN-29120.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16668": {
+    "cvss": 2.4,
+    "description": "The vendored zcbor decoder's zcbor_any_skip() in boot/zcbor/src/zcbor_decode.c descends one C-stack frame per level of CBOR nesting. On a list or map it copies the decoder state (memcpy(&state_copy, state, sizeof(zcbor_state_t))) and recurses once per member, with no depth cap: the skip path does not use zcbor's backup stack, and ZCBOR_MAX_ELEM_COUNT is SIZE_MAX, so nothing bounds how deep the recursion goes. That function is reached on attacker-controlled bytes before any authentication. MCUboot's serial-recovery command parser decodes SMP/CBOR requests with zcbor_map_decode_bulk() (boot/boot_serial/src/zcbor_bulk.c), which skips any map key it does not recognise by calling zcbor_any_skip() on the encoded value; the echo handler in boot/boot_serial/src/boot_serial.c calls it directly on the same footing. Both run during image upload, long before the uploaded image's signature is checked. The default receive buffer is MCUBOOT_SERIAL_MAX_RECEIVE_SIZE = 512 bytes and each nesting level costs a single byte to encode (0x81), so roughly 500 levels of nesting fit in one request — comfortably more than a bootloader's stack can absorb, since every frame carries a full zcbor_state_t copy plus locals. The impact is availability only: the bootloader's stack overflows and the device faults or hangs during recovery. There is no controlled out-of-bounds write that escapes the DFU buffer, no disclosure, and no authentication bypass — the recursion grows the stack with the decoder's own internal state. Whether a given board actually exhausts its stack depends on that board's bootloader stack size, which we did not measure; the fix is nevertheless unconditional, because an unauthenticated pre-authentication code path must not have its safety depend on a per-board stack margin. Exposure requires MCUBOOT_SERIAL (serial/SMP recovery), which is not enabled by default, and recovery entry is normally gated on a physical pin (CONFIG_BOOT_SERIAL_ENTRANCE_GPIO / PIN_RESET), with a no-valid-image fallback path. Products that expose serial recovery over an externally reachable transport, or that fall into recovery when no valid image is present, are the ones at risk. The fix is to bound the skip: thread a recursion-depth counter through zcbor_any_skip() (or have zcbor_map_decode_bulk() reject values nested beyond a small constant) and fail once the limit is exceeded — equivalently, take the bounded-skip implementation from upstream zcbor.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-66417": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
     "vendor": "Unknown",
     "product": "Unknown"
   }
