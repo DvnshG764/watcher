@@ -166450,5 +166450,137 @@
     "description": "n8n is an open source workflow automation platform. Prior to 1.123.90 and 2.14.0, the invitation acceptance endpoint accepts inviter and invitee user IDs without a signed invitation token, allowing any preexisting member to take over a pending new user account. A member with permission to list users can read the ID of a pending account and set its password without authentication, then log in as that user, including as an admin when the invitation has the admin role. Exploitation requires an invitation that has not been accepted yet. This issue is fixed in versions 1.123.90 and 2.14.0.",
     "vendor": "Unknown",
     "product": "Unknown"
+  },
+  "CVE-2026-131650": {
+    "cvss": 6.5,
+    "description": "Tanium addressed an information disclosure vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-131696": {
+    "cvss": 3.3,
+    "description": "Tanium addressed an uncontrolled resource consumption vulnerability in Index.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133863": {
+    "cvss": 8.8,
+    "description": "Tanium addressed an improper access controls vulnerability in Tanium Server.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133864": {
+    "cvss": 8.8,
+    "description": "Tanium addressed a command injection vulnerability in Default Content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133877": {
+    "cvss": 6.6,
+    "description": "Tanium addressed an insertion of sensitive information into log file vulnerability in Connect.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133880": {
+    "cvss": 8.8,
+    "description": "Tanium addressed a command injection vulnerability in Threat Response.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133955": {
+    "cvss": 7.1,
+    "description": "Tanium addressed an improper input validation vulnerability in Core Content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133959": {
+    "cvss": 8.8,
+    "description": "Tanium addressed a command injection vulnerability in Core Content - Enhanced Tags.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133960": {
+    "cvss": 8.8,
+    "description": "Tanium addressed an unauthorized code execution vulnerability in the Tanium Default Content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133961": {
+    "cvss": 7.2,
+    "description": "Tanium addressed an unauthorized code execution vulnerability in the Tanium Default Content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134178": {
+    "cvss": 4.2,
+    "description": "Tanium addressed a server-side request forgery vulnerability in Partner Integration",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134346": {
+    "cvss": 5.5,
+    "description": "Tanium addressed an information disclosure vulnerability in Enforce Recovery Key Portal.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-130167": {
+    "cvss": 7.5,
+    "description": "n8n is an open source workflow automation platform. Prior to 2.47.6, 2.48.3, and 3.2.2, the password reset link and role change operations do not protect the instance owner account from users with a custom instance role. A user whose custom instance role includes user management permissions can obtain a password reset link for the owner and take over the owner account, or change the owner's role, gaining full control of the instance. Exploitation requires the custom roles feature and a custom instance role with user management permissions. This issue is fixed in versions 2.47.6, 2.48.3, and 3.2.2.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-130169": {
+    "cvss": 10.0,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.26 through 0.7.4, AutoGPT Platform ships a publicly known, hardcoded default JWT verification key in backend/.env.default and autogpt_platform/.env.default. Because HS256 is symmetric, anyone who knows the secret can forge valid JWTs for any user or for the admin role, bypassing authentication and authorization without user interaction. This issue is fixed in version 0.8.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132257": {
+    "cvss": 8.2,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From versions 0.6.23 and above, before 0.8.0, AutoGPT Platform ships a hardcoded default Fernet encryption key in backend/.env.default, which encrypts every user's OAuth tokens, API keys, and integration credentials in the User.integrations column. Anyone with read access to the database of a deployment using the default key can decrypt the stored credentials. This issue is fixed in version 0.8.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133930": {
+    "cvss": 5.3,
+    "description": "A pooled-buffer lifetime error in Elasticsearch ES|QL Arrow response formatting can disclose data from other users' concurrent requests. An authenticated user with read access to an index who requests Arrow output containing an affected column type can receive data from indices they are not authorized to access. A temporary block can be released to a shared memory pool before deferred response writers finish using it, allowing concurrent requests to reuse the same memory. The attacker cannot select which concurrent data is disclosed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134020": {
+    "cvss": 6.5,
+    "description": "OpenEMR is a free and open source electronic health records and medical practice management application. Prior to 8.5.0, the staff-facing portal endpoints GET api/onsiteactivityviews and GET api/onsiteactivityview/{id}, mapped to OnsiteActivityView.Query and OnsiteActivityView.Read with p_acl = p_none in portal/patient/_app_config.php, are handled without an authorization check for an authenticated staff session whose bootstrap_pid is empty. portal/patient/_machine_config.php admits that authenticated staff session, and portal/patient/fwk/libs/verysimple/Phreeze/GenericRouter.php applies the route ACL only when bootstrap_pid is nonempty, so the staff request bypasses the p_none check. OnsiteActivityViewController::Query() returns records without patient scoping, and OnsiteActivityViewController::Read() loads a record by identifier without checking ACL or ownership; OnsiteActivityViewReporter::GetCustomQuery() joins portal activity to patient demographics and includes names, dates of birth, addresses, and Social Security numbers. Any authenticated staff account, including one without the patients/demo permission, can therefore read sensitive demographics for patients represented by an existing onsite_portal_activity row; at least one such row must exist for the endpoint to return patient data. This issue is fixed in version 8.5.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134024": {
+    "cvss": 6.8,
+    "description": "TastyIgniter is an open-source online ordering, table reservation, and restaurant management system. Prior to 4.4.4, addFromUrl() in src/Flame/Database/Attach/Media.php performs an outbound HTTP request to a caller-supplied URL and stores the response without validating the URL scheme or destination, which could enable server-side request forgery if a reachable feature passes attacker-controlled URLs to the method. The maintainer reports that no shipped first-party feature calls this method and that it is currently unreachable through product functionality, so no current attack path or impact was identified. This issue is fixed in version 4.4.4.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135415": {
+    "cvss": 6.3,
+    "description": "A flaw has been found in MiniMax up to 0.7.2. Affected is the function authorizedLocalScript of the file bash-checker.ts. Executing a manipulation can lead to improper authorization. The attack may be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135416": {
+    "cvss": 5.3,
+    "description": "A vulnerability has been found in D-Link DIR-600L 2.17b02. Affected by this vulnerability is the function hedwigcgi_main of the file hedwig.cgi. The manipulation leads to missing authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135418": {
+    "cvss": 4.3,
+    "description": "A vulnerability was found in jprocms up to 1.7.7. Affected by this issue is the function DbBackupFileServiceImpl.downloadFile of the file /cms/db-backup/file/download of the component Database Backup Download Endpoint. The manipulation results in path traversal. The attack can be executed remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-114066": {
+    "cvss": 8.1,
+    "description": "Trigger.dev before 4.7.0 contains a missing authorization vulnerability that allows holders of unrestricted environment API keys to block runs they do not own by supplying a foreign parentRunId to batch-creation endpoints. Attackers can send requests to POST /api/v3/batches or POST /api/v2/tasks/batch with resumeParentOnCompletion to suspend, indefinitely block, or inject errors into production or cross-organization runs.",
+    "vendor": "Unknown",
+    "product": "Unknown"
   }
 }
