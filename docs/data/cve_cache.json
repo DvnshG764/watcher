@@ -1290,7 +1290,7 @@
     "product": "Defender"
   },
   "CVE-2026-45498": {
-    "cvss": 7.5,
+    "cvss": 4.0,
     "description": "Microsoft Defender contains an unspecified vulnerability that allows for denial of service.",
     "vendor": "Microsoft",
     "product": "Defender"
@@ -2010,7 +2010,7 @@
     "product": "Chrome"
   },
   "CVE-2025-58360": {
-    "cvss": 8.2,
+    "cvss": 9.8,
     "description": "OSGeo GeoServer contains an improper restriction of XML external entity reference vulnerability that occurs when the application accepts XML input through a specific endpoint /geoserver/wms operation GetMap and could allow an attacker to define external entities within the XML request.",
     "vendor": "OSGeo",
     "product": "GeoServer"
@@ -30606,7 +30606,7 @@
     "product": "stitionai/devika"
   },
   "CVE-2025-30220": {
-    "cvss": 9.9,
+    "cvss": 9.1,
     "description": "GeoServer is an open source server that allows users to share and edit geospatial data. GeoTools Schema class use of Eclipse XSD library to represent schema data structure is vulnerable to XML External Entity (XXE) exploit. This impacts whoever exposes XML processing with gt-xsd-core involved in parsing, when the documents carry a reference to an external XML schema. The gt-xsd-core Schemas class is not using the EntityResolver provided by the ParserHandler (if any was configured). This also impacts users of gt-wfs-ng DataStore where the ENTITY_RESOLVER connection parameter was not being used as intended. This vulnerability is fixed in GeoTools 33.1, 32.3, 31.7, and 28.6.1, GeoServer 2.27.1, 2.26.3, and 2.25.7, and GeoNetwork 4.4.8 and 4.2.13.",
     "vendor": "geoserver",
     "product": "geoserver"
@@ -45276,7 +45276,7 @@
     "product": "Unknown"
   },
   "CVE-2026-64579": {
-    "cvss": null,
+    "cvss": 7.1,
     "description": "In the Linux kernel, the following vulnerability has been resolved: xfrm: policy: preallocate inexact bins before xfrm_hash_rebuild reinsert xfrm_hash_rebuild()'s first loop preallocates the bins/chains the reinsert loop needs, so the reinsert (after hlist_del_rcu()) cannot allocate or fail. But its guard is inverted: it skips policies with prefixlen < threshold and preallocates for the rest. prefixlen < threshold is exactly when policy_hash_bysel() returns NULL and the reinsert takes the allocating xfrm_policy_inexact_insert() path. So the loop preallocates for the exact policies (which never allocate) and skips the inexact ones, whose bin/node is then allocated GFP_ATOMIC during reinsert. On failure the error path only WARN_ONCE()s and continues, leaving a poisoned bydst node; the next rebuild's hlist_del_rcu() dereferences LIST_POISON2 and takes a GPF. Reachable under memory pressure, deterministic via failslab. Invert the guard so preallocation covers exactly the reinserted policies; the reinsert then allocates nothing and cannot fail. Crash: Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] SMP KASAN NOPTI KASAN: maybe wild-memory-access in range [0xdead...] ... Workqueue: events xfrm_hash_rebuild RIP: 0010:xfrm_hash_rebuild+0x5b3/0x1190 RAX: dead000000000122 (LIST_POISON2 + offset) ... Call Trace: hlist_del_rcu (include/linux/rculist.h:599) xfrm_hash_rebuild (net/xfrm/xfrm_policy.c:1365) process_one_work (kernel/workqueue.c:3322) worker_thread (kernel/workqueue.c:3486) kthread (kernel/kthread.c:436) ret_from_fork (arch/x86/kernel/process.c:158) ret_from_fork_asm (arch/x86/entry/entry_64.S:245) ... Kernel panic - not syncing: Fatal exception in interrupt",
     "vendor": "Unknown",
     "product": "Unknown"
@@ -46018,5 +46018,1013 @@
     "description": "Cisco Unified Computing System (UCS) Central Software 1.1 and earlier allows local users to gain privileges via a CLI copy command in a local-mgmt context, aka Bug ID CSCul53128.",
     "vendor": "Cisco",
     "product": "Unknown"
+  },
+  "CVE-2026-132260": {
+    "cvss": 6.5,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From 0.4.2 before 0.11.0, the E2B code-execution blocks ExecuteCodeBlock, InstantiateCodeSandboxBlock, and ClaudeCodeBlock can leave sandboxes running on the operator's shared E2B credential for up to the sandbox's full timeout, while users are billed only for the block's run time. Any user with a positive credit balance can keep sandboxes running for up to 24 hours on a Pro plan for a flat 1 credit, and each run adds another sandbox. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136444": {
+    "cvss": 6.3,
+    "description": "A vulnerability was detected in JaguarJack catch-admin up to 5.4.1. The affected element is the function Store/Update of the file modules/User/Http/Controllers/UserController.php of the component User Management. Performing a manipulation results in dynamically-determined object attributes. It is possible to initiate the attack remotely. The exploit is now public and may be used. The patch is named 3ae60d57ea6840bb33456596ad799b0a39ca94a2. Applying a patch is the recommended action to fix this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134304": {
+    "cvss": 4.7,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in apache/restart.cgi that displays the last five Apache ErrorLog lines without HTML escaping. Unauthenticated attackers can inject script into error_log via malformed requests or denied paths, executing in a Webmin user's session when Apache fails to restart.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134328": {
+    "cvss": 6.1,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in mailboxes/detach.cgi that allows unauthenticated mail senders to bypass the HTML sanitizer. Attackers can send HTML attachments with entity-obfuscated javascript: schemes or encoded script tags in iframe srcdoc to execute script in the Webmin session of users opening them.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134368": {
+    "cvss": 4.6,
+    "description": "Webmin through 2.670 contains a stored cross-site scripting vulnerability in lpadmin/list_jobs.cgi that allows local users or network IPP clients to inject script via CUPS print-job titles. Attackers can submit a print job with a crafted title, for example using lp -t, to execute script in a Printer Administration user's Webmin session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135121": {
+    "cvss": 5.0,
+    "description": "Tanium addressed an improper input validation vulnerability in Core Content - MSSQL.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135587": {
+    "cvss": 4.3,
+    "description": "Information disclosure in the DOM: Security component. This vulnerability was fixed in Firefox 161, Firefox ESR 153.8, Thunderbird 161, and Thunderbird 153.8.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136231": {
+    "cvss": 3.3,
+    "description": "A received message could include an attachment that referred to an arbitrary local file under a misleading name. If the user dragged that attachment into a message being composed and sent it, the contents of the referenced local file were included in the outgoing message. This vulnerability was fixed in Thunderbird 161 and Thunderbird 153.8.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123987": {
+    "cvss": 9.9,
+    "description": "Adobe Campaign Classic (ACC) is affected by an Improper Control of Generation of Code ('Code Injection') vulnerability that could result in arbitrary code execution in the context of the current user. A low-privileged attacker could exploit this vulnerability to execute arbitrary code. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135791": {
+    "cvss": 9.9,
+    "description": "A flaw has been found in Panabit Smart Application Gateway TANGr7p10. This vulnerability affects the function edit_data_pie of the file /cgi-bin/flowcontrol/ajax_data_pie. This manipulation of the argument Name causes os command injection. The attack may be initiated remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123256": {
+    "cvss": 7.1,
+    "description": "Adobe Experience Manager is affected by an Incorrect Authorization vulnerability that could result in a Security feature bypass. A low-privileged attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135797": {
+    "cvss": 10.0,
+    "description": "A vulnerability was identified in Volans NGFW Next-Generation Firewall r5.1. Impacted is the function exec of the file sslvpn/sslvpn_client.php of the component SSLVPN Client. Such manipulation of the argument img leads to os command injection. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136408": {
+    "cvss": 5.4,
+    "description": "Obtainium before 1.7.5 contains a path traversal vulnerability that allows remote attackers to write or delete JSON files outside app_data by supplying an app id containing ../ sequences. Attackers can serve an obtainium://app deep link with a crafted id that, once imported, overwrites other app configurations or writes files to shared storage, and later deletes them on app removal.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136413": {
+    "cvss": 5.5,
+    "description": "AppStream 0.14.5 before 1.2.3 contains an infinite loop vulnerability in asc_l10n_parse_data_qt() that allows attackers to hang compose runs by supplying unchecked tag lengths in Qt .qm files. Attackers can place a crafted .qm file with a 0xFFFFFFFB tag length, referenced by a component's qt translation element, to wrap the read offset and hang appstreamcli compose indefinitely.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136455": {
+    "cvss": 8.8,
+    "description": "borg-ui before 2.4.1 contains a privilege escalation vulnerability that allows a repository-scoped operator to escalate to full administrator by exploiting an unrestricted source_directories field in the backup-plan API that lacks path allow-listing. Attackers can configure a backup plan to archive the application's data directory, download the resulting archive to extract the static HS256 .secret_key, and use it to forge a JWT with sub\":\"admin\" to access admin-only endpoints like GET /api/auth/users, achieving full application takeover without admin credentials, XSS, or CSRF.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132264": {
+    "cvss": 8.1,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. In versions 0.6.63 through 0.10.0, an external API key or OAuth token that has only the EXECUTE_BLOCK permission can run AutoPilotBlock through the external API and receive a full, unattended AutoPilot turn. This lets the holder use the account owner's stored third-party credentials, library agents, and workspace files, and run AutoPilot's sandboxed shell, which the same key is refused when it requests those directly. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135809": {
+    "cvss": 5.3,
+    "description": "A vulnerability has been found in javahuang SurveyKing up to 0.3.0-beta.3. Affected by this vulnerability is the function resolvePath of the file server/shared/src/main/java/cn/surveyking/server/storage/LocalStorageService.java of the component File Upload. Such manipulation of the argument basePath leads to path traversal. The attack can be launched remotely. The name of the patch is d469ef73d935ff64fd0cf603cf91b76877af02b6. It is advisable to implement a patch to correct this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135814": {
+    "cvss": 7.4,
+    "description": "A vulnerability has been found in zhblue hustoj up to 26.08.19. This impacts an unknown function of the file trunk/core/judged/judged.cc of the component Judge Daemon Sandbox. The manipulation leads to execution with unnecessary privileges. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 26.10.31 will fix this issue. The identifier of the patch is 07c73e1434c4c8e49094396c7d93bb09d6f159a4/b5488154c7842fbfa0c38af93a737a85622cdf86. The affected component should be upgraded.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135816": {
+    "cvss": 4.7,
+    "description": "A flaw has been found in GouguCMS up to 4.08.18. This affects the function detail of the file app/home/controller/Pages.php. Executing a manipulation can lead to code injection. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133458": {
+    "cvss": 4.8,
+    "description": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From versions 0.6.15 through 0.10.0, the value of a host-scoped credential header was exposed to other hosts via HTTP redirects. SendAuthenticatedWebRequestBlock attaches a host-scoped credential's headers to a request, but once a redirect took that request to a different origin, only three fixed header names (Authorization, Proxy-Authorization, Cookie) were removed. A host-scoped credential's header names are free-form (the UI suggests X-API-Key), so a credential carried under any other name followed the redirect to the new origin. This issue is fixed in version 0.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133014": {
+    "cvss": 7.2,
+    "description": "In JetBrains TeamCity before 2026.2.1, 2026.1.5 remote code execution was possible via public reflection in the Kotlin DSL sandbox",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133015": {
+    "cvss": 8.8,
+    "description": "In JetBrains TeamCity before 2026.2.1, 2026.1.5 remote code execution was possible via boot classpath libraries in the Kotlin DSL sandbox",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133016": {
+    "cvss": 8.8,
+    "description": "In JetBrains TeamCity before 2026.2.1, 2026.1.5 remote code execution was possible via script definitions in the Kotlin DSL settings repository",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133017": {
+    "cvss": 8.0,
+    "description": "In JetBrains TeamCity before 2026.2.1, 2026.1.5 remote code execution was possible via Git VCS root settings",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133018": {
+    "cvss": 8.8,
+    "description": "In JetBrains TeamCity before 2026.2.1, 2026.1.5 remote code execution was possible via a UI patches callback in the Kotlin DSL sandbox",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133019": {
+    "cvss": 8.8,
+    "description": "In JetBrains TeamCity before 2026.2.1, 2026.1.5 remote code execution was possible via a context parameters callback in the Kotlin DSL sandbox",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-107240": {
+    "cvss": 9.6,
+    "description": "The Node.js web service on VOS (previously Versa FlexVNF) is used for URL-based Zero Touch Provisioning (ZTP) of the VOS appliance and is not required after provisioning is complete. The /authenticate endpoint of this service passes user-supplied username and password values to child_process.exec() through a sanitizer (escapeRegExp) that removes regular expression metacharacters but not newline characters. An unauthenticated attacker can inject a newline character into the username field to execute arbitrary shell commands as the versa OS service user. No credentials are required; the attacker needs only a CSRF token, which can be obtained from an unauthenticated page load. Versa’s security hardening guide for Hubs, Branches, and Controllers recommends disabling the Node.js web service after the initial provisioning of the VOS device. This vulnerability is not exploitable on VOS devices where the Node.js web service has been disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-107241": {
+    "cvss": 9.1,
+    "description": "The Node.js web service on VOS (previously Versa FlexVNF) is used for URL-based Zero Touch Provisioning (ZTP) of the VOS appliance and is not required after provisioning is complete. This service authenticates users and administrators to its web interface during initial provisioning using default credentials and HTTP Basic Authentication. An attacker with network access who knows the default credentials could authenticate to the service and perform provisioning actions on the VOS appliance. Versa’s security hardening guide for Hubs, Branches, and Controllers recommends disabling the Node.js web service after the initial provisioning of the VOS device. This vulnerability is not exploitable on VOS devices where the Node.js web service has been disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-107242": {
+    "cvss": 9.1,
+    "description": "The Node.js web service on VOS (previously Versa FlexVNF) is used for URL-based Zero Touch Provisioning (ZTP) of the VOS appliance and is not required after provisioning is complete. This service generates session identifiers using UUID version 1 (UUIDv1), which is derived from the system’s date and time and its MAC address. As a result, successive identifiers differ only slightly and can be predicted. An attacker who can predict a user’s session ID could hijack that user’s session. Versa’s security hardening guide for Hubs, Branches, and Controllers recommends disabling the Node.js web service after the initial provisioning of the VOS device. This vulnerability is not exploitable on VOS devices where the Node.js web service has been disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-107243": {
+    "cvss": 9.1,
+    "description": "The Node.js web service on VOS (previously Versa FlexVNF) is used for URL-based Zero Touch Provisioning (ZTP) of the VOS appliance and is not required after provisioning is complete. The express-session middleware in server.js is configured with a hardcoded secret that is identical across all VOS appliances and is used to sign session cookies. An attacker who obtains a valid session ID from any source can compute the correct HMAC-SHA256 signature and forge a session cookie that the server accepts as legitimate. Because the secret is shared across all VOS appliances, a forged cookie is accepted by any VOS appliance in the deployment. Versa’s security hardening guide for Hubs, Branches, and Controllers recommends disabling the Node.js web service after the initial provisioning of the VOS device. This vulnerability is not exploitable on VOS devices where the Node.js web service has been disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113770": {
+    "cvss": 7.0,
+    "description": "Untrusted pointer dereference in Windows Print Spooler Components allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113771": {
+    "cvss": 5.5,
+    "description": "Off-by-one error in Windows Container Isolation FS Filter Driver (unionfs.sys) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113815": {
+    "cvss": 5.5,
+    "description": "Improper control of generation of code ('code injection') in Windows PowerShell allows an authorized attacker to bypass a security feature locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113816": {
+    "cvss": 7.8,
+    "description": "Integer overflow or wraparound in Windows Link-Layer Discovery Protocol (LLDP) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113817": {
+    "cvss": 6.6,
+    "description": "Heap-based buffer overflow in Windows Devices Human Interface allows an authorized attacker to elevate privileges with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113818": {
+    "cvss": 6.5,
+    "description": "Relative path traversal in Windows Deployment Services allows an authorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113820": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Modern Device Management (MDM) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113821": {
+    "cvss": 4.4,
+    "description": "Buffer over-read in Microsoft Windows SCSI Class System File allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113842": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Security Center allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113843": {
+    "cvss": 7.8,
+    "description": "Improper authentication in Windows Remote Access Connection Manager allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113844": {
+    "cvss": 5.5,
+    "description": "Improper access control in Windows NTFS allows an authorized attacker to perform tampering locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-85844": {
+    "cvss": 9.8,
+    "description": "Authentication bypass using an alternate path or channel in Windows Kerberos allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113521": {
+    "cvss": 5.5,
+    "description": "After Effects is affected by a NULL Pointer Dereference vulnerability that could result in an application denial-of-service. An attacker could exploit this vulnerability to crash the application, leading to a denial-of-service condition. Exploitation of this issue requires user interaction in that a victim must open a malicious file.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113572": {
+    "cvss": 5.9,
+    "description": "CAI Content Credentials is affected by a Use of a Broken or Risky Cryptographic Algorithm vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113573": {
+    "cvss": 5.9,
+    "description": "CAI Content Credentials is affected by an Improper Input Validation vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113574": {
+    "cvss": 4.0,
+    "description": "CAI Content Credentials is affected by an Uncontrolled Resource Consumption vulnerability that could lead to application denial-of-service. An attacker could exploit this vulnerability and exhaust system resources, reducing application speed. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-118484": {
+    "cvss": 6.5,
+    "description": "CAI Content Credentials is affected by an Improper Input Validation vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122097": {
+    "cvss": 6.5,
+    "description": "CAI Content Credentials is affected by an Uncontrolled Resource Consumption vulnerability that could lead to application denial-of-service. An attacker could exploit this vulnerability to exhaust system resources, resulting in an application denial-of-service condition. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122098": {
+    "cvss": 5.1,
+    "description": "CAI Content Credentials is affected by an Improper Certificate Validation vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122099": {
+    "cvss": 2.9,
+    "description": "CAI Content Credentials is affected by an Incorrect Authorization vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized limited write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122100": {
+    "cvss": 5.5,
+    "description": "CAI Content Credentials is affected by an Improper Verification of Cryptographic Signature vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122101": {
+    "cvss": 3.7,
+    "description": "CAI Content Credentials is affected by an Improper Input Validation vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized limited write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123260": {
+    "cvss": 4.0,
+    "description": "CAI Content Credentials is affected by an Improper Input Validation vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized limited write access. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123261": {
+    "cvss": 5.9,
+    "description": "CAI Content Credentials is affected by an Improper Verification of Cryptographic Signature vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123262": {
+    "cvss": 5.9,
+    "description": "CAI Content Credentials is affected by an Improper Verification of Cryptographic Signature vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to bypass security measures and gain unauthorized write access. Exploit depends on conditions beyond the attacker's control. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123267": {
+    "cvss": 5.5,
+    "description": "CAI Content Credentials is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could result in a Security feature bypass. An attacker could leverage this vulnerability to access unauthorized files or directories outside the intended restrictions. Exploitation of this issue requires user interaction in that a victim must visit a maliciously crafted URL or interact with a compromised web page.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-95731": {
+    "cvss": 9.8,
+    "description": "Hardcoded password vulnerabilities in the command-line interface of HPE Networking Fabric Composer could allow an unauthenticated remote attacker to access the affected system using hardcoded credentials. Successful exploitation could allow an attacker to gain unauthorized administrative access to the affected system with elevated privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-95732": {
+    "cvss": 9.6,
+    "description": "An authentication bypass vulnerability exists in the underlying operating system of HPE Networking Fabric Composer. Successful exploitation could allow an unauthenticated adjacent attacker to execute arbitrary code on the affected system.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-95733": {
+    "cvss": 9.6,
+    "description": "A vulnerability exists in a component of HPE Networking Fabric Composer. Successful exploitation could allow an unauthenticated adjacent attacker to execute arbitrary code on the affected system.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76742": {
+    "cvss": 9.8,
+    "description": "Authentication bypass vulnerabilities exist in the web management interface of AOS-S. Successful exploitation could allow an unauthenticated remote attacker to gain unauthorized access to the affected system.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76743": {
+    "cvss": 9.8,
+    "description": "A vulnerability have been identified in the management interface of AOS-S that could potentially allow an unauthenticated remote attacker to circumvent existing authentication controls if certain preconditions outside of the attacker's control are met. Successful exploitation could allow an attacker to gain unauthorized access to the affected system.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76744": {
+    "cvss": 9.8,
+    "description": "Buffer overflow vulnerabilities exist in the affected interface of AOS-S. Successful exploitation could allow an unauthenticated remote attacker to execute arbitrary code.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76745": {
+    "cvss": 9.6,
+    "description": "Memory corruption vulnerabilities exist in AOS-S that are reachable by an unauthenticated adjacent attacker. Successful exploitation could allow an attacker to execute arbitrary code.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76746": {
+    "cvss": 9.3,
+    "description": "An unauthenticated buffer overflow vulnerability exists in AOS-S. Successful exploitation could allow an unauthenticated adjacent attacker to expose sensitive memory contents and cause a denial of service on the affected device.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76747": {
+    "cvss": 9.1,
+    "description": "Buffer overflow vulnerabilities exist in the affected interface of AOS-S. Successful exploitation could allow an unauthenticated remote attacker to expose sensitive memory contents and cause a denial of service on the device.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76748": {
+    "cvss": 8.8,
+    "description": "A privilege escalation vulnerability exists in the API of AOS-S. Successful exploitation could allow an authenticated read-only user to escalate their privileges and gain administrative access to the affected system.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-76749": {
+    "cvss": 6.5,
+    "description": "A sensitive information disclosure vulnerability exists in AOS-S. Successful exploitation could allow an unauthenticated remote attacker to access sensitive information.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-95619": {
+    "cvss": 7.7,
+    "description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-81301": {
+    "cvss": 8.5,
+    "description": "Ekia File Manager 1.2.7 exposes an exported ContentProvider without caller permissions. The provider maps a caller-controlled URI path directly to a filesystem path and supports read, write, and delete operations, allowing a local application to make File Manager access files available to its process.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-78408": {
+    "cvss": 7.9,
+    "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-78410": {
+    "cvss": 7.8,
+    "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-65645": {
+    "cvss": 4.3,
+    "description": "Rocket.Chat in versions before 8.8.0, 8.7.1, 8.6.2, 8.5.3, 8.4.6. 8.3.8, 8.2.8, 8.1.8, and 7.10.15, the Meteor DDP methods getThreadsList and getThreadMessages accept rid / tmid as raw, untyped parameters with no schema validation. A MongoDB operator object (e.g. {\"$gt\": \"4\"}) can be substituted for a string room-id or message-id. The authorization check resolves to a room the attacker already has access to, while the downstream data query fans out across all rooms - disclosing private thread parents and their full reply content to any low-privilege authenticated user. The REST route chat.getThreadsList was patched in v5.0 (HackerOne report #1446767) by adding rid: {type:'string'} AJV validation. The equivalent DDP method was never given the same fix and remains exploitable",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-72694": {
+    "cvss": 7.1,
+    "description": "A flaw was found in MRTG. When the MRTG daemon is started as a root user and subsequently drops privileges, a local, low-privileged attacker can exploit a symbolic link (symlink) following vulnerability. By influencing or pre-placing a symlink in the process ID (PID) file path, the attacker can trick the root process into changing the ownership of an arbitrary existing file to the daemon user. This can lead to local privilege escalation, allowing unauthorized access to or modification of sensitive files.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-71226": {
+    "cvss": 7.3,
+    "description": "Memory Corruption via Uncanceled AIO Requests on Error: libkcapi's one-shot AIO path can return an error before all submitted IOCBs are drained, allowing later kernel writes into caller-owned output buffers.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-9007": {
+    "cvss": 5.5,
+    "description": "Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in HCL iNotes from HCL Software allows reflected Cross-Site Scripting (XSS). Successful exploitation allows an attacker to execute arbitrary JavaScript in the context of another user. This issue affects HCL iNotes: Release 9.0.1 fixpack 6. Note: This issue was originally identified on a server reporting HCL Domino 12.0.2 FP5 HF8. HCL was unable to reproduce it on the v12 code stream and could reproduce it only on the v9 code stream. The reason for this discrepancy has not been determined. Upgraded servers that still run iNotes components from a previous version may therefore remain exposed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-42834": {
+    "cvss": 7.8,
+    "description": "Improper link resolution before file access ('link following') in Azure Portal Windows Admin Center allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-45494": {
+    "cvss": 6.1,
+    "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Edge (Chromium-based) allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-45495": {
+    "cvss": 9.8,
+    "description": "'.../...//' in Microsoft Edge (Chromium-based) allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-32170": {
+    "cvss": 6.7,
+    "description": "Double free in Windows Rich Text Edit Control allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-32175": {
+    "cvss": 4.3,
+    "description": "A tampering vulnerability exists when .NET Core improperly handles specially crafted files. An attacker who successfully exploited this vulnerability could write arbitrary files and directories to certain locations on a vulnerable system. However, an attacker would have limited control over the destination of the files and directories. To exploit the vulnerability, an attacker must send a specially crafted file to a vulnerable system. The security update fixes the vulnerability by ensuring .NET Core properly handles files.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-32177": {
+    "cvss": 7.3,
+    "description": "Heap-based buffer overflow in .NET allows an unauthorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-34330": {
+    "cvss": 7.8,
+    "description": "Integer overflow or wraparound in Windows Win32K - GRFX allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-34336": {
+    "cvss": 7.8,
+    "description": "Buffer over-read in Windows DWM Core Library allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-34345": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-35416": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-35417": {
+    "cvss": 7.8,
+    "description": "Access of resource using incompatible type ('type confusion') in Windows Win32K - ICOMP allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-35429": {
+    "cvss": 4.3,
+    "description": "User interface (ui) misrepresentation of critical information in Microsoft Edge for Android allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-35433": {
+    "cvss": 7.3,
+    "description": "Improper input validation in .NET allows an unauthorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-35436": {
+    "cvss": 8.8,
+    "description": "Insufficient granularity of access control in Microsoft Office Click-To-Run allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40358": {
+    "cvss": 8.4,
+    "description": "Use after free in Microsoft Office allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40362": {
+    "cvss": 7.8,
+    "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40365": {
+    "cvss": 8.8,
+    "description": "Insufficient granularity of access control in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40366": {
+    "cvss": 8.4,
+    "description": "Use after free in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40367": {
+    "cvss": 8.4,
+    "description": "Untrusted pointer dereference in Microsoft Office Word allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40369": {
+    "cvss": 7.8,
+    "description": "Untrusted pointer dereference in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40397": {
+    "cvss": 7.8,
+    "description": "Integer underflow (wrap or wraparound) in Windows Common Log File System Driver allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40399": {
+    "cvss": 7.8,
+    "description": "Stack-based buffer overflow in Windows TCP/IP allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40401": {
+    "cvss": 7.1,
+    "description": "Null pointer dereference in Windows TCP/IP allows an unauthorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40413": {
+    "cvss": 7.4,
+    "description": "Null pointer dereference in Windows TCP/IP allows an unauthorized attacker to deny service over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40414": {
+    "cvss": 7.4,
+    "description": "Null pointer dereference in Windows TCP/IP allows an unauthorized attacker to deny service over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40418": {
+    "cvss": 7.8,
+    "description": "Use after free in Microsoft Office Click-To-Run allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40420": {
+    "cvss": 8.8,
+    "description": "Improper access control in Microsoft Office Click-To-Run allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-40421": {
+    "cvss": 4.3,
+    "description": "External control of file name or path in Microsoft Office Word allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-41088": {
+    "cvss": 7.8,
+    "description": "External control of file name or path in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-42833": {
+    "cvss": 9.1,
+    "description": "Execution with unnecessary privileges in Microsoft Dynamics 365 (on-premises) allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-42891": {
+    "cvss": 6.5,
+    "description": "User interface (ui) misrepresentation of critical information in Microsoft Edge (Chromium-based) allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-42899": {
+    "cvss": 7.5,
+    "description": "Loop with unreachable exit condition ('infinite loop') in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26129": {
+    "cvss": 7.5,
+    "description": "Improper neutralization of special elements in M365 Copilot allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26164": {
+    "cvss": 7.5,
+    "description": "Improper neutralization of special elements in output used by a downstream component ('injection') in M365 Copilot allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-33844": {
+    "cvss": 9.0,
+    "description": "Improper input validation in Azure Managed Instance for Apache Cassandra allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26155": {
+    "cvss": 6.5,
+    "description": "Buffer over-read in Windows Local Security Authority Subsystem Service (LSASS) allows an authorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26171": {
+    "cvss": 7.5,
+    "description": "Uncontrolled resource consumption in .NET allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-32157": {
+    "cvss": 8.8,
+    "description": "Use after free in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-32178": {
+    "cvss": 7.5,
+    "description": "Improper neutralization of special elements in .NET allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-32203": {
+    "cvss": 7.5,
+    "description": "Stack-based buffer overflow in .NET and Visual Studio allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-33116": {
+    "cvss": 7.5,
+    "description": "Loop with unreachable exit condition ('infinite loop') in .NET, .NET Framework, Visual Studio allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-0385": {
+    "cvss": 5.0,
+    "description": "User interface (ui) misrepresentation of critical information in Microsoft Edge for Android allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26133": {
+    "cvss": 7.1,
+    "description": "AI command injection in M365 Copilot allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23667": {
+    "cvss": 7.0,
+    "description": "Use after free in Broadcast DVR allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23668": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23669": {
+    "cvss": 8.8,
+    "description": "Use after free in RPC Runtime allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23671": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Bluetooth RFCOM Protocol Driver allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23672": {
+    "cvss": 7.8,
+    "description": "Out-of-bounds read in Windows Universal Disk Format File System Driver (UDFS) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23673": {
+    "cvss": 7.8,
+    "description": "Out-of-bounds read in Windows Resilient File System (ReFS) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-23674": {
+    "cvss": 7.5,
+    "description": "Improper resolution of path equivalence in Windows MapUrlToZone allows an unauthorized attacker to bypass a security feature over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24282": {
+    "cvss": 5.5,
+    "description": "Out-of-bounds read in Push Message Routing Service allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24285": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Win32K allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24287": {
+    "cvss": 7.8,
+    "description": "External control of file name or path in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24290": {
+    "cvss": 7.8,
+    "description": "Improper access control in Windows Projected File System allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24291": {
+    "cvss": 7.8,
+    "description": "Incorrect permission assignment for critical resource in Windows Accessibility Infrastructure (ATBroker.exe) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24292": {
+    "cvss": 7.8,
+    "description": "Use after free in Connected Devices Platform Service (Cdpsvc) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24294": {
+    "cvss": 7.8,
+    "description": "Improper authentication in Windows SMB Server allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24295": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Device Association Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-24296": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Device Association Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25165": {
+    "cvss": 7.8,
+    "description": "Null pointer dereference in Windows Performance Counters allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25168": {
+    "cvss": 5.5,
+    "description": "Null pointer dereference in Microsoft Graphics Component allows an unauthorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25169": {
+    "cvss": 5.5,
+    "description": "Divide by zero in Microsoft Graphics Component allows an unauthorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25170": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25171": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Authentication Methods allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25172": {
+    "cvss": 8.0,
+    "description": "Integer overflow or wraparound in Windows Routing and Remote Access Service (RRAS) allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25173": {
+    "cvss": 8.0,
+    "description": "Integer overflow or wraparound in Windows Routing and Remote Access Service (RRAS) allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25174": {
+    "cvss": 7.8,
+    "description": "Out-of-bounds read in Windows Extensible File Allocation allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25175": {
+    "cvss": 7.8,
+    "description": "Out-of-bounds read in Windows NTFS allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25176": {
+    "cvss": 7.8,
+    "description": "Improper access control in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25177": {
+    "cvss": 8.8,
+    "description": "Improper restriction of names for files and other resources in Active Directory Domain Services allows an authorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25178": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25179": {
+    "cvss": 7.0,
+    "description": "Improper validation of specified type of input in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25180": {
+    "cvss": 5.5,
+    "description": "Out-of-bounds read in Microsoft Graphics Component allows an unauthorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25181": {
+    "cvss": 7.5,
+    "description": "Out-of-bounds read in Windows GDI+ allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25185": {
+    "cvss": 5.3,
+    "description": "Exposure of sensitive information to an unauthorized actor in Windows Shell Link Processing allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25186": {
+    "cvss": 5.5,
+    "description": "Exposure of sensitive information to an unauthorized actor in Windows Accessibility Infrastructure (ATBroker.exe) allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25187": {
+    "cvss": 7.8,
+    "description": "Improper link resolution before file access ('link following') in Winlogon allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25188": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Windows Telephony Service allows an unauthorized attacker to elevate privileges over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-25190": {
+    "cvss": 7.8,
+    "description": "Untrusted search path in Windows GDI allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26111": {
+    "cvss": 8.0,
+    "description": "Integer overflow or wraparound in Windows Routing and Remote Access Service (RRAS) allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26127": {
+    "cvss": 7.5,
+    "description": "Out-of-bounds read in .NET allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26128": {
+    "cvss": 7.8,
+    "description": "Improper authentication in Windows SMB Server allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26131": {
+    "cvss": 7.8,
+    "description": "Incorrect default permissions in .NET allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26132": {
+    "cvss": 7.8,
+    "description": "Use after free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-21536": {
+    "cvss": 9.8,
+    "description": "Unrestricted upload of file with dangerous type in Microsoft Devices Pricing Program allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-26125": {
+    "cvss": 9.8,
+    "description": "Missing authentication for critical function in Payment Orchestrator Service allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2023-20016": {
+    "cvss": 6.3,
+    "description": "A vulnerability in the backup configuration feature of Cisco UCS Manager Software and in the configuration export feature of Cisco FXOS Software could allow an unauthenticated attacker with access to a backup file to decrypt sensitive information stored in the full state and configuration backup files. This vulnerability is due to a weakness in the encryption method used for the backup function. An attacker could exploit this vulnerability by leveraging a static key used for the backup configuration feature. A successful exploit could allow the attacker to decrypt sensitive information that is stored in full state and configuration backup files, such as local user credentials, authentication server passwords, Simple Network Management Protocol (SNMP) community names, and other credentials.",
+    "vendor": "Cisco",
+    "product": "Unknown"
+  },
+  "CVE-2026-127750": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-103873": {
+    "cvss": 5.3,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel Spring-Ws component. This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2. In camel-spring-ws, the configured HeaderFilterStrategy was not applied to outbound SOAP responses, so Camel-internal headers (names beginning with Camel, camel or org.apache.camel.) that were set on the exchange during routing were copied into the SOAP response returned to the remote client. A remote client could therefore observe internal routing state that should not leave the application. The fixed releases apply the outbound header filter to SOAP responses so that Camel-internal headers are not disclosed. Users are recommended to upgrade to 4.18.6 for the 4.18.x LTS releases stream, to 4.22.2 for the 4.22.x LTS releases stream, or to 4.23.0. As a workaround, a removeHeaders EIP can be used before the response is produced to strip the Camel-internal headers.",
+    "vendor": "Apache Software Foundation",
+    "product": "Apache Camel"
+  },
+  "CVE-2026-113915": {
+    "cvss": 4.7,
+    "description": "A race condition was addressed with additional validation. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Golden Gate 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2, tvOS 27.2, visionOS 27.2, watchOS 27.2. An app may be able to access sensitive user data.",
+    "vendor": "Apple",
+    "product": "iOS and iPadOS"
+  },
+  "CVE-2026-109883": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Elementor Elementor Website Builder elementor allows Code Injection.This issue affects Elementor Website Builder: from n/a through 4.3.5.",
+    "vendor": "Elementor",
+    "product": "Elementor Website Builder"
+  },
+  "CVE-2026-105966": {
+    "cvss": 7.5,
+    "description": "Missing Authorization vulnerability in Apache Camel Undertow component. This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2. In camel-undertow, the configured securityProvider and allowedRoles were not enforced on WebSocket endpoints, so a client could open a WebSocket consumer without passing the authentication and role checks that apply to the HTTP endpoints. A route that the application intended to protect could therefore be reached without the required authorization. The fixed releases run the security-constraint checks for WebSocket consumers as well, so the same authentication and allowed roles are enforced. Users are recommended to upgrade to 4.18.6 for the 4.18.x LTS releases stream, to 4.22.2 for the 4.22.x LTS releases stream, or to 4.23.0.",
+    "vendor": "Apache Software Foundation",
+    "product": "Apache Camel"
+  },
+  "CVE-2026-105968": {
+    "cvss": 5.9,
+    "description": "Improper Authorization vulnerability in Apache Camel Netty HTTP component. This issue affects Apache Camel: from 4.0.0 before 4.18.6, from 4.19.0 before 4.22.2. In camel-netty-http, the roles declared in a security constraint were compared to the authenticated roles using substring matching rather than exact comparison. A role whose name merely contained a required role as a substring could therefore satisfy a constraint it should not, so a caller could reach a route whose authorization it was not entitled to pass. The fixed releases match security-constraint roles by exact value. Users are recommended to upgrade to 4.18.6 for the 4.18.x LTS releases stream, to 4.22.2 for the 4.22.x LTS releases stream, or to 4.23.0.",
+    "vendor": "Apache Software Foundation",
+    "product": "Apache Camel"
   }
 }
