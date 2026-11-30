@@ -43090,5 +43090,311 @@
     "description": "A type confusion vulnerability in Palo Alto Networks GlobalProtect™ app on Windows enables a local user with low privileges to cause a denial of service (DoS) condition. The GlobalProtect™ app on Linux, macOS, iOS, Android, and Chrome OS is not affected by this vulnerability.",
     "vendor": "Palo Alto",
     "product": "GlobalProtect App"
+  },
+  "CVE-2026-137574": {
+    "cvss": 4.3,
+    "description": "Iceburg CRM through 5.0.0 contains a missing authorization vulnerability in the related_fields and related_field_name routes in routes/data.php that lets authenticated users read restricted module data. Attackers can enumerate field_id values to query related module tables without Permission::checkPermission checks, reading id and name pairs such as user names from ice_users.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137575": {
+    "cvss": 4.3,
+    "description": "Listmonk 4.1.0 through 7.0.0-beta.2 contains an authorization bypass vulnerability in CSV subscriber import that allows list-scoped users to overwrite subscribers outside their permitted lists. Attackers holding subscribers:import and list:manage on one list can import CSV rows with victims' emails and overwrite enabled to modify names, attributes, and list memberships.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137576": {
+    "cvss": 4.3,
+    "description": "Iceburg CRM through 5.0.0 contains an uncontrolled resource consumption vulnerability that allows authenticated users to exhaust disk space by uploading files to the POST /data/import route. Attackers without import permission can repeatedly upload input_file payloads that are stored in storage/app/temp and parsed before permission checks, never deleted, causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137577": {
+    "cvss": 8.1,
+    "description": "Iceburg CRM through 5.0.0 contains an authorization bypass vulnerability that allows authenticated low-privileged users to modify any user record by supplying arbitrary record_id values to POST /data/save. Attackers can submit a save request for the ice_users module with the administrator's record_id to change their password or email and take over the account.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137578": {
+    "cvss": 6.5,
+    "description": "FacturaONE para WooCommerce con VeriFactu before 5.61 contains an authenticated SQL injection vulnerability that allows Contributor-level users to inject SQL through the fone_client_id user meta value. Attackers can store a payload in their own profile via FONE_update_tarifa_user(), which FONE_product_ids_ocultos_para_usuario() concatenates unquoted, enabling time-based blind extraction of password hashes.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137583": {
+    "cvss": 5.9,
+    "description": "Juspay Hyperswitch 1.8.0 before 1.129.0 uses a hardcoded default webhook secret that allows unauthenticated attackers to forge Stripe webhooks when no merchant webhook secret is configured. Attackers knowing a merchant ID and connector transaction ID can sign a crafted payment_intent.succeeded event with \"default_secret\" to mark uncaptured payments as succeeded.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137584": {
+    "cvss": 7.4,
+    "description": "Twenty through 2.63.0 in multi-workspace mode contains an authentication bypass vulnerability that allows unauthenticated attackers to obtain pending invitation tokens by registering an invitee's email via the signUp GraphQL mutation. Attackers can submit the leaked personalInviteToken to signUpInWorkspace to join the workspace with the invitation's role, including Admin, and obtain a verified email.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137585": {
+    "cvss": 7.5,
+    "description": "Bazarr 1.4.4 before 1.6.1-beta.29 on Windows contains an unauthenticated path traversal vulnerability in the catch_all() handler in bazarr/app/ui.py. Attackers can append percent-encoded '..' segments after the 'workbox-' prefix to read files like config.yaml containing stored API keys and credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137586": {
+    "cvss": 7.5,
+    "description": "LibreChat 0.7.3 before 0.8.9 contains an improper input type validation vulnerability in the requireLdapAuth middleware of the /api/auth/login route that allows unauthenticated attackers to crash the server. Attackers can send a JSON login request with an existing directory user's email and a non-string password, triggering an ldapjs assertion error that terminates the Node.js process.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137587": {
+    "cvss": 7.1,
+    "description": "LIVE555 Streaming Media before 2026.08.25 contains a heap out-of-bounds read vulnerability in parseVorbisOrTheoraConfigStr() that trusts attacker-supplied 16-bit header length fields. A malicious RTSP server or crafted SDP Vorbis or Theora configuration can crash clients or leak heap memory through proxied SDP configurations.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137594": {
+    "cvss": 5.3,
+    "description": "MISP contains an authorization flaw in the SharingGroup model's checkIfAuthorisedExtend method. The method grants sync users (those with the perm_sync role) an exemption from the extend flag requirement when modifying sharing group membership. However, this exemption was applied unconditionally to all sharing groups, including those created locally on the instance (local = 1). The intended behavior, consistent with the sync push path, is that the exemption should only apply to sharing groups received through sync from another instance (local = 0). As a result, an authenticated sync user whose organization was a plain member (extend flag = 0) of a locally-created sharing group could add or remove organizations and servers from that group via the quick-edit actions or the edit form. This bypassed the extend-flag authorization that is required for non-owner members to modify a sharing group's membership. Preconditions: the attacker must possess an authenticated account with the sync role (perm_sync) and the sharing group permission (perm_sharing_group), and must be a member of the target locally-created sharing group without the extend flag set. The attacker does not need to be the group owner or a site administrator. Security impact: an unauthorized modification of sharing group membership can alter which organizations and servers are permitted to exchange threat intelligence data through that group. An attacker could add their own organization to gain access to shared indicators, or remove other organizations to disrupt their data exchange. The scope of impact is limited to the integrity of the sharing group membership configuration and does not directly expose or corrupt stored threat intelligence data.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-71409": {
+    "cvss": 4.6,
+    "description": "GNU screen is vulnerable to a global buffer overflow in the SendCmdMessage() function within attacher.c. Due to the use of an unchecked sprintf() call when appending the STY environment variable to the global SocketPath buffer. The vulnerability occurs when GNU screen is executed in an environment where the HOME and STY environment variables contain attacker-controlled values that are sufficiently long. Successful exploitation may result in an application crash or potentially arbitrary code execution. This issue was fixed in version 5.0.2.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-71410": {
+    "cvss": 2.1,
+    "description": "GNU Screen is vulnerable to a Use-After-Free in the utf8_handle_comb() function in encoding.c. Due to improper error handling during memory allocation failure, the global combchars pointer is freed but not reset to NULL. When a subsequent combining Unicode character arrives at the terminal, the function dereferences the freed pointer. An attacker who controls terminal content sent to the screen session, such as via a rogue SSH server or crafted escape sequences, can exploit this vulnerability to perform heap grooming and achieve arbitrary code execution. This issue was fixed in version 5.0.2.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-71411": {
+    "cvss": 5.5,
+    "description": "GNU Screen is vulnerable to a Time-of-Check/Time-of-Use (TOCTOU) race condition in the hardcopy file handler. Due to checking write permissions using the real user ID and subsequently opening the file using the effective user ID, a local unprivileged attacker can atomically replace the target path with a symbolic link pointing to an arbitrary system file. Successfully exploiting this race condition allows the attacker to write to arbitrary files with root privileges, leading to local privilege escalation This issue was fixed in version 5.0.2.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-104998": {
+    "cvss": 9.8,
+    "description": "The Product Input Fields for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.1.0 via the process_file_input_field function. This is due to missing file type validation in the process_file_input_field function, which accepts the client-supplied multipart Content-Type header as the sole type gate and writes the uploaded file to the unprotected pif_temp directory using the verbatim client-supplied filename. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. Exploitation requires that an administrator has configured at least one product with a File-type Product Input Field with the \"Show thumbnail\" option enabled, which is a standard use of the feature; additionally, the pif_temp/ upload directory is created without .htaccess or index.php restrictions, leaving written files directly web-accessible and executable on default Apache/mod_php configurations.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-107769": {
+    "cvss": 3.1,
+    "description": "The Fluent Forms – Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Account Pre-Hijacking via Unverified Identifier in all versions up to, and including, 6.2.15. The vulnerability exists because the `PaymentHandler::maybeAssignTransactions()` function, registered on the `user_register` hook at priority 99, resolves the lookup email solely from the newly created user record via the `user_email` parameter with no prior verification that the registrant actually controls that address, then bulk-updates all guest transactions and submissions in `wp_fluentform_transactions` and `wp_fluentform_submissions` whose `payer_email` matches and whose `user_id` is NULL to assign ownership to the attacker's new account. This makes it possible for unauthenticated attackers to pre-hijack a victim's prior guest payment history — reading their payment receipts and cancelling their active subscriptions via the `[fluentform_payments]` shortcode and the `wp_ajax_fluentform_user_payment_endpoints` `cancel_transaction` route — by simply registering an account under the victim's email address before the legitimate owner does. Exploitation requires that the WordPress site has open user registration enabled and that the targeted victim previously submitted at least one payment as a guest under their email address.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-109211": {
+    "cvss": 6.4,
+    "description": "The SlimStat Analytics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'filter_array' parameter in all versions up to, and including, 6.1.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires a non-default administrator configuration in which the can_view whitelist contains at least one username of which the attacker's login is a substring (e.g., can_view set to 'trustedreporter' while the attacker's login is 'report'), and the stored payload only fires when an administrator subsequently opens the Saved Filters dialog.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-109996": {
+    "cvss": 6.5,
+    "description": "The LA-Studio Element Kit for Elementor plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 1.6.3 via the 'actions[*][data][autocomplete][query][fields] (and [get_titles][query][fields])' parameter. This makes it possible for authenticated attackers, with subscriber-level access and above, to extract sensitive user data including password hashes (user_pass), email addresses, and activation keys for all registered accounts including administrators. The elementor_ajax nonce used as the sole access control is available to any logged-in user via the globally exposed elementorCommonConfig JavaScript object, making both AJAX actions trivially reachable at Subscriber privilege level.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-111803": {
+    "cvss": 5.4,
+    "description": "The Email Encoder – Protect Email Addresses and Phone Numbers plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.5.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires a site administrator to have enabled the plugin's non-default \"Protect custom href attributes\" setting (e.g. configured to 'tel'), and injected comments must pass standard WordPress moderation before the script executes for visiting users.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-116565": {
+    "cvss": 6.1,
+    "description": "The VK Blocks plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.130.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the moderator to interact with the inline Reply action on the edit-comments screen, which is a routine action triggered when a moderation-held comment is reviewed. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-121521": {
+    "cvss": 5.4,
+    "description": "The Postie plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'email HTML body' parameter in all versions up to, and including, 1.9.91 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable when the processing request runs under a user holding the unfiltered_html capability — either because 'Force User Login' is enabled and Postie switches to the default poster, or because an administrator manually triggers the fetch — causing wp_filter_post_kses to be stripped from content_save_pre and the attribute-breakout markup to be stored verbatim by wp_insert_post().",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122232": {
+    "cvss": 5.4,
+    "description": "The SlimStat Analytics – Real-Time Stats, Heatmaps & Ecommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT' parameter in all versions up to, and including, 6.1.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the non-default 'Show user agent' (slimstat_options[show_complete_user_agent_tooltip]) setting to be enabled, which causes the raw stored User-Agent value to be used as the tooltip title instead of a sanitized browser name.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123827": {
+    "cvss": 7.2,
+    "description": "The Easy Social Share Buttons for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'position' parameter in all versions up to, and including, 11.6.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is stored via the unauthenticated wp_ajax_nopriv_ ESSB stat log AJAX action, which performs no nonce or capability check, and executes when the attacker-controlled position value is rendered verbatim into a double-quoted HTML data-* attribute where the unescaped quote allows attribute breakout.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125001": {
+    "cvss": 7.2,
+    "description": "The NextMove Lite – Thank You Page for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'billing_address.email' parameter in all versions up to, and including, 2.24.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected script fires without any victim interaction because the builder page's JavaScript calls $(\".preview_order_id\").trigger(\"change\") on page load, immediately executing any attribute-injected event handler.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-124283": {
+    "cvss": 9.8,
+    "description": "Deserialization of Untrusted Data vulnerability in ash-project ash allows an unauthenticated attacker to execute arbitrary code or inject SQL through a forged keyset pagination cursor. Ash.Page.Keyset.filter/4 in lib/ash/page/keyset.ex decodes the client-supplied page[:after] or page[:before] cursor from Erlang external term format and rejects decoded expressions with Ash.Expr.expr?/1. That check does not examine the fields of a struct. The cast of each value against the type of its sort field accepts structs for the :ci_string, :map, :struct and :term types. A struct in the cursor value for such a sort field therefore reaches the data layer. With AshPostgres, the read passes such a struct to inspect/1, which runs the Inspect implementation of the struct module that the attacker selected. A chain of struct modules from ecto and db_connection then calls a function that the cursor names, which permits OS command execution. An %Ash.Query.Function.Fragment{} inside an %Ash.CiString{} value is written into the SQL query as raw text. This issue affects ash: from 3.31.3 before 3.38.0.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119928": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows PrintWorkflowUserSvc allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119931": {
+    "cvss": 7.0,
+    "description": "Time-of-check time-of-use (toctou) race condition in Windows Text Services Framework allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119933": {
+    "cvss": 7.8,
+    "description": "Use of uninitialized resource in Windows NTFS allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119934": {
+    "cvss": 8.8,
+    "description": "Double free in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119935": {
+    "cvss": 6.8,
+    "description": "Integer underflow (wrap or wraparound) in Windows Kernel allows an unauthorized attacker to elevate privileges with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119936": {
+    "cvss": 5.9,
+    "description": "Integer underflow (wrap or wraparound) in Windows Internet Information Services allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119937": {
+    "cvss": 6.6,
+    "description": "Heap-based buffer overflow in Microsoft Streaming Service allows an authorized attacker to elevate privileges with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119938": {
+    "cvss": 7.5,
+    "description": "Heap-based buffer overflow in Windows Shell allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119939": {
+    "cvss": 7.8,
+    "description": "Improper privilege management in Windows Print Spooler Components allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119950": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Windows Print Spooler Components allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119952": {
+    "cvss": 8.1,
+    "description": "Observable timing discrepancy in Windows Schannel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119953": {
+    "cvss": 7.8,
+    "description": "Use after free in Windows DNS allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119954": {
+    "cvss": 7.8,
+    "description": "Absolute path traversal in Microsoft Windows Search Component allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119955": {
+    "cvss": 6.0,
+    "description": "Uncontrolled resource consumption in Windows Hyper-V allows an authorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119957": {
+    "cvss": 7.8,
+    "description": "Double free in Windows Remote Desktop Services allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125199": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains a memory leak vulnerability in vc1_decode_frame() in libavcodec/vc1dec.c that leaks slice buffers when init_get_bits8() fails. Attackers can supply crafted files with repeated oversized VC-1 slices exceeding the bit reader limit to exhaust memory of decoding applications.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125200": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains a memory leak vulnerability in libavcodec/libx265.c because libx265_encode_frame() never frees the rpu.payload allocated by ff_dovi_rpu_generate(). Attackers can supply crafted Dolby Vision HEVC or AV1 files that leak one RPU allocation per encoded frame during libx265 transcoding, causing unbounded memory growth and denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125201": {
+    "cvss": 7.8,
+    "description": "FFmpeg 7.0 before 8.1.3 and 9.x before 9.0.2 contains a heap out-of-bounds write vulnerability in vk_av1_decode_slice() in libavcodec/vulkan_av1.c because the tile-count limit is checked only on entry. Attackers can supply a crafted AV1 stream with more than 256 tiles decoded via the Vulkan hardware accelerator to overflow tile_sizes and corrupt heap memory.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125202": {
+    "cvss": 7.8,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in vaapi_hevc_start_frame() in libavcodec/vaapi_hevc.c that copies unbounded PPS tile counts into fixed-size arrays. Attackers can supply a crafted HEVC bitstream with a large picture and many tiles to write controlled 16-bit values past heap-allocated hwaccel data, corrupting memory in applications decoding with VAAPI.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125203": {
+    "cvss": 7.8,
+    "description": "FFmpeg before 8.1.3 and 9.x before 9.0.2 contains a heap buffer overflow vulnerability in the Cook multichannel decoder in libavcodec/cook.c that fails to verify subpacket channel masks are disjoint. Attackers can supply a crafted RealMedia Cook stream with overlapping subpacket masks, causing cook_decode_frame() to write decoded samples beyond allocated output planes in any application decoding the file.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125204": {
+    "cvss": 7.8,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow in ff_libwebp_get_frame() in libwebpenc_common.c that lets attackers corrupt memory when cr_threshold is set. Attackers can supply crafted media that increases resolution mid-stream, causing memcpy() to write pixel data past the stale reference frame and crash applications.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125205": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains an unbounded memory allocation vulnerability in the av1_frame_merge bitstream filter that allows attackers to exhaust memory by never sending a temporal delimiter OBU. Attackers can supply a crafted .obu file opened by the AV1 OBU or Annex B demuxers, forcing unlimited OBU buffering per temporal unit and causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125216": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains a NULL pointer dereference vulnerability in libavcodec/dpxenc.c that allows attackers to crash the process via unvalidated bits_per_raw_sample for RGB48 input. Attackers can supply a 12-bit RGB image, such as JPEG 2000, that when transcoded to DPX selects encode_gbrp12() and dereferences NULL plane pointers, causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-27677": {
+    "cvss": 6.5,
+    "description": "Due to missing authorization checks in the SAP S/4HANA OData Service (Manage Reference Equipment), an attacker could update and delete child entities via OData services without proper authorization. This vulnerability has a high impact on integrity, while confidentiality and availability are not impacted.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-27678": {
+    "cvss": 6.5,
+    "description": "Due to missing authorization checks in the SAP S/4HANA backend OData Service (Manage Reference Structures), an attacker could update and delete child entities via exposed OData services without proper authorization. This vulnerability has a high impact on integrity, while confidentiality and availability are not impacted.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-35553": {
+    "cvss": 6.7,
+    "description": "Bluetooth ACPI Drivers provided by Dynabook Inc. contain a stack-based buffer overflow vulnerability. An attacker may execute arbitrary code by modifying certain registry values.",
+    "vendor": "Unknown",
+    "product": "Unknown"
   }
 }
