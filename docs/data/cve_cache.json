@@ -175318,5 +175318,41 @@
     "description": "Daptin is a GraphQL/JSON-API headless CMS. Prior to 0.12.30, the generic GET /api/{entity} list endpoint accepts attacker-controlled sort values in PaginatedFindAllWithoutFilters in server/resource/resource_findallpaginated.go without validating the requested column against the table schema. The code uses those values for SELECT and ORDER BY identifier construction, so an embedded identifier quote can terminate the quoted identifier and make the remainder parse as SQL, allowing an unauthenticated attacker to extract unauthorized table data through blind or error-based behavior or repeatedly trigger query failures. This issue is fixed in version 0.12.30.",
     "vendor": "daptin",
     "product": "daptin"
+  },
+  "CVE-2026-121532": {
+    "cvss": 6.4,
+    "description": "The Co-Authors, Multiple Authors and Guest Authors in an Author Box with PublishPress Authors plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'nickname' parameter in all versions up to, and including, 4.20.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is possible because sanitize_text_field() passes entity-encoded sequences such as < and > through unchanged, allowing a Subscriber to store a breakout payload in their WordPress nickname that is later decoded into live HTML markup by wp_localize_script() and injected into the DOM via jQuery's replaceWith().",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-121978": {
+    "cvss": 4.7,
+    "description": "The Ultra Addons for Contact Form 7 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'dfile (any CF7 file field)' parameter in all versions up to, and including, 3.5.58 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful script execution additionally requires a web server that returns no explicit Content-Type header for the targeted audio/video extension, causing the browser to sniff and render the uploaded file as text/html; default Apache configurations without mod_headers or without honoring .htaccess satisfy this condition. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-124266": {
+    "cvss": 8.8,
+    "description": "Deserialization of Untrusted Data vulnerability in Arraytics WP Event Solution wp-event-solution allows Object Injection.This issue affects WP Event Solution: from n/a through 4.1.30.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-124756": {
+    "cvss": 7.5,
+    "description": "Allocation of Resources Without Limits or Throttling vulnerability in Takashi Kitajima MW WP Form mw-wp-form allows HTTP DoS.This issue affects MW WP Form: from n/a through 5.1.8.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2025-36129": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-106125": {
+    "cvss": 9.8,
+    "description": "The Sneeit Framework plugin for WordPress is vulnerable to Remote Code Execution in versions up to, and including, 8.7 via the 'callback' parameter of the sneeit_compact_menu_mega_content AJAX action. The handler sneeit_compact_menu_mega_content_callback() is registered on the wp_ajax_nopriv_ hook and passes the attacker-supplied 'callback' value directly into call_user_func() after only a function_exists() check, with the single argument also attacker-controlled via a JSON-decoded 'args' parameter. There is no authentication, no capability check, no nonce, and no allow-list of callable functions. This makes it possible for unauthenticated attackers to execute arbitrary existing PHP/WordPress functions with controlled arguments.",
+    "vendor": "Sneeit",
+    "product": "Sneeit Framework"
   }
 }
