@@ -33396,7 +33396,7 @@
     "product": "Unknown"
   },
   "CVE-2026-78110": {
-    "cvss": null,
+    "cvss": 5.4,
     "description": "Cascading Style Sheet injection in Image plugin in Apache JSPWIKI versions 2.1.4 through 3.0.0 on all platforms allows an authenticated attacker to edit an page and fool users into clickjacking/phishing attacks. Users are recommended to upgrade to version 3.0.1, which fixes this issue.",
     "vendor": "Unknown",
     "product": "Unknown"
@@ -45234,13 +45234,13 @@
     "product": "Unknown"
   },
   "CVE-2026-64572": {
-    "cvss": null,
+    "cvss": 7.8,
     "description": "In the Linux kernel, the following vulnerability has been resolved: ipv4: fib: free fib_alias with kfree_rcu() on insert error path fib_table_insert() publishes new_fa into the leaf's fa_list with fib_insert_alias() before calling the fib entry notifiers. When a notifier fails, the error path removes new_fa with fib_remove_alias() (hlist_del_rcu) and frees it right away with kmem_cache_free(). fib_table_lookup() walks that list under rcu_read_lock() only, so a concurrent lookup that already reached new_fa keeps reading it after the free: BUG: KASAN: slab-use-after-free in fib_table_lookup (net/ipv4/fib_trie.c:1601) Read of size 1 at addr ffff88810676d4eb by task exploit/297 Call Trace: fib_table_lookup (net/ipv4/fib_trie.c:1601) ip_route_output_key_hash_rcu (net/ipv4/route.c:2814) ip_route_output_key_hash (net/ipv4/route.c:2705) __ip4_datagram_connect (net/ipv4/datagram.c:49) udp_connect (net/ipv4/udp.c:2144) __sys_connect (net/socket.c:2167) __x64_sys_connect (net/socket.c:2173) do_syscall_64 entry_SYSCALL_64_after_hwframe which belongs to the cache ip_fib_alias of size 56 Triggering the error path needs CAP_NET_ADMIN and a registered fib notifier that can reject a route; a netdevsim device whose IPv4 FIB resource is exhausted is enough. Free new_fa with alias_free_mem_rcu(), as fib_table_delete() already does for a fib_alias removed from the trie.",
     "vendor": "Unknown",
     "product": "Unknown"
   },
   "CVE-2026-64573": {
-    "cvss": null,
+    "cvss": 5.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: Bluetooth: qca: fix NVM tag length underflow in TLV parser In the TLV_TYPE_NVM branch of qca_tlv_check_data() the tag loop bound is \"while (idx < length - sizeof(struct tlv_type_nvm))\". \"length\" is a signed int from the firmware TLV header and sizeof(struct tlv_type_nvm) is a size_t (12), so \"length\" is converted to size_t and any firmware-supplied \"length\" < 12 makes the subtraction wrap to a huge value. The loop body then reads a 12-byte struct tlv_type_nvm past the end of the short vmalloc'd firmware buffer (and the EDL_TAG_ID_* handlers can write past it). Rewrite the bound as \"idx + sizeof(struct tlv_type_nvm) <= length\"; both operands are non-negative, so it no longer underflows and a \"length\" too small for one record correctly skips the loop. BUG: KASAN: vmalloc-out-of-bounds in qca_download_firmware.isra.0 (drivers/bluetooth/btqca.c:421) Read of size 2 at addr ffffc900000e5004 by task kworker/u9:0/52 Workqueue: hci0 hci_power_on Call Trace: ... kasan_report (mm/kasan/report.c:595) qca_download_firmware.isra.0 (drivers/bluetooth/btqca.c:421 drivers/bluetooth/btqca.c:617) qca_uart_setup (drivers/bluetooth/btqca.c:948) qca_setup (drivers/bluetooth/hci_qca.c:2029) hci_uart_setup (drivers/bluetooth/hci_ldisc.c:438) hci_dev_open_sync (net/bluetooth/hci_sync.c:5227) hci_power_on (net/bluetooth/hci_core.c:920) process_one_work (kernel/workqueue.c:3322) worker_thread (kernel/workqueue.c:3486) kthread (kernel/kthread.c:436) ret_from_fork (arch/x86/kernel/process.c:158) ret_from_fork_asm (arch/x86/entry/entry_64.S:245)",
     "vendor": "Unknown",
     "product": "Unknown"
@@ -47636,6 +47636,264 @@
   "CVE-2026-13595": {
     "cvss": 5.3,
     "description": "A flaw was found in the libblkid library of util-linux. During nested partition probing, the BSD, Minix, Solaris x86, and UnixWare partition probers cache a raw pointer to a parent partition entry in a dynamically allocated array. When subsequent partition additions cause the array to be reallocated, this pointer becomes stale, leading to a heap use-after-free read. An attacker who can present a crafted block device image (for example, via USB insertion or a loop-mounted disk image) can trigger this flaw without user interaction, as libblkid is invoked automatically by udev/udisks as root on block-device hot-plug events. This could lead to limited information disclosure or denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120653": {
+    "cvss": 6.9,
+    "description": "Joomla! Core - [20261101] - Core - Improper ACL checks in webservice endpoints in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Read actions on webservice endpoints did not require a dedicated permission, allowing API users to read content they are not allowed to see in other application contexts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120674": {
+    "cvss": 8.6,
+    "description": "Joomla! Core - [20261104] - Core - XSS in com_finder search view in Joomla 2.5.0-5.4.10, 6.0.0-6.2.0 - Inadequate escaping of the search filter values leads to a reflected XSS vulnerability in the smart search view.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123211": {
+    "cvss": 6.9,
+    "description": "Joomla! Core - [20261108] - Core - Improper access checks in com_contact form submission in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - The contact form submission does not respect the access level of the contact and its category, allowing mails to be sent to restricted contacts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123213": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261110] - Core - Information disclosure in mod_articles_popular in Joomla 4.3.0-5.4.10, 6.0.0-6.2.0 - The cache key of the popular articles module does not include the access levels of the user, exposing restricted articles to other users.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-127302": {
+    "cvss": 8.6,
+    "description": "Joomla! Core - [20261122] - Core - XSS in com_associations association view in Joomla 3.7.0-5.4.10, 6.0.0-6.2.0 - Inadequate escaping of the item type request parameter leads to a reflected XSS vulnerability in the association edit view.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129364": {
+    "cvss": 8.4,
+    "description": "Joomla! Core - [20261127] - Core - XSS in com_modules module positions in Joomla 2.5.0-5.4.10, 6.0.0-6.2.0 - Inadequate filtering of the module position in the batch process and inadequate escaping in the module list lead to a stored XSS vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129369": {
+    "cvss": 6.9,
+    "description": "Joomla! Core - [20261132] - Core - DoS in com_finder search query in Joomla 2.5.0-5.4.10, 6.0.0-6.2.0 - Inefficient processing of repeated search terms in the smart search query parser can exhaust the available memory.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129371": {
+    "cvss": 7.7,
+    "description": "Joomla! Core - [20261134] - Core - Improper root user check in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - A loose comparison of the configured emergency root user against the username allowed accounts with a numeric username to gain super user privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129372": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261135] - Core - Improper ACL checks in com_menus site modal in Joomla 3.7.0-5.4.10, 6.0.0-6.2.0 - Inadequate ACL checks in the frontend menu item modal allowed users without backend access to read menu item titles and to change the default menu item.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129375": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261138] - Core - DoS in InputFilter email punycode conversion in Joomla 3.5.0-5.4.10, 6.0.0-6.2.0 - Inefficient processing of email addresses in the text filter can lead to excessive CPU usage.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129391": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261154] - Core - Improper ACL checks in com_workflow stages in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Permission checks for workflow stages used a wrong asset name, so stage specific permissions were ignored when changing the state of or deleting a stage.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129393": {
+    "cvss": 9.4,
+    "description": "Joomla! Core - [20261156] - Core - RCE through media custom field parameters in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Inadequate escaping of media field parameters in the generated form XML allowed manipulating the form definition, leading to a remote code execution vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-129394": {
+    "cvss": 7.0,
+    "description": "Joomla! Core - [20261157] - Core - Path traversal in com_scheduler task log file name in Joomla 4.1.0-5.4.10, 6.0.0-6.2.0 - Inadequate validation of the log file name of scheduled tasks allowed writing log entries to files outside the log folder.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136421": {
+    "cvss": 6.4,
+    "description": "rocket.chat Server-Side Request Forgery Information Disclosure Vulnerability. This vulnerability allows remote attackers to disclose sensitive information on affected installations of rocket.chat. Authentication is required to exploit this vulnerability. The specific flaw exists within the web service, which listens on TCP port 3000 by default. The issue results from the lack of proper validation of a URI prior to accessing resources. An attacker can leverage this vulnerability to disclose information in the context of the service account. Was ZDI-CAN-29853.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136422": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop PDF File Parsing Memory Corruption Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of PDF files. The issue results from the lack of proper validation of user-supplied data, which can result in a memory corruption condition. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31995.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136423": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop PDF File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of PDF files. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31960.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136424": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop PDF File Parsing Memory Corruption Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of PDF files. The issue results from the lack of proper validation of user-supplied data, which can result in a memory corruption condition. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31961.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136425": {
+    "cvss": 7.8,
+    "description": "Soda PDF Desktop App Object Use-After-Free Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Soda PDF Desktop. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the handling of App objects. The issue results from the lack of validating the existence of an object prior to performing operations on the object. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-31959.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136434": {
+    "cvss": 9.8,
+    "description": "Super Magic PHPSandbox Command Injection Sandbox Escape Vulnerability. This vulnerability allows remote attackers to bypass the sandbox on affected installations of Super Magic. Authentication is not required to exploit this vulnerability. The specific flaw exists within the PHPSandbox endpoint. The issue results from the lack of proper validation of a user-supplied string before using it to execute PHP code. An attacker can leverage this vulnerability to escape the sandbox and execute arbitrary code in the context of the service account. Was ZDI-CAN-28102.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136437": {
+    "cvss": 7.8,
+    "description": "DeepSpeed parse_optim_states Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of DeepSpeed. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of checkpoint data. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29243.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136438": {
+    "cvss": 7.8,
+    "description": "DeepSpeed build_engine_from_ds_checkpoint Deserialization of Untrusted Data Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of DeepSpeed. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the parsing of model configuration data. The issue results from the lack of proper validation of user-supplied data, which can result in deserialization of untrusted data. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29241.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136440": {
+    "cvss": 7.3,
+    "description": "Python Packaging Authority pip Configuration File Incorrect Permission Assignment Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Python Packaging Authority pip. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. User interaction on the part of a target user is also required. The specific flaw exists within the way configuration files are stored. The issue results from incorrect permissions on files. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of a target user. Was ZDI-CAN-25377.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136441": {
+    "cvss": 9.8,
+    "description": "Bytebase DBHub MCP Incorrect Authorization Authentication Bypass Vulnerability. This vulnerability allows remote attackers to bypass authentication on affected installations of Bytebase DBHub. Authentication is not required to exploit this vulnerability. The specific flaw exists within the implementation of the MCP server. The issue results from an incorrect authorization decision when parsing untrusted SQL. An attacker can leverage this vulnerability to bypass authentication on the system. Was ZDI-CAN-27635.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136534": {
+    "cvss": 7.3,
+    "description": "Devin Desktop Uncontrolled Search Path Element Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of Devin Desktop. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The specific flaw exists within the configuration of the Electron framework. The product loads a script file from an unsecured location. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of a target user. Was ZDI-CAN-33385.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136535": {
+    "cvss": 7.2,
+    "description": "LiteLLM MCP Command Injection Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of LiteLLM. Authentication is required to exploit this vulnerability. The specific flaw exists within the handling of MCP stdio configurations. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the service account. Was ZDI-CAN-31815.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113766": {
+    "cvss": 3.3,
+    "description": "Weak authentication in Windows Language Experience Service allows an authorized attacker to perform tampering locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113767": {
+    "cvss": 7.8,
+    "description": "Inclusion of functionality from untrusted control sphere in Windows COM+ Event System Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113768": {
+    "cvss": 7.5,
+    "description": "Heap-based buffer overflow in Windows Performance Counters allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-113769": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows COM+ Event System Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112315": {
+    "cvss": 5.3,
+    "description": "The RPCSEC_GSS authentication routines in lib/rpc/authgss_prot.c in MIT Kerberos 5 (aka krb5) 1.4 and later do not free partially decoded buffers on failure, which allows remote attackers to cause a denial of service (memory leak in kadmind) via crafted RPCSEC_GSS messages.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112316": {
+    "cvss": 6.5,
+    "description": "xdr_krb5_tl_data() in lib/kadm5/kadm_rpc_xdr.c in MIT Kerberos 5 (aka krb5) does not free partially decoded data on failure, which allows remote authenticated users to cause a denial of service (memory leak in kadmind) via crafted RPC requests that trigger a decode failure.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112317": {
+    "cvss": 5.3,
+    "description": "krb5_ktkdb_get_entry() in lib/kdb/keytab.c in MIT Kerberos 5 (aka krb5) 1.2.8 and later does not free decrypted key material when a post-decryption check fails, which allows remote attackers to cause a denial of service (memory leak in the KDC or kadmind) via requests that repeatedly trigger key decryption failures.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112318": {
+    "cvss": 6.5,
+    "description": "The policy RPC stubs in kadmin/server/server_stubs.c in MIT Kerberos 5 (aka krb5) 1.5.3 and later do not reject a NULL policy name decoded by xdr_nullstring(), which allows remote authenticated users to cause a denial of service (kadmind crash via NULL pointer dereference) by sending a policy request with an empty policy name that reaches authorization checks or logging code.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112319": {
+    "cvss": 6.5,
+    "description": "The GSS-RPC layer in MIT Kerberos 5 (aka krb5) does not enforce size limits on XDR-decoded data, which allows remote authenticated users to cause a denial of service (memory exhaustion or excessive CPU consumption in kadmind) via crafted RPC requests that trigger unbounded memory allocations during XDR decoding.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112320": {
+    "cvss": 7.5,
+    "description": "The GSS-RPC transport layer in MIT Kerberos 5 (aka krb5) 1.4 and later does not release the previous authentication context when a client switches from an RPCSEC_GSS or AUTH_GSSAPI flavor to a non-GSS flavor on the same TCP connection. This allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by repeatedly establishing and abandoning GSS authentication contexts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112321": {
+    "cvss": 7.5,
+    "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) does not free decoded arguments on certain error paths, which allows remote attackers to cause a denial of service (memory exhaustion in kadmind) via crafted AUTH_GSSAPI_INIT requests that trigger authentication failures.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112322": {
+    "cvss": 7.5,
+    "description": "clean_client() in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) restarts its scan from the head of the client list after each removal, resulting in quadratic CPU cost. Remote attackers can cause a denial of service (CPU consumption in kadmind) by accumulating a large number of AUTH_GSSAPI client entries.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112323": {
+    "cvss": 7.5,
+    "description": "The AUTH_GSSAPI handler in lib/rpc/svc_auth_gssapi.c in MIT Kerberos 5 (aka krb5) 1.5.2 and later allows remote attackers to cause a denial of service (memory exhaustion in kadmind) by sending repeated failed AUTH_GSSAPI_INIT requests. Each failed request allocates client state that is only freed after a 15-minute expiration timeout, allowing an attacker to accumulate memory faster than it is reclaimed.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119079": {
+    "cvss": 7.5,
+    "description": "decode_sequence_of() in lib/krb5/asn.1/asn1_encode.c in MIT Kerberos 5 (aka krb5) 1.11 and later grows the decoded element array one entry at a time, which allows remote attackers to cause a denial of service (CPU consumption in the KDC) by sending an unauthenticated AS-REQ or TGS-REQ with a large number of elements in a SEQUENCE OF field over TCP.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-82976": {
+    "cvss": 7.1,
+    "description": "A flaw was found in the image-customization-controller used in OpenShift's bare metal provisioning stack. The controller registers an HTTP file server on port 8084 with no authentication. The custom imageFileSystem implementation exposes a browsable HTML directory listing of all registered images at the root path. The only access control on per-host images is the random UUID filename; the directory listing discloses those UUIDs to any caller on the provisioning network. Each served image embeds an Ignition config containing the base64-encoded cluster pull secret, optional IRONIC_RAMDISK_SSH_KEY, proxy settings, and per-host NetworkManager keyfiles. An adjacent network attacker can enumerate all image UUIDs via directory listing, download any image, extract the embedded Ignition config, and recover the cluster pull secret and SSH key. ### Evidence **pkg/imagehandler/imagefilesystem.go — root directory is browsable and enumerates all UUID image names** ```go func (f *imageFileSystem) Readdir(n int) ([]fs.FileInfo, error) { f.mu.Lock() defer f.mu.Unlock() result := []fs.FileInfo{} for _, im := range f.images { result = append(result, im) } return result, nil } func (f *imageFileSystem) Open(name string) (http.File, error) { f.log.Info(\"Open\", \"path\", name) if name == \"/\" { return f, nil } ... ``` **cmd/controller/main.go — file server bound on all interfaces without auth or TLS** ```go http.Handle(\"/\", http.FileServer(imageServer.FileSystem())) go func() { server := &http.Server{ Addr: imagesBindAddr, // default \":8084\" ReadHeaderTimeout: 5 * time.Second, } err := server.ListenAndServe() ``` **pkg/ignition/service_config.go:94-100 — pull secret is embedded in every served image** ```go func (b *ignitionBuilder) authFile() ignition_config_types_32.File { source := \"data:;base64,\" + strings.TrimSpace(b.ironicAgentPullSecret) return ignition_config_types_32.File{ Node: ignition_config_types_32.Node{Path: \"/etc/authfile.json\"}, ... ``` ### Attack Pattern Adjacent provisioning-network client → GET / lists UUID image names → download ISO/initramfs → extract embedded Ignition → recover cluster pull secret and SSH key.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-101258": {
+    "cvss": 7.8,
+    "description": "A flaw was found in Ghostscript. When Ghostscript renders a crafted PostScript or EPS document, it can bypass the -dSAFER sandbox and execute arbitrary shell commands in the context of the Ghostscript process. The issue chains memory corruption in document parsing with disabling of internal path access controls at runtime. An attacker can deliver the document directly or through formats that delegate rendering to Ghostscript (for example EPS import or print conversion workflows). Successful exploitation can compromise confidentiality, integrity, and availability of data accessible to the process running Ghostscript.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-75939": {
+    "cvss": 7.4,
+    "description": "A flaw was found in openshift/oc-mirror. The tool incorrectly verifies PGP (Pretty Good Privacy) release image signatures by checking for signature errors before the entire signed body is processed, leading to a bypass of the signature verification. A remote attacker, by intercepting or manipulating network traffic to the signature endpoint, could exploit this to craft a PGP message with a valid Red Hat release key ID but a forged signature. This enables the `oc-mirror` tool to accept and mirror a malicious release payload into a disconnected registry, potentially compromising the integrity of software deployments.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-74860": {
+    "cvss": 8.5,
+    "description": "A flaw was found in libxml2 with Python bindings enabled. A remote attacker could exploit this vulnerability by providing a specially crafted XML document containing a Document Type Definition (DTD) with enumerated attribute values. This triggers a double-free error in the SAX attributeDecl callback handler, where a string is freed twice. This flaw can lead to a denial of service (DoS) due to a reproducible crash in Python applications using the libxml2 SAX bindings.",
     "vendor": "Unknown",
     "product": "Unknown"
   }
