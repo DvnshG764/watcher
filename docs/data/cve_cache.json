@@ -42702,7 +42702,7 @@
     "product": "Unknown"
   },
   "CVE-2026-86470": {
-    "cvss": null,
+    "cvss": 7.5,
     "description": "Allocation of resources without limits or throttling vulnerability in Apache SkyWalking BanyanDB. Uncontrolled resource consumption in Apache SkyWalking BanyanDB's query API allows a remote unauthenticated attacker to cause the server to exhaust memory and terminate. A query request can specify an arbitrarily large result limit and offset, which the server uses to pre-allocate result buffers without an upper bound; a single request may force an allocation of tens of gigabytes and cause the process to be killed This issue affects Apache SkyWalking BanyanDB: from 0.11.0 before 0.11.1. Users are recommended to upgrade to version 0.11.1, which fixes the issue.",
     "vendor": "Unknown",
     "product": "Unknown"
@@ -43394,6 +43394,480 @@
   "CVE-2026-35553": {
     "cvss": 6.7,
     "description": "Bluetooth ACPI Drivers provided by Dynabook Inc. contain a stack-based buffer overflow vulnerability. An attacker may execute arbitrary code by modifying certain registry values.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16670": {
+    "cvss": 4.0,
+    "description": "MCUboot's PSA-crypto ECDSA adapter parses the RFC 5480 DER signature with parse_signature_from_rfc5480_encoding() in boot/bootutil/include/bootutil/crypto/ecdsa.h, which takes no length argument. bootutil_ecdsa_verify() explicitly discards the signature length ((void)slen;) and the parser walks the encoding using length bytes read from the buffer itself (r_len = sig[3], then a derived s_len), with no check that those offsets stay within the supplied signature. Because this parsing runs before psa_verify_hash(), a malformed signature triggers the read whether or not the signature is valid. In bootutil_img_validate() (boot/bootutil/src/image_validate.c:404) the ECDSA signature TLV is gated only by len > sizeof(buf), since EXPECTED_SIG_LEN() is the constant 1 for ECDSA; len is attacker-controlled in the range 0..128 and is copied into the 128-byte stack buffer buf. With a crafted r_len (e.g. sig[3] = 255) the parser's memcpy reads roughly 130+ bytes past the end of buf, an out-of-bounds read of adjacent stack memory. Reaching the signature case only requires a key TLV that matches a trusted public key (public material), so the path is effectively pre-authentication. The defect is gated to the PSA crypto backend (MCUBOOT_USE_PSA_CRYPTO) with MCUBOOT_SIGN_EC256/MCUBOOT_SIGN_EC384 (and MCUBOOT_SIGN_EC384 always builds with PSA); the in-tree CC310, TinyCrypt, and mbedTLS adapters use different decoders and are not affected. This is not a signature bypass: the over-read bytes feed a verification that fails closed and are never returned to the attacker, so there is no information leak. The impact is bounded to a possible fault/denial-of-service on memory layouts where the read crosses an unmapped region; on typical flat-memory MCUs it reads adjacent RAM without faulting. This vulnerability was reported independently twice: by NVIDIA Project Vanessa on 2026-06-22, and by Kai Phan (@kaimandalic) on 2026-07-19 as GHSA-r44p-8v6p-hqv4, which is closed as a duplicate of this advisory. Both original reports are reproduced in full below. The second report additionally observes that bootutil_ecdsa_parse_public_key() discards its end pointer ((void)end;, ecdsa.h:446). That observation is correct, but it is not part of this vulnerability and is not counted in the severity: the buffer it parses is bootutil_keys[key_id].key, the compiled-in trusted key store (image_ecdsa.c:54-55), so no attacker-controlled data reaches that parse. It is a robustness gap on the same code path and should be closed alongside the signature-parser fix. Note also that the second report's proof-of-concept models the signature buffer as an 8-byte heap allocation and therefore reports a heap overflow; in MCUboot the buffer is the 128-byte stack array buf, gated by len > sizeof(buf), so the real over-read is of adjacent stack memory.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-115280": {
+    "cvss": null,
+    "description": "The Print Invoice & Delivery Notes for WooCommerce WordPress plugin before 7.4.0 does not perform authorisation checks when rendering its front-end print document for a reserved order identifier, allowing unauthenticated users to disclose the configured store contact details (including the site administrator's email address) and to create Print Invoice & Delivery Notes for WooCommerce WordPress plugin before 7.4.0 files in arbitrary existing, writable directories outside the Print Invoice & Delivery Notes for WooCommerce WordPress plugin before 7.4.0's own folder.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125896": {
+    "cvss": null,
+    "description": "The Synoptic Web Designer: best WordPress design tool WordPress plugin through 1.12 does not perform any capability, authentication, or nonce check on an action that is also exposed to unauthenticated visitors, and it builds a database UPDATE statement by concatenating unvalidated request input, allowing unauthenticated attackers to overwrite arbitrary database records, including an administrator's password, and take over the site. This is only exploitable on PHP 7.x.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128838": {
+    "cvss": null,
+    "description": "The ADDRESSYA WordPress plugin through 3.1.1 does not have authorisation and CSRF checks when saving its service credentials, and does not escape them when outputting them in an admin page, allowing unauthenticated users to perform Stored Cross-Site Scripting attacks against administrators.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128852": {
+    "cvss": null,
+    "description": "The Web To Print Shop : uDraw WordPress plugin through 3.4.0 does not validate the type or content of files uploaded through several unauthenticated AJAX actions, allowing unauthenticated users to store SVG files containing JavaScript, which are served from the site's own origin and executed in the browser of any user who opens them, such as an administrator.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128853": {
+    "cvss": null,
+    "description": "The Web To Print Shop : uDraw WordPress plugin through 3.4.0 does not sanitise and escape a parameter before using it in a SQL statement, allowing unauthenticated users to perform SQL injection attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128855": {
+    "cvss": null,
+    "description": "The Web To Print Shop : uDraw WordPress plugin through 3.4.0 does not validate a user-supplied file path before deleting it, allowing unauthenticated users to delete image and PDF files anywhere the web server can write, including the whole media library.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128856": {
+    "cvss": null,
+    "description": "The Web To Print Shop : uDraw WordPress plugin through 3.4.0 does not restrict the file paths, extensions or contents written by one of its unauthenticated AJAX actions, allowing unauthenticated users to write arbitrary PHP files to a web-accessible directory and execute code on the server.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128857": {
+    "cvss": null,
+    "description": "The Web To Print Shop : uDraw WordPress plugin through 3.4.0 does not restrict the source URL, destination path or file type when an unauthenticated AJAX action fetches a file and writes it to a web-accessible directory, allowing unauthenticated users to upload executable PHP files and achieve remote code execution, as well as read arbitrary local files.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132046": {
+    "cvss": null,
+    "description": "The WP Page Builder WordPress plugin through 1.2.8 does not sanitise and escape some of its layout settings before outputting them in pages, and does not check that the user may edit the post being saved, allowing users with a role as low as Contributor to inject stored Cross-Site Scripting payloads into any post or page, including ones they cannot edit.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132047": {
+    "cvss": null,
+    "description": "The WP Page Builder WordPress plugin through 1.2.8 does not check capabilities or nonces in one of its AJAX actions, allowing any authenticated user, such as a subscriber, to read, add, overwrite and delete the builder's saved sections, and to store arbitrary HTML that is rendered unescaped to an administrator who opens a crafted link.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132048": {
+    "cvss": null,
+    "description": "The WP Meta SEO WordPress plugin through 4.5.18 does not check that the user is allowed to edit the post or comment containing an indexed link before rewriting or removing that link, allowing users with a role as low as Contributor to change the target and text of links in, or strip links from, any post or comment.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132074": {
+    "cvss": null,
+    "description": "The WP Page Builder WordPress plugin through 1.2.8 does not check that the user has permission to edit the targeted post before switching which editor's content is rendered for it, allowing users with a role as low as Subscriber to change what any post or page displays, by switching it between its normal content and its stored page builder content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120747": {
+    "cvss": 8.8,
+    "description": "Tanium addressed a command injection vulnerability in Comply.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-97893": {
+    "cvss": 7.5,
+    "description": "A Denial of Service (DoS) vulnerability exists in the ARQ SPARQL Query Optimiser in Apache Jena ARQ prior to version 6.3.0 that allows a SPARQL query to use that cause excessive memory usage. Users are recommended to upgrade to version 6.3.0, which fixes this issue. Users who are unable to upgrade immediately, especially those who operate a public facing SPARQL service/application backed by Apache Jena are recommended to configure the ARQ symbol arq:optPathFlatten=false in their SPARQL execution context which disables the problematic optimisation.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-104813": {
+    "cvss": 5.4,
+    "description": "Improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Apache BuildStream allows malicious or compromised artifact or execution servers to write files on the host, with the privileges of the user running BuildStream, as part of `bst artifact checkout`. The impact of this issue is mitigated by: * BuildStream projects should only use trusted servers for remote cache and remote execution as otherwise the build output can also not be trusted This issue affects Apache BuildStream: through 2.8.1. Users are recommended to upgrade to version 2.8.2, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-111600": {
+    "cvss": 5.4,
+    "description": "UNIX symbolic link (symlink) following vulnerability in Apache BuildStream allows source plugins to inadvertently read or write files on the host, with the privileges of the user running BuildStream, via symlinks from malicious or compromised source archives or respositories, as part of source fetching. The impact of this issue is mitigated by: * BuildStream projects should only use trusted sources in their elements as otherwise the build output can also not be trusted * None of the source plugins in the buildstream, buildstream-plugins or buildstream-plugins-community repositories use the vulnerable `open_file` method This issue affects Apache BuildStream: through 2.8.1. Users are recommended to upgrade to version 2.8.2, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125735": {
+    "cvss": 8.6,
+    "description": "SQL injection in the CabinPaq manual code entry module, versions v.1.2.94 and v.1.2.136. The application constructs SQL queries from terminal input without properly sanitising it. With physical access to the terminal, an attacker could bypass code validation and open compartments without authorisation.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133763": {
+    "cvss": 5.3,
+    "description": "The sandbox checks that a template may call toString() on an object before converting it to a string. For an object, the is true test evaluates to the object itself, and that result wasn't checked. A sandboxed template could therefore print an object through a denied toString() method: {{ obj is true }} The same applies when the result is concatenated or passed to a filter. No tag needs to be allowed. A test in a boolean context, like {% if obj is true %}, isn't affected, since it doesn't convert the object to a string. The sandbox now checks the result of tests like the result of filters and functions.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-77670": {
+    "cvss": 7.1,
+    "description": "Improper access control of a file path in TXOne StellarProtect and Stellar Agent (Windows) allows a local attacker to write or overwrite arbitrary files with SYSTEM privileges. This issue affects StellarProtect: 3.3 and earlier; Stellar Agent (Windows): before 5.0.3056. *Note: Stellar Agent (Windows) is the new name for StellarProtect.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-77671": {
+    "cvss": 7.1,
+    "description": "Unverified configuration export destination path in TXOne StellarProtect and Stellar Agent (Windows) allows a local attacker to export the product configuration to an arbitrary directory with SYSTEM privileges. This issue affects StellarProtect: 3.3 and earlier; Stellar Agent (Windows): before 5.0.3056. *Note: Stellar Agent (Windows) is the new name for StellarProtect.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-77672": {
+    "cvss": 7.8,
+    "description": "Missing server-side authorization in the IPC interface of TXOne StellarProtect and Stellar Agent (Windows) allows a local attacker to issue privileged commands without credentials. This issue affects StellarProtect: 3.3 and earlier; Stellar Agent (Windows): before 5.0.3056. *Note: Stellar Agent (Windows) is the new name for StellarProtect.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-77673": {
+    "cvss": 2.7,
+    "description": "Server-Side Request Forgery in the SSO SAML configuration feature of the TXOne StellarOne web console allows an authenticated administrator to issue server-side requests to arbitrary destinations, including internal services. This issue affects StellarOne: before 5.0.3232.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120502": {
+    "cvss": 7.5,
+    "description": "A vulnerability in Apache Jena can cause excess memory allocation from malicious Thrift data. This issue affects Apache Jena: through 6.2.0. Users are recommended to upgrade to version 6.3.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-124324": {
+    "cvss": null,
+    "description": "A vulnerability in Apache Jena Fuseki allows SERVICE operations to bypass restrictions on administration operations. This issue affects Apache Jena Fuseki: from through 6.2.0. Users are recommended to upgrade to version 6.3.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-86156": {
+    "cvss": 4.0,
+    "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') can allow SPARQL Update to access data from local server. This issue affects Apache Jena Fuseki through 6.2.0. Users are recommended to upgrade to version 6.3.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16663": {
+    "cvss": 8.4,
+    "description": "MCUboot's encrypted serial-recovery path contains an attacker-controlled out-of-bounds stack write in decrypt_region_inplace() in boot/boot_serial/src/boot_serial_encryption.c. The routine decrypts an uploaded encrypted image one flash sector at a time into a sector-sized stack VLA buf[sz], but when the current sector is still inside the image header it sets the destination index to the absolute header size (idx = hdr->ih_hdr_size; at boot/boot_serial/src/boot_serial_encryption.c:156) and then decrypts into &buf[idx]. The correct sibling routine boot/bootutil/src/loader.c:876 uses the sector-relative idx = hdr->ih_hdr_size - abs_off; the serial path is missing the - abs_off term, so for any sector after the first the index runs past the end of the stack buffer. The ih_hdr_size field is a uint16_t taken verbatim from the uploaded image header. On the second sector onward, when ih_hdr_size exceeds the sector size, &buf[idx] points beyond buf and boot_enc_decrypt() writes attacker-controlled plaintext into adjacent stack frames. The path is reached pre-authentication: bs_upload() calls boot_handle_enc_fw() (boot/boot_serial/src/boot_serial.c:1208) after upload, and the pre-decryption signature gate in decrypt_image_inplace() is compiled out (#if 0 at boot/boot_serial/src/boot_serial_encryption.c:226-233), so the header is never validated before decryption. A second error in the same window computation affects the first sector. When a sector holds both the end of the header and the start of the TLV area, the decrypt length is clamped to tlv_off - (off + bytes_copied), measured from the start of the sector rather than from idx (boot/boot_serial/src/boot_serial_encryption.c:166). An encrypted image whose header and payload end within the first sector is therefore decrypted for ih_hdr_size bytes more than it should be: into the TLV area and, when the image ends near the end of the sector, past buf. This form needs no oversized header, so even an ordinary small encrypted image can trigger it, and it reaches devices with sectors of up to about 128 KiB rather than only those whose sector is smaller than the 16-bit ih_hdr_size. Reaching the sink requires a build with MCUBOOT_ENC_IMAGES and serial recovery enabled, and access to the device's serial/USB recovery interface (unauthenticated by design). With the public-key encryption schemes the AES content key is wrapped to the device's public encryption key, so an attacker can author a fully crafted encrypted image — including a malicious ih_hdr_size — without the image-signing private key. The result is a controllable stack memory-corruption inside the bootloader before any signature check, providing a path to code execution in the secure-boot root of trust that bypasses image authentication, as well as a denial-of-service. A 2048-byte out-of-bounds write was reproduced under AddressSanitizer (sz=4096, off=4096, ih_hdr_size=6144). On releases before v2.0.0 (v1.9.0 and v1.10.0) the destination is a file-scope static uint8_t buf[SOC_FLASH_ERASE_BLK_SZ] in .bss rather than the stack VLA described above — the code then lived in boot/zephyr/single_loader.c, before commit c9fa6088 relocated it to boot/boot_serial/src/boot_serial_encryption.c and changed the buffer's storage class. The out-of-bounds write is equally real and equally pre-authentication on those releases, but it corrupts adjacent static data rather than the stack, so a stack-smashing proof of concept written against a current release will not reproduce as-is there.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16665": {
+    "cvss": 7.4,
+    "description": "Summary MCUboot enforces several security-critical invariants on the boot, image-swap, and validation paths using assert(). In a standard release/production build (NDEBUG defined) assert() expands to a no-op, so an invariant the code intends to halt on instead falls through, and execution continues with the bad or inconsistent state. Where the guarded condition is attacker-influenceable through the flash-write boundary (serial-recovery / DFU), this is a security check that is simply absent in release builds. This is one root cause (assert-as-security-guard, no-op under NDEBUG) with one fix approach (replace the security-critical asserts with real fail-closed checks), so it is filed as a single advisory covering the enumerated sites. Worst reachable instance — inconsistent swap status completes the swap without validation In the swap-resume status read, an inconsistent status (erased_sections > 1) is detected, logged, and — when MCUBOOT_VALIDATE_PRIMARY_SLOT is disabled — is meant to abort, because \"there is no way to be sure the swapped primary slot is OK.\" The abort is assert(0): boot/bootutil/src/swap_move.c:181-194 — if (erased_sections > 1) { ... #if !defined(MCUBOOT_VALIDATE_PRIMARY_SLOT) / ... abort! / assert(0); #endif }, then execution falls through to compute bs->op/idx/state from the inconsistent status (lines 197-208) and return 0 (success). boot/bootutil/src/swap_offset.c:266-280 — identical pattern; falls through to bs->op/idx/state and return 0. boot/bootutil/src/swap_scratch.c:227-241 — same invalid/assert(0) pattern for the scratch backend. Under NDEBUG with primary-slot validation off, the inconsistent status is neither aborted (assert is a no-op) nor re-validated (validation off), so boot_complete_partial_swap() finishes the swap on inconsistent metadata and the primary slot is booted without a signature check. An attacker who can write the swap-status trailer can craft the inconsistent status. Reachability (threat model). Secondary slot + scratch trailers are A2-writable by definition (that is what a DFU upload is). Under MCUBOOT_SERIAL_RECOVERY the primary trailer is A2-writable too: boot/boot_serial/src/boot_serial.c:978 opens flash_area_id_from_multi_image_slot(img_num, 0) (== primary) and writes from offset 0 bounded by area_size, so it can paint the primary swap-status/magic. This is how the A2 (recovery/DFU, unauthenticated by design) attacker influences the guarded condition. Property violated: P1 (image authenticity / secure-boot bypass) when un-revalidated content is booted, and P6 (boot/recovery availability). Second reachable instance — resume-path swap_size from an unguarded trailer boot/bootutil/src/loader.c:1190-1193: the swap resume branch does fap = boot_find_status(...); assert(fap != NULL); rc = boot_read_swap_size(fap, &bs->swap_size); assert(rc == 0);. boot_find_status() (boot/bootutil/src/bootutil_misc.c:166-204) searches {scratch, primary} and, on no-valid-magic-match, returns the last-iterated area (primary), not NULL — so assert(fap != NULL) cannot fire even in debug, and under NDEBUG neither assert fires. swap_size is then read from an A2-writable (serial-recovery primary, or scratch) trailer with no fail-closed handling. This is the same swap-metadata-trust family as the recorded resume/swap_size disclosure. Reachable-security sites (center the fix here) 1. boot/bootutil/src/swap_move.c:193 — inconsistent-status assert(0), falls through to complete swap. A2 + !VALIDATE_PRIMARY. [worst] 2. boot/bootutil/src/swap_offset.c:278 — same, swap-offset backend. 3. boot/bootutil/src/swap_scratch.c:239 — same, swap-scratch backend. 4. boot/bootutil/src/loader.c:1191 and :1193 — resume assert(fap != NULL) / assert(rc == 0) guarding swap_size read from an A2-writable trailer; compounded by boot_find_status() never returning NULL. (Truncated. The full description is in the advisory: https://github.com/mcu-tools/mcuboot/security/advisories/GHSA-cr9j-p626-pwcc)",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132712": {
+    "cvss": 5.3,
+    "description": "Improper Input Validation vulnerability in Wikimedia Foundation MediaWiki, mediawiki/services/parsoid. This vulnerability is associated with program files wikimedia/parsoid/src/Core/Sanitizer.php. This issue affects MediaWiki, mediawiki/services/parsoid: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132713": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files extension.json, modules/ve-mw/dm/nodes/ve.dm.MWLanguageVariantNode.js, modules/ve-mw/ui/contextitems/ve.ui.MWLanguageVariantNodeContextItem.js, modules/ve-mw/ui/inspectors/ve.ui.MWLanguageVariantInspector.js. This issue affects MediaWiki - VisualEditor Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132714": {
+    "cvss": 6.9,
+    "description": "Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Api/ApiBlock.php, includes/Api/ApiUnblock.php, includes/ParamValidator/TypeDef/UserDef.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132715": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files includes/SpecialEditChecks.php. This issue affects MediaWiki - VisualEditor Extension: from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132717": {
+    "cvss": 4.6,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - WikimediaMessages Extension, MediaWiki - MinervaNeue Skin. This vulnerability is associated with program files i18n/wikimediaoverrides/en.json. This issue affects MediaWiki - WikimediaMessages Extension, MediaWiki - MinervaNeue Skin: from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132718": {
+    "cvss": 4.8,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - MobileFrontend Extension, MediaWiki - MinervaNeue Skin. This vulnerability is associated with program files resources/skins.minerva.scripts/page-issues/overlay/pageIssuesOverlay.js. This issue affects MediaWiki - MobileFrontend Extension, MediaWiki - MinervaNeue Skin: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132719": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/parser/Sanitizer.php. This issue affects MediaWiki: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132720": {
+    "cvss": 6.9,
+    "description": "Allocation of Resources Without Limits or Throttling vulnerability in Wikimedia Foundation MediaWiki - VisualEditor Extension. This vulnerability is associated with program files includes/ApiVisualEditorEdit.php. This issue affects MediaWiki - VisualEditor Extension: from 1.43.0 before 1.43.12, from 1.45.0 before 1.45.7, from 1.46.0 before 1.46.3, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132722": {
+    "cvss": 5.3,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files includes/Mentorship/Provider/CommunityStructuredMentorProvider.php, includes/Specials/SpecialEnrollAsMentor.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132723": {
+    "cvss": 6.9,
+    "description": "Missing Authorization vulnerability in Wikimedia Foundation MediaWiki - GrowthExperiments Extension. This vulnerability is associated with program files includes/Api/ApiInvalidateImageRecommendation.php. This issue affects MediaWiki - GrowthExperiments Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132724": {
+    "cvss": 8.7,
+    "description": "Vulnerability in Wikimedia Foundation MediaWiki - EasyTimeline Extension. This vulnerability is associated with program files scripts/EasyTimeline.pl. This issue affects MediaWiki - EasyTimeline Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132725": {
+    "cvss": 5.1,
+    "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Wikimedia Foundation MediaWiki - OAuth Extension. This vulnerability is associated with program files src/Frontend/SpecialPages/SpecialMWOAuth.php. This issue affects MediaWiki - OAuth Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132727": {
+    "cvss": 5.3,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in Wikimedia Foundation MediaWiki - SecurePoll Extension. This vulnerability is associated with program files i18n/en.json, i18n/qqq.json, includes/Ballots/BallotStatus.php, includes/Pages/VotePage.php. This issue affects MediaWiki - SecurePoll Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132732": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Math Extension. This vulnerability is associated with program files extension.json, modules/ext.math.popup.js. This issue affects MediaWiki - Math Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132733": {
+    "cvss": 5.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - Math Extension. This vulnerability is associated with program files src/SpecialMathWikibase.php. This issue affects MediaWiki - Math Extension: 1.43, 1.45, 1.46, 1.47.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132737": {
+    "cvss": 4.6,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - BetaFeatures Extension. This vulnerability is associated with program files includes/HTMLFeatureField.php. This issue affects MediaWiki - BetaFeatures Extension: 1.43, 1.45, 1.46.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132740": {
+    "cvss": 2.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki - CentralNotice Extension. This issue affects MediaWiki - CentralNotice Extension: 1.43, 1.45, 1.46.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132743": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability in Wikimedia Foundation MediaWiki - WikiLambda Extension. This vulnerability is associated with program files includes/Special/SpecialPreviewAbstract.php.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-16668": {
+    "cvss": 2.4,
+    "description": "The vendored zcbor decoder's zcbor_any_skip() in boot/zcbor/src/zcbor_decode.c descends one C-stack frame per level of CBOR nesting. On a list or map it copies the decoder state (memcpy(&state_copy, state, sizeof(zcbor_state_t))) and recurses once per member, with no depth cap: the skip path does not use zcbor's backup stack, and ZCBOR_MAX_ELEM_COUNT is SIZE_MAX, so nothing bounds how deep the recursion goes. That function is reached on attacker-controlled bytes before any authentication. MCUboot's serial-recovery command parser decodes SMP/CBOR requests with zcbor_map_decode_bulk() (boot/boot_serial/src/zcbor_bulk.c), which skips any map key it does not recognise by calling zcbor_any_skip() on the encoded value; the echo handler in boot/boot_serial/src/boot_serial.c calls it directly on the same footing. Both run during image upload, long before the uploaded image's signature is checked. The default receive buffer is MCUBOOT_SERIAL_MAX_RECEIVE_SIZE = 512 bytes and each nesting level costs a single byte to encode (0x81), so roughly 500 levels of nesting fit in one request — comfortably more than a bootloader's stack can absorb, since every frame carries a full zcbor_state_t copy plus locals. The impact is availability only: the bootloader's stack overflows and the device faults or hangs during recovery. There is no controlled out-of-bounds write that escapes the DFU buffer, no disclosure, and no authentication bypass — the recursion grows the stack with the decoder's own internal state. Whether a given board actually exhausts its stack depends on that board's bootloader stack size, which we did not measure; the fix is nevertheless unconditional, because an unauthenticated pre-authentication code path must not have its safety depend on a per-board stack margin. Exposure requires MCUBOOT_SERIAL (serial/SMP recovery), which is not enabled by default, and recovery entry is normally gated on a physical pin (CONFIG_BOOT_SERIAL_ENTRANCE_GPIO / PIN_RESET), with a no-valid-image fallback path. Products that expose serial recovery over an externally reachable transport, or that fall into recovery when no valid image is present, are the ones at risk. The fix is to bound the skip: thread a recursion-depth counter through zcbor_any_skip() (or have zcbor_map_decode_bulk() reject values nested beyond a small constant) and fail once the limit is exceeded — equivalently, take the bounded-skip implementation from upstream zcbor.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112813": {
+    "cvss": 4.7,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Overlay Filter allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-112814": {
+    "cvss": 5.5,
+    "description": "Out-of-bounds read in Windows Management Instrumentation allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119946": {
+    "cvss": 5.9,
+    "description": "Improper access control in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119947": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-88187": {
+    "cvss": 8.0,
+    "description": "Heap-based buffer overflow in Windows Bluetooth A2DP driver allows an authorized attacker to elevate privileges over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-88212": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Network Address Translation (NAT) allows an unauthorized attacker to execute code over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-88237": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Subsystem for Linux allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125211": {
+    "cvss": 7.0,
+    "description": "FFmpeg through 9.0.2 contains an out-of-bounds read and invalid free vulnerability in aribcaption_trans_ass_subtitle() in libavcodec/libaribcaption.c that frees subtitle rectangles using region_count instead of num_rects. Attackers can supply crafted ARIB captions whose later region exceeds the 8 KiB AVBPrint limit, triggering cleanup that frees out-of-bounds pointers and corrupts the heap.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125212": {
+    "cvss": 7.8,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in libavcodec/videotoolboxenc.c that copies frames larger than encoder dimensions into undersized CVPixelBuffers. Attackers can supply crafted input whose resolution grows mid-stream, transcoded with VideoToolbox encoders without rescaling, to crash the application or corrupt memory.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125213": {
+    "cvss": 7.8,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in the PSD decoder in libavcodec/psd.c that allows attackers to corrupt heap memory on 32-bit builds by supplying a crafted PSD image. Attackers can choose dimensions and channel counts whose product exceeds 4 GB, truncating the av_malloc allocation size so decode_rle() writes attacker-controlled data past the buffer, causing crashes or possible code execution.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125214": {
+    "cvss": 7.8,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in pcm_bluray_decode_frame() in libavcodec/pcm-bluray.c on big-endian hosts. Attackers can supply a crafted Blu-ray (M2TS) LPCM stream whose payload length is not a multiple of the sample size, writing attacker-controlled bytes past the audio frame buffer.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125215": {
+    "cvss": 5.5,
+    "description": "FFmpeg 7.1 through 9.0.2 contains a NULL pointer dereference vulnerability in ff_dovi_rpu_generate() in libavcodec/dovi_rpuenc.c that allows attackers to crash applications via crafted Dolby Vision RPU metadata. Attackers can supply streams with default or alternating omitted DM blocks to the dovi_rpu bitstream filter with compression enabled, causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125217": {
+    "cvss": 3.3,
+    "description": "FFmpeg through 9.0.2 contains an uninitialized memory use vulnerability in roq_dpcm_encode_frame() in libavcodec/roqaudioenc.c that encodes stale heap contents when flushed early. Attackers can supply short audio streams under eight frames for RoQ DPCM transcoding, causing DPCM-quantized uninitialized heap data from frame_buffer to leak into output packets.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125218": {
+    "cvss": 7.0,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in the APNG encoder's encode_apng() function in libavcodec/pngenc.c when frame size changes mid-stream. Attackers can supply crafted media whose resolution grows mid-stream, causing APNG_DISPOSE_OP_BACKGROUND memset writes past prev_frame and crashing or corrupting heap memory in transcoding applications.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125219": {
+    "cvss": 7.0,
+    "description": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in vdpau_hevc_start_frame() in libavcodec/vdpau_hevc.c that copies unbounded PPS tile counts into fixed-size VDPAU arrays. Attackers can supply crafted HEVC bitstreams with excessive tile columns or rows to write controlled 16-bit values past heap-allocated hwaccel data, corrupting memory in applications using VDPAU decoding.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125220": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains a deadlock vulnerability in mimic_decode_frame() in libavcodec/mimic.c that fails to report frame progress when init_get_bits8() fails. Attackers can supply a crafted file with an oversized Mimic intra frame followed by inter frames to hang frame-threaded decoding indefinitely.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125221": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains an uncontrolled recursion vulnerability in score_header() in libavcodec/flac_parser.c that allows attackers to exhaust the thread stack via crafted FLAC input. Attackers can supply a FLAC stream packed with many small valid-looking frame headers, forcing deep recursion that crashes the process during demuxing or parsing.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125222": {
+    "cvss": 7.0,
+    "description": "FFmpeg through 9.0.2 contains an integer overflow vulnerability in hap_parse_frame_header() in libavcodec/hapdec.c that allows attackers to trigger a heap buffer overflow on 32-bit builds. Attackers can craft Hap video frames with Snappy length prefixes that wrap tex_size, causing decompress_chunks_thread() to write outside tex_buf and crash the application or potentially execute code.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125223": {
+    "cvss": 4.7,
+    "description": "FFmpeg 8.0 through 9.0.2 contains a memory leak vulnerability in the VP9 decoder that allows attackers to exhaust memory because vp9_decode_frame() skips resetting the CBS fragment on error paths. Attackers can supply a crafted VP9 stream with invalid tile sizes decoded with slice threading to leak packet buffers and units, exhausting memory in the decoding application.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125224": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains a denial of service vulnerability in libavcodec/vorbis_parser.c that re-parses invalid extradata for every packet when valid_extradata remains false. Attackers can supply crafted Ogg or Matroska Vorbis streams with large invalid extradata and many packets to exhaust CPU during demuxing or probing.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125225": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains a NULL pointer dereference vulnerability in aac_adtstoasc_filter() that allows attackers to crash applications via oversized ADTS AAC packets. Attackers can supply a crafted file with a packet over 256 MB, overflowing the bit count so init_get_bits() fails unchecked and get_bits() crashes during MP4, Matroska, FLV or LATM remuxing.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125226": {
+    "cvss": 5.5,
+    "description": "FFmpeg through 9.0.2 contains an uncontrolled memory allocation vulnerability in sbg_read_header() in libavformat/sbgdec.c that derives an unbounded default frame size from the script's sample rate. Attackers can supply a crafted SBaGen script declaring a very high -r sample rate so the wavesynth decoder allocates enormous audio frames, exhausting memory and causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125227": {
+    "cvss": 7.0,
+    "description": "FFmpeg through 9.0.2 contains an integer overflow in cbs_jpeg_write_scan() in libavcodec/cbs_jpeg.c that causes a heap buffer overflow on 32-bit builds. Attackers can supply a crafted MJPEG/JPEG stream with a scan of 512 MiB or more, processed by CBS bitstream filters like filter_units, to corrupt the heap or crash the application.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125228": {
+    "cvss": 5.3,
+    "description": "FFmpeg before 8.1.3 and 9.x before 9.0.2 contains an out-of-bounds read vulnerability in put_vector() in libavcodec/vorbisenc.c when NaN samples leave the codebook entry at -1. Attackers can supply audio with NaN float samples to the native Vorbis encoder, causing heap reads before arrays that crash the application or leak adjacent heap memory into output.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-108498": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in bannersky BSK PDF Manager bsk-pdf-manager allows Stored XSS.This issue affects BSK PDF Manager: from n/a through 3.8.3.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-104463": {
+    "cvss": 7.0,
+    "description": "YesWiki before 4.6.7 contains a server-side request forgery vulnerability that allows unauthenticated attackers to trigger server requests by sending signed Follow activities to the public forms actor inbox route. Attackers sign requests with their own keyId while supplying internal actor URLs in the body, reaching internal hosts or cloud metadata via blind GET and POST requests.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-103266": {
+    "cvss": 7.1,
+    "description": "Ghost versions 5.2.0 through versions prior to 6.62.0 allow a remote attacker, without authentication, to abuse the Stripe Checkout flow to attach a paid subscription to an existing member, modify that member's name, and inject content into newsletters sent to the member. Depending on the recipient's email client, the injected content may be rendered, resulting in HTML injection or cross-site scripting (XSS).",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-103268": {
+    "cvss": 8.8,
+    "description": "Ghost versions before 6.62.0 contain an authentication bypass vulnerability that allows suspended staff users to reactivate their accounts through self-service password reset. Attackers with suspended staff credentials can perform password reset operations to regain active account access and restore their original privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-103272": {
+    "cvss": 7.5,
+    "description": "Ghost versions from 2.10.0 before 6.63.0 contain a staff enumeration vulnerability in the content API that allows unauthenticated attackers to leak user data. Attackers can observe discrepancies in API metadata responses to enumerate staff members and extract sensitive information without authentication.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-0512": {
+    "cvss": 6.1,
+    "description": "Due to a Cross-Site Scripting (XSS) vulnerability in the SAP Supplier Relationship Management (SICF Handler in SRM Catalog), an unauthenticated attacker could craft a malicious URL, that if accessed by a victim, results in execution of malicious content within the victim's browser. This could allow the attacker to access and modify information, impacting the confidentiality and integrity of the application, while availability remains unaffected.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-6100": {
+    "cvss": 8.1,
+    "description": "Use-after-free (UAF) was possible in the `lzma.LZMADecompressor`, `bz2.BZ2Decompressor`, and `gzip.GzipFile` when a memory allocation fails with a `MemoryError` and the decompression instance is re-used. This scenario can be triggered if the process is under memory pressure. The fix cleans up the dangling pointer in this specific error condition. The vulnerability is only present if the program re-uses decompressor instances across multiple decompression calls even after a `MemoryError` is raised during decompression. Using the helper functions to one-shot decompress data such as `lzma.decompress()`, `bz2.decompress()`, `gzip.decompress()`, and `zlib.decompress()` are not affected as a new decompressor instance is used per call. If the decompressor instance is not re-used after an error condition, this usage is similarly not vulnerable.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-4786": {
+    "cvss": 7.1,
+    "description": "Mitgation of CVE-2026-4519 was incomplete. If the URL contained \"%action\" the mitigation could be bypassed for certain browser types the \"webbrowser.open()\" API could have commands injected into the underlying shell. See CVE-2026-4519 for details.",
     "vendor": "Unknown",
     "product": "Unknown"
   }
