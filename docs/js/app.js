@@ -257,22 +257,45 @@ function toggleVendorFilter(type, value) {
   updateVendorFilters();
 }
 
+// function updateVendorFilters() {
+//   const sortEl = document.getElementById('vendor-sort');
+//   if (sortEl) vendorState.sort = sortEl.value;
+
+//   let filtered = masterCveData.filter(item => {
+//     if (!item.vendors || item.vendors.length === 0) return false;
+//     if (vendorState.severities.size > 0 && !vendorState.severities.has(item.severityStr)) return false;
+//     if (vendorState.vendors.size > 0) {
+//       const hasMatch = item.vendors.some(v => vendorState.vendors.has(v));
+//       if (!hasMatch) return false;
+//     }
+//     return true;
+//   });
+
+//   sortCveArray(filtered, vendorState.sort);
+//   renderVendorFocus(filtered.slice(0, 100));
+// }
+
 function updateVendorFilters() {
   const sortEl = document.getElementById('vendor-sort');
   if (sortEl) vendorState.sort = sortEl.value;
 
+  const checkpointSelected = vendorState.vendors.has('Check Point');
+  const otherSelectedVendors = new Set([...vendorState.vendors].filter(v => v !== 'Check Point'));
+
+  if (checkpointSelected && otherSelectedVendors.size === 0) {
+    renderVendorFocus([], true);
+    return;
+  }
+
   let filtered = masterCveData.filter(item => {
     if (!item.vendors || item.vendors.length === 0) return false;
     if (vendorState.severities.size > 0 && !vendorState.severities.has(item.severityStr)) return false;
-    if (vendorState.vendors.size > 0) {
-      const hasMatch = item.vendors.some(v => vendorState.vendors.has(v));
-      if (!hasMatch) return false;
-    }
+    if (otherSelectedVendors.size > 0 && !item.vendors.some(v => otherSelectedVendors.has(v))) return false;
     return true;
   });
 
   sortCveArray(filtered, vendorState.sort);
-  renderVendorFocus(filtered.slice(0, 100));
+  renderVendorFocus(filtered.slice(0, 100), checkpointSelected);
 }
 
 // =========================================================================
@@ -545,17 +568,35 @@ function renderExploitRadar(kevList, earlyList, totalKevCount, totalEarlyCount) 
   }
 }
 
-function renderVendorFocus(filteredItems) {
+// function renderVendorFocus(filteredItems) {
+//   const container = document.getElementById('vendor-grid');
+//   if (filteredItems.length === 0) {
+//     container.innerHTML = `
+//       <div class="col-span-full neu-glass-card rounded-2xl p-10 text-center text-sm text-slate-400">
+//         No advisories matched the current vendor & severity filters.
+//       </div>
+//     `;
+//     return;
+//   }
+//   container.innerHTML = filteredItems.map(item => buildStandardThreatCard(item, 'vendor')).join('');
+// }
+
+function renderVendorFocus(filteredItems, showCheckpointNotice = false) {
   const container = document.getElementById('vendor-grid');
+  const noticeHtml = showCheckpointNotice
+    ? `<div class="col-span-full neu-glass-card rounded-2xl p-6 text-center text-sm font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/40">
+         Checkpoint feed disabled, contact devansh.2.goel@bt.com for more details
+       </div>`
+    : '';
+
   if (filteredItems.length === 0) {
-    container.innerHTML = `
-      <div class="col-span-full neu-glass-card rounded-2xl p-10 text-center text-sm text-slate-400">
-        No advisories matched the current vendor & severity filters.
-      </div>
-    `;
+    container.innerHTML = showCheckpointNotice
+      ? noticeHtml
+      : `<div class="col-span-full neu-glass-card rounded-2xl p-10 text-center text-sm text-slate-400">No advisories matched the current vendor & severity filters.</div>`;
     return;
   }
-  container.innerHTML = filteredItems.map(item => buildStandardThreatCard(item, 'vendor')).join('');
+
+  container.innerHTML = noticeHtml + filteredItems.map(item => buildStandardThreatCard(item, 'vendor')).join('');
 }
 
 function renderNewsSourcePills() {
