@@ -145532,8 +145532,8 @@
   "CVE-2026-53998": {
     "cvss": 10.0,
     "description": "Phoenix is an AI observability and evaluation platform. From 13.0.0 until 15.7.0, the applyChatTemplate GraphQL query passed attacker-controlled F-string templates to FStringTemplateFormatter._format, while DotDict.__getattr__ did not prevent traversal through Python private attributes. A crafted field could traverse object internals such as __class__, __init__, and __globals__ to read process environment variables and internal module state. The endpoint is unauthenticated on default installations, and any account can reach it when authentication is enabled. Exposure of PHOENIX_SECRET can allow administrative session-token forgery and decryption of credentials protected by keys derived from that secret. This issue is fixed in version 15.7.0.",
-    "vendor": "Unknown",
-    "product": "Unknown"
+    "vendor": "Arize-ai",
+    "product": "phoenix"
   },
   "CVE-2026-62336": {
     "cvss": 8.5,
@@ -168314,8 +168314,8 @@
   "CVE-2026-124286": {
     "cvss": 9.1,
     "description": "Improper Verification of Cryptographic Signature vulnerability in Erlang OTP ssl (ssl_handshake module) allows an on-path attacker to impersonate any server to a TLS 1.2 or DTLS client. When a server sends no Certificate message and a ServerKeyExchange without a signature, ssl_handshake:decode_server_key/3 reports the signature algorithm as anon, and ssl_handshake:verify_signature/5 returns true for anon without a public key. The client does not require a certificate for a certificate-authenticated key exchange, so the handshake completes for the ecdhe_rsa, ecdhe_ecdsa, dhe_rsa and dhe_dss key exchanges with a cipher suite the client offered. Certificate path validation, verify_fun and the hostname check do not run, and ssl:connect/3 returns {ok, Socket} with {verify, verify_peer} set. The TLS 1.3 client is not affected. This issue affects OTP from OTP 17.0 before OTP 27.3.4.14, OTP 28.5.0.9, and OTP 29.0.3, corresponding to ssl from 5.3.4 before 11.2.12.10, 11.6.0.8, and 11.7.3.",
-    "vendor": "Unknown",
-    "product": "Unknown"
+    "vendor": "Erlang",
+    "product": "OTP"
   },
   "CVE-2026-130411": {
     "cvss": 9.2,
@@ -174862,5 +174862,461 @@
     "description": "The Groundhogg plugin for WordPress is vulnerable to Cross-Site Request Forgery in versions up to, and including, 4.11 This is due to the Admin_Page::page() callback dispatching methods named directly by the $_REQUEST['action'] parameter via call_user_func([$this, $action]) without verifying a nonce: the only nonce check lives in process_action() (admin_init), which prefixes the action with 'process_' before dispatching, so an attacker who supplies action=process_delete causes process_action() to look up the nonexistent 'process_process_delete' method and bail without ever calling wp_verify_nonce(), while page() subsequently invokes the real process_delete() (and other process_* methods such as process_spam, process_status_change, process_edit) with no CSRF token of its own. This makes it possible for unauthenticated attackers to delete arbitrary contacts, change contact opt-in status (including marking contacts as spam, which also appends their IP to the site-wide disallowed_keys option), and perform other state-changing actions via a forged request granted they can trick a site administrator (or any user holding the relevant Groundhogg capability such as delete_contacts/edit_contacts) into performing an action such as clicking on a link.",
     "vendor": "Unknown",
     "product": "Unknown"
+  },
+  "CVE-2026-131589": {
+    "cvss": 7.2,
+    "description": "The AI Engine – MCP Server & AI Chatbot for WordPress, with Claude, ChatGPT & Gemini plugin for WordPress is vulnerable to Limited Arbitrary File Upload in all versions up to, and including, 3.9.4 via the `url` parameter of the `/mwai/v1/helpers/create_image` REST API endpoint. The vulnerability exists because the `add_image_from_url()` function applies the `get_allowed_mime_types()` extension allow-list only on the custom-filename branch; when the request omits a `filename` value, the empty-filename branch derives the stored file's extension directly from the URL basename via `sanitize_file_name()` without any MIME or extension validation, then writes the downloaded response body verbatim to the WordPress uploads directory via `file_put_contents()`. This makes it possible for authenticated attackers with Editor-level access and above to place attacker-controlled HTML, SVG, or JavaScript files into `wp-content/uploads/YYYY/MM/` under an attacker-chosen extension, enabling stored cross-site scripting against any administrator who opens the resulting attachment URL. The download routine accepts any HTTP response whose `Content-Type` header begins with `image/`, a value freely controlled by the attacker-owned origin server, meaning the written content need not be a valid image.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-131687": {
+    "cvss": 5.3,
+    "description": "The ShopMagic – email automation for WordPress plugin for WordPress is vulnerable to Improper Verification of Cryptographic Signature in all versions up to, and including, 4.9.5 Although `CurrentCustomer::encode_tracking_data()` appends an md5 hash to the `shopmagic_visitor_ ` cookie to make it tamper-resistant, `CookiePersistence::get_tracking_data()` returns the raw `json_decode()`'d cookie value directly without computing or verifying that hash, leaving the cookie's `user_id`, `email`, and `meta` fields fully under attacker control. This makes it possible for unauthenticated attackers to forge the visitor cookie — which is predictable because its name is derived as `md5(siteurl)` from the public site URL — and submit it to the unprotected `wp_ajax_nopriv_capture_email_url` endpoint (which is registered without a nonce check or capability check) to impersonate any WordPress user including administrators in ShopMagic's customer-identity context, and to overwrite the stored profile metadata — including name, phone number, and billing address — of any existing guest record in `wp_shopmagic_guest` and `wp_shopmagic_guest_meta` via `GuestManager::save()`.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133472": {
+    "cvss": 5.4,
+    "description": "The CubeWP Framework plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 1.1.32 This is due to the `cubewp_frontend_role_caps()` function, registered on the `user_has_cap` filter, which excludes REST API requests via a `REST_REQUEST` guard but omits a corresponding `XMLRPC_REQUEST` check, causing it to unconditionally widen capabilities for any Subscriber or Contributor on XML-RPC and admin-ajax.php request paths. This makes it possible for authenticated attackers with Subscriber-level access and above to escalate their privileges to the full Contributor role capability set — gaining `edit_posts`, `delete_posts`, and `read` — allowing them to create, edit, and delete posts through core XML-RPC methods such as `wp.newPost`. Critically, the capability widening is not scoped to CubeWP's own submission handlers but applies globally to all core capability gates on affected request paths, meaning any Subscriber account can exploit this with a single standard XML-RPC call and no CubeWP-specific interaction. Successful exploitation causes the attacker's own account to receive every capability defined for the Contributor role.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135148": {
+    "cvss": 6.4,
+    "description": "The Download Manager plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'file[files][]' parameter in all versions up to, and including, 3.3.78 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the affected package uses a link template containing the [play_button] shortcode, such as the bundled 'With Audio Preview' template, since the vulnerable audioPlayer() output path is only triggered when that placeholder is rendered.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135149": {
+    "cvss": 6.4,
+    "description": "The Download Manager plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'file[page_template], file[files][]' parameter in all versions up to, and including, 3.3.78 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135151": {
+    "cvss": 7.5,
+    "description": "The Download Manager plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.3.78 via the 'file[page_template]' parameter parameter. This makes it possible for authenticated attackers, with author-level access and above, to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. The malicious page_template value is stored when an Author creates or edits a package post, and the inclusion is triggered on any subsequent page view of the package permalink, meaning the include() can be fired by unauthenticated visitors after the payload is planted.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135266": {
+    "cvss": 7.5,
+    "description": "The Music Player for WooCommerce plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 1.9.4 via the '_downloadable_files' parameter parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. Staging the attack requires storing a crafted downloadable file URL against a product, which requires the edit_products capability (Shop Manager or above); however, triggering the file read via the ?wcmp-action=play handler is fully unauthenticated once the crafted URL is saved to a published product.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135899": {
+    "cvss": 6.3,
+    "description": "JobRouter Premium, version 2025.1.11, has a stored Cross-Site Scripting (XSS) vulnerability in the Favorites feature. An authenticated user with low privileges can inject JavaScript code that is persistently stored on the server. When other users access the affected page, the code executes in their browsers. A successful exploit could allow an attacker to perform unauthorized actions on behalf of the victim, access sensitive information, or compromise the integrity of their sessions.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123904": {
+    "cvss": 7.5,
+    "description": "VMware vCenter contains an arbitrary file write vulnerability while processing certain archives. Broadcom has evaluated the severity of this issue to be in the Important severity range with a maximum CVSSv3 base score of 7.5. Affected versions: VMware vCenter Server 9.1.x.x: fixed in 9.1.2 VMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300 VMware vCenter Server 8.0: fixed in 8.0 U3m VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 3.0: fixed in KB463501 VMware Telco Cloud Platform 4.x: fixed in KB463501 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Telco Cloud Platform 5.2: fixed in KB463501 VMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123905": {
+    "cvss": 7.5,
+    "description": "VMware vCenter contains multiple denial-of-service vulnerabilities in the VMware Directory Service. Broadcom has evaluated the severity of these issues to be in the Important severity range with a maximum CVSSv3 base score of 7.5. Affected versions: VMware vCenter Server 9.1.x.x: fixed in 9.1.2 VMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300 VMware vCenter Server 8.0: fixed in 8.0 U3m VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 3.0: fixed in KB463501 VMware Telco Cloud Platform 4.x: fixed in KB463501 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Telco Cloud Platform 5.2: fixed in KB463501 VMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123906": {
+    "cvss": 7.5,
+    "description": "VMware vCenter contains multiple denial-of-service vulnerabilities in the VMware Directory Service. Broadcom has evaluated the severity of these issues to be in the Important severity range with a maximum CVSSv3 base score of 7.5. Affected versions: VMware vCenter Server 9.1.x.x: fixed in 9.1.2 VMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300 VMware vCenter Server 8.0: fixed in 8.0 U3m VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 3.0: fixed in KB463501 VMware Telco Cloud Platform 4.x: fixed in KB463501 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Telco Cloud Platform 5.2: fixed in KB463501 VMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123907": {
+    "cvss": 7.5,
+    "description": "VMware vCenter contains multiple denial-of-service vulnerabilities in the VMware Directory Service. Broadcom has evaluated the severity of these issues to be in the Important severity range with a maximum CVSSv3 base score of 7.5. Affected versions: VMware vCenter Server 9.1.x.x: fixed in 9.1.2 VMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300 VMware vCenter Server 8.0: fixed in 8.0 U3m VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 3.0: fixed in KB463501 VMware Telco Cloud Platform 4.x: fixed in KB463501 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Telco Cloud Platform 5.2: fixed in KB463501 VMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123908": {
+    "cvss": 6.7,
+    "description": "VMware vCenter contains a local privilege escalation vulnerability due to a flaw in a vpxd service script. Broadcom has evaluated the severity of this issue to be in the Important severity range with a maximum CVSSv3 base score of 6.7. Affected versions: VMware vCenter Server 9.1.x.x: fixed in 9.1.2 VMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300 VMware vCenter Server 8.0: fixed in 8.0 U3m VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 3.0: fixed in KB463501 VMware Telco Cloud Platform 4.x: fixed in KB463501 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Telco Cloud Platform 5.2: fixed in KB463501 VMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123909": {
+    "cvss": 5.2,
+    "description": "VMware vCenter contains a vulnerability due to a policy enforcement failure in vDS (vSphere Distributed Switch). Broadcom has evaluated the severity of this issue to be in the Moderate severity range with a maximum CVSSv3 base score of 5.2. Affected versions: VMware vCenter Server 9.1.x.x: fixed in 9.1.2 VMware vCenter Server 9.0.x.x: fixed in 9.0.2.0300 VMware vCenter Server 8.0: fixed in 8.0 U3m VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 3.0: fixed in KB463501 VMware Telco Cloud Platform 4.x: fixed in KB463501 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Telco Cloud Platform 5.2: fixed in KB463501 VMware Telco Cloud Infrastructure 3.0: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123910": {
+    "cvss": 9.8,
+    "description": "ESX contains a heap out-of-bounds write vulnerability in the I/O filter service. Broadcom has evaluated the severity of this issue to be in the Critical severity range with a maximum CVSSv3 base score of 9.8. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: fixed in ESXi-9.0.2.0200-25953133 VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123911": {
+    "cvss": 9.8,
+    "description": "ESX contains a use-after-free vulnerability in the I/O filter service. Broadcom has evaluated the severity of this issue to be in the Critical severity range with a maximum CVSSv3 base score of 9.8. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: fixed in ESXi-9.0.2.0200-25953133 VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123912": {
+    "cvss": 9.3,
+    "description": "VMware ESXi, Workstation, and Fusion contain an out-of-bounds write vulnerability in the XHCI USB controller. Broadcom has evaluated the severity of this issue to be in the Critical severity range with a maximum CVSSv3 base score of 9.3. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: fixed in ESXi-9.0.2.0200-25953133 VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Workstation 25H2: fixed in 26H1u1 VMware Fusion 25H2: fixed in 26H1u1",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123913": {
+    "cvss": 8.2,
+    "description": "VMware ESX contains a stack-based buffer-overflow vulnerability in the VMkernel. Broadcom has evaluated the severity of this issue to be in the Important severity range with a maximum CVSSv3 base score of 8.2. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: fixed in ESXi-9.0.2.0200-25953133 VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123914": {
+    "cvss": 6.7,
+    "description": "VMware ESX contains a security bypass vulnerability due to improper protection of the host configuration store. Broadcom has evaluated the severity of this issue to be in the Moderate severity range with a maximum CVSSv3 base score of 6.7. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: patch pending VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123915": {
+    "cvss": 6.3,
+    "description": "VMware ESX contains a signature verification bypass vulnerability allowing persistence of malicious files across reboots. Broadcom has evaluated the severity of this issue to be in the Moderate severity range with a maximum CVSSv3 base score of 6.3. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: patch pending VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123916": {
+    "cvss": 5.5,
+    "description": "VMware ESX, Workstation, and Fusion contains a denial-of-service vulnerability in guest RPC. Broadcom has evaluated the severity of this issue to be in the Moderate severity range with a maximum CVSSv3 base score of 5.5. Affected versions: VMware ESX 9.1.x.x: fixed in ESXi-9.1.2.0-25946735 VMware ESX 9.0.x.x: fixed in ESXi-9.0.2.0200-25953133 VMware ESX 8.0: fixed in ESXi80U3m-25926933 VMware Cloud Foundation 5.x: fixed in 5.2.5 VMware Telco Cloud Platform 5.0.x: fixed in KB463501 VMware Telco Cloud Platform 5.1.x: fixed in KB463501 VMware Workstation 25H2: fixed in 26H1u1 VMware Fusion 25H2: fixed in 26H1u1",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123918": {
+    "cvss": 5.5,
+    "description": "VMware Tools contains a denial-of-service vulnerability in VGAuth service. Broadcom has evaluated the severity of this issue to be in the Moderate severity range with a maximum CVSSv3 base score of 5.5. Affected versions: VMware Tools 13.x.x.x: fixed in 13.1.10.0 VMware Tools 12.x.x: fixed in 12.5.6.0 VMware Tools 11.x.x: fixed in 12.5.6.0",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123919": {
+    "cvss": 6.7,
+    "description": "VMware Avi Load Balancer contains an insecure deserialization vulnerability. Broadcom has evaluated the severity of the issue to be in the Moderate severity range with a maximum CVSSv3 base score of 6.7. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.2: fixed in 31.2.3 VMware Avi Load Balancer 30.1.1 through 30.2.7: fixed in 31.2.3 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 31.2.3",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123920": {
+    "cvss": 6.7,
+    "description": "VMware Avi Load Balancer contains a local privilege escalation vulnerability. Broadcom has evaluated the severity of the issue to be in the Moderate severity range with a maximum CVSSv3 base score of 6.7. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.3: fixed in 32.1.4 VMware Avi Load Balancer 30.1.1 through 30.2.6: fixed in 30.2.7 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 32.1.4",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123921": {
+    "cvss": 6.6,
+    "description": "VMware Avi Load Balancer contains a command injection vulnerability. Broadcom has evaluated the severity of the issue to be in the Moderate severity range with a maximum CVSSv3 base score of 6.6. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.2: fixed in 31.2.3 VMware Avi Load Balancer 30.1.1 through 30.2.7: fixed in 31.2.3 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 31.2.3",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123922": {
+    "cvss": 4.9,
+    "description": "VMware Avi Load Balancer contains a sensitive information disclosure vulnerability. Broadcom has evaluated the severity of the issue to be in the Moderate severity range with a maximum CVSSv3 base score of 4.9. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.3: fixed in 32.1.4 VMware Avi Load Balancer 30.1.1 through 30.2.7: fixed in 32.1.4 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 32.1.4",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123923": {
+    "cvss": 3.4,
+    "description": "VMware Avi Load Balancer contains a sensitive information disclosure vulnerability. Broadcom has evaluated the severity of the issue to be in the Low severity range with a maximum CVSSv3 base score of 3.4. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.3: fixed in 32.1.4 VMware Avi Load Balancer 30.1.1 through 30.2.7: fixed in 32.1.4 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 32.1.4",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123924": {
+    "cvss": 3.6,
+    "description": "VMware Avi Load Balancer contains a sensitive information disclosure vulnerability. Broadcom has evaluated the severity of the issue to be in the Low severity range with a maximum CVSSv3 base score of 3.6. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.3: fixed in 32.1.4 VMware Avi Load Balancer 30.1.1 through 30.2.7: fixed in 32.1.4 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 32.1.4",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123925": {
+    "cvss": 3.8,
+    "description": "VMware Avi Load Balancer contains a directory traversal vulnerability. Broadcom has evaluated the severity of the issue to be in the Low severity range with a maximum CVSSv3 base score of 3.8. Affected versions: VMware Avi Load Balancer 32.1.1 through 32.1.3: fixed in 32.1.4 VMware Avi Load Balancer 31.1.1 through 31.2.3: fixed in 32.1.4 VMware Avi Load Balancer 30.1.1 through 30.2.7: fixed in 32.1.4 VMware Avi Load Balancer 22.1.1 through 22.1.7: fixed in 32.1.4",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123926": {
+    "cvss": 6.5,
+    "description": "VMware Avi Load Balancer contains a sensitive information disclosure vulnerability. Broadcom has evaluated the severity of the issue to be in the Moderate severity range with a maximum CVSSv3 base score of 6.5. Affected versions: VMware Avi Load Balancer 32.1.3: fixed in 32.1.3-2p1 VMware Avi Load Balancer 32.1.1 through 32.1.2: fixed in 32.1.2-2p3 VMware Avi Load Balancer 30.x: not impacted VMware Avi Load Balancer 22.x: not impacted",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133342": {
+    "cvss": 8.7,
+    "description": "Joomla Extension - joomdonation.com - Unauthenticated SQL injection in event registration in Events Booking < 5.12.0 - The event_id submitted through the public registration form was not cast to an integer before being added to an SQL query for the registration's custom fields, allowing unauthenticated SQL injection.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135203": {
+    "cvss": 9.4,
+    "description": "In Eclipse Ditto versions 0.3.0-M1 through 3.8.15 and 3.9.0 through 3.9.9, the JavaScript payload mapper of the connectivity service executes user-supplied mapping scripts in a Mozilla Rhino engine without a ClassShutter. A mapping script can catch an engine error and use the Java exception object exposed on it to reach arbitrary Java classes and methods via reflection, bypassing the documented sandbox restriction that mapping scripts cannot access Java packages or classes. This allows a user permitted to create or modify connections (by default the Ditto DevOps realm) to execute arbitrary code in the connectivity service, gaining access to its credentials and to the Ditto cluster.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-115685": {
+    "cvss": 6.1,
+    "description": "In affected versions of Octopus Server, authenticated users without permissions to perform write actions on specific endpoints are able to do so due to insufficient permission validation",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119630": {
+    "cvss": 5.3,
+    "description": "The Timetics – Appointment Booking Calendar & Scheduling System plugin for WordPress is vulnerable to unauthorized modification of data and user account creation in versions up to, and including, 1.0.67 This is due to the public `POST /wp-json/timetics/v1/bookings` route being registered with `permission_callback => function () { return true; }` and the handler (`create_item()` → `save_bookings()` → `booking_appointment()`) passing the attacker-controlled `email` directly into `Customer::make()`, which (a) grants the `timetics-customer` role to any existing WordPress user matched by email — including administrators and staff — and overwrites that account's `first_name`/`last_name` user meta, and (b) calls `wp_insert_user()` with role `timetics-customer` when the email is new, regardless of the site's `users_can_register` setting. This makes it possible for unauthenticated attackers to create arbitrary WordPress user accounts, assign the `timetics-customer` role to existing accounts (including administrators), and overwrite their profile metadata.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120081": {
+    "cvss": 6.4,
+    "description": "The Duplicate Post plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data[custom][names][prefix]' parameter in all versions up to, and including, 1.5.7 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site owner to have enabled both 'User Level Permissions' for the Subscriber role and the 'Show reference to original item?' option, and the targeted administrator must view the edit screen of the chained copy post in the classic editor.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120120": {
+    "cvss": 4.9,
+    "description": "The AutomatorWP – No-Code Workflow Automation, Integration & Webhooks Plugin, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'post_field_conditions[0][field]' parameter in all versions up to, and including, 6.1.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with administrator-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The vulnerability requires a two-step exploit: a crafted field value must first be stored via the wp_ajax_automatorwp_update_item_option AJAX endpoint, and then the target automation must be triggered to fire the vulnerable SQL query.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120570": {
+    "cvss": 6.4,
+    "description": "The Enfold theme for WordPress is vulnerable to Stored Cross-Site Scripting via the 'templateName' parameter in all versions up to, and including, 8.3.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The AJAX save handler validates a nonce and requires only the edit_posts capability, meaning a Contributor can legitimately obtain the nonce from their own post-edit screen and store a malicious template name that subsequently fires in every privileged user's session.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-122065": {
+    "cvss": 6.4,
+    "description": "The MoreConvert Wishlist for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'empty_icon' parameter in all versions up to, and including, 2.0.4 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is exploitable even in version 2.0.4 where a patch was attempted, because the sanitizer's single html_entity_decode pass combined with esc_attr()'s double_encode=false behavior leaves entity-encoded inner markup intact, which the counter JavaScript then decodes and assigns to innerHTML, turning inert encoded text back into executable DOM elements.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-123175": {
+    "cvss": 6.4,
+    "description": "The plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom_text (shortcode attribute of [vc_cta])' parameter in all versions up to, and including, 9.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The style=\"classic\" shortcode attribute must be used to trigger the vulnerable code path that feeds custom_text through vc_get_css_color into the inline style attribute; wp_kses_post applied at save time does not neutralize the payload because the attacker's value contains no HTML tags, only a double quote inside a shortcode attribute, leaving the injected content intact in post_content.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-125293": {
+    "cvss": 6.4,
+    "description": "The WPMR Google Feed Manager for WooCommerce – Sell on Google Merchant Center & Shopping plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'feed (title field inside the JSON-encoded feed array)' parameter in all versions up to, and including, 2.24.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. sanitize_text_field() is applied on storage but strips only angle brackets and newlines, leaving single quotes and parentheses intact — the exact characters needed to break out of the onclick JavaScript string context constructed by wppfm_feedListTable() and installed via jQuery .append().",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128096": {
+    "cvss": 6.4,
+    "description": "The Advanced Custom Fields: Font Awesome Field plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acf[field_klzacffa_iconcls] (profile.php) / acf.profile_icon_class (REST)' parameter in all versions up to, and including, 6.2.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is only exploitable when the plugin is configured in FontAwesome 4.x or 5.x compatibility mode and the icon field's return format is set to 'Icon Class', which is the documented usage pattern for rendering icon classes in theme templates.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-128111": {
+    "cvss": 7.2,
+    "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'upload-file' parameter in all versions up to, and including, 1.4.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires that the targeted contact form be configured to accept a non-script extension such as .gpx (or any extension outside the HTML/XML/PHP blocklist), and the uploaded file is served without a Content-Type header, causing browsers to MIME-sniff and execute it as text/html.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-130036": {
+    "cvss": 4.3,
+    "description": "The WordClever – AI Content Writer plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 1.1.5. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to overwrite and permanently destroy the administrator's license configuration, blanking the stored license key, setting the license status to inactive, and clearing the current plan — disabling the plugin's paid AI generation features site-wide.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-130045": {
+    "cvss": 6.4,
+    "description": "The WP Optin Wheel – Gamified Optin Email Marketing Tool for WordPress and WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom_fields[].value (XML-RPC wp.newPost -> post meta 'options' -> JSON->theme)' parameter in all versions up to, and including, 1.5.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is stored via the XML-RPC wp.newPost endpoint, which bypasses Admin_Controller::sanitize_options() entirely because the CPT inherits default 'post' capabilities, making any Author-level account sufficient to write the malicious 'theme' value.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-130050": {
+    "cvss": 6.4,
+    "description": "The WP Optin Wheel – Gamified Optin Email Marketing Tool for WordPress and WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom_fields[options] -> fields[].placeholder' parameter in all versions up to, and including, 1.5.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wof_lite_wheel custom post type inherits standard post capabilities due to an unset capability_type, meaning any Author-level user can publish a malicious wheel via XML-RPC in a single request, exposing every front-end page that renders the wheel to all visitors.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-130056": {
+    "cvss": 6.4,
+    "description": "The W4 Post List plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'metavalue (for metakeyinput= )' parameter in all versions up to, and including, 3.1.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the attacker's post to be included in the W4 Post List query and the active list template to reference the attacker's chosen meta key via a [post_meta key=\"...\"] tag; because WordPress core applies no kses filtering to custom field values on save, a raw XSS payload is preserved in the database unmodified and rendered verbatim on every page load.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-131613": {
+    "cvss": 7.2,
+    "description": "The Classified Listing – AI-Powered Business Directory & Classified Ads plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'formData[description]' parameter in all versions up to, and including, 6.3.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation by unauthenticated attackers requires that the admin option 'post-for-unregister' is enabled (Functions::is_enable_post_for_unregister() returns true). On a default installation, where that is not configured, the vulnerability requires attackers with subscriber-level access and above.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-131688": {
+    "cvss": 8.1,
+    "description": "The Secure MCP Server for Claude, ChatGPT, Gemini, Cursor and other AI Agents plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 1.5.8 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for attackers (with access to a valid MCP bearer token) to escalate privileges to the token owner's Administrator role — bypassing NHI ability allow-list and scope restrictions entirely — by submitting any valid MCP bearer token (including scope-restricted connection-test tokens) to arbitrary WordPress endpoints such as admin-ajax.php. This requires possession of a valid MCP bearer token, which is routinely issued to any administrator who connects an MCP client to the site. Successful exploitation causes the attacker's own account to receive the complete Administrator role.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-131806": {
+    "cvss": 7.2,
+    "description": "The CubeWP Forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'cwp_custom_form[form_data_id]' parameter in all versions up to, and including, 1.1.13 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce required by the submission handler is publicly emitted in the inline script data of any page rendering the cwpCustomForm shortcode, making it trivially obtainable by unauthenticated visitors and rendering the nonce check ineffective as an authentication barrier.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132207": {
+    "cvss": 6.1,
+    "description": "The Broken Link Notifier plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'content_links[] / header_links[] / footer_links[]' parameter in all versions up to, and including, 2.0.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The script executes in the administrator's wp-admin session only when the administrator clicks the Replace Link action on the injected row, meaning successful exploitation requires tricking an administrator into performing that action. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-132655": {
+    "cvss": 4.3,
+    "description": "The GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 8.1.7 via the 'access' parameter. This makes it possible for authenticated attackers, with contributor-level access and above, to extract private GamiPress log entries belonging to other users, including admin award, revoke, and event-trigger records marked as private.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133404": {
+    "cvss": 4.3,
+    "description": "The Xagio SEO & AEO – AI SEO for Google Rankings & AI Visibility plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 7.1.0.54 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to modify the XAGIO_SEO_SEARCH_PREVIEW_ENABLE post meta on arbitrary posts, disabling the plugin's SEO title and meta description output for those posts.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133405": {
+    "cvss": 6.4,
+    "description": "The Xagio SEO & AEO – AI SEO for Google Rankings & AI Visibility plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'metavalue (metakeyinput=XAGIO_SEO_SCRIPTS_HEADER)' parameter in all versions up to, and including, 7.1.0.54 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-133922": {
+    "cvss": 4.3,
+    "description": "The WPFunnels – Funnel Builder for WooCommerce with Checkout & One Click Upsell plugin for WordPress is vulnerable to sensitive information disclosure in versions up to, and including, 3.13.8 This is due to the wpfnl_register_dashboard_widgets() function registering the 'WPFunnels Overview' dashboard widget on the wp_dashboard_setup hook with no capability check on either the registration or the wpfnl_dashboard_overview_widget() callback, which queries the wpfnl_stats and wpfnl_optin_entries tables and echoes the store's completed-order count, total revenue, order-bump revenue, upsell/downsell revenue and total lead/optin count directly into the dashboard. This makes it possible for authenticated attackers, with subscriber-level access and above (contributor-level on sites running WooCommerce, where WC_Admin::prevent_admin_access() blocks subscribers from reaching /wp-admin/index.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134054": {
+    "cvss": 5.3,
+    "description": "The Ultra Addons for Contact Form 7 plugin for WordPress is vulnerable to unauthorized access of data due to a missing authorization check on the UACF7_CUSTOM_FIELDS shortcode in versions up to, and including, 3.5.59 The shortcode handler accepts an attr value of the form 'post_id/meta_key', normalizes the parts with absint() and sanitize_key(), and calls get_post_meta() without verifying that the current user is authorized to read that post (no current_user_can('read_post', $id) or post_status check). This makes it possible for authenticated attackers, with contributor-level access and above, to read arbitrary post meta, including private/draft post meta and third-party plugin PII (e.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-134058": {
+    "cvss": 4.3,
+    "description": "The Premium Packages - Sell Digital Products Securely plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 7.3.4 This is due to the cancel_subscription(), toggleAutoRenew() and toggleManualRenew() AJAX handlers performing no ownership or capability check on the user-supplied `orderid` parameter — the only gate is a plugin-wide NONCE_KEY nonce that is emitted to any visitor on every product page. This makes it possible for authenticated attackers, with subscriber-level access and above, to cancel other customers' subscriptions, flip `auto_renew` and toggle the `manual_renew` meta on any order by supplying its ID.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135267": {
+    "cvss": 6.4,
+    "description": "The Relevanssi – A Better Search plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'name (REST /wp/v2/tags) / tax_input[post_tag] (post save)' parameter in all versions up to, and including, 4.28.9 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable because WordPress's wp_filter_kses stores entity-encoded payloads (e.g., ) verbatim as literal text in the database, but Relevanssi's relevanssi_entity_decode() subsequently converts them into live HTML markup before the unescaped return branch of relevanssi_the_tags() splices them into the tag list consumed by the theme.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135269": {
+    "cvss": 6.4,
+    "description": "The WPC Linked Variation for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wpclv_link[source]' parameter in all versions up to, and including, 4.6.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wpclv custom post type is accessible to Contributor-level users, meaning a Contributor can craft a malicious Linked Variation post whose payload fires in the session of any higher-privileged user (e.g., Administrator or Editor) who opens the post edit screen to review it.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135620": {
+    "cvss": 6.5,
+    "description": "The Relevanssi – A Better Search plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.28.9. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with contributor-level access and above, to use the found_posts count in the JSON response as a boolean exact-match oracle to confirm specific post meta key/value pairs and enumerate which published posts carry a given meta key, including private underscore-prefixed meta such as API keys, tokens, and plugin configuration secrets.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135651": {
+    "cvss": 5.4,
+    "description": "The CodeColorer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 0.12.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the attacker has already had one prior comment approved from the same name and email pair, as WordPress's comment_previously_approved check auto-approves subsequent comments from recognized commenters.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135655": {
+    "cvss": 7.2,
+    "description": "The Easy SwipeBox plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'title attribute of inside an approved comment' parameter in all versions up to, and including, 1.1.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin's default-enabled image autodetection applies the Swipebox handler to all front-end anchor elements whose href matches an image extension — including those inside approved comments — meaning no non-default configuration is required to expose the attack surface. A first-time commenter's submission is held for moderator approval, but once approved the stored payload executes for any user who clicks the image link.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-135668": {
+    "cvss": 5.4,
+    "description": "The Advanced Form Integration — Connect Forms to 300+ Apps plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'mapped CF7 fields (e.g. target, mkey, payload)' parameter in all versions up to, and including, 2.11.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an administrator to have pre-configured an AFI integration that maps all three ACF action slots (postId, selector, and value) to public form fields via the plugin's 'Use a form field…' option, which is a non-default configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136224": {
+    "cvss": 6.1,
+    "description": "The Calculated Fields Form – AI Form Builder for WordPress – Contact, Payment, Quote, Quiz & More plugin for WordPress is vulnerable to Reflected DOM-Based Cross-Site Scripting via the 'x' parameter in all versions up to, and including, 5.6.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Exploitation requires the WordPress site to have a published form configured with a URL-backed text field (using the predefined url.x attribute) wired through a calculated-field equation that calls set_timeslots(); without this non-default form configuration, the vulnerable sink is unreachable.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136519": {
+    "cvss": 7.2,
+    "description": "The Advanced Product Fields (Product Addons) for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wapf[field_ ]' parameter in all versions up to, and including, 1.7.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload survives sanitization via a whitespace-prefixed tag gadget, is normalized into real HTML elements by wp_kses_post() and force_balance_tags() at render time, and is then executed by WordPress core's tags-box.js when it encounters the forged #tagsdiv-post_tag element on the order screen.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-136544": {
+    "cvss": 5.4,
+    "description": "The Classified Listing – AI-Powered Classified ads & Business Directory plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'formData[description]' parameter in all versions up to, and including, 6.3.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload survives server-side sanitization because wp_kses_post permits span elements with class and data-* attributes; script execution is triggered only when a privileged user (Administrator or Editor) clicks the .reveal-phone span on the pending listing's preview page, causing rtcl-public.js to pass the attacker-controlled data-options value directly into jQuery.append. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137280": {
+    "cvss": 6.4,
+    "description": "The Dashboard Widgets Suite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'dws-notes-user[note]' parameter in all versions up to, and including, 3.6 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is exploitable when an Administrator has configured the plugin's Edit Role setting to Subscriber, a documented UI-exposed option, which causes the role check to map to current_user_can('read') — a capability any authenticated Subscriber possesses — and the nonce required by wp_verify_nonce() is legitimately available to the Subscriber on their own dashboard, so no nonce bypass is needed. ✓ Auth empirically confirmed by PoC — reached as Subscriber+.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137431": {
+    "cvss": 4.2,
+    "description": "A flaw was found in the keycloak-services component of Keycloak, which is used to handle OpenID Connect authentication flows. The issue occurs because the security check that prevents attackers from pre-seeding security parameters in a redirect URL can be bypassed by adding an extra question mark character to the parameter name. This allows an attacker to trick a user's browser into using an attacker-controlled login code. As a result, a victim may be unknowingly logged into an attacker's account, leading to account confusion or the exposure of sensitive data entered by the victim.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137435": {
+    "cvss": null,
+    "description": "A flaw was found in the SAML identity brokering component of Keycloak. When Keycloak is configured to use a database with case-insensitive collation, it may incorrectly match a SAML subject name to an existing user account if the names differ only by case. This issue allows an attacker to log in as a different user by providing a case-distinct version of a victim's username in a signed SAML assertion, leading to unauthorized account access.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-110702": {
+    "cvss": 7.2,
+    "description": "The EWWW Image Optimizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 8.9.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core comment kses permits the payload's tag and attribute structure unchanged at save time, meaning the malicious content bypasses save-time sanitization and is only activated when the plugin's output-buffer filter processes the page on render.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-111846": {
+    "cvss": 7.2,
+    "description": "Missing Authorization vulnerability in WPExperts NOWPayments for WooCommerce nowpayments-for-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects NOWPayments for WooCommerce: from n/a through 1.4.1.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119064": {
+    "cvss": 6.5,
+    "description": "The Newsletters plugin for WordPress is vulnerable to time-based blind SQL Injection via the 'instance[lists]' parameter in all versions up to, and including, 4.18.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with subscriber-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The wpmlgetlistfields AJAX handler performs only a nonce check with no capability check, and the required refreshfields nonce is emitted on every wp-admin page including /wp-admin/profile.php, making the endpoint trivially reachable by any authenticated Subscriber.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-119110": {
+    "cvss": 6.4,
+    "description": "The Points Management System For Gamification, Ranks, Badges, and Loyalty Rewards Program – myCred plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'key' parameter in all versions up to, and including, 4.0.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the Link Clicks hook to be enabled and that the attacker, as a Subscriber-level user, can access any front-end page rendering the [mycred_link] shortcode, which localizes the nonce needed to reach the AJAX endpoint.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120571": {
+    "cvss": 5.3,
+    "description": "The Maps Plugin using Google Maps for WordPress - WP Google Map plugin for WordPress is vulnerable to SQL Injection via the array keys of the `categories` entries parsed from an imported JSON file in versions up to, and including, 1.9.9 This is due to the wgm_handle_import() function sanitizing only the known-named VALUES (`name`, `icon`) of each category object while passing the attacker-controlled JSON object KEYS directly to `$wpdb->insert()`, which interpolates them as column names into the generated INSERT statement without escaping embedded backticks. This makes it possible for authenticated attackers, with Subscriber-level access and above (when the plugin's own 'Minimum Role for Map Editor' setting has been configured to 'Subscriber', one of five values the plugin's settings UI offers), to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database, including administrator password hashes.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-120746": {
+    "cvss": 5.3,
+    "description": "The MW WP Form plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.8 via the 'mw-wp-form_session_mw-wp-form- ' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to overwrite or delete arbitrary WordPress transients in wp_options — including core-managed transients such as wp_styles_for_blocks — enabling injection of attacker-controlled CSS into every front-end page and permanent anchoring of poisoned transient values that never re-expire. The plugin's CSRF check does not prevent exploitation because MW_WP_Form_Data::__construct() registers _save_to_session() on the PHP shutdown hook before the CSRF check runs, causing the transient write to fire even after wp_safe_redirect()+exit; the GET path via the [mwform_formkey] shortcode has no CSRF check at all.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-109367": {
+    "cvss": 5.3,
+    "description": "The All in One SEO – AI SEO Plugin to Boost SEO Rankings & Traffic (Schema, Local SEO, Sitemap & SEO Insights) plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 5.0.3 via the 's' parameter. This makes it possible for unauthenticated attackers to extract arbitrary non-public post meta values, including sensitive custom fields such as API keys and internal notes, emitted verbatim into the HTML title element and JSON-LD SearchResultsPage schema.",
+    "vendor": "smub",
+    "product": "All in One SEO – AI SEO Plugin to Boost SEO Rankings & Traffic (Schema, Local SEO, Sitemap & SEO Insights)"
+  },
+  "CVE-2026-77367": {
+    "cvss": 9.4,
+    "description": "Daptin is a GraphQL/JSON-API headless CMS. Prior to 0.12.30, the generic GET /api/{entity} list endpoint accepts attacker-controlled sort values in PaginatedFindAllWithoutFilters in server/resource/resource_findallpaginated.go without validating the requested column against the table schema. The code uses those values for SELECT and ORDER BY identifier construction, so an embedded identifier quote can terminate the quoted identifier and make the remainder parse as SQL, allowing an unauthenticated attacker to extract unauthorized table data through blind or error-based behavior or repeatedly trigger query failures. This issue is fixed in version 0.12.30.",
+    "vendor": "daptin",
+    "product": "daptin"
   }
 }
