@@ -442,26 +442,26 @@ def fetch_vendor_advisories(session):
         except Exception as e:
             logging.error(f"Failed to fetch {vendor} RSS: {e}")
 
-    try:
-        r = session.get("https://advisories.checkpoint.com/advisories/", timeout=15)
-        if r.status_code == 200:
-            soup = BeautifulSoup(r.text, "html.parser")
-            today_iso = datetime.now(IST).strftime("%Y-%m-%d")
-            for row in soup.find_all(["tr", "li", "div", "article"]):
-                row_text = clean_html_text(row.get_text(separator=" "))
-                if len(row_text) > 400:
-                    continue
-                found_cves = set(c.upper() for c in CVE_REGEX.findall(row_text))
-                for cve in found_cves:
-                    if cve not in vendor_data:
-                        vendor_data[cve] = {
-                            "vendors": set(),
-                            "fallback_description": row_text if len(row_text) > 35 else "",
-                            "date_added": today_iso
-                        }
-                    vendor_data[cve]["vendors"].add("Check Point")
-    except Exception as e:
-        logging.error(f"Failed to scrape Check Point: {e}")
+    # try:
+    #     r = session.get("https://advisories.checkpoint.com/advisories/", timeout=15)
+    #     if r.status_code == 200:
+    #         soup = BeautifulSoup(r.text, "html.parser")
+    #         today_iso = datetime.now(IST).strftime("%Y-%m-%d")
+    #         for row in soup.find_all(["tr", "li", "div", "article"]):
+    #             row_text = clean_html_text(row.get_text(separator=" "))
+    #             if len(row_text) > 400:
+    #                 continue
+    #             found_cves = set(c.upper() for c in CVE_REGEX.findall(row_text))
+    #             for cve in found_cves:
+    #                 if cve not in vendor_data:
+    #                     vendor_data[cve] = {
+    #                         "vendors": set(),
+    #                         "fallback_description": row_text if len(row_text) > 35 else "",
+    #                         "date_added": today_iso
+    #                     }
+    #                 vendor_data[cve]["vendors"].add("Check Point")
+    # except Exception as e:
+    #     logging.error(f"Failed to scrape Check Point: {e}")
 
     return vendor_data
 
@@ -780,7 +780,11 @@ def main():
         for cid, c in master_cves.items():
             c.pop("adv_fallback_desc", None)
             c["description"] = clean_html_text(c["description"])
-            c["vendors"] = sorted(list(c["vendors"]))
+            # c["vendors"] = sorted(list(c["vendors"]))
+            c["vendors"] = sorted([
+                v for v in c["vendors"]
+                if "check point" not in v.lower() and "checkpoint" not in v.lower()
+            ])
             c["products"] = sorted(list(c["products"]))
             if not c["date_added"]:
                 c["date_added"] = f"{cid.split('-')[1]}-01-01" if len(cid.split("-")) == 3 else "2026-01-01"
