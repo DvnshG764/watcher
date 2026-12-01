@@ -216,27 +216,50 @@
       <!-- ================= 1. EXPLOIT RADAR VIEW ================= -->
       <section id="view-radar" class="space-y-6">
         <!-- Filter & Sort Toolbar -->
-        <div class="neu-glass-card vendor-card-glow rounded-2xl p-4 flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
-          <div class="flex items-center gap-3">
-            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Sort By</label>
-            <select id="radar-sort" onchange="updateRadarFilters()" class="bg-white/70 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-700/70 rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100 cursor-pointer">
-              <option value="newest">Newest Added (Default)</option>
-              <option value="severity">Severity (Desc)</option>
-              <option value="epss">EPSS Score (Desc)</option>
-              <option value="priority">Threat Priority</option>
-            </select>
+        <div class="neu-glass-card vendor-card-glow rounded-2xl p-4 flex flex-col gap-4">
+          <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+            <div class="flex items-center gap-3">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Sort By</label>
+              <select id="radar-sort" onchange="updateRadarFilters()" class="bg-white/70 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-700/70 rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-100 cursor-pointer">
+                <option value="newest">Newest Added (Default)</option>
+                <option value="severity">Severity (Desc)</option>
+                <option value="epss">EPSS Score (Desc)</option>
+                <option value="priority">Threat Priority</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">Severity</label>
+              <button id="btn-radar-sev-critical" onclick="toggleRadarFilter('severity', 'Critical')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Critical</button>
+              <button id="btn-radar-sev-high" onclick="toggleRadarFilter('severity', 'High')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">High</button>
+              <button id="btn-radar-sev-medium" onclick="toggleRadarFilter('severity', 'Medium')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Medium</button>
+              <button id="btn-radar-sev-low" onclick="toggleRadarFilter('severity', 'Low')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Low</button>
+              <div class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+              <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">Signals</label>
+              <button id="btn-radar-poc" onclick="toggleRadarFilter('flag', 'poc')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Has PoC</button>
+              <button id="btn-radar-nuclei" onclick="toggleRadarFilter('flag', 'nuclei')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Has Nuclei</button>
+              <div class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+              <button onclick="clearRadarFilters()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-all cursor-pointer">Clear Filters</button>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">Severity</label>
-            <button id="btn-radar-sev-critical" onclick="toggleRadarFilter('severity', 'Critical')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Critical</button>
-            <button id="btn-radar-sev-high" onclick="toggleRadarFilter('severity', 'High')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">High</button>
-            <button id="btn-radar-sev-medium" onclick="toggleRadarFilter('severity', 'Medium')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Medium</button>
-            <button id="btn-radar-sev-low" onclick="toggleRadarFilter('severity', 'Low')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Low</button>
-            <div class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1"></div>
-            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">Signals</label>
-            <button id="btn-radar-poc" onclick="toggleRadarFilter('flag', 'poc')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Has PoC</button>
-            <button id="btn-radar-nuclei" onclick="toggleRadarFilter('flag', 'nuclei')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Has Nuclei</button>
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-200/70 dark:border-slate-700/50">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">Vendors (Multi-Select)</label>
+            <button onclick="toggleRadarFilter('vendor', 'Juniper')" id="btn-radar-vendor-juniper" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Juniper</button>
+            <button onclick="toggleRadarFilter('vendor', 'Cisco')" id="btn-radar-vendor-cisco" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Cisco</button>
+            <button onclick="toggleRadarFilter('vendor', 'Check Point')" id="btn-radar-vendor-checkpoint" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Check Point</button>
+            <button onclick="toggleRadarFilter('vendor', 'Fortinet')" id="btn-radar-vendor-fortinet" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Fortinet</button>
+            <button onclick="toggleRadarFilter('vendor', 'Palo Alto')" id="btn-radar-vendor-paloalto" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Palo Alto</button>
+            <button onclick="toggleRadarFilter('vendor', 'F5')" id="btn-radar-vendor-f5" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">F5</button>
+            <button onclick="toggleRadarFilter('vendor', 'Forescout')" id="btn-radar-vendor-forescout" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Forescout</button>
+            <button onclick="toggleRadarFilter('vendor', 'Citrix')" id="btn-radar-vendor-citrix" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Citrix</button>
+            <button onclick="toggleRadarFilter('vendor', 'NetScaler')" id="btn-radar-vendor-netscaler" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">NetScaler</button>
+            <button onclick="toggleRadarFilter('vendor', 'Arbor')" id="btn-radar-vendor-arbor" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Arbor</button>
+            <button onclick="toggleRadarFilter('vendor', 'Illumio')" id="btn-radar-vendor-illumio" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Illumio</button>
+            <button onclick="toggleRadarFilter('vendor', 'CyberArk')" id="btn-radar-vendor-cyberark" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">CyberArk</button>
+            <button onclick="toggleRadarFilter('vendor', 'Netskope')" id="btn-radar-vendor-netskope" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Netskope</button>
+            <button onclick="toggleRadarFilter('vendor', 'Zscaler')" id="btn-radar-vendor-zscaler" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Zscaler</button>
+            <button onclick="toggleRadarFilter('vendor', 'Akamai')" id="btn-radar-vendor-akamai" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Akamai</button>
           </div>
         </div>
         
@@ -297,6 +320,8 @@
               <button id="btn-vendor-sev-high" onclick="toggleVendorFilter('severity', 'High')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">High</button>
               <button id="btn-vendor-sev-medium" onclick="toggleVendorFilter('severity', 'Medium')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Medium</button>
               <button id="btn-vendor-sev-low" onclick="toggleVendorFilter('severity', 'Low')" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Low</button>
+              <div class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+              <button onclick="clearVendorFilters()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-all cursor-pointer">Clear Filters</button>
             </div>
           </div>
 
@@ -364,8 +389,8 @@
                 1. Select Brief Scope
               </label>
               <div class="flex flex-wrap items-center gap-2">
-                <button id="brief-mode-top5" onclick="setBriefMode('top5')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/30 cursor-pointer">Auto Top 5</button>
-                <button id="brief-mode-top10" onclick="setBriefMode('top10')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all neu-glass-card text-slate-600 dark:text-slate-300 hover:border-indigo-500/40 cursor-pointer">Auto Top 10</button>
+                <button id="brief-mode-top5" onclick="setBriefMode('top5')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/30 cursor-pointer">Top 5</button>
+                <button id="brief-mode-top10" onclick="setBriefMode('top10')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all neu-glass-card text-slate-600 dark:text-slate-300 hover:border-indigo-500/40 cursor-pointer">Top 10</button>
                 <button id="brief-mode-custom" onclick="setBriefMode('custom')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all neu-glass-card text-slate-600 dark:text-slate-300 hover:border-indigo-500/40 cursor-pointer">Custom</button>
               </div>
             </div>
@@ -399,6 +424,8 @@
                 <button id="btn-brief-sev-high" onclick="toggleBriefFilter('severity', 'High')" class="px-3 py-1 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">High</button>
                 <button id="btn-brief-sev-medium" onclick="toggleBriefFilter('severity', 'Medium')" class="px-3 py-1 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Medium</button>
                 <button id="btn-brief-sev-low" onclick="toggleBriefFilter('severity', 'Low')" class="px-3 py-1 rounded-xl text-xs font-bold border border-slate-300/60 dark:border-slate-700/70 bg-white/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 transition-all cursor-pointer">Low</button>
+                <div class="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1"></div>
+                <button onclick="clearBriefFilters()" class="px-3 py-1 rounded-xl text-xs font-bold border border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 transition-all cursor-pointer">Clear Filters</button>
               </div>
             </div>
 
@@ -431,8 +458,6 @@
             </div>
             <div id="custom-cve-rows" class="flex flex-wrap items-center gap-3"></div>
           </div>
-
-
 
           <div id="brief-invalid-banner" class="hidden rounded-xl px-4 py-2.5 bg-rose-500/10 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-300 font-medium"></div>
         </div>
