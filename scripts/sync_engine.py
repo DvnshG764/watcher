@@ -5,7 +5,6 @@ import json
 import logging
 import shutil
 import subprocess
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 import requests
@@ -256,7 +255,7 @@ def extract_cvelist_cvss(containers):
 # 0. LOAD & SELF-HEAL LOCAL CVE CACHE
 # =========================================================================
 def load_existing_cve_cache():
-    """Loads cached CVSS, descriptions, and vendor/product mappings from cve_cache.json & cve_master.json."""
+    """Loads cached CVSS, descriptions, advisory URLs, and vendor/product mappings."""
     cache = load_json(CACHE_FILE, {})
     master_prev = load_json(os.path.join(DATA_DIR, "cve_master.json"), [])
 
@@ -268,12 +267,15 @@ def load_existing_cve_cache():
             existing = cache.get(cid, {})
             vendors_list = item.get("vendors") or []
             products_list = item.get("products") or []
-            cache[cid] = {
+            entry = {
                 "cvss": item.get("cvss") if item.get("cvss") is not None else existing.get("cvss"),
                 "description": item.get("description") or existing.get("description", ""),
                 "vendor": vendors_list[0] if vendors_list else existing.get("vendor", "Unknown"),
                 "product": products_list[0] if products_list else existing.get("product", "Unknown")
             }
+            if "advisory_url" in item or "advisory_url" in existing:
+                entry["advisory_url"] = item.get("advisory_url") or existing.get("advisory_url", "")
+            cache[cid] = entry
     return cache
 
 
@@ -407,8 +409,8 @@ def fetch_nvd_recent(session, days=5):
 
 
 def fetch_vendor_advisories(session):
-    """Fetches advisories from Cisco, Fortinet, Palo Alto (RSS) and Check Point (Web)."""
-    logging.info("Fetching Vendor RSS and Web Advisories...")
+    """Fetches advisories from Cisco, Fortinet, and Palo Alto (RSS) with direct advisory links."""
+    logging.info("Fetching Vendor RSS Advisories...")
     vendor_data = {}
 
     rss_feeds = {
@@ -426,6 +428,9 @@ def fetch_vendor_advisories(session):
                 raw_date = entry.get("published", "") or entry.get("updated", "")
                 parsed_t = entry.get("published_parsed") or entry.get("updated_parsed")
                 iso_date, _, _ = parse_date_to_ist(raw_date, parsed_t)
+                adv_url = entry.get("link", "")
+                if not adv_url and entry.get("links"):
+                    adv_url = entry.links[0].get("href", "")
 
                 text_blob = f"{entry.get('title', '')} {clean_html_text(raw_desc)}"
                 found_cves = set(c.upper() for c in CVE_REGEX.findall(text_blob))
@@ -436,12 +441,16 @@ def fetch_vendor_advisories(session):
                         vendor_data[cve] = {
                             "vendors": set(),
                             "fallback_description": specific_desc,
-                            "date_added": iso_date
+                            "date_added": iso_date,
+                            "advisory_url": adv_url
                         }
                     vendor_data[cve]["vendors"].add(vendor)
+                    if adv_url and not vendor_data[cve].get("advisory_url"):
+                        vendor_data[cve]["advisory_url"] = adv_url
         except Exception as e:
             logging.error(f"Failed to fetch {vendor} RSS: {e}")
 
+    # Check Point scraper temporarily disabled
     # try:
     #     r = session.get("https://advisories.checkpoint.com/advisories/", timeout=15)
     #     if r.status_code == 200:
@@ -457,7 +466,8 @@ def fetch_vendor_advisories(session):
     #                     vendor_data[cve] = {
     #                         "vendors": set(),
     #                         "fallback_description": row_text if len(row_text) > 35 else "",
-    #                         "date_added": today_iso
+    #                         "date_added": today_iso,
+    #                         "advisory_url": ""
     #                     }
     #                 vendor_data[cve]["vendors"].add("Check Point")
     # except Exception as e:
@@ -585,9 +595,11 @@ def enrich_cve_details(cve_id, session, local_cache, allow_nvd_fallback=False):
     cvss = cached.get("cvss", None)
     vendor = cached.get("vendor", "Unknown")
     product = cached.get("product", "Unknown")
+    adv_url = cached.get("advisory_url", "")
+    has_checked_adv = "advisory_url" in cached
 
-    if cvss is not None and desc and vendor != "Unknown" and product != "Unknown":
-        return cve_id, desc, cvss, vendor, product
+    if cvss is not None and desc and vendor != "Unknown" and product != "Unknown" and has_checked_adv:
+        return cve_id, desc, cvss, vendor, product, adv_url
 
     try:
         parts = cve_id.split("-")
@@ -625,6 +637,19 @@ def enrich_cve_details(cve_id, session, local_cache, allow_nvd_fallback=False):
 
                 if cvss is None:
                     cvss = extract_cvelist_cvss(containers)
+
+                if not adv_url:
+                    refs = list(cna.get("references", []))
+                    for adp in containers.get("adp", []) or []:
+                        if isinstance(adp, dict) and isinstance(adp.get("references"), list):
+                            refs.extend(adp.get("references"))
+                    for ref in refs:
+                        if not isinstance(ref, dict):
+                            continue
+                        tags = [str(t).lower() for t in (ref.get("tags") or [])]
+                        if "vendor-advisory" in tags and ref.get("url"):
+                            adv_url = ref["url"]
+                            break
     except Exception:
         pass
 
@@ -635,7 +660,7 @@ def enrich_cve_details(cve_id, session, local_cache, allow_nvd_fallback=False):
         if not desc and nvd_desc:
             desc = nvd_desc
 
-    return cve_id, desc, cvss, vendor, product
+    return cve_id, desc, cvss, vendor, product, adv_url
 
 
 # =========================================================================
@@ -662,6 +687,7 @@ def main():
                     "due_date": "",
                     "description": "",
                     "adv_fallback_desc": "",
+                    "advisory_url": "",
                     "vendors": set(),
                     "products": set(),
                     "is_kev": False,
@@ -703,6 +729,8 @@ def main():
                 master_cves[cid]["date_added"] = (adv.get("date_added") or "")[:10]
             if adv.get("fallback_description"):
                 master_cves[cid]["adv_fallback_desc"] = adv["fallback_description"]
+            if adv.get("advisory_url") and not master_cves[cid]["advisory_url"]:
+                master_cves[cid]["advisory_url"] = adv["advisory_url"]
 
         # 4. Inject Exploit & News Flags
         for cid in poc_cves:
@@ -715,6 +743,13 @@ def main():
             for cid in art.get("matched_cves", []):
                 init_cve(cid)
                 master_cves[cid]["in_news"] = True
+
+        # Pre-match configured vendors on NVD/KEV text so all tracked vendor CVEs get advisory URL enrichment
+        for cid, cve_obj in master_cves.items():
+            search_blob = f"{' '.join(cve_obj['vendors'])} {' '.join(cve_obj['products'])} {cve_obj['description']}".lower()
+            for v_name, aliases in vendor_rules.items():
+                if any(a.lower() in search_blob for a in aliases):
+                    cve_obj["vendors"].add(v_name)
 
         # 5. EPSS Enrichment
         epss_data = fetch_epss(list(master_cves.keys()), session)
@@ -742,7 +777,7 @@ def main():
 
             for future in as_completed(futures):
                 try:
-                    cid, en_desc, en_cvss, en_ven, en_prod = future.result()
+                    cid, en_desc, en_cvss, en_ven, en_prod, en_adv_url = future.result()
                     if not master_cves[cid]["description"] and en_desc:
                         master_cves[cid]["description"] = clean_html_text(en_desc)
                     if master_cves[cid]["cvss"] is None and en_cvss is not None:
@@ -751,6 +786,8 @@ def main():
                         master_cves[cid]["vendors"].add(en_ven)
                     if en_prod and en_prod != "Unknown":
                         master_cves[cid]["products"].add(en_prod)
+                    if not master_cves[cid]["advisory_url"] and en_adv_url:
+                        master_cves[cid]["advisory_url"] = en_adv_url
                 except Exception as e:
                     logging.debug(f"Enrichment error: {e}")
 
@@ -765,7 +802,8 @@ def main():
                 "cvss": master_cves[cid]["cvss"],
                 "description": master_cves[cid]["description"],
                 "vendor": v_list[0] if v_list else "Unknown",
-                "product": p_list[0] if p_list else "Unknown"
+                "product": p_list[0] if p_list else "Unknown",
+                "advisory_url": master_cves[cid]["advisory_url"]
             }
 
         # 7. Text-Based Vendor Matching across enriched descriptions
@@ -780,7 +818,6 @@ def main():
         for cid, c in master_cves.items():
             c.pop("adv_fallback_desc", None)
             c["description"] = clean_html_text(c["description"])
-            # c["vendors"] = sorted(list(c["vendors"]))
             c["vendors"] = sorted([
                 v for v in c["vendors"]
                 if "check point" not in v.lower() and "checkpoint" not in v.lower()
