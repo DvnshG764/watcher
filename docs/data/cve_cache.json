@@ -17421,7 +17421,7 @@
     "advisory_url": ""
   },
   "CVE-2026-1337": {
-    "cvss": 1.1,
+    "cvss": 5.4,
     "description": "Insufficient escaping of unicode characters in query log in Neo4j Enterprise and Community editions prior to 2026.01 can lead to XSS if the user opens the logs in a tool that treats them as HTML. There is no security impact on Neo4j products, but this advisory is released as a precaution to treat the logs as plain text if using versions prior to 2026.01. Proof of concept exploit: https://github.com/JoakimBulow/CVE-2026-1337",
     "vendor": "neo4j",
     "product": "Enterprise Edition",
@@ -37594,7 +37594,7 @@
     "advisory_url": ""
   },
   "CVE-2026-137435": {
-    "cvss": null,
+    "cvss": 5.4,
     "description": "A flaw was found in the SAML identity brokering component of Keycloak. When Keycloak is configured to use a database with case-insensitive collation, it may incorrectly match a SAML subject name to an existing user account if the names differ only by case. This issue allows an attacker to log in as a different user by providing a case-distinct version of a victim's username in a signed SAML assertion, leading to unauthorized account access.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -56187,6 +56187,279 @@
     "description": "@fastify/express is the plugin that lets an application run Express middleware and Express applications inside the Fastify web framework. In versions from 4.0.7 before 4.0.14, when middleware is mounted on a nested array of mount paths the plugin rewrites only the top level of the array, so paths inside a nested array are not adjusted for a plugin registered under a prefix and the middleware never runs for them, a nested regular-expression mount keeps its global or sticky flag and is matched statefully so it is skipped on alternating requests, a nested regular expression is not matched case-insensitively when case sensitivity is disabled, and nested dynamic paths are not covered by the earlier empty-segment check. An attacker can use any of these to bypass authentication or other middleware-based access controls on the affected routes. The issue is fixed in @fastify/express 4.0.14, and users should upgrade to 4.0.14 or later. As a workaround, flatten mount path arrays before passing them to the plugin, or enforce authentication in a Fastify hook such as preHandler that runs after the router resolves the request.",
     "vendor": "Unknown",
     "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135270": {
+    "cvss": 7.4,
+    "description": "@fastify/express is the plugin that lets an application run Express middleware and Express applications inside the Fastify web framework. In versions from 4.0.5 before 4.0.14, a mount path that begins with an Express 5 optional leading segment written as a group is treated as relative and has a slash prepended when it is joined to the plugin prefix, which changes what the pattern matches so the middleware ends up mounted on a path that no longer corresponds to the real request paths. The middleware therefore never runs for requests that match the intended routes, while the Fastify routes still resolve to their handlers. An attacker can use this to bypass authentication or other middleware-based access controls on the affected routes. The issue is fixed in @fastify/express 4.0.14, and users should upgrade to 4.0.14 or later. As a workaround, mount the middleware on each path spelling explicitly, or enforce authentication in a Fastify hook such as preHandler that runs after the router resolves the request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135279": {
+    "cvss": 9.1,
+    "description": "@fastify/express is the plugin that lets an application run Express middleware and Express applications inside the Fastify web framework. In versions before 4.0.14, a request with an empty dynamic route parameter reaches a Fastify route handler while middleware mounted for that path inside an Express Router or sub-application is skipped, because Fastify's router accepts an empty value where Express requires a non-empty one, and an unanchored regular-expression mount passed to the plugin is bypassed the same way. An earlier fix covered only the mount paths passed to the plugin directly, not middleware mounted inside a routed Express application. An attacker can use this to bypass authentication or other middleware-based access controls on the affected routes, with the practical impact depending on what the empty value selects in the application. The issue is fixed in @fastify/express 4.0.14, and users should upgrade to 4.0.14 or later. As a workaround, enforce authentication in a Fastify hook such as preHandler that runs after routing, mount the middleware on a static parent path, or require non-empty values in the route params schema.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135280": {
+    "cvss": 7.4,
+    "description": "@fastify/express is the plugin that lets an application run Express middleware and Express applications inside the Fastify web framework. In versions before 4.0.14, when an application enables case-insensitive routing, middleware mounted on a path can still be skipped in two cases: a string mount path or plugin prefix containing a Unicode character whose case folding differs from a plain lowercase conversion fails to match the lowercased request path, and a matcher that stays case-sensitive inside an Express Router or application, such as a regular expression without the ignore-case flag or an explicitly case-sensitive router, only matches its own casing. In both cases a request reaches the Fastify route handler while the path-scoped middleware does not run. An attacker can use this to bypass authentication or other middleware-based access controls on the affected routes, and only applications that enable case-insensitive routing are affected. The issue is fixed in @fastify/express 4.0.14, and users should upgrade to 4.0.14 or later. As a workaround, enforce authentication in a Fastify hook such as preHandler that runs after routing, avoid such Unicode characters in mount paths, and match case-insensitively inside Express routers and applications.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137407": {
+    "cvss": 6.3,
+    "description": "A security vulnerability has been detected in Max Foundry Media Library Folders Plugin up to 8.4.3 on WordPress. Affected by this issue is the function mlfp_toggle_file_access of the file media-library-plus.php of the component Block Direct Access. Such manipulation of the argument file_id leads to missing authorization. The attack can be executed remotely. Upgrading to version 8.4.4 can resolve this issue. You should upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137409": {
+    "cvss": 7.3,
+    "description": "A flaw has been found in chuckfairy node-webcam up to 0.8.2. This vulnerability affects the function generateSh of the file src/webcams/FSWebcam.js of the component FSWebcam. Executing a manipulation can lead to os command injection. The attack may be performed from remote. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137410": {
+    "cvss": 6.3,
+    "description": "A vulnerability has been found in liuwy-project zhglxt up to 3fd4ad44458f87bdad0afa997ba29706488fa1ff. This issue affects the function markdownUploadFile of the file zhglxt-web/src/main/java/com/zhglxt/web/controller/common/CommonController.java. The manipulation of the argument editormd-image-file leads to unrestricted upload. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. This product is using a rolling release to provide continious delivery. Therefore, no version details for affected nor updated releases are available.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137411": {
+    "cvss": 7.3,
+    "description": "A vulnerability was found in projectworlds Online Jewellery Shopping System 1.0. Impacted is the function searchItem of the file application/models/dashbord_model.php of the component Dashbord Search. The manipulation of the argument q results in sql injection. It is possible to launch the attack remotely. The exploit has been made public and could be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137412": {
+    "cvss": 7.3,
+    "description": "A vulnerability was determined in projectworlds Online Jewellery Shopping System 1.0. The affected element is the function Dashbord_model.searchAdvance of the file /jewllary-shop/application/models/dashbord_model.php of the component Advanced Search. This manipulation of the argument from/to causes sql injection. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137414": {
+    "cvss": 7.3,
+    "description": "A vulnerability was identified in itsourcecode Event Management System 1.0. The impacted element is an unknown function of the file view_event.php. Such manipulation of the argument ID leads to sql injection. The attack can be launched remotely. The exploit is publicly available and might be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137415": {
+    "cvss": 7.3,
+    "description": "A security flaw has been discovered in Tencent RapidJSON up to 1.1.0. This affects the function Writer::WriteString in the library include/rapidjson/writer.h. Performing a manipulation of the argument length results in integer overflow. The attack may be initiated remotely. The patch is named 297637bc0a0f00dc504dbc1a47ebdaa577f8ae19. To fix this issue, it is recommended to deploy a patch.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137416": {
+    "cvss": 4.8,
+    "description": "A weakness has been identified in sgl-project SpecForge 0.2.0. This impacts the function Eagle3DraftModel.load_embedding of the file specforge/modeling/draft/base.py of the component Draft Embedding Loader. Executing a manipulation can lead to path traversal. The attack can only be executed locally. The exploit has been made available to the public and could be used for attacks. This patch is called d8a0d78e071199563ef19d9171052096dec89f71. It is advisable to implement a patch to correct this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-120353": {
+    "cvss": null,
+    "description": "The Apache Airflow TaskFlow decorators @task.bash, @task.sql, @task.analytics, @task.kubernetes_cmd and the common.ai decorators (@task.llm, @task.agent, @task.llm_sql, @task.llm_branch, @task.llm_file_analysis, @task.llm_schema_compare) rendered Jinja templates a second time after the task runner had already rendered them, so any value copied into env, op_args, op_kwargs or the returned prompt, command or SQL was evaluated as a template on the worker. An attacker who can only trigger a Dag run (for example a user with trigger permission supplying run conf), or who controls text that a Dag passes into one of these decorators as an argument or prompt (for example a ticket or a downloaded document), could run arbitrary commands on the worker and read connection passwords and Variables, in any deployment that uses an affected decorator in a Dag that passes such input through env, parameters or prompt. Users are recommended to upgrade apache-airflow-providers-standard to 1.22.0, apache-airflow-providers-cncf-kubernetes to 11.0.0, apache-airflow-providers-common-sql to 3.0.0 and apache-airflow-providers-common-ai to 1.2.0 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134470": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Host.it Fastcache by Host.it fastcache-by-host-it allows Stored XSS.This issue affects Fastcache by Host.it: from n/a through 1.7.14.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134488": {
+    "cvss": 7.5,
+    "description": "Missing Authorization vulnerability in Mamunur Rashid Radius Booking — Booking Calendar for Appointments & Services radius-booking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Radius Booking — Booking Calendar for Appointments & Services: from n/a through 1.0.22.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134712": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in DevItems ShopLentor woolentor-addons allows Stored XSS.This issue affects ShopLentor: from n/a through 3.5.9.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134713": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in INTINITUM FORM Transliterator serbian-transliteration allows Stored XSS.This issue affects Transliterator: from n/a through 2.5.15.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134714": {
+    "cvss": 7.5,
+    "description": "Missing Authorization vulnerability in Webful Creations RepairBuddy computer-repair-shop allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects RepairBuddy: from n/a through 4.1237.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134955": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in tychesoftwares Product Input Fields for WooCommerce product-input-fields-for-woocommerce allows Reflected XSS.This issue affects Product Input Fields for WooCommerce: from n/a through 2.0.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135037": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mohammed Kaludi AMP for WP accelerated-mobile-pages allows Stored XSS.This issue affects AMP for WP: from n/a through 1.1.21.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135038": {
+    "cvss": 7.5,
+    "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a through 2.0.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135039": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP GiveWP give allows Reflected XSS.This issue affects GiveWP: from n/a through 4.19.2.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137418": {
+    "cvss": 6.3,
+    "description": "A security vulnerability has been detected in Cerebras ModelZoo up to d76e028d6a5f784954b1329b3ae44721ca8da36a. Affected is the function StreamingShardedHFReader of the file src/cerebras/modelzoo/tools/checkpoint_converters/streaming_checkpoints.py of the component Checkpoint Converter. The manipulation of the argument weight_map leads to path traversal. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137436": {
+    "cvss": 7.3,
+    "description": "A vulnerability was found in SourceCodester Basic Hotel Online Reservation System 1.0. The affected element is an unknown function of the file add_reserve.php. Performing a manipulation of the argument room_id results in sql injection. Remote exploitation of the attack is possible. The exploit has been made public and could be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137437": {
+    "cvss": 7.3,
+    "description": "A vulnerability was determined in SourceCodester Basic Hotel Online Reservation System 1.0. The impacted element is an unknown function of the file add_reserve.php. Executing a manipulation of the argument Date can lead to sql injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137440": {
+    "cvss": 6.3,
+    "description": "A vulnerability was identified in SourceCodester Basic Hotel Online Reservation System 1.0. This affects an unknown function of the file /HOR/admin/add_room.php. The manipulation of the argument photo leads to unrestricted upload. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134489": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Themeum Kirki kirki allows Stored XSS.This issue affects Kirki: from n/a through 6.4.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134705": {
+    "cvss": 8.8,
+    "description": "Incorrect Privilege Assignment vulnerability in miniOrange miniorange otp verification miniorange-otp-verification allows Privilege Escalation.This issue affects miniorange otp verification: from n/a through 5.6.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134720": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Webful Creations RepairBuddy computer-repair-shop allows Stored XSS.This issue affects RepairBuddy: from n/a through 4.1237.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134991": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Stored XSS.This issue affects PowerPack Addons for Elementor: from n/a through 3.2.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-134997": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in KAP ASIAs LottieFiles – JSON Based Animation Lottie & Bodymovin for Elementor <= 1.10.9 - Authenticated (Contributor+) Stored Cross-Site Scripting include-lottie-animation-for-elementor allows Stored XSS.This issue affects LottieFiles – JSON Based Animation Lottie & Bodymovin for Elementor <= 1.10.9 - Authenticated (Contributor+) Stored Cross-Site Scripting: from n/a through 2.0.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137441": {
+    "cvss": 6.3,
+    "description": "A security flaw has been discovered in itsourcecode Event Management System 1.0. This impacts an unknown function of the file /admin/manage_event.php. The manipulation of the argument ID results in sql injection. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137450": {
+    "cvss": 3.3,
+    "description": "A security vulnerability has been detected in GH05TCREW PentestAgent 0.2.0. This vulnerability affects the function _execute_single of the file pentestagent/agents/base_agent.py of the component Workspace Scope Gate. Such manipulation leads to missing authorization. The attack needs to be performed locally. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137506": {
+    "cvss": 7.8,
+    "description": "ezdxf through 1.4.5 contains a code injection vulnerability in the dxf2code add-on that allows attackers to inject Python code via unescaped single quotes in DXF table entry names. Attackers can craft a DXF file whose layer, linetype, style, or appid names break out of quoted strings in generated scripts, executing code with the privileges of the user running them.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137507": {
+    "cvss": 6.5,
+    "description": "torchvision before 0.29.2 contains a path traversal vulnerability in _extract_tar() that allows attackers to write files outside the extraction directory by supplying crafted tar archives. Attackers controlling archives passed to extract_archive() or download_and_extract_archive() can use .. paths, absolute paths, or symlinks to overwrite Python modules and achieve code execution.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2025-11954": {
+    "cvss": 8.0,
+    "description": "Cross-Site request forgery (CSRF) vulnerability in Sitemio Information Technologies Trade Ltd. Co. WISECP allows Cross Site Request Forgery. This issue affects WISECP: before 5.0-beta.4.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2025-49193": {
+    "cvss": 6.1,
+    "description": "The application fails to implement several security headers. These headers help increase the overall security level of the web application by e.g., preventing the application to be displayed in an iFrame (Clickjacking attacks) or not executing injected malicious JavaScript code (XSS attacks).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2025-23368": {
+    "cvss": 8.1,
+    "description": "A flaw was found in Wildfly Elytron integration. The component does not implement sufficient measures to prevent multiple failed authentication attempts within a short time frame, making it more susceptible to brute force attacks via CLI.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-123704": {
+    "cvss": 5.3,
+    "description": "The Security For WooCommerce WordPress plugin through 1.0.16 does not restrict access to one of its REST API routes, allowing unauthenticated users to retrieve the email address of every administrator on the site.",
+    "vendor": "Unknown",
+    "product": "Security For WooCommerce",
+    "advisory_url": ""
+  },
+  "CVE-2026-129020": {
+    "cvss": 5.3,
+    "description": "Missing Authorization vulnerability in ThimPress LearnPress learnpress allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LearnPress: from n/a through 4.4.13.",
+    "vendor": "ThimPress",
+    "product": "LearnPress",
     "advisory_url": ""
   }
 }
