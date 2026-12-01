@@ -51733,14 +51733,14 @@
     "advisory_url": ""
   },
   "CVE-2026-64592": {
-    "cvss": null,
+    "cvss": 2.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: riscv: mm: Unconditionally sfence.vma for spurious fault Svvptc does not guarantee that it's safe to just return here. Since we have already cleared our bit, if, theoretically, the bounded timeframe for the accessed page to become valid still hasn't happened after sret, we could fault again and actually crash. Hopefully, these spurious faults should be rare enough that this is an acceptable slowdown.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_url": ""
   },
   "CVE-2026-64593": {
-    "cvss": null,
+    "cvss": 5.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: btrfs: do not trim a device which is not writeable [BUG] There is a bug report that btrfs/242 can randomly fail with the following NULL pointer dereference: run fstests btrfs/242 at 2026-06-01 10:25:08 BTRFS: device fsid d4d7f234-487c-4787-88e4-47a8b68c9874 devid 1 transid 9 /dev/sdc (8:32) scanned by mount (122609) BTRFS info (device sdc): first mount of filesystem d4d7f234-487c-4787-88e4-47a8b68c9874 BTRFS info (device sdc): using crc32c checksum algorithm BTRFS warning (device sdc): devid 2 uuid fbe72d72-3272-482d-80fb-ab88ed398192 is missing BTRFS warning (device sdc): devid 2 uuid fbe72d72-3272-482d-80fb-ab88ed398192 is missing BTRFS info (device sdc): allowing degraded mounts BTRFS info (device sdc): turning on async discard BTRFS info (device sdc): enabling free space tree Unable to handle kernel NULL pointer dereference at virtual address 0000000000000018 user pgtable: 4k pages, 48-bit VAs, pgdp=000000013fd6b000 CPU: 4 UID: 0 PID: 122625 Comm: fstrim Not tainted 7.0.10-2-default #1 PREEMPT(full) openSUSE Tumbleweed e9a5f6b24978fba3bf015a992f865837fdfff3dd Hardware name: QEMU KVM Virtual Machine, BIOS edk2-20250812-19.fc42 08/12/2025 pstate: 01400005 (nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--) pc : btrfs_trim_fs+0x34c/0xa00 [btrfs] lr : btrfs_trim_fs+0x1f0/0xa00 [btrfs] Call trace: btrfs_trim_fs+0x34c/0xa00 [btrfs f02c1d570ceea621c69d302ba75dd61868083840] (P) btrfs_ioctl_fitrim+0xe8/0x178 [btrfs f02c1d570ceea621c69d302ba75dd61868083840] btrfs_ioctl+0xdd4/0x2bd8 [btrfs f02c1d570ceea621c69d302ba75dd61868083840] __arm64_sys_ioctl+0xac/0x108 invoke_syscall.constprop.0+0x5c/0xd0 el0_svc_common.constprop.0+0x40/0xf0 do_el0_svc+0x24/0x40 el0_svc+0x40/0x1d0 el0t_64_sync_handler+0xa0/0xe8 el0t_64_sync+0x1b0/0x1b8 Code: 17ffff83 f94017e0 f9002be0 f9402ea0 (f9400c00) ---[ end trace 0000000000000000 ]--- Also the reporter is very kind to test the following ASSERT() added to btrfs_trim_free_extents_throttle(): ASSERT(device->bdev, \"devid=%llu path=%s dev_state=0x%lx\\n\", device->devid, btrfs_dev_name(device), device->dev_state); And it shows the following output: assertion failed: device->bdev, in extent-tree.c:6630 (devid=2 path=/dev/sdd dev_state=0x82) Which means the device->bdev is NULL, and the dev_state is BTRFS_DEV_STATE_IN_FS_METADATA | BTRFS_DEV_STATE_ITEM_FOUND, without BTRFS_DEV_STATE_WRITEABLE flag set. [CAUSE] The pc points to the following call chain: btrfs_trim_fs() |- btrfs_trim_free_extents() |- btrfs_trim_free_extents_throttle() |- bdev_max_discard_sectors(device->bdev) So the NULL pointer dereference is caused by device->bdev being NULL. This looks impossible by a quick glance, as just before calling btrfs_trim_free_extents_throttle(), we have skipped any device that has BTRFS_DEV_STATE_MISSING flag set. However in this particular case, there is a window where the missing device is later re-scanned, causing btrfs to remove the BTRFS_DEV_STATE_MISSING flag: btrfs_control_ioctl() |- btrfs_scan_one_device() |- device_list_add() |- rcu_assign_pointer(device->name, name); | This updates the missing device's path to the new good path. | |- clear_bit(BTRFS_DEV_STATE_MISSING, &device->dev_state) This removes the BTRFS_DEV_STATE_MISSING flag. This allows the missing device to re-appear and clear the BTRFS_DEV_STATE_MISSING flag. However the device still does not have the BTRFS_DEV_STATE_WRITEABLE flag set, nor is its bdev pointer updated. The bdev pointer remains NULL, triggering the crash later. [FIX] This is a big de-synchronization between BTRFS_DEV_STATE_MISSING and device->bdev pointer, and shows a gap in btrfs's re-appearing-device handling. The proper handling of re-appearing device will need quite some extra work, which is out of the context of this small ---truncated---",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -57337,6 +57337,510 @@
     "description": "Adobe Connect is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. An attacker could exploit this vulnerability to gain elevated access to sensitive information or functionality. Exploitation of this issue does not require user interaction.",
     "vendor": "Unknown",
     "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136974": {
+    "cvss": 6.5,
+    "description": "Configuration injection in liblxc instance configuration generation in Canonical LXD before 6.10.2, 5.21.10, 5.0.12, 4.0.16 allows an authenticated user with restricted project access or a local user of the LXD user socket to execute arbitrary commands as root on the host via line breaks in instance configuration keys and values.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136975": {
+    "cvss": 6.2,
+    "description": "Authentication bypass by spoofing in bridged NIC MAC filtering in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows a privileged user inside an instance sharing a managed bridge to intercept and deny inbound network traffic addressed to a neighbour instance via sending frames with a spoofed source MAC address before filtering drops them.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136976": {
+    "cvss": 8.5,
+    "description": "Improper link resolution before file access in recursive file pull in Canonical LXD before 4.0.15, 5.0.11, 5.21.9, and 6.8 on case-insensitive client filesystems allows an authenticated user with write access to an instance directory or custom volume to write arbitrary files outside the target directory and execute code as the operator via case-variant symlinks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136977": {
+    "cvss": 5.1,
+    "description": "Improper authentication in the guest API connection handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows a root user inside an unisolated instance to impersonate another instance and read its configuration, metadata, and devices across project boundaries via holding open connections across PID wrap-around.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136978": {
+    "cvss": 6.5,
+    "description": "Exposure of resource to wrong sphere in the instance file transfer API in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access to read and write arbitrary host block or character devices, compromise the host, and hang file transfer requests via importing device nodes or named pipes outside /dev in an image or backup and opening them on a stopped instance.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137114": {
+    "cvss": 6.4,
+    "description": "Exposure of resource to wrong sphere in image and backup metadata handling in Canonical LXD before 6.10.2, 5.21.10, 5.0.12, 4.0.16 allows an authenticated user with restricted project access to read and overwrite arbitrary host files, access other projects' data, and block the daemon via importing device nodes, hard links, symlinks, or named pipes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137667": {
+    "cvss": 4.3,
+    "description": "A vulnerability was detected in ONNX ONNXMLTools up to 1.16.0. This affects the function get_set_node of the file onnxmltools/utils/visualize.py of the component Model Visualization. The manipulation results in cross site scripting. The attack can be executed remotely. The exploit is now public and may be used. The pull request to fix this issue awaits acceptance.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137668": {
+    "cvss": 4.3,
+    "description": "A flaw has been found in ONNX ONNXMLTools up to 1.16.0. This impacts the function visualize_model of the file onnxmltools/utils/visualize.py. This manipulation of the argument producer_name causes basic cross site scripting. The attack is possible to be carried out remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137677": {
+    "cvss": 7.3,
+    "description": "A vulnerability has been found in code-projects Simple Laundry System 1.0. This affects an unknown function of the file viewdetailforuser.php. The manipulation of the argument serviceId leads to sql injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113774": {
+    "cvss": 8.8,
+    "description": "The Schema & Structured Data for WP & AMP plugin for WordPress is vulnerable to PHP Object Injection in versions up to, and including, 1.68. This is due to deserialization of untrusted input via the admin export (saswp_export_all_settings_and_schema) which calls unrestricted unserialize() on every raw post meta value, combined with saswp_review_form_process_data() which stores unauthenticated-visitor-supplied reviewer-name data through update_post_meta — the plugin sanitizes with sanitize_text_field(), which does not recognise PHP serialization syntax or the NUL property-name delimiters, and WordPress's maybe_serialize/is_serialized has no case for the legacy PHP 'C' custom-serialization token (ArrayObject), so the payload is persisted byte-for-byte and never wrapped in a protective extra serialize layer. This makes it possible for unauthenticated attackers to inject a PHP Object into the processing of the plugin. No known POP chain is present in the vulnerable plugin itself, but if a suitable chain exists via an additional plugin or theme installed on the blog, it could be used to delete arbitrary files, or achieve other impacts. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115867": {
+    "cvss": 9.8,
+    "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.5.5 via the copy_files function. This is due to missing file extension validation in the copy_files function, which accepts attacker-controlled stream wrapper URIs as the file source and derives the destination filename without restricting executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. The plugin places an .htaccess file in its uploads directory to block PHP execution, but this mitigation is ineffective on Nginx, LiteSpeed in certain configurations, and Apache servers with AllowOverride None, and the file is not restored if deleted.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-116494": {
+    "cvss": 6.5,
+    "description": "The Forminator Forms plugin for WordPress is vulnerable to Account Approval Bypass in all versions up to, and including, 1.58.3 via the forminator_replace_custom_form_data() function. This is due to the function expanding the {all_fields} merge tag before {account_approval_link}, so a submitter-supplied field value containing the literal string {account_approval_link} is resolved into the real activation URL, including the secret activation key, in the user confirmation email. This makes it possible for unauthenticated attackers to obtain the activation link for their own pending registration and activate the account via the ?page=account_activation&key= endpoint, bypassing the manual approval configured on the registration form. Exploitation requires a user-registration form with manual approval enabled and a user confirmation email that includes the {all_fields} merge tag (the default template). Note: On WordPress Multisite installations with site registration enabled, the self-activated account also becomes the Administrator of the subsite created during registration.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-126717": {
+    "cvss": 7.2,
+    "description": "The Translate WordPress with Weglot 2.0 – Multilingual AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 6.4.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the target site to permit anonymous comment posting (comment_registration disabled) and have at least one Weglot destination language active; on sites with comment moderation enabled, an administrator must approve the carrier and trigger comments before the injected script executes for subsequent visitors.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135616": {
+    "cvss": 7.5,
+    "description": "The W3 Total Cache plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.11.0 via deserialization of untrusted input that is injected into the Memcached object cache through request Host header key truncation. This allows authenticated attackers, with subscriber-level access and above, to inject a PHP Object. The additional presence of a POP chain (the bundled Guzzle FileCookieJar, reached through the W3TC\\CdnEngine_S3 autoload bridge) allows attackers to write arbitrary files and execute code. This requires the Object Cache to be enabled with the Memcached method backed by the pecl memcache extension and Minify to be enabled; using the same key collision, the attacker first escalates from Subscriber to Administrator.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137702": {
+    "cvss": 8.1,
+    "description": "Exim before 4.100.2 allows attackers to send SMTP traffic that triggers a heap out-of-bounds write in expansion code running as root.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-130039": {
+    "cvss": 6.1,
+    "description": "The LiteSpeed Cache plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'REQUEST_URI' parameter in all versions up to, and including, 7.9.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires comments to be open, a comment author name containing a literal quotation mark stored via WordPress's ENT_NOQUOTES save pipeline, a raw HTTP client capable of sending unencoded \" and > characters in the request path, and — under default WordPress moderation — prior moderator approval of the crafted comment.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-131578": {
+    "cvss": 6.4,
+    "description": "The Simple Calendar – Google Calendar, Events, & ICS Feeds plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '_ics_feed_file (DESCRIPTION property inside the uploaded .ics)' parameter in all versions up to, and including, 4.3.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the victim to click the attacker-controlled link rendered in the event description, as the javascript: href payload does not fire on page load alone.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-131863": {
+    "cvss": 6.4,
+    "description": "The Easy Google Maps by Supsystic – Custom Markers, Clustering & Map Themes plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'file (tmp_name / name / type)' parameter in all versions up to, and including, 1.18.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin globally widens the site's upload MIME allowlist to permit SVG files via an upload_mimes filter, meaning the attack surface exists for all uploads site-wide regardless of theme or other plugins.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135618": {
+    "cvss": 6.4,
+    "description": "The Extensions for Leaflet Map plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'extraclasses (also icon, iconcolor, number)' parameter in all versions up to, and including, 6.2.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The existing sanitization is ineffective for this context: wp_kses_post preserves bare double quotes (no HTML tags are required in the payload), and wp_json_encode correctly escapes the value for the JavaScript string-literal layer but the reconstituted double quote remains live when Leaflet.ExtraMarkers builds its inner HTML, allowing a single-quoted shortcode attribute value to close the HTML attribute and inject attacker-controlled event handlers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135622": {
+    "cvss": 6.4,
+    "description": "The Extensions for Leaflet Map plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'overview-latlng' parameter in all versions up to, and including, 6.2.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by Author-level users because WordPress does not apply kses filtering to post custom fields on save, allowing raw HTML payloads such as event-handler attributes to be stored verbatim and later reflected through the unescaped debug output path.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136206": {
+    "cvss": 6.1,
+    "description": "The Export Products, Orders & Customers for WooCommerce plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'start_date' parameter in all versions up to, and including, 2.4.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Successful exploitation requires the victim — who must hold the manage_woocommerce capability (administrator or shop manager) — to both open the attacker-crafted URL and click the start_date input field on the Export Tools page, as the injected payload is delivered via an onclick handler rather than a page-load event. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136215": {
+    "cvss": 6.4,
+    "description": "The All-in-One Video Gallery – Video Player & Galleries for YouTube, Vimeo & Self-Hosted Videos plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 5.2.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload must be encoded as C-style escape sequences (e.g. \\x3c/\\x3e) at storage time so that wp_kses_post — applied on save for users lacking unfiltered_html — passes it through without stripping angle brackets; WordPress core's shortcode_parse_atts() then decodes the escapes into real HTML characters at render time.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136992": {
+    "cvss": 6.4,
+    "description": "The All-in-One Video Gallery – Video Player & Galleries for YouTube, Vimeo & Self-Hosted Videos plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'embedcode' parameter in all versions up to, and including, 5.2.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin grants the Subscriber role the edit_aiovg_videos and edit_published_aiovg_videos capabilities on activation, and save_meta_data() accepts the 'embedcode' type without checking current_user_can('unfiltered_html'), meaning any Subscriber can store a malicious shortcode containing a data: URI in the hls attribute that hls.js later processes and Plyr writes into the DOM via innerHTML.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137041": {
+    "cvss": 7.2,
+    "description": "The E2Pdf – Export Pdf Tool for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-name (or any CF7 field referenced in the action's error_message/condition)' parameter in all versions up to, and including, 2.00.05 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires a typical deployment where an E2Pdf action with a 'PDF Access By URL' error message references a submitted Contact Form 7 field, as the payload is seeded via a single unauthenticated CF7 submission and triggered by any visitor who opens the resulting shareable download URL.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137678": {
+    "cvss": 7.3,
+    "description": "A security vulnerability has been detected in code-projects Online Job Portal 1.0. Affected by this issue is some unknown functionality of the file Admin/InsertUser.php. Such manipulation of the argument txtUserName/txtPassword leads to sql injection. The attack can be launched remotely. The exploit has been disclosed publicly and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137703": {
+    "cvss": 5.4,
+    "description": "Flask-AppBuilder before 5.3.1 contains a path traversal vulnerability in ImageManager.save_file that allows authenticated users to write image files outside IMG_UPLOAD_FOLDER via unsanitized multipart filenames. Attackers with add or edit permission on a ModelView with an ImageColumn can upload filenames containing ../ segments to create or overwrite image files like static assets.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137704": {
+    "cvss": 8.8,
+    "description": "D-Link DWM-222W developed by D-Link Corporation has a Use of Hard-coded Credentials vulnerability. Unauthenticated adjacent network attackers can use the administrator account embedded in the firmware to access the configuration backup endpoint and obtain plaintext passwords for all user accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137705": {
+    "cvss": 7.5,
+    "description": "Smart Portal developed by Direk Tech has an Arbitrary File Read vulnerability.Unauthenticated remote attackers can exploit Relative Path Traversal to download arbitrary system files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137706": {
+    "cvss": 9.9,
+    "description": "Smart Portal developed by Direk Tech has a Missing Authorization vulnerability. Authenticated remote attackers can add a specified account to the Active Directory Domain Admins group, thereby obtaining domain administrator privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137707": {
+    "cvss": 4.7,
+    "description": "The Mail2000 developed by Openfind has a Reflected Cross-site Scripting vulnerability. Unauthenticated remote attackers can execute arbitrary JavaScript code in user's browser through phishing attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-89228": {
+    "cvss": 6.9,
+    "description": "An improper path validation defect in AccessibilityEnhanceProvider (com.vivo.accessibilityenhance.catcher.AccessibilityEnhanceProvider) of Accessibility Enhance allows a local malicious application to read arbitrary files outside the intended cache directory without any permission via a crafted content URI, which may lead to disclosure of user photos, documents and system information",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-92549": {
+    "cvss": 6.1,
+    "description": "The Easy Social Share Buttons for WordPress plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'design' parameter in all versions up to, and including, 11.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. The vulnerable endpoint is reached via the ?subscribe-preview=true query parameter, which is processed on template_redirect with no capability or nonce check, making it accessible to unauthenticated users.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-111315": {
+    "cvss": 6.5,
+    "description": "The Smaily Connect plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 3.24.0 This is due to the smaily_get_edit_user_id() function reading an attacker-controlled $_GET['user_id'] parameter without performing any ownership or capability check, and then feeding that id into smaily_get_userdata() (which calls get_user_meta()) when rendering the WooCommerce My Account 'edit-account' form via the smaily_print_user_frontend_fields() handler on the woocommerce_edit_account_form action. This makes it possible for authenticated attackers, with Subscriber-level access and above, to read other users' personally identifiable profile data (phone number, date of birth, and gender — including administrators') by appending ?user_id= to the account-details URL.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-116771": {
+    "cvss": 4.4,
+    "description": "The Product Options and Price Calculation Formulas for WooCommerce – Uni CPO plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'price_disabled_msg' setting in versions up to, and including, 4.9.69 The uni_cpo_save_settings_data() AJAX handler applies html_entity_decode() to the output of uni_cpo_sanitize_text(), which itself already runs html_entity_decode() before wp_kses(); this double decode allows a double-entity-encoded tag to pass wp_kses as inert text and then be re-materialised as live HTML before being stored in the _cpo_price_disabled_msg post meta and later echoed via do_shortcode() on the single-product page without further escaping. This makes it possible for authenticated attackers, with Shop Manager-level access (edit_products) and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected product page.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135626": {
+    "cvss": 7.5,
+    "description": "The Simple Membership plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 4.9.0 This is due to the `SwpmLevelForm::role()` function applying only `sanitize_text_field()` to the user-supplied `role` parameter with no allowlist, permitting the `administrator` role to be stored verbatim into `swpm_membership_tbl` and subsequently applied to a member's WordPress account via `$user->add_role()` inside `update_wp_user_role()` — also without any role allowlist — when the `swpm_membership_level_changed` action fires. This makes it possible for authenticated attackers with Contributor-level access and above to create a membership level specifying the `administrator` WordPress role, assign themselves to that level, and thereby elevate their own WordPress account to full Administrator, gaining complete site control including the ability to install plugins, edit themes, and manage users. Exploitation requires that the site owner has lowered the plugin's \"Admin Dashboard Access Permission\" setting from its default `manage_options` capability to a lesser capability such as `edit_posts`, `edit_published_posts`, or `edit_pages`, which grants lower-privileged users access to the SWPM admin dashboard where the vulnerable level-creation form resides. Successful exploitation causes the attacker's own account to receive the complete administrator role.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135627": {
+    "cvss": 7.5,
+    "description": "The Simple Membership plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 4.9.0 The vulnerability exists because the `bulk_operation_menu()` function accepts the `swpm_bulk_change_level_to` parameter from `$_REQUEST` with only `sanitize_text_field()` applied, and passes it to `SwpmMemberUtils::update_membership_level_and_role()` without the `id != 1` allowlist exclusion that every other level-selection path in the plugin enforces — leaving membership level 1, which the installer maps to the WordPress `administrator` role on every fresh install, freely selectable as a bulk-change target. This makes it possible for authenticated attackers with Contributor-level access and above to elevate their own WordPress account to the full Administrator role, gaining complete site control including plugin installation, user creation, and all other administrator capabilities. Exploitation requires that an administrator has first lowered the plugin's \"Admin Dashboard Access Permission\" setting from its default of `manage_options` to a lesser capability such as `edit_posts` (Contributor), `edit_published_posts` (Author), or `edit_pages` (Editor), which is a non-default granted-access configuration; the bulk screen's nonce protection (`swpm_bulk_change_level_nonce_action`) does not mitigate the issue because the nonce is emitted on the same page the delegated lower-role user can already reach. Successful exploitation causes the attacker's own account to receive the complete administrator role.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137679": {
+    "cvss": 7.3,
+    "description": "A vulnerability was detected in code-projects Online Job Portal 1.0. This affects the function GetSQLValueString of the file JobSeeker/SearchJob.php of the component JobSeeker. Performing a manipulation of the argument cmbQual results in sql injection. The attack may be initiated remotely. The exploit is now public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137713": {
+    "cvss": 6.4,
+    "description": "Webmin through 2.670 before ae8feb1 allows XSS via an SVG attachment in a mail queue, relevant if an authenticated user uploads an SVG document and an administrator views it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-19443": {
+    "cvss": 6.1,
+    "description": "A flaw was found in CRI-O. An attacker with access to the kubelet or CRI-O socket can exploit a path traversal vulnerability in the checkpoint restore functionality. This allows the attacker to delete arbitrary files and directories on the host filesystem during a checkpoint restore operation. The vulnerability arises because the system processes entries from checkpoint archive metadata without validating that the files are confined to the container's root directory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-105917": {
+    "cvss": 8.8,
+    "description": "File Permission Vulnerability in RV3000 Log Monitor for VMware. This issue affects RV3000 Log Monitor for VMware(CIM): before 98-09; RV3000 Log Monitor for VMware: before 97-05.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115283": {
+    "cvss": 8.8,
+    "description": "Missing authentication vulnerability in BS2500/BS500 Virtage Firmware. This issue affects BladeSymphony BS2500: from 02-02 through 02-76; BladeSymphony BS500: from 01-01 through 02-76.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115284": {
+    "cvss": 8.4,
+    "description": "Missing authentication vulnerability in BS2500/BS500 Virtage Firmware. This issue affects BladeSymphony BS2500: from 02-02 through 02-76; BladeSymphony BS500: from 01-01 through 02-76.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115285": {
+    "cvss": 7.6,
+    "description": "DoS vulnerability in BS2500/BS500 Virtage Firmware. This issue affects BladeSymphony BS2500: from 02-02 through 02-76; BladeSymphony BS500: from 01-01 through 02-76.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115286": {
+    "cvss": 7.3,
+    "description": "DoS vulnerability in BS2500/BS500 Virtage Firmware. This issue affects BladeSymphony BS2500: from 02-02 through 02-76; BladeSymphony BS500: from 01-01 through 02-76.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115287": {
+    "cvss": 7.3,
+    "description": "DoS vulnerability in BS2500/BS500 Virtage Firmware. This issue affects BladeSymphony BS2500: from 02-02 through 02-76; BladeSymphony BS500: from 01-01 through 02-76.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115288": {
+    "cvss": 8.4,
+    "description": "Missing authentication vulnerability in BS2500/BS500 Virtage Firmware. This issue affects BladeSymphony BS2500: from 02-02 through 02-76*; BladeSymphony BS500: from 01-01 through 02-76*.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-119071": {
+    "cvss": 8.1,
+    "description": "The W3 Total Cache plugin for WordPress is vulnerable to unauthorized File Deletion in all versions up to, and including, 2.11.0 via the `ajax_revert()` AJAX handler. The vulnerability exists because the `remove_optimizations()` function reads attacker-controlled values from the unprotected `w3tc_imageservice` post meta key — which carries no underscore prefix and no registered authorization callback, making it writable by any user with `edit_post` capability via WordPress's built-in custom-fields AJAX endpoint — and passes those values directly to `wp_delete_attachment()` with no check that the referenced ID is a child of the caller's own post, is an actual attachment, or that the caller holds `delete_post` capability on it. This makes it possible for authenticated attackers with Author-level access or above to permanently delete any WordPress attachment in the media library, including media files owned by other users along with their associated files on disk, regardless of ownership — a capability not available through the normal WordPress interface. The revert nonce is exposed via `wp_localize_script` on `/wp-admin/upload.php` to any user with `upload_files` capability, ensuring the nonce check that is present does not serve as a meaningful barrier to Author-level exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-119072": {
+    "cvss": 5.3,
+    "description": "The W3 Total Cache plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 2.11.0 via the 'utm_source (and the wp-resetpass- cookie on the victim side)' parameter. This makes it possible for unauthenticated attackers to extract the live password-reset key (rp_key) embedded in the cached reset form, enabling full account takeover of the targeted administrator. Exploitation requires the page-cache engine to be configured as Disk: Basic, Memcached, Redis, or APC with the 'Cache URI with query string variables' option enabled, and the victim must visit an attacker-crafted URL containing utm_source=wp-locations.php while their wp-resetpass cookie remains active.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-130318": {
+    "cvss": 5.4,
+    "description": "The W3 Total Cache plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.11.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable when the W3 Total Cache CDN feature is enabled, as the vulnerable output-buffer filter is not active otherwise.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136995": {
+    "cvss": 7.2,
+    "description": "The Upsell Funnel Builder for WooCommerce – Create Upsells, Cross-Sells, Order Bumps, Frequently Bought, and Popups. plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'form_data' parameter in all versions up to, and including, 3.1.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce gating the vulnerable AJAX endpoint is publicly emitted to any visitor loading a cart, checkout, or shortcode page, making the endpoint fully exploitable by unauthenticated attackers without any prior account or login.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137680": {
+    "cvss": 3.3,
+    "description": "A vulnerability has been found in RT-Thread up to 5.3.0. This issue affects the function ab32_get_adc_value of the file bsp/bluetrum/libraries/hal_drivers/drv_adc.c of the component ADC Driver. The manipulation of the argument channel leads to improper validation of array index. The attack can only be performed from a local environment. The identifier of the patch is 7f1f625f36232fd165a8a8313b1612846215aece. To fix this issue, it is recommended to deploy a patch.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137681": {
+    "cvss": 5.3,
+    "description": "A vulnerability was found in eosphoros-ai DB-GPT up to 0.8.2. Impacted is the function _react_agent_stream_impl of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/agentic_data_api.py of the component Agentic Data API React Agent. The manipulation of the argument database_name results in authorization bypass. The attack can be executed remotely. The exploit has been made public and could be used. Upgrading to version 0.8.3 is recommended to address this issue. The patch is identified as 61a0460e363552e2e9722905605c86622a216d40. The affected component should be upgraded.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137682": {
+    "cvss": 5.3,
+    "description": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.2. The affected element is the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py. This manipulation of the argument db_name causes improper access controls. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137683": {
+    "cvss": 5.3,
+    "description": "A vulnerability was identified in eosphoros-ai DB-GPT up to 0.8.3. The impacted element is the function get_editor_tables of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor API. Such manipulation of the argument db_name leads to improper access controls. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137715": {
+    "cvss": 7.7,
+    "description": "Webmin through 2.670 before 07d1949 does not escape a save_log.cgi log file path. This is relevant for code execution if a shared-hosting provider offers Webalizer module access.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-124802": {
+    "cvss": 8.8,
+    "description": "The Dilemma Lite WordPress plugin through 1.1.1 does not sanitise or escape the choices of dilemmas submitted by visitors before outputting them in the admin dashboard and on the front end, allowing unauthenticated attackers to perform Stored Cross-Site Scripting attacks against administrators.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-125627": {
+    "cvss": 6.5,
+    "description": "A **NULL pointer dereference** flaw has been found in the vlv_value_compare() function in vlv_pagination.c of the Virtual List View module in the **Samba** package. The function uses the sort value from the search result with no check that the result still contains that attribute. A low-privileged network attacker or user who can search the directory sends a Virtual List View search by value, sorted on an attribute the matching entries do not have. The LDAP worker that handles the search exits, which disconnects the directory clients that were using that worker, and the directory service starts a replacement worker. Another search of the same kind crashes the worker that accepts it, and each further crash waits longer before that worker is replaced, so repeating the search keeps the LDAP service from staying available. The same crash follows a search sorted on an attribute the attacker is not allowed to read. The directory removes that attribute from the result, and the comparison uses the missing value.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-130644": {
+    "cvss": 8.1,
+    "description": "A path traversal flaw was found in ansible-core. When installing a collection with ansible-galaxy collection install, the install destination directory is derived from the namespace and name fields declared inside the collection artifact's own metadata, which are not validated as well-formed collection identifiers or checked for path containment. A malicious collection artifact -- delivered as a local file, a remote URL, a source directory, a git repository, or as a dependency -- can use a crafted name value to redirect the install destination outside the configured collections path, causing ansible-galaxy to delete an existing directory writable by the invoking user and then write attacker-controlled files to that location.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-102200": {
+    "cvss": 4.7,
+    "description": "Time-of-check time-of-use (toctou) race condition in Windows NTFS allows an authorized attacker to perform tampering locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113754": {
+    "cvss": 4.7,
+    "description": "Improper access control in Windows FileCrypt Driver allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113755": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Filter Manager allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113756": {
+    "cvss": 5.3,
+    "description": "Improper access control in Windows FileCrypt Driver allows an authorized attacker to bypass a security feature over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113757": {
+    "cvss": 5.5,
+    "description": "Improper access control in Windows FileCrypt Driver allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113758": {
+    "cvss": 7.8,
+    "description": "Out-of-bounds read in Desktop Window Manager allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113760": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Windows XWizard Framework allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113761": {
+    "cvss": 7.0,
+    "description": "Untrusted pointer dereference in Windows Container Isolation FS Filter Driver (unionfs.sys) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113762": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Broadcast DVR User Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113763": {
+    "cvss": 6.3,
+    "description": "Use of a broken or risky cryptographic algorithm in Windows DPAPI (Data Protection Application Programming Interface) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113764": {
+    "cvss": 4.7,
+    "description": "Time-of-check time-of-use (toctou) race condition in Windows Projected File System allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-55462": {
+    "cvss": 4.3,
+    "description": "Snipe-IT is an IT asset/license management system. Prior to 8.6.2, UsersController::show() and printInventory() authorize only user viewing before loading and rendering assigned license, accessory, and consumable relationships, allowing an authenticated user with only users.view to see inventory and cost/order metadata from modules that direct permissions would otherwise deny. This issue is fixed in version 8.6.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-116928": {
+    "cvss": 9.8,
+    "description": "Out-of-bounds write in Microsoft Windows Search Component allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Microsoft",
+    "product": "Windows 10 Version 1607",
+    "advisory_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-116928"
+  },
+  "CVE-2026-97631": {
+    "cvss": 9.5,
+    "description": "EDK2 contains a vulnerability in BIOS where a user may cause “Out-of-bounds Write”, Classic Buffer Overflow, and “Incorrect Calculation of Buffer Size” by remote access. Successful exploitation of this vulnerability can lead to arbitrary code execution. It could also impact Confidentiality, Integrity, and Availability.",
+    "vendor": "TianoCore",
+    "product": "EDK2",
     "advisory_url": ""
   }
 }
