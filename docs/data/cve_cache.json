@@ -55880,5 +55880,61 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_url": ""
+  },
+  "CVE-2026-99597": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-101170": {
+    "cvss": 4.0,
+    "description": "DoS vulnerability in the file parsing module. Impact: Successful exploitation of this vulnerability may affect availability.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-94082": {
+    "cvss": 7.6,
+    "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Fatcatapps Quiz Cat quiz-cat allows Blind SQL Injection.This issue affects Quiz Cat: from n/a through 3.1.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-89610": {
+    "cvss": 9.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ntfs: verify run length exceeding volume boundary The mapping pairs decoder validates that the starting LCN is within the volume but does not check if the run extends beyond the volume boundary. A malformed NTFS image with a crafted mapping pairs array could cause the kernel to access memory beyond the volume boundary, potentially leading to memory corruption and privilege escalation. Add validation to ensure lcn + length stays within nr_clusters.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-89611": {
+    "cvss": 9.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ntfs: validate non-resident attribute offsets ntfs_attr_update_meta() shifts the attribute name when converting between non-sparse and sparse attributes. Converting to sparse also adds the compressed_size field before the name and mapping pairs, requiring eight additional bytes in the attribute record. However, the validator does not check that name_offset is within safe boundaries for these operations or that the additional space is available. A malicious MFT record could set name_offset such that: 1. The name is positioned at the very end of a non-sparse attribute. Converting to sparse would shift the name forward by 8 bytes, writing beyond the attribute boundary. 2. The name overlaps with the mapping pairs, causing corruption during conversion. Add validation to ensure: - For named attributes, name_offset is within valid bounds - Name does not extend beyond the attribute or overlap with mapping pairs - For non-sparse, non-compressed attributes, eight bytes are available after mapping_pairs_offset for the compressed_size field The space check also covers unnamed attributes, for which name_offset = 0 is valid and no name range needs to be checked.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-49314": {
+    "cvss": 7.3,
+    "description": "OOB write vulnerability in the rendering and composition module. Impact: Successful exploitation of this vulnerability may affect availability.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-72210": {
+    "cvss": 9.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ntfs: fix off-by-one in mapping pairs decoding bounds checks In ntfs_mapping_pairs_decompress(), attr_end points one byte past the end of the attribute record: attr_end = (u8 *)attr + le32_to_cpu(attr->length); The two bounds checks validating that mapping pair data bytes fit within the attribute use strict greater-than (>), which allows a one-byte out-of-bounds read when the data extends exactly to attr_end: b = *buf & 0xf; if (b) { if (unlikely(buf + b > attr_end)) // off-by-one goto io_error; for (deltaxcn = (s8)buf[b--]; b; b--) deltaxcn = (deltaxcn << 8) + buf[b]; } When buf + b == attr_end, the check evaluates to false and buf[b] reads one byte past the valid attribute boundary. The same pattern appears in the LCN delta bytes check. Fix both checks to use >= so that buf[b] at exactly attr_end is correctly rejected as out of bounds.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-59839": {
+    "cvss": 5.5,
+    "description": "A improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiOS 7.6.0 through 7.6.6, FortiOS 7.4.0 through 7.4.9, FortiOS 7.2 all versions, FortiOS 7.0 all versions, FortiOS 6.4 all versions, FortiPAM 1.8.0, FortiPAM 1.7.0 through 1.7.2, FortiPAM 1.6 all versions, FortiPAM 1.5 all versions, FortiPAM 1.4 all versions, FortiPAM 1.3 all versions, FortiPAM 1.2 all versions, FortiPAM 1.1 all versions, FortiPAM 1.0 all versions, FortiProxy 7.6.0 through 7.6.5, FortiProxy 7.4.0 through 7.4.13, FortiProxy 7.2 all versions, FortiProxy 7.0 all versions may allow attacker to execute unauthorized code or commands via crafted CLI commands.",
+    "vendor": "Fortinet",
+    "product": "FortiOS",
+    "advisory_url": ""
   }
 }
