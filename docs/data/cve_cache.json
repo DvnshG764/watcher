@@ -47968,5 +47968,299 @@
     "description": "Netpbm before 10.86.51, 11.x before 11.02.30, and 11.03 before 11.15.08 contains a heap buffer overflow in xpmtoppm caused by an unvalidated characters-per-pixel value in the XPM header. Attackers can supply a crafted XPM file with characters-per-pixel greater than 3 to overrun fixed 3-byte colorName hash entries, causing crashes or potentially code execution.",
     "vendor": "Netpbm",
     "product": "Netpbm"
+  },
+  "CVE-2026-137467": {
+    "cvss": 7.5,
+    "description": "SiYuan before 3.8.11 uses DejaVu sync code that accepts a non-hexadecimal 40-byte remote index ID from WebDAV responses and joins it into the repository indexes path unchecked, allowing path traversal. An on-path attacker altering plaintext HTTP WebDAV sync responses can overwrite a workspace data file, such as a .sy note, with compressed index data.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137468": {
+    "cvss": 7.5,
+    "description": "SiYuan from 3.8.0 before 3.8.11 contains a lockout bypass vulnerability that allows remote attackers to brute-force publish passwords by forging client-computable publish-auth- cookies. Attackers can compute SHA-256(ID + candidate) locally and send it on content requests like /api/filetree/getDoc to guess passwords without throttling and read protected documents.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137469": {
+    "cvss": 7.5,
+    "description": "SiYuan 3.7.0 before 3.8.11 contains a DOM-based cross-site scripting vulnerability in the AI agent chat panel, which renders final and saved assistant replies into innerHTML without HTML sanitisation. Attackers influencing model replies via indirect prompt injection or a configured model endpoint can inject event-handler markup, executing OS commands through Node.js integration in desktop local-kernel mode.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137470": {
+    "cvss": 8.8,
+    "description": "SiYuan before 3.8.11 contains a stored cross-site scripting vulnerability that allows attackers to inject DOM event handlers by storing handler-named block attributes such as onmouseover. Attackers can share crafted .sy.zip packages or Markdown files whose attributes reach renderCustom or the unsanitised preview pane, executing OS commands via Node integration in the desktop app.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137471": {
+    "cvss": 8.3,
+    "description": "SiYuan before 3.8.10 contains a cross-site scripting vulnerability where WebDAV sync error formatting skips HTML escaping for certain malformed-response errors, passing raw markup to the Electron notification renderer. A network attacker who alters a cleartext HTTP WebDAV response can inject event-handler markup that, when the victim manually starts sync, executes JavaScript with Node integration as the logged-in user.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137472": {
+    "cvss": 6.8,
+    "description": "SiYuan from 3.6.2 before 3.8.10 contains a path traversal vulnerability that allows admin token holders to read files outside the workspace because the globalCopyFiles and workspaceCopyFiles denylist omits /home, /mnt, /media, and /snap. Attackers can copy other users' SSH authorized_keys, Docker and AWS configs, or mounted files into the workspace and retrieve them via the getFile API.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137473": {
+    "cvss": 5.3,
+    "description": "SiYuan from 3.8.6-beta.1 before 3.8.10 contains a missing authorization vulnerability that allows read-only publish users (RoleReader) to modify persistent workspace configuration via /api/system/getChangelog. Attackers can send POST requests through the publish service proxy, even anonymously when basic authentication is disabled, to persist ShowChangelog = false to conf.json.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137474": {
+    "cvss": 7.1,
+    "description": "SiYuan 3.8.8 before 3.8.10 contains an incorrect permission assignment vulnerability that creates workspace directories with mode 0755 and conf.json with mode 0644, exposing the cleartext AccessAuthCode administrator credential. Local users able to traverse the SiYuan user's home path can read it and authenticate as administrator via Basic authentication, for example calling /api/system/setAPIToken to change the API token.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137475": {
+    "cvss": 3.1,
+    "description": "vLLM 0.21.0 before 0.28.0, when using the V1 model runner, contains a state aliasing flaw in ThinkingBudgetStateHolder.sync_batch(), whose SWAP branch copies thinking-budget state to the destination batch row without removing the source entry. Attackers submitting requests with thinking_token_budget can force the reasoning-end token sequence into a concurrent co-batched request's output during a mixed batch reorder.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137476": {
+    "cvss": 5.3,
+    "description": "vLLM 0.3.0 before 0.30.0 contains a response amplification vulnerability in the OpenAI-compatible API server's shared RequestValidationError handler, which renders every Pydantic validation error, each of which can include the full offending input, in its HTTP 400 response. Unauthenticated attackers can send a malformed request to endpoints such as POST /v1/responses to trigger a disproportionately large error response that consumes server CPU and memory and can disrupt downstream clients and proxies.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137477": {
+    "cvss": 4.8,
+    "description": "vLLM 0.16.0 before 0.21.0 leaks token data between users when the V1 model runner uses async scheduling with pipeline parallelism, because non-last pipeline ranks never write generated tokens to token_ids_cpu and reset num_tokens_no_spec each step. When the fallback path is triggered, such as by mixed prefill/decode batches, stale tokens from a prior request in the same batch slot become model input and are written to the KV cache, exposing fragments of one user's context in another user's response.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137478": {
+    "cvss": 8.7,
+    "description": "Traefik before 2.11.62, 3.x before 3.7.18, and 3.8.0-rc.1 contain an authentication bypass in the ForwardAuth middleware because connection isolation for NTLM and Negotiate credentials checks only the Authorization header, not Proxy-Authorization. Unauthenticated attackers can send such credentials in Proxy-Authorization to reuse a shared authentication-server connection already authenticated by another user, receive that user's identity via authResponseHeaders, and access backends as that user.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137479": {
+    "cvss": 7.5,
+    "description": "Traefik 3.1.0 before 3.7.18 and 3.8.0-rc.1 contain a memory exhaustion vulnerability in the Compress middleware, which creates zstd encoders with library default options that retain about 18 MiB of state per response until it is fully written. Unauthenticated remote attackers can open many concurrent requests and read responses slowly to exhaust memory and crash Traefik.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137480": {
+    "cvss": 8.7,
+    "description": "Traefik 3.7.15 before 3.7.18 and 3.8.0-rc.1 before 3.8.0-rc.2 contains a client certificate authentication bypass in the Kubernetes Ingress NGINX provider because, on hosts shared by multiple Ingresses using auth-tls-secret, Ssl-Client-* headers are built per Ingress while the TLS handshake uses the first Ingress's settings. Unauthenticated remote attackers can obtain Ssl-Client-Verify: SUCCESS with a client-chosen subject and issuer for an unverified certificate, or inject Ssl-Client-* headers directly, presenting forged identities to backends that trust the proxy.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137481": {
+    "cvss": 9.3,
+    "description": "Traefik before 2.11.62, 3.x before 3.7.18, and 3.8.0-rc.1 contain an authorization bypass because the sanitizePath entry point option leaves dot-segments carrying path parameters, such as /..;x/, unresolved when matching routers and applying middlewares. Unauthenticated attackers can send requests like /public/..;x/admin to a parameter-stripping backend shared with a protected router, bypassing authentication or authorization middlewares to reach protected resources.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137482": {
+    "cvss": 3.7,
+    "description": "Traefik before 2.11.62, 3.x before 3.7.18, and 3.8.0-rc.1 before 3.8.0-rc.2 contain a denial of service vulnerability in the BasicAuth middleware, which does not limit password length before MD5-crypt ($apr1$, $1$) hashing. Unauthenticated attackers can send passwords up to the entry point maxHeaderBytes limit (1 MiB by default), consuming excessive CPU per request and degrading availability.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137483": {
+    "cvss": 5.3,
+    "description": "Hono from 4.13.11 before 4.13.18 contains a middleware bypass vulnerability in serveStatic that allows unauthenticated attackers to skip prefix middleware by exploiting a second path decode when allowPercentInPath is enabled. Attackers can send malformed percent-encoded sequences so the router matches an encoded path while serveStatic serves the real file, bypassing authentication checks.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137484": {
+    "cvss": 5.3,
+    "description": "Hono from 4.12.16 before 4.13.18 contains a memory exhaustion vulnerability in the bodyLimit() middleware that retains every transfer chunk as a separate array. Unauthenticated attackers can send a within-limit request body in one-byte chunks to create millions of retained objects, terminating Bun or Node.js processes.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137485": {
+    "cvss": 5.3,
+    "description": "Hono from 4.5.1 before 4.13.18 contains a validation bypass vulnerability in validator('json') and validator('form') that allows unauthenticated attackers to skip validation by formatting Content-Type parameters differently. Attackers can add whitespace before semicolons, trailing semicolons, or underscored parameter names so validators receive empty objects while handlers still read rejected fields.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137486": {
+    "cvss": 5.3,
+    "description": "Hono from 4.13.16 before 4.13.18 contains an authorization bypass vulnerability in mount() and app.mount() that forwards an incorrect path when a custom getPath adds a prefix. Unauthenticated attackers can request crafted paths that the mounted application resolves differently, reaching routes protected by path-scoped middleware such as authentication checks.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137487": {
+    "cvss": 6.4,
+    "description": "OpenWrt LuCI luci-app-unbound through 26.288.56989~75a306d contains a stored cross-site scripting vulnerability because the Unbound Configure page inserts the dhcp.odhcpd.leasetrigger value into a warning notification without escaping. Users with delegated network configuration access can store an HTML event handler in that option through the permitted uci RPC, which executes in an administrator's browser session when the page renders.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137488": {
+    "cvss": 4.3,
+    "description": "SurrealDB before 4.0.0 contains an information disclosure vulnerability that allows authenticated users to read SELECT-hidden edge endpoints through InOverride/OutOverride error messages. Attackers with CREATE and UPDATE permission on an edge table can re-RELATE an existing edge with mismatched endpoints to recover stored in/out record ids despite row- or field-level restrictions.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137489": {
+    "cvss": 4.3,
+    "description": "SurrealDB before 4.0.0 contains a server-side request forgery vulnerability in the remote HTTP client router that passes raw model names to Url::join during ML export. Attackers can supply an absolute URL as the model name in ExportMl or ExportBytesMl commands to redirect authenticated requests and capture session tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137490": {
+    "cvss": 8.8,
+    "description": "SurrealDB before 4.0.0 contains an authorization bypass vulnerability that allows restricted subjects to execute arbitrary queries by calling the JavaScript surrealdb.query() bridge. Attackers permitted to run a specific script can bypass the Capabilities::allows_query() gate in the query module to execute unrestricted queries beyond their predefined operations.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137491": {
+    "cvss": 8.1,
+    "description": "Budibase before 4.0.0 contains a query injection vulnerability that allows low-privilege or anonymous users to inject AQL or SQL by supplying unescaped parameters to ArangoDB and Snowflake queries. Attackers can execute published queries with crafted parameter values to bypass filters, read entire datasources, and modify or delete all stored documents.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137492": {
+    "cvss": 8.8,
+    "description": "Budibase before 4.0.0 contains an authorization bypass vulnerability that allows workspace-scoped builders to access other workspaces' backups by supplying a foreign backupId. Attackers can substitute predictable backup IDs in backup download, import, update, or delete routes to steal archives, restore victim data into their workspace, or delete backups.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137493": {
+    "cvss": 8.1,
+    "description": "Budibase server from 3.0.0 before 4.0.0 contains an authorization bypass vulnerability that allows view users and anonymous visitors to access entire base tables by passing a view id to the /api/:viewId/rows routes. Attackers can read, export, modify, and delete rows outside the view filter, including hidden columns, or read the full table unauthenticated through PUBLIC views.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137494": {
+    "cvss": 9.9,
+    "description": "Budibase before 4.0.0 contains a broken object-level authorization vulnerability that allows authenticated users with table write access to reference other tenants' files by supplying arbitrary attachment keys on row save. Attackers can inject a victim app's attachment key into a row, then update or delete the row to delete that object from the shared APPS bucket or read it via presigned URLs.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137495": {
+    "cvss": 7.1,
+    "description": "Budibase before 4.0.0 contains an insecure direct object reference vulnerability in the bulkDestroy function that allows authenticated users to delete rows from any workspace table by supplying foreign row IDs. Attackers with TABLE WRITE on one table can send row _id values from other tables to the DELETE /api/:sourceId/rows endpoint, causing data loss and workspace metadata deletion.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137496": {
+    "cvss": 7.6,
+    "description": "Budibase before 4.0.0 contains a server-side template injection vulnerability that allows authenticated users with table read permission to execute JavaScript by injecting Handlebars js helpers into row search query values. Attackers can submit base64-encoded JavaScript through the search endpoint, which enrichSearchContext() runs in an isolated-vm sandbox, to read OAuth2 access and refresh tokens of SSO users or cause denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137497": {
+    "cvss": 7.5,
+    "description": "Budibase before 4.0.0 contains an information disclosure vulnerability that allows unauthenticated attackers to retrieve legacy LiteLLM credentials by querying the public settings endpoint. Attackers can send unauthenticated GET requests to /api/global/configs/public to obtain liteLLM.keyId and secretKey, enabling unauthorized use of tenant LiteLLM resources.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137498": {
+    "cvss": 10.0,
+    "description": "Budibase Server from 3.39.18 before 4.0.0 contains a prototype pollution vulnerability that allows unauthenticated attackers to erase MongoDB query filters by supplying __proto__ as a dynamic JSON key in PUBLIC queries. Attackers can send a single request to the query execution endpoint, reducing the filter to {} to read, update, or delete every document in the collection.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137499": {
+    "cvss": 9.8,
+    "description": "Budibase from 3.41.0 before 4.0.0 contains an authentication bypass vulnerability that allows unauthenticated attackers to take over password-less global Builder accounts via unverified-email OIDC/SSO account linking. Attackers can assert a victim's email with email_verified=false at a trusted IdP, bypassing the isAccountLinkable allowlist to control all apps, datasources, and automations.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137500": {
+    "cvss": 7.2,
+    "description": "Budibase before 4.0.0 contains a privilege escalation vulnerability that allows non-admin Creator or app-builder users to read pending invite bearer codes via GET /api/global/users/invites. Attackers can submit a stolen code with a chosen password to the public /api/global/users/invite/accept endpoint, hijacking invited identities up to global admin.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137501": {
+    "cvss": 6.5,
+    "description": "Budibase Server before 4.0.0 contains an authorization bypass in its single-row read and attachment endpoints, which fetch rows by ID without enforcing the requesting view's row filter. Authenticated users with read access to a filtered view can request GET /api/:viewId/rows/:rowId or GET /api/:viewId/rows/:rowId/attachment/:columnName with a hidden row ID to retrieve that row's data and attachments.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137503": {
+    "cvss": 8.1,
+    "description": "Budibase before 4.0.0 contains a JSON injection vulnerability that allows attackers to inject JSON structure into S3 delete and Google Sheets row fields via unescaped template parameters. Attackers can submit crafted parameters to the queries endpoint to add extra Key entries, deleting chosen S3 objects or overriding Sheets row columns.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137504": {
+    "cvss": 7.5,
+    "description": "actix-multipart (actix-web) before 0.8.7 contains a resource exhaustion vulnerability in the MultipartForm extractor that allows unauthenticated attackers to exhaust memory or file descriptors by sending unlimited parts. Attackers can stream many zero-byte parts uncounted by total_limit and memory_limit, pinning 128 KiB buffers or opening temporary files to crash workers.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-137505": {
+    "cvss": 5.3,
+    "description": "actix-http before 3.20.4 contains a response desynchronization vulnerability in its HTTP/1 client response decoder, which reads bodies on 1xx, 204 and 304 responses based on Content-Length or Transfer-Encoding headers. Servers sending such responses with framing headers cause awc clients to consume subsequent keep-alive responses, causing request failures or misattributing responses across users in proxies.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-89052": {
+    "cvss": 5.9,
+    "description": "A hardcoded cryptographic key management vulnerability exists in Archer C6 due to the use of a universal cryptographic key shared across devices. An attacker who obtains an encrypted configuration file or other protected credential data can recover plaintext credentials. Successful exploitation may allow unauthorized disclosure of sensitive information, including administrative credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2022-4991": {
+    "cvss": 7.4,
+    "description": "Tychon includes an OpenSSL component that specifies an OPENSSLDIR variable as a subdirectory that may be controllable by an unprivileged user on Windows. Tychon contains a privileged service that uses this OpenSSL component. A user who can place a specially-crafted openssl.cnf file at an appropriate path may be able to achieve arbitrary code execution with SYSTEM privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-8501": {
+    "cvss": 7.8,
+    "description": "Improper access control in the PCTCore64.sys Windows kernel driver from PC Tools Internet Security allows user-mode processes to access the PCTCoreDriver WDM device interface and invoke privileged IOCTL handlers. A local attacker with the ability to access or load the affected driver can exploit this vulnerability to perform sensitive and privileged operations on the target system.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2026-8142": {
+    "cvss": 6.5,
+    "description": "VINCE versions 3.0.38 and earlier do not properly verify the From address authenticity due to encoding confusion and use the from address for automated actions such as Ticket creation or Ticket updates.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2025-9994": {
+    "cvss": 9.8,
+    "description": "The Amp’ed RF BT-AP 111 Bluetooth access point's HTTP admin interface does not have an authentication feature, allowing unauthorized access to anyone with network access.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2024-7344": {
+    "cvss": 8.2,
+    "description": "Howyar UEFI Application \"Reloader\" (32-bit and 64-bit) is vulnerable to execution of unsigned software in a hardcoded path.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2024-10469": {
+    "cvss": 6.5,
+    "description": "VINCE versions before 3.0.9 is vulnerable to exposure of User information to authenticated users.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2024-9953": {
+    "cvss": 4.9,
+    "description": "A potential denial-of-service (DoS) vulnerability exists in CERT VINCE software versions prior to 3.0.8. An authenticated administrative user can inject an arbitrary pickle object into a user’s profile, which may lead to a DoS condition when the profile is accessed. While the Django server restricts unpickling to prevent server crashes, this vulnerability could still disrupt operations.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2018-25103": {
+    "cvss": 5.3,
+    "description": "There exists use-after-free vulnerabilities in lighttpd <= 1.4.50 request parsing which might read from invalid pointers to memory used in the same request, not from other requests.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2024-3660": {
+    "cvss": 9.8,
+    "description": "A arbitrary code injection vulnerability in TensorFlow's Keras framework (<2.13) allows attackers to execute arbitrary code with the same permissions as the application using a model that allow arbitrary code irrespective of the application.",
+    "vendor": "Unknown",
+    "product": "Unknown"
+  },
+  "CVE-2009-2631": {
+    "cvss": 6.8,
+    "description": "Multiple clientless SSL VPN products that run in web browsers, including Stonesoft StoneGate; Cisco ASA; SonicWALL E-Class SSL VPN and SonicWALL SSL VPN; SafeNet SecureWire Access Gateway; Juniper Networks Secure Access; Nortel CallPilot; Citrix Access Gateway; and other products, when running in configurations that do not restrict access to the same domain as the VPN, retrieve the content of remote URLs from one domain and rewrite them so they originate from the VPN's domain, which violates the same origin policy and allows remote attackers to conduct cross-site scripting attacks, read cookies that originated from other domains, access the Web VPN session to gain access to internal resources, perform key logging, and conduct other attacks. NOTE: it could be argued that this is a fundamental design problem in any clientless VPN solution, as opposed to a commonly-introduced error that can be fixed in separate implementations. Therefore a single CVE has been assigned for all products that have this design",
+    "vendor": "Cisco",
+    "product": "Unknown"
   }
 }
