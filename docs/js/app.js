@@ -14,6 +14,7 @@ let selectedNewsVendors = new Set();
 let radarState = {
   sort: 'newest', // newest, severity, epss, priority
   severities: new Set(),
+  vendors: new Set(),
   hasPoc: false,
   hasNuclei: false
 };
@@ -57,7 +58,7 @@ function formatToIstDate(dateStr, includeTime = false) {
   if (!dateStr || dateStr === '-') return '-';
   const s = String(dateStr).trim();
   if (s.endsWith('IST')) return s;
-  // If YYYY-MM-DD only, format cleanly as DD Mon YYYY IST
+  // If YYYY-MM-DD only, format cleanly as DD Mon YYYY (IST)
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
     const [y, m, d] = s.split('-').map(Number);
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -187,17 +188,24 @@ function sortCveArray(arr, sortMode) {
 }
 
 function toggleRadarFilter(type, value) {
-  const btn = document.getElementById(
-    type === 'severity' ? `btn-radar-sev-${value.toLowerCase()}` : `btn-radar-${value}`
-  );
+  let btn = null;
   let isActive = false;
 
   if (type === 'severity') {
+    btn = document.getElementById(`btn-radar-sev-${value.toLowerCase()}`);
     if (radarState.severities.has(value)) radarState.severities.delete(value);
     else radarState.severities.add(value);
     isActive = radarState.severities.has(value);
     setFilterPillVisual(btn, isActive, value);
+  } else if (type === 'vendor') {
+    const safeId = value.toLowerCase().replace(/\s+/g, '');
+    btn = document.getElementById(`btn-radar-vendor-${safeId}`);
+    if (radarState.vendors.has(value)) radarState.vendors.delete(value);
+    else radarState.vendors.add(value);
+    isActive = radarState.vendors.has(value);
+    setFilterPillVisual(btn, isActive, 'default');
   } else if (type === 'flag') {
+    btn = document.getElementById(`btn-radar-${value}`);
     if (value === 'poc') {
       radarState.hasPoc = !radarState.hasPoc;
       isActive = radarState.hasPoc;
@@ -212,18 +220,33 @@ function toggleRadarFilter(type, value) {
   updateRadarFilters();
 }
 
+function clearRadarFilters() {
+  radarState.severities.clear();
+  radarState.vendors.clear();
+  radarState.hasPoc = false;
+  radarState.hasNuclei = false;
+  radarState.sort = 'newest';
+
+  const sortEl = document.getElementById('radar-sort');
+  if (sortEl) sortEl.value = 'newest';
+
+  document.querySelectorAll('[id^="btn-radar-"]').forEach(btn => setFilterPillVisual(btn, false));
+  updateRadarFilters();
+}
+
 function updateRadarFilters() {
   const sortEl = document.getElementById('radar-sort');
   if (sortEl) radarState.sort = sortEl.value;
 
   const matchesActiveFilters = (item) => {
     if (radarState.severities.size > 0 && !radarState.severities.has(item.severityStr)) return false;
+    if (radarState.vendors.size > 0 && !(item.vendors || []).some(v => radarState.vendors.has(v))) return false;
     if (radarState.hasPoc && !item.has_poc) return false;
     if (radarState.hasNuclei && !item.has_nuclei) return false;
     return true;
   };
 
-  // Separate CISA KEV and Pre-KEV Early Warning pools FIRST so neither starves the other!
+  // Separate CISA KEV and Pre-KEV Early Warning pools FIRST so neither starves the other
   const kevPool = masterCveData.filter(item => item.is_kev && matchesActiveFilters(item));
   const earlyPool = masterCveData.filter(item => {
     if (item.is_kev) return false;
@@ -257,23 +280,17 @@ function toggleVendorFilter(type, value) {
   updateVendorFilters();
 }
 
-// function updateVendorFilters() {
-//   const sortEl = document.getElementById('vendor-sort');
-//   if (sortEl) vendorState.sort = sortEl.value;
+function clearVendorFilters() {
+  vendorState.severities.clear();
+  vendorState.vendors.clear();
+  vendorState.sort = 'newest';
 
-//   let filtered = masterCveData.filter(item => {
-//     if (!item.vendors || item.vendors.length === 0) return false;
-//     if (vendorState.severities.size > 0 && !vendorState.severities.has(item.severityStr)) return false;
-//     if (vendorState.vendors.size > 0) {
-//       const hasMatch = item.vendors.some(v => vendorState.vendors.has(v));
-//       if (!hasMatch) return false;
-//     }
-//     return true;
-//   });
+  const sortEl = document.getElementById('vendor-sort');
+  if (sortEl) sortEl.value = 'newest';
 
-//   sortCveArray(filtered, vendorState.sort);
-//   renderVendorFocus(filtered.slice(0, 100));
-// }
+  document.querySelectorAll('[id^="btn-vendor-"]').forEach(btn => setFilterPillVisual(btn, false));
+  updateVendorFilters();
+}
 
 function updateVendorFilters() {
   const sortEl = document.getElementById('vendor-sort');
@@ -518,13 +535,24 @@ function buildStandardThreatCard(item, cardType = 'radar_kev') {
     ? `<a href="${cisaUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/45 font-bold hover:bg-rose-500/30 transition-colors">CISA KEV</a>`
     : '';
 
+  const advisoryLinkBtn = (cardType === 'vendor' && item.advisory_url)
+    ? `<a href="${item.advisory_url}" target="_blank" rel="noopener noreferrer" title="Open Vendor Advisory" class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-colors shrink-0">
+         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+         </svg>
+       </a>`
+    : '';
+
   return `
     <article class="neu-glass-card ${glowClass} rounded-2xl p-5 flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between gap-2 mb-1">
-          <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold font-mono tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-            ${cveId}
-          </a>
+          <div class="flex items-center gap-2 min-w-0">
+            <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold font-mono tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              ${cveId}
+            </a>
+            ${advisoryLinkBtn}
+          </div>
           ${formatCvssBadge(item.cvss, cveId)}
         </div>
         <h3 class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mb-2.5">
@@ -567,19 +595,6 @@ function renderExploitRadar(kevList, earlyList, totalKevCount, totalEarlyCount) 
     earlyContainer.innerHTML = earlyList.map(item => buildStandardThreatCard(item, 'radar_early')).join('');
   }
 }
-
-// function renderVendorFocus(filteredItems) {
-//   const container = document.getElementById('vendor-grid');
-//   if (filteredItems.length === 0) {
-//     container.innerHTML = `
-//       <div class="col-span-full neu-glass-card rounded-2xl p-10 text-center text-sm text-slate-400">
-//         No advisories matched the current vendor & severity filters.
-//       </div>
-//     `;
-//     return;
-//   }
-//   container.innerHTML = filteredItems.map(item => buildStandardThreatCard(item, 'vendor')).join('');
-// }
 
 function renderVendorFocus(filteredItems, showCheckpointNotice = false) {
   const container = document.getElementById('vendor-grid');
@@ -754,6 +769,21 @@ function toggleBriefFilter(type, value) {
     else briefFilterState.vendors.add(value);
     setFilterPillVisual(btn, briefFilterState.vendors.has(value), 'default');
   }
+  generateThreatBrief();
+}
+
+function clearBriefFilters() {
+  briefFilterState.severities.clear();
+  briefFilterState.vendors.clear();
+  briefFilterState.timeRange = 30;
+
+  document.querySelectorAll('[id^="btn-brief-sev-"], [id^="btn-brief-vendor-"]').forEach(btn => {
+    setFilterPillVisual(btn, false);
+  });
+  [1, 7, 30, 'all'].forEach(d => {
+    setFilterPillVisual(document.getElementById(`btn-brief-time-${d}`), d === 30, 'default');
+  });
+
   generateThreatBrief();
 }
 
@@ -1214,8 +1244,6 @@ async function copyThreatBrief() {
     await navigator.clipboard.writeText(plainContent);
   }
 }
-
-
 
 // =========================================================================
 // 10. DEDICATED CVE SEARCH & TABLE GENERATOR
