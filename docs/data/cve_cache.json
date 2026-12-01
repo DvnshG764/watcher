@@ -38914,7 +38914,8 @@
     "cvss": 4.8,
     "description": "Joomla Extension - onlinecommunityhub.nl - Server-side request forgery via remote image address check bypass in ochResponsiveImages extension 1.0.0-4.2.0 - The check of remote image addresses followed redirects without validating them, resolved IPv4 addresses only and was open to DNS rebinding. With \"Include Remote Images\" enabled, content authors could therefore make the server fetch responses from internal addresses and store them publicly in the image cache. Fixed in 4.2.1.",
     "vendor": "Unknown",
-    "product": "Unknown"
+    "product": "Unknown",
+    "advisory_url": ""
   },
   "CVE-2026-130478": {
     "cvss": 2.1,
@@ -51746,14 +51747,14 @@
     "advisory_url": ""
   },
   "CVE-2026-64594": {
-    "cvss": null,
+    "cvss": 5.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_fs: initialize reset_work at allocation time ffs_fs_kill_sb() unconditionally calls cancel_work_sync() on ffs->reset_work when a functionfs instance is unmounted: ffs_data_reset(ffs); cancel_work_sync(&ffs->reset_work); However ffs->reset_work is only ever initialized via INIT_WORK() in ffs_func_set_alt() and ffs_func_disable(), and only on the FFS_DEACTIVATED path. That state is reached solely by ffs_data_closed() when the instance is mounted with the \"no_disconnect\" option, so for the common case (no \"no_disconnect\", or mounted and unmounted without ever being deactivated) reset_work is never initialized. ffs_data_new() allocates the ffs_data with kzalloc_obj() and does not initialize reset_work, and ffs_data_reset()/ffs_data_clear() do not touch it either, so reset_work.func is left NULL. cancel_work_sync() on such a work then trips the WARN_ON(!work->func) guard in __flush_work(): WARNING: kernel/workqueue.c:4301 at __flush_work+0x330/0x360, CPU#3: umount Call trace: __flush_work cancel_work_sync ffs_fs_kill_sb [usb_f_fs] deactivate_locked_super deactivate_super cleanup_mnt __cleanup_mnt task_work_run exit_to_user_mode_loop el0_svc On older kernels cancel_work_sync() on a zero-initialized work struct was a silent no-op, which hid the missing initialization. Initialize reset_work once in ffs_data_new() so it is always valid for the lifetime of the ffs_data, and drop the now-redundant INIT_WORK() calls from the two deactivation paths.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_url": ""
   },
   "CVE-2026-64595": {
-    "cvss": null,
+    "cvss": 5.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: HID: hid-lenovo-go: cancel cfg_setup work in hid_go_cfg_remove() hid_go_cfg_probe() initialises drvdata.go_cfg_setup and schedules it to run 2 ms later: INIT_DELAYED_WORK(&drvdata.go_cfg_setup, &cfg_setup); schedule_delayed_work(&drvdata.go_cfg_setup, msecs_to_jiffies(2)); cfg_setup() dereferences drvdata.hdev to issue MCU command requests. hid_go_cfg_remove() tears down sysfs and stops the HID device, but never drains the delayed work. If the device is unbound within the 2 ms scheduling delay (a probe failure rolling back via remove, or a fast rmmod after probe), the work fires after hid_destroy_device() has dropped its reference and released the underlying hdev struct, leaving cfg_setup() with a stale drvdata.hdev pointer. Mirror the sibling driver hid-lenovo-go-s.c, whose hid_gos_cfg_remove() already calls cancel_delayed_work_sync() on its analogous work, and drain go_cfg_setup at the top of hid_go_cfg_remove(). The cancel must come before guard(mutex)(&drvdata.cfg_mutex) because cfg_setup() acquires that mutex; reversing the order would deadlock.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -56832,6 +56833,510 @@
     "description": "CyberPanel versions prior to 2.4.5 contain an authentication bypass vulnerability in the AI Scanner worker API endpoints that allows unauthenticated remote attackers to write arbitrary data to the database by sending requests to the /api/ai-scanner/status-webhook and /api/ai-scanner/callback endpoints. Attackers can exploit the lack of authentication checks to cause denial of service through storage exhaustion, corrupt scan history records, and pollute database fields with malicious data.",
     "vendor": "usmannasir",
     "product": "cyberpanel",
+    "advisory_url": ""
+  },
+  "CVE-2026-114454": {
+    "cvss": 7.2,
+    "description": "Path traversal in TPM device management in Canonical LXD from 4.8 before 5.0.12, 5.21.10, 6.10.2 allows a remote authenticated user with project access to recursively delete arbitrary files and directories on the host as root via a crafted device name during instance or device removal.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115843": {
+    "cvss": 6.5,
+    "description": "In LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2, an improper limitation of a pathname to a restricted directory vulnerability allows an authenticated client restricted to a single project to write and delete files at arbitrary host filesystem paths as root. When a custom storage volume is pushed to a LXD daemon, the snapshot names supplied by the migration peer are never validated and are used to build the filesystem path of each received snapshot. This allows an attacker to place attacker-controlled files into any host directory as root, gaining root-level code execution on the host, and to recursively delete an attacker-chosen path.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-115844": {
+    "cvss": 6.5,
+    "description": "In LXD before 5.21.0 and 6.10.0, an OS command injection vulnerability allows an authenticated client restricted to a single project to execute arbitrary code as root on the host. The raw.dnsmasq bridge network configuration key is not restricted to server administrators and is copied verbatim into the dnsmasq configuration file, so a user whose project keeps the default features.networks=false can have a bridge network created in the default project with an injected dhcp-script directive. This allows an attacker to make the host dnsmasq execute attacker-chosen code as root on a DHCP lease event and fully compromise the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-122225": {
+    "cvss": 6.4,
+    "description": "Symbolic link following in imported VM backup config drive preparation in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with project-scoped permissions to disclose sensitive host files, including LXD server and cluster keys, and overwrite host files as root via importing and starting a VM backup with a symlinked config directory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127151": {
+    "cvss": 6.2,
+    "description": "Exposure of resource to wrong sphere in VM disk migration, export, and attach NBD servers in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an unprivileged local user in the host network namespace to read and modify a guest VM's disk and execute code inside the guest via connecting to abstract Unix sockets while an operation is active.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127152": {
+    "cvss": 6.3,
+    "description": "Improper privilege management during container rebuild in Canonical LXD before 5.21.10, 6.10.2 allows a local user with container permissions to gain root privileges on the host via rebuilding a never-started unprivileged container so it starts without a user namespace or privileged-container hardening.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127153": {
+    "cvss": 5.3,
+    "description": "Path traversal in proxy and CDI GPU device name handling in Canonical LXD before 5.0.12, 5.21.10, and 6.10.2 allows an authenticated user with access to a restricted project permitting proxy or GPU devices to read, overwrite, or delete arbitrary host files as root and terminate host processes via crafted device names containing path traversal sequences.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127154": {
+    "cvss": 6.4,
+    "description": "Improper link resolution in image metadata tarball unpacking in Canonical LXD before 5.0.12, 5.21.10, and 6.10.2 allows an authenticated user with a restricted client certificate to write arbitrary host files as root and execute code on the host via a crafted rootfs symlink in an image metadata tarball.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127157": {
+    "cvss": 6.4,
+    "description": "Exposure of sensitive information in token operation events in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user restricted to a project to gain full server access and cancel pending token operations via capturing certificate or cluster join token secrets broadcast to default project event listeners.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127158": {
+    "cvss": 5.1,
+    "description": "Exposure of sensitive information and missing requestor validation in instance, volume, and snapshot migration operations in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with project event or operation read access to read migrating configuration and filesystem data and disrupt the migration via capturing per-connection websocket secrets from operation metadata and racing the migration's data channels.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127160": {
+    "cvss": 5.3,
+    "description": "Configuration injection in virtual machine disk device handling in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with VM creation permissions in a restricted project to bypass low-level VM restrictions and control the root QEMU process via quotes and line breaks in a disk device's guest path.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127161": {
+    "cvss": 5.1,
+    "description": "Exposure of sensitive information in live and stateful migration operations in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with project event or operation read access to read a migrating instance's checkpointed runtime state and disrupt the migration via capturing the state connection secret from operation events or queries.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127162": {
+    "cvss": 7.1,
+    "description": "Improper output encoding in Prometheus metrics exposition in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows a user controlling a virtual machine to forge host metric labels and break metrics scraping via unescaped guest-controlled filesystem mountpoints and network interface names.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127163": {
+    "cvss": 9.1,
+    "description": "Improper certificate validation in websocket connections in Canonical pylxd before 2.4.3 allows a network attacker to read command stdin and spoof command output via impersonating a remote LXD endpoint.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-133530": {
+    "cvss": 3.3,
+    "description": "The Android application \"Tokyo Fire Department Official App\" contains a path traversal vulnerability that allows a malicious application installed on a user's device to obtain sensitive information from the affected application.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135372": {
+    "cvss": 5.8,
+    "description": "Incorrect authorization in custom storage volume, backup, and storage bucket endpoints in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with a project-restricted certificate or per-object authorization to read, rename, move, replace, or delete other projects' storage resources and bypass cluster group restrictions via missing project or object ownership checks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135373": {
+    "cvss": 6.5,
+    "description": "Path traversal in container device path resolution and VM disk format detection in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with project access, including an unprivileged local user through lxd-user, to read and modify arbitrary host files or Ceph RBD images and gain root privileges on the host via crafted device paths or QCOW2 backing file references.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135374": {
+    "cvss": 6.3,
+    "description": "Insufficient verification of data authenticity in shared image handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user restricted to a single project to export private images, replace public image contents, remove other projects' images, and pin daemon memory via abusing fingerprint-based image sharing, partial fingerprints, and non-expiring push upload tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135375": {
+    "cvss": 6.5,
+    "description": "Untrusted search path and context handling in host-side instance helpers in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access or root inside an unprivileged container to execute arbitrary code as root on the host, read daemon memory, remount read-only shifted disks as read-write, and disrupt other projects' mounts via file API, SFTP, syscall interception, and disk hot-plug operations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135376": {
+    "cvss": 6.3,
+    "description": "Incorrect authorization in project restriction enforcement in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access to bypass project limits and access forbidden storage pools, volumes, network addresses, and CPU resources via instance moves, backup imports with overrides, received snapshots, or unvalidated volatile keys.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135377": {
+    "cvss": 5.8,
+    "description": "Exposure of sensitive information in API responses, exports, and host-side artifacts in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated lower-privileged user or a local host user to read credentials, private keys, and other projects' metadata and inject arguments into Ceph administration commands via unfiltered endpoints, exported configurations, log files, process command lines, and unvalidated bucket parameters.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135378": {
+    "cvss": 6.4,
+    "description": "Incorrect authorization in NIC, managed network, network zone, and ACL handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user of a restricted project or root inside an instance to manipulate host interfaces and firewall rules, read fragments of root-owned files through error messages, and disrupt or intercept other projects' networks and DNS records via unvalidated device and network configurations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135379": {
+    "cvss": 6.5,
+    "description": "Improper control of code generation and project restriction enforcement in container configuration handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access to execute arbitrary commands as root on the host, crash the daemon, and alter shared bridge DHCP assignments via image-supplied LXC configuration, concurrent rename races during updates, and unvalidated syscall or hardware address settings.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135380": {
+    "cvss": 5.8,
+    "description": "Incorrect authorization in instance, snapshot, and image operations in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project or per-object permissions to read and modify other clients' resources and execute arbitrary code as root on the host via missing entitlement checks on secondary objects and push-mode container migrations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135381": {
+    "cvss": 6.3,
+    "description": "Incorrect permission assignment for critical resources in rsync transfer sockets, instance storage directories, proxy socket paths, and disk staging mounts in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an unprivileged local user to gain root privileges on the host, read or modify transferred volumes, alter host file permissions, and inject AppArmor rules via connecting to unauthenticated abstract Unix sockets, running setuid binaries, or racing path and mount operations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135382": {
+    "cvss": 6.5,
+    "description": "Path traversal in backup, image, storage volume, and migration handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access to read and write arbitrary host files as root and exhaust daemon memory via crafted symlinks, unvalidated path components, or oversized metadata.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135383": {
+    "cvss": 6.5,
+    "description": "Incorrect authorization in TLS certificate trust store and revocation handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated client with a restricted or revoked TLS certificate to gain unrestricted administrative access to the server or cluster via trust-lookup races, forwarded cluster identity headers, CA-issued certificate detaching, or stale revocation and session state.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135384": {
+    "cvss": 9.2,
+    "description": "Improper authentication in OIDC bearer token verification in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows a remote attacker holding a token signed by the configured identity provider to authenticate to the LXD API and gain unauthorized control or impersonate users via presenting tokens issued for other applications, ID tokens, or unverified email claims.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135385": {
+    "cvss": 7.1,
+    "description": "Incorrect authorization in backup export and network zone read endpoints in Canonical LXD before 6.10.2 allows an authenticated user with view-only access to export instance and custom storage volume backups and read network zone TSIG peer keys via endpoints enforcing only view permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136972": {
+    "cvss": 6.5,
+    "description": "Exposure of resource to wrong sphere in image template handling in Canonical LXD before 4.0.16, 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access to read and overwrite host block and character devices via importing device nodes in an image's templates directory and accessing them through instance template endpoints.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-136973": {
+    "cvss": 6.5,
+    "description": "Exposure of resource to wrong sphere in optimized ZFS backup imports in Canonical LXD before 5.0.12, 5.21.10, 6.10.2 allows an authenticated user with restricted project access to mount an attacker-controlled filesystem over arbitrary host paths and execute code as root on the host via importing a filesystem ZFS stream declared as a block volume.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137588": {
+    "cvss": 6.5,
+    "description": "LibreChat 0.7.6 before 0.8.8 contains a denial of service vulnerability that allows authenticated users to block the server event loop by uploading a crafted conversation import file to POST /api/convos/import. Attackers can submit many messages with unresolvable parentMessageId values, triggering quadratic processing in cloneMessagesWithTimestamps or adjustTimestampsForOrdering and stalling the Node.js event loop for minutes for all users.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137655": {
+    "cvss": 5.4,
+    "description": "Video Popup Block by WPZOOM 1.1.2 before 1.1.9 contains a stored cross-site scripting vulnerability that allows Contributor-level users to inject markup via unescaped video URL and popup width values. Attackers can store a block whose .mp4 URL or width breaks out of attributes in frontend.js, executing script in the site's origin when users open the popup.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137656": {
+    "cvss": 3.1,
+    "description": "LibreChat 0.7.8 before 0.8.9 contains a race condition vulnerability in checkBalance that allows authenticated users to obtain multiple auto-refill credits by sending concurrent requests. Attackers can send simultaneous chat requests that each pass the unlocked lastRefill check, receiving repeated refillAmount credits and bypassing configured token credit limits.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137657": {
+    "cvss": 7.5,
+    "description": "InternLM LMDeploy 0.9.0 through 0.18.0 contains an unbounded resource allocation vulnerability in the DistServe proxy /distserve/connection_warmup endpoint that allows unauthenticated attackers to exhaust memory. While a prefill/decode connection is pending, for example after registering a slow node via /nodes/add, repeated warmup requests spawn unbounded wait_for_conn() tasks and sockets until the proxy process is killed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-126139": {
+    "cvss": 5.3,
+    "description": "Docker Sandboxes re-resolves saved mount paths when replacing a sandbox container during kit changes or restarting a sandbox. An attacker able to replace a source ancestor in a shared writable workspace with a symlink can redirect another sandbox's mount to a different host directory, exposing its contents and permitting modification through read-write mounts. The destination must remain accessible to the daemon and allowed by policy where enforced. Saved-mount replay during kit replacement was introduced in version 0.35.0; ordinary restart replay was added in version 0.45.0. This saved-mount replay issue is fixed in version 0.54.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137618": {
+    "cvss": 6.3,
+    "description": "A vulnerability was identified in RT-Thread up to 5.3.0. This impacts the function hpm_adc_enabled of the file bsp/hpmicro/libraries/drivers/drv_adc.c of the component HPM ADC Driver. The manipulation of the argument channel leads to improper validation of array index. The attack needs to be performed locally. The exploit is publicly available and might be used. The identifier of the patch is fc64f78669b42b35981f97c23c7e952832f3b48b. It is recommended to apply a patch to fix this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137620": {
+    "cvss": 4.4,
+    "description": "A security flaw has been discovered in RT-Thread up to 5.3.0. Affected is the function davinci_spi_get_prescale of the file bsp/dm365/drivers/spi-davinci.c of the component DM365 SPI Driver. The manipulation of the argument max_hz results in divide by zero. The attack requires a local approach. The exploit has been released to the public and may be used for attacks. The patch is identified as e12183f7b87eddf182b95bf8b400acd626880306. Applying a patch is advised to resolve this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137621": {
+    "cvss": 3.3,
+    "description": "A weakness has been identified in RT-Thread up to 5.3.0. Affected by this vulnerability is the function bl_adc_get_value of the file bsp/bouffalo_lab/libraries/rt_drivers/drv_adc.c of the component Bouffalo ADC Driver. This manipulation of the argument channel causes improper validation of array index. The attack requires local access. Patch name: b3a0eb5e12c6dca8145fc49d76c4785478c9e55b. It is suggested to install a patch to address this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-4981": {
+    "cvss": 5.4,
+    "description": "A flaw was found in Red Hat Advanced Cluster Security (ACS). An unauthenticated remote attacker can exploit a vulnerability in the login interface's OAuth callback endpoint by crafting a malicious URL. This URL, containing unvalidated `error` and `error_uri` parameters, allows the attacker to display arbitrary error messages, leading to content spoofing. Furthermore, the attacker can redirect victims to malicious domains, effectively performing an open redirect under the guise of the trusted application's user interface.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-135107": {
+    "cvss": 6.5,
+    "description": "An **uncontrolled memory allocation** flaw has been found in the smbd_smb2_ioctl_pipe_write_done() function in source3/smbd/smb2_ioctl_named_pipe.c of the SMB2 named-pipe ioctl handling in the **Samba** package. The file server reserves memory for a named-pipe response using a size chosen by the client. It does not keep that size within the maximum the client and the server have already agreed. A low-privileged network attacker or user who can open a named pipe can request a very large response. The file server reserves that memory before it reads the pipe and holds it until the request ends. Repeating this on more connections can exhaust memory and keep the file service unavailable while those requests continue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137596": {
+    "cvss": 5.0,
+    "description": "A server-side request forgery (SSRF) flaw was found in KubeVirt's decentralized live migration. The connectURL field of a VirtualMachineInstanceMigration object is not validated at admission, and the privileged synchronization-controller dials the attacker-specified URL. Connection and DNS errors from the dial are exposed in a condition readable in the tenant's namespace. A user with the kubevirt.io:migrate role (a role designed for tenant delegation) can use this behavior as a blind network-reconnaissance oracle to determine the existence and connectivity of internal hosts and ports from the controller's network vantage, including services isolated from the tenant by network policy. TLS certificate pinning prevents session completion with non-KubeVirt hosts, limiting the impact to information disclosure of internal network topology; no data content, integrity, or availability impact is possible.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137602": {
+    "cvss": 5.3,
+    "description": "A flaw was found in Keycloak. This vulnerability enables information disclosure when the parameterized-scopes feature is enabled. The protocol mapper fails to enforce authorization checks for certain scope parameter types during token and authorization requests. An authenticated remote attacker can exploit this flaw by supplying a crafted scope parameter to retrieve sensitive profile attributes of other users without authorization.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137653": {
+    "cvss": 6.5,
+    "description": "A flaw was found in spice-server. A malicious SPICE client can send a message header declaring an arbitrarily large message body. The server sizes the receive-buffer allocation from this declared size before any message content is received; when the allocation fails, the process hosting the SPICE server terminates abruptly, causing a denial of service for the virtual machine it serves. On hosts with sufficient free memory, the same technique can instead hold large amounts of memory per connection. Exploitation requires network access to the SPICE port; credential requirements depend on the server's authentication configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-137660": {
+    "cvss": 7.3,
+    "description": "A vulnerability has been found in stylefeng Guns up to 2.2. Affected by this issue is the function TokenAndPermissionInterceptor.preHandle of the file TokenAndPermissionInterceptor.java of the component JWT Signing. Such manipulation leads to use of hard-coded cryptographic key . It is possible to launch the attack remotely. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-7181": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-120654": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261102] - Core - Improper ACL checks in com_newsfeeds delete action in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - An improper access check allows users without delete permission on a category to delete trashed newsfeeds.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-120655": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261103] - Core - Information disclosure in Schema.org system plugin in Joomla 5.0.0-5.4.10, 6.0.0-6.2.0 - The Schema.org system plugin outputs the saved schema of unpublished and access-restricted items on error pages.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-123209": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261106] - Core - Improper access checks in com_contact category view in Joomla 5.1.0-5.4.10, 6.0.0-6.2.0 - The contact category view does not respect the access level of subcategories, exposing contacts from restricted subcategories.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-123212": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261109] - Core - Information disclosure in com_content tag filter in Joomla 3.6.0-5.4.10, 6.0.0-6.2.0 - The tag filter of the article category list does not respect the access level of tags, exposing the titles of restricted tags.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-126046": {
+    "cvss": 5.5,
+    "description": "Joomla! Core - [20261113] - Core - Improper ACL checks in com_media file overwrite in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Overwriting an existing media file does not require the edit permission, allowing users with create permission to replace existing files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127294": {
+    "cvss": 2.0,
+    "description": "Joomla! Core - [20261114] - Core - Improper ACL checks in com_menus webservice endpoint in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - The menu items webservice endpoint does not check the permissions of the menu type and the protection of the administrator main menu.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127295": {
+    "cvss": 2.0,
+    "description": "Joomla! Core - [20261115] - Core - Improper ACL checks for target categories in webservice endpoints in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Webservice endpoints do not check the permissions of the target category when creating or editing items.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-127296": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261116] - Core - Information disclosure in com_config webservice endpoint in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - The application configuration webservice endpoint did not remove protected values such as passwords and secrets from its response.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129373": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261136] - Core - Password reset token not invalidated on password change in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - Pending password reset tokens were not invalidated when the user changed the password, allowing a previously issued reset link to be used afterwards.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129374": {
+    "cvss": 5.3,
+    "description": "Joomla! Core - [20261137] - Core - Improper access checks in com_content vote task in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - Missing access checks in the vote task allowed users to rate articles they are not allowed to see, including unpublished articles.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129376": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261139] - Core - DoS in email cloaking plugin in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - Inefficient processing of email links in the email cloaking plugin can lead to excessive CPU usage when rendering content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129380": {
+    "cvss": 8.2,
+    "description": "Joomla! Core - [20261143] - Core - Information disclosure in GET request task plugin in Joomla 4.1.0-5.4.10, 6.0.0-6.2.0 - The GET request task plugin stored fetched responses in a publicly accessible folder, exposing the response contents.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129382": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261145] - Core - Improper ACL checks in com_media file creation in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Inadequate ACL checks in the media manager allowed users without create permission to create new files by using the override option.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129383": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261146] - Core - Information disclosure in global configuration SMTP OAuth2 settings in Joomla 6.2.0-6.2.0 - The SMTP OAuth2 refresh token was rendered into the HTML source of the global configuration form.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129384": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261147] - Core - Information disclosure in mail template SMTP OAuth2 handling in Joomla 6.2.0-6.2.0 - Mail templates with an own SMTP host could send the global SMTP OAuth2 token to a host chosen by a non super user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129385": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261148] - Core - Information disclosure in mail template SMTP settings in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Mail templates with an own SMTP host could send the global SMTP credentials to a host chosen by a non super user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129386": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261149] - Core - Improper ACL checks in com_contact publishing dates in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - Inadequate ACL checks allowed users without edit state permission to change the publishing dates of contacts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129387": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261150] - Core - Improper ACL checks in com_menus publishing dates in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Inadequate ACL checks allowed users without edit state permission to change the publishing dates of menu items.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129388": {
+    "cvss": 6.9,
+    "description": "Joomla! Core - [20261151] - Core - Path traversal in com_media search in Joomla 4.0.0-5.4.10, 6.0.0-6.2.0 - Inadequate handling of the search path in the local filesystem adapter allowed listing and reading files outside the media root.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129390": {
+    "cvss": 6.3,
+    "description": "Joomla! Core - [20261153] - Core - Improper access checks for category view levels in com_contact and com_newsfeeds in Joomla 1.6.0-5.4.10, 6.0.0-6.2.0 - Missing checks of the category view level in contact and newsfeed lists and in the contact content plugin exposed information about contacts and newsfeeds in restricted categories.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-129392": {
+    "cvss": 5.1,
+    "description": "Joomla! Core - [20261155] - Core - Improper ACL checks in com_fields in Joomla 3.7.0-5.4.10, 6.0.0-6.2.0 - Permission checks for custom fields and field groups used the context of the request instead of the context of the changed record, allowing users to move or change fields of other components.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-113765": {
+    "cvss": 7.8,
+    "description": "Heap-based buffer overflow in Windows File Server Resource Management Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-121352": {
+    "cvss": 10.0,
+    "description": "Adobe Connect is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. An attacker could exploit this vulnerability to gain unauthorized access to sensitive resources. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-121353": {
+    "cvss": 10.0,
+    "description": "Adobe Connect is affected by an Improper Neutralization of CRLF Sequences ('CRLF Injection') vulnerability that could result in arbitrary code execution in the context of the current user, potentially gaining elevated access or control over the victim's account or session. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-121354": {
+    "cvss": 7.7,
+    "description": "Adobe Connect is affected by an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability that could lead to arbitrary file system read. An attacker could exploit this vulnerability to access sensitive files and directories outside the intended access scope. Exploitation of this issue does not require user interaction. Scope is changed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_url": ""
+  },
+  "CVE-2026-121355": {
+    "cvss": 9.1,
+    "description": "Adobe Connect is affected by an Incorrect Authorization vulnerability that could result in privilege escalation. An attacker could exploit this vulnerability to gain elevated access to sensitive information or functionality. Exploitation of this issue does not require user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown",
     "advisory_url": ""
   }
 }
