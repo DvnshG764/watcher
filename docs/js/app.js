@@ -577,7 +577,7 @@ function buildStandardThreatCard(item, cardType = 'radar_kev') {
 
     advisoryLinkBtn = `
       <details class="advisory-dropdown relative inline-block shrink-0">
-        <summary class="list-none cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 text-[10px] font-bold transition-colors select-none">
+        <summary class="list-none cursor-pointer inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 text-[10px] font-bold transition-colors select-none">
           <span>${sortedLinks.length} Advisories</span>
           <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
@@ -592,9 +592,9 @@ function buildStandardThreatCard(item, cardType = 'radar_kev') {
   return `
     <article class="neu-glass-card ${glowClass} rounded-2xl p-5 flex flex-col justify-between">
       <div>
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <div class="flex items-center gap-2 min-w-0">
-            <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold font-mono tracking-tight text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        <div class="flex items-start justify-between gap-2 mb-1">
+          <div class="flex items-center flex-wrap gap-2 min-w-0">
+            <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold font-mono tracking-tight whitespace-nowrap text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
               ${cveId}
             </a>
             ${advisoryLinkBtn}
