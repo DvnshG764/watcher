@@ -31,6 +31,13 @@ let briefFilterState = {
   vendors: new Set()
 };
 
+// Auto-close any open multi-advisory dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  document.querySelectorAll('details.advisory-dropdown[open]').forEach(el => {
+    if (!el.contains(e.target)) el.removeAttribute('open');
+  });
+});
+
 async function fetchJsonFile(possiblePaths) {
   for (const p of possiblePaths) {
     try {
@@ -58,7 +65,6 @@ function formatToIstDate(dateStr, includeTime = false) {
   if (!dateStr || dateStr === '-') return '-';
   const s = String(dateStr).trim();
   if (s.endsWith('IST')) return s;
-  // If YYYY-MM-DD only, format cleanly as DD Mon YYYY (IST)
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
     const [y, m, d] = s.split('-').map(Number);
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -296,23 +302,15 @@ function updateVendorFilters() {
   const sortEl = document.getElementById('vendor-sort');
   if (sortEl) vendorState.sort = sortEl.value;
 
-  const checkpointSelected = vendorState.vendors.has('Check Point');
-  const otherSelectedVendors = new Set([...vendorState.vendors].filter(v => v !== 'Check Point'));
-
-  if (checkpointSelected && otherSelectedVendors.size === 0) {
-    renderVendorFocus([], true);
-    return;
-  }
-
   let filtered = masterCveData.filter(item => {
     if (!item.vendors || item.vendors.length === 0) return false;
     if (vendorState.severities.size > 0 && !vendorState.severities.has(item.severityStr)) return false;
-    if (otherSelectedVendors.size > 0 && !item.vendors.some(v => otherSelectedVendors.has(v))) return false;
+    if (vendorState.vendors.size > 0 && !item.vendors.some(v => vendorState.vendors.has(v))) return false;
     return true;
   });
 
   sortCveArray(filtered, vendorState.sort);
-  renderVendorFocus(filtered.slice(0, 100), checkpointSelected);
+  renderVendorFocus(filtered.slice(0, 100));
 }
 
 // =========================================================================
@@ -535,13 +533,61 @@ function buildStandardThreatCard(item, cardType = 'radar_kev') {
     ? `<a href="${cisaUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/45 font-bold hover:bg-rose-500/30 transition-colors">CISA KEV</a>`
     : '';
 
-  const advisoryLinkBtn = (cardType === 'vendor' && item.advisory_url)
-    ? `<a href="${item.advisory_url}" target="_blank" rel="noopener noreferrer" title="Open Vendor Advisory" class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-colors shrink-0">
-         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-         </svg>
-       </a>`
-    : '';
+  // Single or Multi-Advisory Link UI (Vendor Focus)
+  const rawLinks = Array.isArray(item.advisory_links) && item.advisory_links.length > 0
+    ? item.advisory_links.filter(l => l && l.url)
+    : (item.advisory_url ? [{ label: 'Vendor Advisory', url: item.advisory_url }] : []);
+
+  const sortedLinks = [...rawLinks].sort((a, b) => {
+    const aMatch = vendorState.vendors.has(a.label) ? 0 : 1;
+    const bMatch = vendorState.vendors.has(b.label) ? 0 : 1;
+    return aMatch - bMatch;
+  });
+
+  let advisoryLinkBtn = '';
+  if (cardType === 'vendor' && sortedLinks.length === 1) {
+    const safeLbl = stripAndEscapeHtml(sortedLinks[0].label || 'Vendor Advisory');
+    advisoryLinkBtn = `
+      <a href="${sortedLinks[0].url}" target="_blank" rel="noopener noreferrer" title="Open ${safeLbl} Advisory" class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-colors shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>`;
+  } else if (cardType === 'vendor' && sortedLinks.length > 1) {
+    const labelTotals = {};
+    sortedLinks.forEach(l => {
+      const lbl = l.label || 'Vendor Advisory';
+      labelTotals[lbl] = (labelTotals[lbl] || 0) + 1;
+    });
+    const labelSeen = {};
+    const menuItems = sortedLinks.map(lnk => {
+      const rawLbl = lnk.label || 'Vendor Advisory';
+      labelSeen[rawLbl] = (labelSeen[rawLbl] || 0) + 1;
+      const displayLbl = labelTotals[rawLbl] > 1
+        ? `${stripAndEscapeHtml(rawLbl)} #${labelSeen[rawLbl]}`
+        : stripAndEscapeHtml(rawLbl);
+      return `
+        <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-500/15 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">
+          <span class="truncate">${displayLbl}</span>
+          <svg class="w-3 h-3 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>`;
+    }).join('');
+
+    advisoryLinkBtn = `
+      <details class="advisory-dropdown relative inline-block shrink-0">
+        <summary class="list-none cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 text-[10px] font-bold transition-colors select-none">
+          <span>${sortedLinks.length} Advisories</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="absolute left-0 mt-1.5 w-52 z-30 rounded-xl bg-white dark:bg-slate-900 border border-slate-300/80 dark:border-slate-700 shadow-xl p-1.5 space-y-0.5">
+          ${menuItems}
+        </div>
+      </details>`;
+  }
 
   return `
     <article class="neu-glass-card ${glowClass} rounded-2xl p-5 flex flex-col justify-between">
@@ -596,22 +642,15 @@ function renderExploitRadar(kevList, earlyList, totalKevCount, totalEarlyCount) 
   }
 }
 
-function renderVendorFocus(filteredItems, showCheckpointNotice = false) {
+function renderVendorFocus(filteredItems) {
   const container = document.getElementById('vendor-grid');
-  const noticeHtml = showCheckpointNotice
-    ? `<div class="col-span-full neu-glass-card rounded-2xl p-6 text-center text-sm font-semibold text-amber-600 dark:text-amber-400 border border-amber-500/40">
-         Checkpoint feed disabled, contact devansh.2.goel@bt.com for more details
-       </div>`
-    : '';
 
   if (filteredItems.length === 0) {
-    container.innerHTML = showCheckpointNotice
-      ? noticeHtml
-      : `<div class="col-span-full neu-glass-card rounded-2xl p-10 text-center text-sm text-slate-400">No advisories matched the current vendor & severity filters.</div>`;
+    container.innerHTML = `<div class="col-span-full neu-glass-card rounded-2xl p-10 text-center text-sm text-slate-400">No advisories matched the current vendor & severity filters.</div>`;
     return;
   }
 
-  container.innerHTML = noticeHtml + filteredItems.map(item => buildStandardThreatCard(item, 'vendor')).join('');
+  container.innerHTML = filteredItems.map(item => buildStandardThreatCard(item, 'vendor')).join('');
 }
 
 function renderNewsSourcePills() {
@@ -954,17 +993,14 @@ async function generateThreatBrief() {
     const limit = briefMode === 'top5' ? 5 : 10;
     let pool = Array.from(localMap.values());
 
-    // 1. Apply Stackable Severity Filter
     if (briefFilterState.severities.size > 0) {
       pool = pool.filter(i => briefFilterState.severities.has(getCvssSeverity(i.cvss)));
     }
 
-    // 2. Apply Stackable Vendor Filter
     if (briefFilterState.vendors.size > 0) {
       pool = pool.filter(i => (i.vendors || []).some(v => briefFilterState.vendors.has(v)));
     }
 
-    // 3. Apply Time Range Filter (Last 24h / 7d / 30d / All)
     if (briefFilterState.timeRange !== 'all') {
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - Number(briefFilterState.timeRange));
@@ -972,7 +1008,6 @@ async function generateThreatBrief() {
       pool = pool.filter(i => (i.date_added || '') >= cutoffStr);
     }
 
-    // Global Threat Priority Ranking across KEV + Vendor Feeds + Pre-KEV
     selectedItems = pool
       .map(item => ({ ...item, priorityScore: computeThreatPriorityScore(item) }))
       .sort((a, b) => {
@@ -1021,7 +1056,6 @@ async function generateThreatBrief() {
 function buildSmartNarrative(items) {
   const total = items.length;
 
-  // Case 1: Single CVE Selected (Tailored Deep-Dive Summary)
   if (total === 1) {
     const c = items[0];
     const sev = getCvssSeverity(c.cvss);
@@ -1055,7 +1089,6 @@ function buildSmartNarrative(items) {
     return { html, plain };
   }
 
-  // Case 2: Multi-CVE Cohort Analysis (Dynamic based on actual severity & exploit signals)
   const critCount = items.filter(i => getCvssSeverity(i.cvss) === 'Critical').length;
   const highCount = items.filter(i => getCvssSeverity(i.cvss) === 'High').length;
   const medCount = items.filter(i => getCvssSeverity(i.cvss) === 'Medium').length;
