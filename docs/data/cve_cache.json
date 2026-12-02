@@ -19718,8 +19718,8 @@
     "vendor": "NetScaler",
     "product": "ADC",
     "advisory_links": {
-      "https://community.citrix.com/techzone-blogs/110_security-updates/protecting-customers-immediate-guidance-for-cve-2026-107406-in-netscaler-adc-and-netscaler-gateway-r1631/": "Citrix",
-      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697191": "Citrix"
+      "https://community.citrix.com/techzone-blogs/110_security-updates/protecting-customers-immediate-guidance-for-cve-2026-107406-in-netscaler-adc-and-netscaler-gateway-r1631/": "NetScaler",
+      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697191": "NetScaler"
     }
   },
   "CVE-2026-103441": {
@@ -21040,7 +21040,7 @@
     "vendor": "NetScaler",
     "product": "ADC",
     "advisory_links": {
-      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604": "Citrix"
+      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX696604": "NetScaler"
     }
   },
   "CVE-2026-103446": {
@@ -31338,7 +31338,7 @@
     "vendor": "NetScaler",
     "product": "ADC",
     "advisory_links": {
-      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX695486": "Citrix"
+      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX695486": "NetScaler"
     }
   },
   "CVE-2025-34299": {
@@ -36221,7 +36221,7 @@
     "vendor": "NetScaler",
     "product": "ADC",
     "advisory_links": {
-      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX693420": "Citrix"
+      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX693420": "NetScaler"
     }
   },
   "CVE-2025-27607": {
@@ -43015,7 +43015,7 @@
     "vendor": "NetScaler",
     "product": "NetScaler Console",
     "advisory_links": {
-      "https://support.citrix.com/article/CTX677998": "Citrix"
+      "https://support.citrix.com/article/CTX677998": "NetScaler"
     }
   },
   "CVE-2024-6159": {
@@ -54995,6 +54995,27 @@
     "description": "Langflow is a tool for building and deploying AI-powered agents and workflows. Versions 1.2.0 through 1.8.1 have a bypass of the patch for CVE-2025-68478 (External Control of File Name), leading to the root architectural issue within `LocalStorageService` remaining unresolved. Because the underlying storage layer lacks boundary containment checks, the system relies entirely on the HTTP-layer `ValidatedFileName` dependency. This defense-in-depth failure leaves the `POST /api/v2/files/` endpoint vulnerable to Arbitrary File Write. The multipart upload filename bypasses the path-parameter guard, allowing authenticated attackers to write files anywhere on the host system, leading to Remote Code Execution (RCE). Version 1.9.0 contains an updated fix.",
     "vendor": "langflow-ai",
     "product": "langflow",
+    "advisory_links": {}
+  },
+  "CVE-2026-59415": {
+    "cvss": 8.1,
+    "description": "TypesenseVectorStore is vulnerable to a document ID injection in its delete operation that can cause unintended documents to be deleted. TypesenseVectorStore.doDelete(List ) builds a Typesense filter_by expression by raw string concatenation of caller-supplied document IDs into the form id: [id1,id2,...] . The Typesense id field uses bare (unquoted) values in this list form with no escaping mechanism. An ID containing characters with syntactic meaning in the Typesense filter grammar — such as a comma ( , ), a closing bracket ( ] ), or operator tokens ( || , && ) — can break out of the list literal and alter the structure of the filter expression. An attacker who controls a document ID passed to the delete operation can use this to delete documents other than the intended ones (comma injection), or to construct a filter that matches every document in the collection (operator breakout), resulting in unintended bulk deletion. Applications that pass externally supplied or user-controlled document IDs to VectorStore.delete(List ) backed by TypesenseVectorStore are affected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-107203": {
+    "cvss": 7.6,
+    "description": "An **incorrect authorization** flaw has been found in **network interface handling** in the **Foreman** package. The domain and subnet interface API checks only that the caller holds a host permission. It does not apply the search limit on that permission, so the request is answered from every interface on the domain or subnet. A low-privileged authenticated user must already be allowed to view some hosts and to view a domain or subnet shared with other hosts. They can list and show interface records of hosts they are not allowed to view. If they are also allowed to edit some hosts, they can change those interfaces, including reassigning host_id. Moving a primary interface while changing its name or domain can retarget FQDN-matched LookupValue overrides (including hidden values) onto the destination host, and can leave the original host without a primary interface.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-94152": {
+    "cvss": 4.3,
+    "description": "A security vulnerability has been detected in FBP Fulfillment by People 2025. This impacts an unknown function of the file /user/ of the component User Profile API. The manipulation of the argument ID leads to authorization bypass. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used. Upgrading the affected component is advised. The researcher submit and the original CVE disclosure referenced the wrong vendor name. The vendor confirms: \"[T]he reported authorization issue in the User Profile API (/user/ with the ID argument) has been fixed.\"",
+    "vendor": "Unknown",
+    "product": "Unknown",
     "advisory_links": {}
   }
 }
