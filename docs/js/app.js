@@ -454,7 +454,7 @@ function getCvssSeverity(score) {
 function formatCvssBadge(score, cveId) {
   const nvdUrl = `https://nvd.nist.gov/vuln/detail/${cveId}`;
   if (score === null || score === undefined || score === '' || isNaN(parseFloat(score))) {
-    return `<a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-500/10 text-slate-400 border border-slate-400/20 hover:underline" title="Inspect on NVD">N/A</a>`;
+    return `<a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center whitespace-nowrap shrink-0 text-xs font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-500/10 text-slate-400 border border-slate-400/20 hover:underline" title="Inspect on NVD">N/A</a>`;
   }
   const val = parseFloat(score);
   const severity = getCvssSeverity(val);
@@ -468,7 +468,7 @@ function formatCvssBadge(score, cveId) {
     style = 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-300 border-yellow-500/40';
   }
   return `
-    <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold px-3 py-1 rounded-full border ${style} hover:scale-105 transition-transform" title="View CVSS Specification on NIST NVD">
+    <a href="${nvdUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center whitespace-nowrap shrink-0 text-xs font-mono font-bold px-3 py-1 rounded-full border ${style} hover:scale-105 transition-transform" title="View CVSS Specification on NIST NVD">
       ${val.toFixed(1)} ${severity}
     </a>
   `;
