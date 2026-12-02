@@ -42,6 +42,35 @@ HEADERS = {
 NVD_API_KEY = os.getenv("NVD_API_KEY", "")
 CVE_REGEX = re.compile(r"CVE-\d{4}-\d{4,7}", re.IGNORECASE)
 
+CHECKPOINT_API_URL = (
+    "https://iapi-services-ucs.checkpoint.com/public/api/"
+    "support-center-mms/api/securityAdvisories/getAllActive"
+)
+
+ADVISORY_DOMAIN_LABELS = {
+    "cisco.com": "Cisco",
+    "fortiguard.com": "Fortinet",
+    "fortinet.com": "Fortinet",
+    "paloaltonetworks.com": "Palo Alto",
+    "checkpoint.com": "Check Point",
+    "juniper.net": "Juniper",
+    "f5.com": "F5",
+    "forescout.com": "Forescout",
+    "citrix.com": "Citrix",
+    "netscaler.com": "NetScaler",
+    "netscout.com": "Arbor",
+    "illumio.com": "Illumio",
+    "cyberark.com": "CyberArk",
+    "netskope.com": "Netskope",
+    "zscaler.com": "Zscaler",
+    "akamai.com": "Akamai"
+}
+
+ADVISORY_PATH_HINTS = (
+    "advis", "security", "psirt", "bulletin", "support", "kb",
+    "/sk/", "fg-ir", "cve", "errata", "sa-", "jsa", "k0"
+)
+
 os.makedirs(DATA_DIR, exist_ok=True)
 
 
@@ -74,8 +103,23 @@ def save_json(filepath, data):
 
 
 # =========================================================================
-# TEXT, DATE & CVSS HELPERS
+# TEXT, DATE, ADVISORY LABEL & CVSS HELPERS
 # =========================================================================
+def infer_advisory_label(url, fallback="Vendor Advisory"):
+    low = str(url or "").lower()
+    for domain, label in ADVISORY_DOMAIN_LABELS.items():
+        if domain in low:
+            return label
+    return fallback
+
+
+def is_known_vendor_advisory_url(url):
+    low = str(url or "").lower()
+    if not any(domain in low for domain in ADVISORY_DOMAIN_LABELS):
+        return False
+    return any(hint in low for hint in ADVISORY_PATH_HINTS)
+
+
 def clean_html_text(raw_html):
     """Strips HTML tags and collapses whitespace."""
     if not raw_html:
@@ -254,8 +298,27 @@ def extract_cvelist_cvss(containers):
 # =========================================================================
 # 0. LOAD & SELF-HEAL LOCAL CVE CACHE
 # =========================================================================
+def normalize_advisory_links_dict(raw_links, legacy_url=""):
+    """Normalizes cached advisory_links (list or dict) into {url: label}."""
+    links_map = {}
+    if isinstance(raw_links, dict):
+        for u, lbl in raw_links.items():
+            if u:
+                links_map[str(u).strip()] = str(lbl or infer_advisory_label(u))
+    elif isinstance(raw_links, list):
+        for obj in raw_links:
+            if isinstance(obj, dict) and obj.get("url"):
+                u = str(obj["url"]).strip()
+                links_map[u] = str(obj.get("label") or infer_advisory_label(u))
+    if legacy_url:
+        u = str(legacy_url).strip()
+        if u and u not in links_map:
+            links_map[u] = infer_advisory_label(u)
+    return links_map
+
+
 def load_existing_cve_cache():
-    """Loads cached CVSS, descriptions, advisory URLs, and vendor/product mappings."""
+    """Loads cached CVSS, descriptions, advisory links, and vendor/product mappings."""
     cache = load_json(CACHE_FILE, {})
     master_prev = load_json(os.path.join(DATA_DIR, "cve_master.json"), [])
 
@@ -273,8 +336,18 @@ def load_existing_cve_cache():
                 "vendor": vendors_list[0] if vendors_list else existing.get("vendor", "Unknown"),
                 "product": products_list[0] if products_list else existing.get("product", "Unknown")
             }
-            if "advisory_url" in item or "advisory_url" in existing:
-                entry["advisory_url"] = item.get("advisory_url") or existing.get("advisory_url", "")
+            if "advisory_links" in item or "advisory_links" in existing:
+                merged_links = normalize_advisory_links_dict(
+                    existing.get("advisory_links"),
+                    existing.get("advisory_url", "")
+                )
+                merged_links.update(
+                    normalize_advisory_links_dict(
+                        item.get("advisory_links"),
+                        item.get("advisory_url", "")
+                    )
+                )
+                entry["advisory_links"] = merged_links
             cache[cid] = entry
     return cache
 
@@ -408,9 +481,118 @@ def fetch_nvd_recent(session, days=5):
     return recent_nvd
 
 
+def fetch_checkpoint_firewall_advisories(session):
+    """Fetches Check Point Security Advisories API and filters strictly to 'Check Point Firewall'."""
+    logging.info("Fetching Check Point Security Advisories API (Check Point Firewall filter)...")
+    cp_headers = {
+        **HEADERS,
+        "Accept": "application/json, text/plain, */*",
+        "Origin": "https://support.checkpoint.com",
+        "Referer": "https://support.checkpoint.com/security-advisories"
+    }
+
+    payload = None
+    try:
+        res = session.get(CHECKPOINT_API_URL, headers=cp_headers, timeout=15)
+        if res.status_code == 200:
+            payload = res.json()
+    except Exception as e:
+        logging.warning(f"Check Point requests fetch failed, trying curl fallback: {e}")
+
+    if payload is None:
+        try:
+            cmd = [
+                "curl", "-sL", "--max-time", "15",
+                "-A", HEADERS["User-Agent"],
+                "-H", "Accept: application/json, text/plain, */*",
+                "-H", "Origin: https://support.checkpoint.com",
+                "-H", "Referer: https://support.checkpoint.com/security-advisories",
+                CHECKPOINT_API_URL
+            ]
+            out = subprocess.check_output(cmd)
+            if out:
+                payload = json.loads(out.decode("utf-8", errors="ignore"))
+        except Exception as e:
+            logging.error(f"Check Point curl fallback failed: {e}")
+
+    cp_entries = {}
+    cp_cve_ids = set()
+    if not isinstance(payload, list):
+        return cp_entries, cp_cve_ids
+
+    for item in payload:
+        if not isinstance(item, dict):
+            continue
+        if item.get("enable") is False:
+            continue
+        if str(item.get("cpSeverity") or "").strip().lower() == "information":
+            continue
+
+        products = item.get("products") or []
+        has_cp_firewall = False
+        for prod in products:
+            if not isinstance(prod, dict):
+                continue
+            p_name = str(prod.get("name") or "").strip().lower()
+            p_aff = str(prod.get("affected") or "").strip().lower()
+            if p_name == "check point firewall" and p_aff != "none" and not p_aff.startswith("not check point"):
+                has_cp_firewall = True
+                break
+
+        if not has_cp_firewall:
+            continue
+
+        found_cves = set(c.upper() for c in CVE_REGEX.findall(str(item.get("cveId") or "")))
+        if not found_cves:
+            continue
+
+        pub_ms = item.get("published") or item.get("updated")
+        if pub_ms:
+            try:
+                dt_ist = datetime.fromtimestamp(float(pub_ms) / 1000.0, tz=timezone.utc).astimezone(IST)
+                iso_date = dt_ist.strftime("%Y-%m-%d")
+            except Exception:
+                iso_date = datetime.now(IST).strftime("%Y-%m-%d")
+        else:
+            iso_date = datetime.now(IST).strftime("%Y-%m-%d")
+
+        adv_url = str(item.get("url") or "").strip()
+        sk_id = str(item.get("skId") or "").strip()
+        if not adv_url and sk_id:
+            adv_url = f"https://support.checkpoint.com/results/sk/{sk_id}"
+
+        cvss_val = None
+        if item.get("cvss") is not None:
+            try:
+                cvss_val = float(item["cvss"])
+            except (ValueError, TypeError):
+                cvss_val = None
+
+        summary = clean_html_text(item.get("summary", ""))
+
+        for cid in found_cves:
+            cp_cve_ids.add(cid)
+            if cid not in cp_entries:
+                cp_entries[cid] = {
+                    "vendors": {"Check Point"},
+                    "products": {"Check Point Firewall"},
+                    "fallback_description": summary,
+                    "date_added": iso_date,
+                    "cvss": cvss_val,
+                    "advisory_links": {}
+                }
+            if adv_url:
+                cp_entries[cid]["advisory_links"][adv_url] = "Check Point"
+            if cvss_val is not None and cp_entries[cid].get("cvss") is None:
+                cp_entries[cid]["cvss"] = cvss_val
+
+    logging.info(f"Loaded {len(cp_cve_ids)} Check Point Firewall CVEs from getAllActive.")
+    return cp_entries, cp_cve_ids
+
+
 def fetch_vendor_advisories(session):
-    """Fetches advisories from Cisco, Fortinet, and Palo Alto (RSS) with direct advisory links."""
-    logging.info("Fetching Vendor RSS Advisories...")
+    """Fetches advisories from Cisco, Fortinet, Palo Alto (RSS) and Check Point Firewall (JSON API)."""
+    logging.info("Fetching Vendor RSS & API Advisories...")
     vendor_data = {}
 
     rss_feeds = {
@@ -431,6 +613,7 @@ def fetch_vendor_advisories(session):
                 adv_url = entry.get("link", "")
                 if not adv_url and entry.get("links"):
                     adv_url = entry.links[0].get("href", "")
+                adv_url = str(adv_url or "").strip()
 
                 text_blob = f"{entry.get('title', '')} {clean_html_text(raw_desc)}"
                 found_cves = set(c.upper() for c in CVE_REGEX.findall(text_blob))
@@ -440,40 +623,33 @@ def fetch_vendor_advisories(session):
                     if cve not in vendor_data:
                         vendor_data[cve] = {
                             "vendors": set(),
+                            "products": set(),
                             "fallback_description": specific_desc,
                             "date_added": iso_date,
-                            "advisory_url": adv_url
+                            "cvss": None,
+                            "advisory_links": {}
                         }
                     vendor_data[cve]["vendors"].add(vendor)
-                    if adv_url and not vendor_data[cve].get("advisory_url"):
-                        vendor_data[cve]["advisory_url"] = adv_url
+                    if adv_url:
+                        vendor_data[cve]["advisory_links"][adv_url] = vendor
         except Exception as e:
             logging.error(f"Failed to fetch {vendor} RSS: {e}")
 
-    # Check Point scraper temporarily disabled
-    # try:
-    #     r = session.get("https://advisories.checkpoint.com/advisories/", timeout=15)
-    #     if r.status_code == 200:
-    #         soup = BeautifulSoup(r.text, "html.parser")
-    #         today_iso = datetime.now(IST).strftime("%Y-%m-%d")
-    #         for row in soup.find_all(["tr", "li", "div", "article"]):
-    #             row_text = clean_html_text(row.get_text(separator=" "))
-    #             if len(row_text) > 400:
-    #                 continue
-    #             found_cves = set(c.upper() for c in CVE_REGEX.findall(row_text))
-    #             for cve in found_cves:
-    #                 if cve not in vendor_data:
-    #                     vendor_data[cve] = {
-    #                         "vendors": set(),
-    #                         "fallback_description": row_text if len(row_text) > 35 else "",
-    #                         "date_added": today_iso,
-    #                         "advisory_url": ""
-    #                     }
-    #                 vendor_data[cve]["vendors"].add("Check Point")
-    # except Exception as e:
-    #     logging.error(f"Failed to scrape Check Point: {e}")
+    # Merge Check Point Firewall API results
+    cp_entries, checkpoint_fw_cves = fetch_checkpoint_firewall_advisories(session)
+    for cid, cp_info in cp_entries.items():
+        if cid not in vendor_data:
+            vendor_data[cid] = cp_info
+        else:
+            vendor_data[cid]["vendors"].update(cp_info["vendors"])
+            vendor_data[cid]["products"].update(cp_info["products"])
+            vendor_data[cid]["advisory_links"].update(cp_info["advisory_links"])
+            if not vendor_data[cid]["fallback_description"] and cp_info["fallback_description"]:
+                vendor_data[cid]["fallback_description"] = cp_info["fallback_description"]
+            if vendor_data[cid]["cvss"] is None and cp_info["cvss"] is not None:
+                vendor_data[cid]["cvss"] = cp_info["cvss"]
 
-    return vendor_data
+    return vendor_data, checkpoint_fw_cves
 
 
 def fetch_news(vendor_rules, session):
@@ -595,11 +771,14 @@ def enrich_cve_details(cve_id, session, local_cache, allow_nvd_fallback=False):
     cvss = cached.get("cvss", None)
     vendor = cached.get("vendor", "Unknown")
     product = cached.get("product", "Unknown")
-    adv_url = cached.get("advisory_url", "")
-    has_checked_adv = "advisory_url" in cached
+    adv_links = normalize_advisory_links_dict(
+        cached.get("advisory_links"),
+        cached.get("advisory_url", "")
+    )
+    has_checked_links = "advisory_links" in cached
 
-    if cvss is not None and desc and vendor != "Unknown" and product != "Unknown" and has_checked_adv:
-        return cve_id, desc, cvss, vendor, product, adv_url
+    if cvss is not None and desc and vendor != "Unknown" and product != "Unknown" and has_checked_links:
+        return cve_id, desc, cvss, vendor, product, adv_links
 
     try:
         parts = cve_id.split("-")
@@ -638,18 +817,20 @@ def enrich_cve_details(cve_id, session, local_cache, allow_nvd_fallback=False):
                 if cvss is None:
                     cvss = extract_cvelist_cvss(containers)
 
-                if not adv_url:
-                    refs = list(cna.get("references", []))
-                    for adp in containers.get("adp", []) or []:
-                        if isinstance(adp, dict) and isinstance(adp.get("references"), list):
-                            refs.extend(adp.get("references"))
-                    for ref in refs:
-                        if not isinstance(ref, dict):
-                            continue
-                        tags = [str(t).lower() for t in (ref.get("tags") or [])]
-                        if "vendor-advisory" in tags and ref.get("url"):
-                            adv_url = ref["url"]
-                            break
+                # Collect ALL vendor-advisory & tracked vendor portal links (no early break)
+                refs = list(cna.get("references", []))
+                for adp in containers.get("adp", []) or []:
+                    if isinstance(adp, dict) and isinstance(adp.get("references"), list):
+                        refs.extend(adp.get("references"))
+
+                for ref in refs:
+                    if not isinstance(ref, dict) or not ref.get("url"):
+                        continue
+                    ref_url = str(ref["url"]).strip()
+                    tags = [str(t).lower() for t in (ref.get("tags") or [])]
+                    if "vendor-advisory" in tags or is_known_vendor_advisory_url(ref_url):
+                        if ref_url not in adv_links:
+                            adv_links[ref_url] = infer_advisory_label(ref_url)
     except Exception:
         pass
 
@@ -660,7 +841,7 @@ def enrich_cve_details(cve_id, session, local_cache, allow_nvd_fallback=False):
         if not desc and nvd_desc:
             desc = nvd_desc
 
-    return cve_id, desc, cvss, vendor, product, adv_url
+    return cve_id, desc, cvss, vendor, product, adv_links
 
 
 # =========================================================================
@@ -675,7 +856,7 @@ def main():
         poc_cves, nuclei_cves = fetch_poc_and_nuclei(session)
         news_articles = fetch_news(vendor_rules, session)
         nvd_delta = fetch_nvd_recent(session)
-        vendor_advisories = fetch_vendor_advisories(session)
+        vendor_advisories, checkpoint_fw_cves = fetch_vendor_advisories(session)
 
         master_cves = {}
 
@@ -687,7 +868,7 @@ def main():
                     "due_date": "",
                     "description": "",
                     "adv_fallback_desc": "",
-                    "advisory_url": "",
+                    "advisory_links": {},
                     "vendors": set(),
                     "products": set(),
                     "is_kev": False,
@@ -721,16 +902,19 @@ def main():
             if master_cves[cid]["cvss"] is None and nvd.get("cvss") is not None:
                 master_cves[cid]["cvss"] = nvd.get("cvss")
 
-        # 3. Inject Vendor Advisories (Keep advisory text as fallback so official per-CVE description wins)
+        # 3. Inject Vendor Advisories (Cisco, Fortinet, Palo Alto RSS + Check Point Firewall API)
         for cid, adv in vendor_advisories.items():
             init_cve(cid)
-            master_cves[cid]["vendors"].update(adv["vendors"])
+            master_cves[cid]["vendors"].update(adv.get("vendors", set()))
+            master_cves[cid]["products"].update(adv.get("products", set()))
             if not master_cves[cid]["date_added"]:
                 master_cves[cid]["date_added"] = (adv.get("date_added") or "")[:10]
             if adv.get("fallback_description"):
                 master_cves[cid]["adv_fallback_desc"] = adv["fallback_description"]
-            if adv.get("advisory_url") and not master_cves[cid]["advisory_url"]:
-                master_cves[cid]["advisory_url"] = adv["advisory_url"]
+            if master_cves[cid]["cvss"] is None and adv.get("cvss") is not None:
+                master_cves[cid]["cvss"] = adv["cvss"]
+            for u, lbl in (adv.get("advisory_links") or {}).items():
+                master_cves[cid]["advisory_links"][u] = lbl
 
         # 4. Inject Exploit & News Flags
         for cid in poc_cves:
@@ -744,10 +928,12 @@ def main():
                 init_cve(cid)
                 master_cves[cid]["in_news"] = True
 
-        # Pre-match configured vendors on NVD/KEV text so all tracked vendor CVEs get advisory URL enrichment
+        # Pre-match configured vendors (excluding Check Point, which comes strictly from Check Point Firewall API)
         for cid, cve_obj in master_cves.items():
             search_blob = f"{' '.join(cve_obj['vendors'])} {' '.join(cve_obj['products'])} {cve_obj['description']}".lower()
             for v_name, aliases in vendor_rules.items():
+                if v_name.lower() == "check point":
+                    continue
                 if any(a.lower() in search_blob for a in aliases):
                     cve_obj["vendors"].add(v_name)
 
@@ -777,7 +963,7 @@ def main():
 
             for future in as_completed(futures):
                 try:
-                    cid, en_desc, en_cvss, en_ven, en_prod, en_adv_url = future.result()
+                    cid, en_desc, en_cvss, en_ven, en_prod, en_adv_links = future.result()
                     if not master_cves[cid]["description"] and en_desc:
                         master_cves[cid]["description"] = clean_html_text(en_desc)
                     if master_cves[cid]["cvss"] is None and en_cvss is not None:
@@ -786,8 +972,9 @@ def main():
                         master_cves[cid]["vendors"].add(en_ven)
                     if en_prod and en_prod != "Unknown":
                         master_cves[cid]["products"].add(en_prod)
-                    if not master_cves[cid]["advisory_url"] and en_adv_url:
-                        master_cves[cid]["advisory_url"] = en_adv_url
+                    for u, lbl in (en_adv_links or {}).items():
+                        if u not in master_cves[cid]["advisory_links"]:
+                            master_cves[cid]["advisory_links"][u] = lbl
                 except Exception as e:
                     logging.debug(f"Enrichment error: {e}")
 
@@ -803,13 +990,15 @@ def main():
                 "description": master_cves[cid]["description"],
                 "vendor": v_list[0] if v_list else "Unknown",
                 "product": p_list[0] if p_list else "Unknown",
-                "advisory_url": master_cves[cid]["advisory_url"]
+                "advisory_links": master_cves[cid]["advisory_links"]
             }
 
-        # 7. Text-Based Vendor Matching across enriched descriptions
+        # 7. Text-Based Vendor Matching across enriched descriptions (skip Check Point to enforce Firewall-only scope)
         for cid, cve_obj in master_cves.items():
             search_blob = f"{' '.join(cve_obj['vendors'])} {' '.join(cve_obj['products'])} {cve_obj['description']}".lower()
             for v_name, aliases in vendor_rules.items():
+                if v_name.lower() == "check point":
+                    continue
                 if any(a.lower() in search_blob for a in aliases):
                     cve_obj["vendors"].add(v_name)
 
@@ -818,11 +1007,25 @@ def main():
         for cid, c in master_cves.items():
             c.pop("adv_fallback_desc", None)
             c["description"] = clean_html_text(c["description"])
-            c["vendors"] = sorted([
+
+            # Enforce Check Point vendor tag ONLY on verified Check Point Firewall API CVEs
+            cleaned_vendors = [
                 v for v in c["vendors"]
                 if "check point" not in v.lower() and "checkpoint" not in v.lower()
-            ])
+            ]
+            if cid in checkpoint_fw_cves:
+                cleaned_vendors.append("Check Point")
+            c["vendors"] = sorted(list(set(cleaned_vendors)))
+
             c["products"] = sorted(list(c["products"]))
+
+            links_list = [
+                {"label": lbl, "url": u}
+                for u, lbl in sorted(c["advisory_links"].items(), key=lambda kv: (kv[1].lower(), kv[0]))
+            ]
+            c["advisory_links"] = links_list
+            c["advisory_url"] = links_list[0]["url"] if links_list else ""
+
             if not c["date_added"]:
                 c["date_added"] = f"{cid.split('-')[1]}-01-01" if len(cid.split("-")) == 3 else "2026-01-01"
             final_master_list.append(c)
