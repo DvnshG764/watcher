@@ -1019,12 +1019,34 @@ def main():
 
             c["products"] = sorted(list(c["products"]))
 
-            links_list = [
-                {"label": lbl, "url": u}
-                for u, lbl in sorted(c["advisory_links"].items(), key=lambda kv: (kv[1].lower(), kv[0]))
-            ]
-            c["advisory_links"] = links_list
-            c["advisory_url"] = links_list[0]["url"] if links_list else ""
+            tracked_vendor_names = {lbl.lower() for lbl in ADVISORY_DOMAIN_LABELS.values()}
+            cve_vendors_lower = {v.lower() for v in c["vendors"]}
+            has_tracked_vendor = any(v in tracked_vendor_names for v in cve_vendors_lower)
+
+            filtered_links = []
+            for u, lbl in sorted(c["advisory_links"].items(), key=lambda kv: (kv[1].lower(), kv[0])):
+                lbl_low = str(lbl or "").strip().lower()
+
+                # Tracked vendor portal links (F5, Check Point, Cisco, etc.) are ONLY kept
+                # if that vendor is actually tagged on this CVE.
+                if lbl_low in tracked_vendor_names:
+                    is_matched = lbl_low in cve_vendors_lower
+                    display_lbl = lbl
+                    # Citrix and NetScaler share support.citrix.com advisories
+                    if not is_matched and lbl_low == "citrix" and "netscaler" in cve_vendors_lower:
+                        is_matched = True
+                        display_lbl = "NetScaler"
+                    elif not is_matched and lbl_low == "netscaler" and "citrix" in cve_vendors_lower:
+                        is_matched = True
+                        display_lbl = "Citrix"
+                    if is_matched:
+                        filtered_links.append({"label": display_lbl, "url": u})
+                elif not has_tracked_vendor:
+                    # Keep generic advisories only for non-tracked CVEs (e.g., Microsoft/Apache KEVs)
+                    filtered_links.append({"label": lbl, "url": u})
+
+            c["advisory_links"] = filtered_links
+            c["advisory_url"] = filtered_links[0]["url"] if filtered_links else ""
 
             if not c["date_added"]:
                 c["date_added"] = f"{cid.split('-')[1]}-01-01" if len(cid.split("-")) == 3 else "2026-01-01"
