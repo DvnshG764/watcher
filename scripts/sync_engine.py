@@ -119,6 +119,28 @@ def is_known_vendor_advisory_url(url):
         return False
     return any(hint in low for hint in ADVISORY_PATH_HINTS)
 
+def match_vendors_whole_word(vendors_set, products_set, description, vendor_rules, skip_checkpoint=True):
+    """Matches vendor aliases using whole-word boundaries to avoid substring false positives (e.g. 'f5' in hex/hashes or 'arbor' in 'harbor')."""
+    matched = set()
+    vendor_blob = " ".join(str(v) for v in (vendors_set or []))
+    full_blob = f"{vendor_blob} {' '.join(str(p) for p in (products_set or []))} {description or ''}"
+
+    # Match exact 'F5' ONLY in structured vendor fields (e.g. 'F5', 'F5, Inc.'), never in raw descriptions
+    if re.search(r"\bf5\b", vendor_blob, re.IGNORECASE):
+        matched.add("F5")
+
+    for v_name, aliases in vendor_rules.items():
+        if skip_checkpoint and v_name.lower() == "check point":
+            continue
+        for alias in aliases:
+            a = str(alias).strip()
+            if not a:
+                continue
+            if re.search(rf"\b{re.escape(a)}\b", full_blob, re.IGNORECASE):
+                matched.add(v_name)
+                break
+
+    return matched
 
 def clean_html_text(raw_html):
     """Strips HTML tags and collapses whitespace."""
@@ -928,14 +950,16 @@ def main():
                 init_cve(cid)
                 master_cves[cid]["in_news"] = True
 
-        # Pre-match configured vendors (excluding Check Point, which comes strictly from Check Point Firewall API)
+        # Pre-match configured vendors using whole-word boundaries (excluding Check Point, which comes strictly from Check Point Firewall API)
         for cid, cve_obj in master_cves.items():
-            search_blob = f"{' '.join(cve_obj['vendors'])} {' '.join(cve_obj['products'])} {cve_obj['description']}".lower()
-            for v_name, aliases in vendor_rules.items():
-                if v_name.lower() == "check point":
-                    continue
-                if any(a.lower() in search_blob for a in aliases):
-                    cve_obj["vendors"].add(v_name)
+            matched_v = match_vendors_whole_word(
+                cve_obj["vendors"],
+                cve_obj["products"],
+                cve_obj["description"],
+                vendor_rules,
+                skip_checkpoint=True
+            )
+            cve_obj["vendors"].update(matched_v)
 
         # 5. EPSS Enrichment
         epss_data = fetch_epss(list(master_cves.keys()), session)
@@ -993,16 +1017,19 @@ def main():
                 "advisory_links": master_cves[cid]["advisory_links"]
             }
 
-        # 7. Text-Based Vendor Matching across enriched descriptions (skip Check Point to enforce Firewall-only scope)
+        # 7. Whole-Word Vendor Matching across enriched descriptions (skip Check Point to enforce Firewall-only scope)
         for cid, cve_obj in master_cves.items():
-            search_blob = f"{' '.join(cve_obj['vendors'])} {' '.join(cve_obj['products'])} {cve_obj['description']}".lower()
-            for v_name, aliases in vendor_rules.items():
-                if v_name.lower() == "check point":
-                    continue
-                if any(a.lower() in search_blob for a in aliases):
-                    cve_obj["vendors"].add(v_name)
+            matched_v = match_vendors_whole_word(
+                cve_obj["vendors"],
+                cve_obj["products"],
+                cve_obj["description"],
+                vendor_rules,
+                skip_checkpoint=True
+            )
+            cve_obj["vendors"].update(matched_v)
 
         # 8. Finalize Master JSON Output
+        tracked_vendor_names = {lbl.lower() for lbl in ADVISORY_DOMAIN_LABELS.values()}
         final_master_list = []
         for cid, c in master_cves.items():
             c.pop("adv_fallback_desc", None)
@@ -1019,7 +1046,6 @@ def main():
 
             c["products"] = sorted(list(c["products"]))
 
-            tracked_vendor_names = {lbl.lower() for lbl in ADVISORY_DOMAIN_LABELS.values()}
             cve_vendors_lower = {v.lower() for v in c["vendors"]}
             has_tracked_vendor = any(v in tracked_vendor_names for v in cve_vendors_lower)
 
