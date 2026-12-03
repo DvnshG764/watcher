@@ -23165,7 +23165,7 @@
     "advisory_links": {}
   },
   "CVE-2026-126725": {
-    "cvss": null,
+    "cvss": 9.1,
     "description": "Incorrect Authorization vulnerability in Drupal GraphQL Core Schema allows Forceful Browsing. This issue affects GraphQL Core Schema versions: from 0.0.0 to 1.0.29.",
     "vendor": "Drupal",
     "product": "GraphQL Core Schema",
@@ -52511,14 +52511,14 @@
     "advisory_links": {}
   },
   "CVE-2026-68175": {
-    "cvss": null,
+    "cvss": 5.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: tracing: Fix resource leak on mmiotrace trace_pipe close The mmiotrace tracer was added May 12th 2008. At that time, resources created in pipe_open() could not be freed because there was not pipe_close function pointer of the tracer. The pipe_close function pointer was added in December 7th, 2009, but the mmiotrace tracer was not updated. mmio_pipe_open() allocates a header_iter and takes a pci_dev reference when trace_pipe is opened. mmio_close() frees them, but it was only wired to the tracer's .close callback. tracing_release_pipe() invokes .pipe_close, not .close, when the trace_pipe file is released. As a result, closing trace_pipe with the mmiotrace tracer active leaked the header_iter allocation and left a stale pci_dev reference. Set .pipe_close to mmio_close, matching how function_graph wires both callbacks to the same handler. Note, if the trace_pipe is read to completion, it will clean up the resources, but if one were to run: # head -n 1 /sys/kernel/tracing/trace_pipe VERSION 20070824 Over and over again, it would trigger a massive leak.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-68176": {
-    "cvss": null,
+    "cvss": 5.5,
     "description": "In the Linux kernel, the following vulnerability has been resolved: tracing: Fix mmiotrace possible NULL dereferencing of hiter->dev If the mmio_pipe_open() fails to find a PCI device, the hiter->dev will be assigned to NULL. The mmiotrace read() function dereferences the hiter->dev if hiter exists. Change the test of the read to not only check hiter being NULL, but also the hiter->dev before dereferencing it.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -59300,6 +59300,43 @@
     "description": "A flaw was found in the JFS filesystem code in the Linux Kernel which allows a local attacker with the ability to set extended attributes to panic the system, causing memory corruption or escalating privileges. The highest threat from this vulnerability is to confidentiality, integrity, as well as system availability.",
     "vendor": "Unknown",
     "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109652": {
+    "cvss": 8.8,
+    "description": "Frappe ERPNext before 15.119.1 and 16.x before 16.32.0 contains a server-side template injection vulnerability because user-controlled message fields are not validated before template rendering, allowing expressions to run in an unrestricted context. Authenticated attackers holding a common operational role can inject template expressions to read and write arbitrary database data, delete documents, send outbound requests from the server, and send mail from the site.",
+    "vendor": "frappe",
+    "product": "erpnext",
+    "advisory_links": {
+      "https://github.com/frappe/erpnext/security/advisories/GHSA-6w83-8777-v93q": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-116591": {
+    "cvss": 8.7,
+    "description": "compress provides various compression algorithms. Prior to 1.20.2, the zstd DecodeAll and streaming decoder paths can panic when a crafted two-block frame reaches huff0.ReadTable with an FSE normalized count of 32768 that readNCount stores in int16 as -32768. The wrapped count allows buildDtable to retain stale fse.Scratch decode-table state from the prior block, and nextFast then derives an out-of-range state and indexes beyond the table instead of returning a decode error. Both blocks are required to preserve and then reuse the stale state, allowing untrusted zstd input to crash an application. This issue is fixed in version 1.20.2.",
+    "vendor": "klauspost",
+    "product": "compress",
+    "advisory_links": {}
+  },
+  "CVE-2025-13605": {
+    "cvss": 9.3,
+    "description": "3onedata modbus gateway device model GW1101-1D(RS-485)-TB-P (hardware version V2.2.0) allows authenticated users to execute arbitrary shell commands in the context of the root user by providing payload in the \"IP address\" field of the diagnosis test tools. This issue has been resolved in firmware version 3.0.59B2024080600R4353",
+    "vendor": "3onedata",
+    "product": "GW1101-1D(RS-485)-TB-P",
+    "advisory_links": {}
+  },
+  "CVE-2025-38616": {
+    "cvss": 7.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tls: handle data disappearing from under the TLS ULP TLS expects that it owns the receive queue of the TCP socket. This cannot be guaranteed in case the reader of the TCP socket entered before the TLS ULP was installed, or uses some non-standard read API (eg. zerocopy ones). Replace the WARN_ON() and a buggy early exit (which leaves anchor pointing to a freed skb) with real error handling. Wipe the parsing state and tell the reader to retry. We already reload the anchor every time we (re)acquire the socket lock, so the only condition we need to avoid is an out of bounds read (not having enough bytes in the socket for previously parsed record len). If some data was read from under TLS but there's enough in the queue we'll reload and decrypt what is most likely not a valid TLS record. Leading to some undefined behavior from TLS perspective (corrupting a stream? missing an alert? missing an attack?) but no kernel crash should take place.",
+    "vendor": "Linux",
+    "product": "Linux",
+    "advisory_links": {}
+  },
+  "CVE-2026-127148": {
+    "cvss": 9.8,
+    "description": "The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product.",
+    "vendor": "CODESYS",
+    "product": "Control RTE (SL)",
     "advisory_links": {}
   }
 }
