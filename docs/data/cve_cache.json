@@ -74954,59 +74954,59 @@
     "advisory_links": {}
   },
   "CVE-2026-117672": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 4.3,
+    "description": "Malcolm contains an information exposure vulnerability in the dashboard export API. When an error occurs during OpenSearch Dashboard export, the endpoint returns the raw exception type and message directly to authenticated users, potentially disclosing implementation details such as operator-configured hostnames, service URLs, certificate information, or other internal configuration data. The affected functionality is accessible to users with dashboard read-access permissions. Malcolm v26.11.0 removes detailed exception information from client responses and restricts it to server-side debugging output.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-129519": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 9.3,
+    "description": "An authenticated attacker with access to the /extracted-files endpoint and the required role can exploit an improper NGINX regex match to redirect proxied requests to an attacker-controlled host and port. The vulnerable location configuration incorrectly treats dotted suffixes appended to /extracted-files as part of the proxied upstream hostname, enabling server-side request forgery (SSRF). Because authentication headers, cookies, and user identity headers are forwarded without being stripped, the attacker can cause sensitive credentials and user context information to be transmitted to the attacker-controlled destination. The issue stems from improper regex anchoring in the NGINX configuration and could allow credential exposure and unauthorized access to downstream services. Fixed in Malcolm v26.11.0.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-130431": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 4.8,
+    "description": "Malcolm ships with TLS certificate verification disabled by default for Zeek threat-intelligence feed retrieval. When threat feeds are configured, requests to MISP, TAXII, Google Threat Intelligence, and other external feed sources are made without validating server certificates, while transmitting authentication credentials such as API keys and access tokens. An attacker able to intercept, redirect, or impersonate a feed server could obtain these credentials and manipulate threat-intelligence data by injecting, modifying, or suppressing indicators consumed by Malcolm. The issue was addressed in Malcolm v26.11.0 by exposing SSL verification as a configurable installation option and adding warnings when certificate verification is disabled.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-131908": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 6.4,
+    "description": "Malcolm contains a stored cross-site scripting (XSS) vulnerability in its extracted-file viewing functionality. When configured to serve extracted files directly, HTML or SVG content recovered by Zeek can be rendered in a user's browser with active content enabled. Because the extracted-file server serves these files inline and the associated Content Security Policy does not restrict script execution, attacker-controlled JavaScript embedded in uploaded or captured content can execute in the Malcolm web application's origin. Successful exploitation could allow session hijacking, unauthorized actions via authenticated user sessions, or access to sensitive application data. The issue was addressed in Malcolm v26.11.0 by forcing extracted files to download rather than render and by adding restrictive security headers.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-133559": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 7.4,
+    "description": "When configured to use a remote NetBox instance, Malcolm fails to validate TLS certificates for certain NetBox API communications, causing authentication tokens to be transmitted over unverified HTTPS connections. A man-in-the-middle attacker could intercept or manipulate these connections to obtain NetBox API credentials. Additionally, the site-list functionality follows server-supplied pagination URLs while retaining the authentication token, allowing a malicious NetBox response to redirect requests and disclose credentials to an attacker-controlled host. This issue affects deployments using NETBOX_MODE=remote and was addressed in Malcolm v26.11.0 through the introduction of configurable SSL certificate verification.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-133567": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 7.4,
+    "description": "Malcolm contains an authentication bypass vulnerability affecting multiple NGINX redirect locations. Authentication checks were added to the affected locations, but due to NGINX request-processing order, redirect directives execute before the authentication mechanisms are evaluated. As a result, requests are redirected regardless of whether valid credentials are supplied, allowing unauthenticated users to access functionality intended to be protected by authentication controls. The issue affects multiple dashboard and pivot-link locations and was addressed in Malcolm v26.11.0 by moving redirect handling to a post-authentication processing phase.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-134586": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 6.3,
+    "description": "Malcolm's installer contains an archive extraction vulnerability that can be exploited when installing from a malicious tarball. The installer, which runs with root privileges, extracts a user-supplied archive without validating file paths, symbolic links, or special file entries. A crafted archive can perform path traversal or symlink-based escapes to write files outside the intended installation directory, potentially resulting in arbitrary file overwrite and execution of attacker-controlled code with root privileges during or after installation. The issue was addressed in Malcolm v26.11.0 by validating archive members and rejecting entries that resolve outside the installation directory.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-134901": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 6.5,
+    "description": "Malcolm's role-based access control (RBAC) implementation fails to enforce NetBox and Logstash access restrictions on certain API proxy routes. While RBAC protections are applied to /netbox/ paths, equivalent functionality exposed through /mapi/netbox/ was omitted from the RBAC path mappings, causing authorization checks to default to allow access when no matching rule is found. As a result, authenticated users without the required NetBox roles could access NetBox data through the API proxy route. Similar authorization gaps affected the /mapi/logstash/ route. The issue was addressed in Malcolm v26.11.0 by extending RBAC coverage to the affected API paths and adding regression testing to ensure consistent authorization enforcement.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-140180": {
@@ -75017,10 +75017,10 @@
     "advisory_links": {}
   },
   "CVE-2026-140264": {
-    "cvss": null,
-    "description": "",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "cvss": 7.5,
+    "description": "A path traversal vulnerability exists in Malcolm’s docker-uid-gid-setup.sh startup script. Improper neutralization of special path elements during expansion of the token allows an authenticated user with upload capabilities to cause files to be moved to arbitrary filesystem locations. Because the script executes with root privileges during container startup, a crafted upload can overwrite executable files subsequently invoked as root by affected services, resulting in arbitrary code execution with elevated privileges.",
+    "vendor": "CISA",
+    "product": "Malcolm",
     "advisory_links": {}
   },
   "CVE-2026-102633": {
@@ -85088,6 +85088,202 @@
   "CVE-2026-93643": {
     "cvss": 9.8,
     "description": "When OnlyOffice/Document Editing is available, an unauthenticated remote attacker with access to an existing supported public Briefcase document can abuse unsigned save fields to perform path-traversal writes and execute commands as zimbra.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133109": {
+    "cvss": 2.4,
+    "description": "In JetBrains TeamCity before 2026.2.2, 2026.1.6 hTML injection in pipeline notification emails was possible via user and job names",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123337": {
+    "cvss": 3.1,
+    "description": "In JetBrains YouTrack before 2026.2.19656 users without update permission could change issue visibility",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114649": {
+    "cvss": 6.8,
+    "description": "The MongoDB C# Driver compares TLS client certificates by issuer and serial number only when deciding whether two clients can share cached connections. In an application that creates clients from certificates supplied by different users, a user who provides a certificate copying another user's issuer and serial number, without that user's private key, can be given connections authenticated with the other user's certificate. Database operations can then run under the other user's identity, affecting the confidentiality and integrity of data that identity can access.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114650": {
+    "cvss": 6.5,
+    "description": "A flaw in the client-side encryption support of the MongoDB .NET/C# driver can cause data designated for client-side field-level encryption to be written without encryption. Under certain platform text-encoding configurations, an internal name conversion loses information, so the encryption layer fails to associate the operation with its configured encryption rules and the operation proceeds without an error being raised. An application user with the ability to write data through an affected application can therefore have sensitive fields persisted in plaintext, defeating the confidentiality guarantee that client-side encryption is intended to provide. No integrity or availability impact was observed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2019-11234": {
+    "cvss": 9.8,
+    "description": "FreeRADIUS before 3.0.19 does not prevent use of reflection for authentication spoofing, aka a \"Dragonblood\" issue, a similar issue to CVE-2019-9497.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {
+      "https://usn.ubuntu.com/3954-1/": "Vendor Advisory",
+      "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00014.html": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2019:1131": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2019:1142": "Vendor Advisory",
+      "http://lists.opensuse.org/opensuse-security-announce/2019-05/msg00032.html": "Vendor Advisory",
+      "http://lists.opensuse.org/opensuse-security-announce/2020-04/msg00033.html": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-142466": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125935": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125936": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125937": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125938": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126927": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126928": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126929": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126930": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120992": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123004": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130825": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130826": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130827": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129747": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134908": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105819": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-112350": {
+    "cvss": 7.5,
+    "description": "Sunhillo SureLine before 9.1.5 contains a path traversal vulnerability in the radarUpdater.cgi endpoint that allows unauthenticated remote attackers to read arbitrary files with root privileges due to missing authentication checks and insufficient sanitization of the filename parameter. Attackers can use directory traversal sequences to access sensitive files such as /etc/shadow, the web user database, the root SSH private key, and the device's TLS private key, leading to full system compromise.",
+    "vendor": "Sunhillo Corporation",
+    "product": "SureLine",
+    "advisory_links": {}
+  },
+  "CVE-2026-112351": {
+    "cvss": 8.8,
+    "description": "Sunhillo SureLine before 9.1.5 contains an OS command injection vulnerability in the networkDiag.cgi endpoint that allows an authenticated remote attacker with any web account to execute arbitrary commands as root by injecting shell metacharacters into the ipAddr or dnsAddr parameters. Attackers can bypass the incomplete character denylist from the prior CVE-2021-36380 fix using URL-encoded newline (%0a) or ampersand (%26) sequences that act as command separators after decoding in the ping, nslookup, or traceroute diagnostic modes, leading to full system compromise.",
+    "vendor": "Sunhillo Corporation",
+    "product": "SureLine",
+    "advisory_links": {}
+  },
+  "CVE-2026-112352": {
+    "cvss": 9.1,
+    "description": "Sunhillo SureLine before 9.1.5 contains an authentication bypass vulnerability that allows an unauthenticated remote attacker to impersonate any user with an active web session by forging a session cookie containing only a cleartext username with no random identifier or integrity protection. Attackers can guess default account names such as Admin or sftp_user and submit a forged username cookie to satisfy the login check in checkLogin (libwebcmn.so) and networkDiag.cgi, chaining into root command execution.",
+    "vendor": "Sunhillo Corporation",
+    "product": "SureLine",
+    "advisory_links": {}
+  },
+  "CVE-2026-119676": {
+    "cvss": null,
+    "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-91031": {
+    "cvss": null,
+    "description": "",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
