@@ -84774,5 +84774,145 @@
     "vendor": "ceph",
     "product": "ceph",
     "advisory_links": {}
+  },
+  "CVE-2026-111555": {
+    "cvss": 6.0,
+    "description": "A flaw was found in luksmeta. Improper boundary validation of metadata slots allows an attacker capable of supplying or modifying a disk header to redirect wipe or load operations outside the intended metadata area. An attacker could exploit this vulnerability by providing a crafted header with valid checksums to overwrite or zero out encrypted payload data, resulting in persistent data loss and corrupted storage. Exploitation typically requires privileged access to modify raw block devices or the ability to induce an administrator to process an untrusted disk image.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-107565": {
+    "cvss": 5.1,
+    "description": "A flaw was found in luksmeta. A local attacker with administrative privileges can cause data corruption when saving metadata to a Linux Unified Key Setup (LUKS) device. Due to incorrect boundary calculations and flawed overlap detection, new metadata entries can be written beyond available free space or over existing records. This issue can corrupt stored encrypted payload data or existing metadata, potentially rendering the affected data inaccessible.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103242": {
+    "cvss": 7.1,
+    "description": "A heap-based buffer overflow flaw was found in rpm. RPMTAG_FILESIGNATURES in a crafted, unsigned RPM package's main header is declared with the wrong header type, causing hex2binv() to allocate a one-byte buffer and then write the tag's attacker-controlled, hex-decoded content — of attacker-chosen length — past the end of that allocation. This is reachable via rpm2cpio, rpm2archive, and rpm -qlvp on an untrusted package.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-95520": {
+    "cvss": 7.1,
+    "description": "A heap-based buffer overflow flaw was found in rpm. Parsing a symlink entry in an untrusted RPM package whose declared RPMTAG_LONGFILESIZES value is 0xFFFFFFFFFFFFFFFF causes an integer overflow in iterReadArchiveNext() that shrinks a buffer allocation to one byte, after which the payload's independently-controlled cpio filesize field is used to write attacker-controlled data past the end of that allocation. This is reachable via rpm2cpio, rpm2archive, and rpm -qlvp on an untrusted package.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-95519": {
+    "cvss": 7.8,
+    "description": "A flaw was found in rpm. An attacker can supply a crafted manifest file that, when processed by a user or automation using `rpm -q -p` or similar manifest-processing flows, leads to arbitrary code execution. This occurs because manifest entries are unexpectedly macro-expanded before being opened, allowing embedded shell commands to run with the privileges of the `rpm` process. Successful exploitation can lead to a full compromise of confidentiality, integrity, and availability for the affected account.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-95521": {
+    "cvss": 7.8,
+    "description": "A command injection flaw was found in rpm. Installing or rebuilding a source RPM whose source or spec file basenames contain a %() macro construct causes rpm to execute an attacker-controlled shell command via popen() while relocating the source file list. This allows arbitrary command execution as the invoking (typically non-root) user, simply by installing, rebuilding, or otherwise processing an untrusted .src.rpm.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75160": {
+    "cvss": 8.8,
+    "description": "Due to incorrect authorization a low-privileged remote attacker can escalate privileges by sending requests to the /cgi-bin/wwwugw.cgi and /cgi-bin/ugwdownload.cgi endpoints, resulting in full system compromise.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75161": {
+    "cvss": 8.8,
+    "description": "An issue in the ugw-restart method of /cgi-bin/wwwugw.cgi allows a low-privileged remote attacker with the Standard role to inject arbitrary code into the dpcheck system utility executed as root.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75162": {
+    "cvss": 6.5,
+    "description": "An information disclosure vulnerability in the opcua-configuration method of /cgi-bin/wwwugw.cgi allows a low-privileged remote attacker to retrieve the configured OPC-UA authentication credentials in cleartext via the JSON API response.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75163": {
+    "cvss": 6.5,
+    "description": "A low-privileged remote attacker with the Standard role can invoke ugw-deviceinfo method of /cgi-bin/wwwugw.cgi, which are not exposed in the web interface, resulting in the disclosure of sensitive information about the operating system and gateway version.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75164": {
+    "cvss": 6.5,
+    "description": "An arbitrary file read vulnerability in /cgi-bin/ugwdownload.cgi allows a low-privileged remote attacker with the Standard role to retrieve arbitrary files from the device filesystem via the file query string parameter.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75165": {
+    "cvss": 6.5,
+    "description": "A low-privileged remote attacker with the Standard role can invoke hidden network diagnostic methods (ugw-ping, ugw-traceroute), which are not exposed in the web interface, resulting in the disclosure of sensitive information about the internal network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75166": {
+    "cvss": 8.8,
+    "description": "A low-privileged remote attacker can execute /usr/bin/tcpdump as root without a password by abusing the -z option of tcpdump, resulting in full system compromise.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75167": {
+    "cvss": 8.8,
+    "description": "A broken access control vulnerability in the ugw-usr-edit method of /cgi-bin/wwwugw.cgi allows a low-privileged remote attacker with the Standard role to change the password of arbitrary accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75168": {
+    "cvss": 8.8,
+    "description": "An issue in the ugw-editfile method of /cgi-bin/wwwugw.cgi allows a low-privileged remote attacker with the Standard role to write arbitrary content to files within /uxx/config/ and /ugw/config/, resulting in full system compromise.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75169": {
+    "cvss": 7.2,
+    "description": "An arbitrary file upload vulnerability in /cgi-bin/ugwupload.cgi allows a high-privileged remote attacker to upload files with arbitrary content to hardcoded paths.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-48914": {
+    "cvss": 6.7,
+    "description": "A flaw was found in QEMU's virtio-blk device. The issue arises because the device does not properly validate the size of input descriptors before writing data. A malicious guest with high privileges could exploit this vulnerability by submitting a malformed virtio-blk SCSI request, leading to an out-of-bounds write in the host heap memory and a potential denial of service (DoS) for the QEMU process.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-3833": {
+    "cvss": 7.4,
+    "description": "A flaw was found in gnutls. This vulnerability occurs because gnutls performs case-sensitive comparisons of `nameConstraints` labels, specifically for `dNSName` (DNS) or `rfc822Name` (email) constraints within `excludedSubtrees` or `permittedSubtrees`. A remote attacker can exploit this by crafting a leaf certificate with casing differences in the Subject Alternative Name (SAN), leading to a policy bypass where a certificate that should be rejected is instead accepted. This could result in unauthorized access or information disclosure.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-2100": {
+    "cvss": 7.5,
+    "description": "A flaw was found in p11-kit. A remote attacker could exploit this vulnerability by calling the C_DeriveKey function on a remote token with specific IBM kyber or IBM btc derive mechanism parameters set to NULL. This could lead to the RPC-client attempting to return an uninitialized value, potentially resulting in a NULL dereference or undefined behavior. This issue may cause an application level denial of service or other unpredictable system states.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-14512": {
+    "cvss": 6.5,
+    "description": "A flaw was found in glib. This vulnerability allows a heap buffer overflow and denial-of-service (DoS) via an integer overflow in GLib's GIO (GLib Input/Output) escape_byte_string() function when processing malicious file or remote filesystem attribute values.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
