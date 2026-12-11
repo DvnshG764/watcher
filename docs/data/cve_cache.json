@@ -88421,7 +88421,7 @@
   },
   "CVE-2026-127925": {
     "cvss": 9.9,
-    "description": "A flaw was found in rhacs-operator. An authenticated user with standard namespace-level edit permissions can escalate their privileges to gain cluster-wide read access by creating a SecuredCluster resource within their assigned namespace. This action causes the operator to deploy a service account with broad cluster visibility into that namespace, allowing the user to generate an access token for it. An attacker can leverage these elevated credentials to inspect sensitive resources and secrets across all namespaces on the cluster.",
+    "description": "A flaw was found in the RHACS operator's handling of SecuredCluster resources. A user able to create a SecuredCluster in a namespace they control can cause the operator to deploy a Sensor ServiceAccount there and grant it cluster-wide read privileges. If the user can obtain that ServiceAccount's token through namespace workload or token-request permissions, they can read resources, including Secrets, outside their own namespace.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
