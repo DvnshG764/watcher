@@ -88957,5 +88957,28 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-146603": {
+    "cvss": 8.2,
+    "description": "CRMEB 4.4.2 through 6.0.0 contains an authentication bypass in the customer service login that only verifies passwords when the submitted value is truthy. Attackers can submit the password string 0 with any existing account name like the default 13000000000 to obtain a kefu token and manipulate orders.",
+    "vendor": "crmeb",
+    "product": "CRMEB",
+    "advisory_links": {}
+  },
+  "CVE-2026-104798": {
+    "cvss": 9.8,
+    "description": "The My Calendar – Accessible Event Manager plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 3.8.7. The public `mcs` GET parameter is reflected into post content unsanitized before WordPress core's `do_shortcode` filter runs, allowing an unauthenticated attacker to inject a nested `[my_calendar above=...]` shortcode; `mc_generate_calendar_nav()` then splits the `above` attribute on commas and dispatches each element via `call_user_func()` with no authentication, authorization, or callable allowlist check. This makes it possible for unauthenticated attackers to invoke arbitrary loaded PHP functions, enabling a call chain in which the shortcode `$params` array is passed to `edit_user()` — which PHP coerces to integer `1` as the `$user_id` argument — overwriting the credentials of the initial Administrator account (user ID 1) and granting the attacker full wp-admin access. Exploitation is trivially reachable via the plugin's auto-generated `/my-calendar/` page, which is publicly accessible by default upon plugin activation.",
+    "vendor": "joedolson",
+    "product": "My Calendar – Accessible Event Manager",
+    "advisory_links": {}
+  },
+  "CVE-2026-65014": {
+    "cvss": 6.3,
+    "description": "n8n before 2.28.0 (and before 2.27.4 on the 2.27.x branch) registers the DELETE /${restEndpoint}/test-webhook/:id endpoint before authentication middleware is applied, allowing any unauthenticated network caller who knows a workflow ID to cancel that workflow's active test webhook registration. The impact is limited to disrupting in-progress test sessions; production webhooks, persistent workflow state, and stored data are not affected.",
+    "vendor": "n8n-io",
+    "product": "n8n",
+    "advisory_links": {
+      "https://github.com/n8n-io/n8n/security/advisories/GHSA-33q9-f52j-gc75": "Vendor Advisory"
+    }
   }
 }
