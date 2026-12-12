@@ -90240,5 +90240,418 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-121987": {
+    "cvss": 7.1,
+    "description": "Improper authorization in Story Block (Block Editor) field rendering in dotCMS through 26.11.02-01 (and the 25.07 LTS line through 25.07.10 v26) allows a low-privileged authenticated author to expose restricted content. Contentlets referenced inside a Story Block were loaded as the system user without any READ permission check, so a user who can author content could embed a reference to a contentlet they cannot read, and its full field values were then returned through the REST and GraphQL content APIs to any reader, including anonymous visitors. Fixed in 26.11.03-01 and later, and in LTS 25.07.10 v27. Referenced contentlets are now read as the requesting user, and a reference the reader cannot read is returned with only its identifier and language.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126096": {
+    "cvss": 6.9,
+    "description": "Exposure of personal information in the legacy Content API (/api/content, ContentResource) in dotCMS versions before 26.10.23-01 and the 25.07 LTS line before v28 allows anonymous visitors and other users without back-end access to read the user IDs, full names and, where user IDs are email addresses, the email addresses of the editors who created, modified or published content, through properties such as modUser, modUserName, owner and publishUser. Exploitation requires only that anonymous read access to the Content API is enabled, as is common on headless sites. Fixed in 26.10.23-01 and later (LTS: 25.07.10 v28 and later), which add the CONTENT_API_FIELDS_TO_MASK and CONTENT_API_FIELDS_TO_HIDE settings. When set, the listed properties are masked or removed from legacy Content API responses (JSON, XML, search and related content) for callers without back-end access, and searching or sorting on them is refused. Both settings are empty by default, so the protection must be enabled by configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126098": {
+    "cvss": 8.7,
+    "description": "Missing authorization in the API token REST endpoint GET /api/v1/apitoken/{tokenId}/jwt in dotCMS through 26.10.29-01, and in the 25.07 LTS line, allows an authenticated back-end user with access to the Users tool to retrieve the working token of any other user, including administrators and integration accounts, and then act with that account's full rights. No administrator role is required. Fixed in 26.11.02-01 and later: the endpoint has been removed, a token is shown only once in the response that creates it, and administrators and user managers can still list and revoke other users' tokens but can no longer read them.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126099": {
+    "cvss": 9.4,
+    "description": "The Velocity template sandbox (SecureIntrospectorImpl) in dotCMS through 26.11.03-01, and in the 25.07 LTS line, did not stop templates from reaching servlet container internals through the request and session objects. A back-end user who can edit templates, containers or widgets, without the CMS Administrator or Scripting Developer role, could use a container object to create an embedded script interpreter and run arbitrary Java code and operating system commands on the server. The original chain is blocked from 26.10.19-01; the remaining routes to the container objects are closed in 26.11.06-03 and later, where templates can no longer unwrap the request, response or session or call methods on servlet container, script interpreter, CDI, EL or JSP types.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126100": {
+    "cvss": 5.3,
+    "description": "Two flaws in dotCMS through 26.11.09-01, and in the 25.07 LTS line. First, the notifications REST endpoint (/api/v1/notification/getNotifications) honoured a request to list all users' notifications for any authenticated back-end user, so a back-end user with no portlets could read every user's notifications, including warnings addressed to the CMS Administrator role. Second, the password reset endpoint checked and cleared the reset code in separate steps, so a single reset link could be used by several concurrent requests; this requires possession of a valid reset link. Fixed in 26.11.10-02 and later: listing all users' notifications is limited to CMS Administrators, and the reset code is cleared atomically in the same transaction that saves the new password, so a link can be used only once.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126102": {
+    "cvss": 5.3,
+    "description": "Missing authorization in five Integrity Checker REST endpoints under /api/integrity (checkintegrity, checkIntegrityProcessStatus, getIntegrityResult, discardconflicts and fixconflicts) in dotCMS through 26.11.02-01, and in the 25.07 LTS line, allows any authenticated user, including back-end users with no portlets and front-end users, to start integrity checks, read conflict results, discard or fix conflicts, trigger a full cache flush, and create folders and files under the shared integrity directory. Anonymous users are rejected. Fixed in 26.11.03-01 and later: these endpoints now require access to the Configuration portlet, and unknown endpoint ids are rejected before anything is written.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126103": {
+    "cvss": 5.3,
+    "description": "Missing ownership checks in the background job REST endpoints (/api/v1/jobs and /api/v1/content/_import) in dotCMS through 26.11.02-01, and in the 25.07 LTS line, allow any authenticated back-end user to list, read, monitor and cancel background jobs created by other users, including administrators. Job details include parameters and results such as content import settings and values from imported CSV rows, and cancelling affects other users' imports, uploads and bulk folder operations. Anonymous and front-end users are rejected. Fixed in 26.11.03-01 and later: only a job's creator and CMS Administrators can see or cancel it, and other users receive a not-found response.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126104": {
+    "cvss": 5.1,
+    "description": "Improper neutralization of input in the legacy Containers portlet's delete dependency check (the ContainerAjax.checkDependencies DWR method) in dotCMS versions through 26.10.29-01, including the 25.07.10 LTS line, allows an authenticated back-end user who can edit the title of a single container or template to store markup that runs as script in the browser session of an administrator or other user who later tries to delete that container. The dependency message was built from the raw container title, template title and site name and inserted into the page as HTML. The script then runs with the victim's rights. Fixed in 26.11.02-01 and later. The DWR method has been removed, the legacy Containers portlet is retired, and the container delete flow now looks up dependent templates through a REST endpoint that returns them as data and displays them as text.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126105": {
+    "cvss": 7.1,
+    "description": "Incorrect authorization in the legacy category edit action (EditCategoryAction, delete command) in dotCMS versions through 26.10.29-01, including the 25.07.10 LTS line, allows an authenticated back-end user who holds only READ permission on a category to remove that category's individual permissions and all of its hierarchy and content assignments. The removals ran and were committed before the Edit permission check, so the request reported a permission error but the changes stayed. The category is detached from its parent and sub-categories, cleared from all content tagged with it, and falls back to inherited permissions, with no undo. Administrators triggering the same command got the same partial result. Fixed in 26.11.02-01 and later. The legacy category edit screens, their Struts actions and the legacy category JSON endpoint have been removed; categories are managed through the Categories portlet and the /api/v1/categories REST API, which check Edit permission before deleting.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126106": {
+    "cvss": 9.2,
+    "description": "An authentication bypass in the native password check (LoginFactory.passwordMatch) in dotCMS versions before 26.11.09-01 allowed a login to succeed when the supplied password equalled the account's stored password value, for any account whose stored value was not in the current secure hash format. Accounts created through SAML single sign-on, and LDAP or CAS directory accounts on some configurations, were stored with such values. An unauthenticated attacker who knew a directory account's login name, or who obtained the stored password value of a SAML-provisioned account, could sign in as that user through the native login, the REST authentication API and other password-checking paths, including as an administrator when the account held administrative roles. Default installations that use only local accounts with hashed passwords had no affected accounts. Fixed in 26.11.09-01 and later. Passwords are now compared only through the hash verifier, reserved placeholder values are rejected, and SAML, LDAP and CAS accounts are given a secure hash of a random secret.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126107": {
+    "cvss": 6.3,
+    "description": "An observable timing difference in username and password authentication (UserManagerImpl) in dotCMS versions before 26.11.17-01 allows an anonymous attacker to determine whether an account exists for a given email address or user ID. A failed login for an existing account took measurably longer than one for a non-existent account, because the password hash was only computed when an account matched, while both returned the same response. The affected paths include the REST login, the back-end login, the API token endpoint and Basic authentication. Exploitation requires repeated timing measurements; no account data other than the existence of the account is disclosed. Fixed in 26.11.17-01 and later. A login for a non-existent account now runs the same password verification step against a placeholder hash, so both cases take the same time.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126110": {
+    "cvss": 5.3,
+    "description": "Two weaknesses in the legacy content type delete dependency check (the StructureAjax.checkDependencies DWR method and the legacy Content Types screens) in dotCMS versions through 26.11.03-01, including the 25.07.10 LTS line. First, the dialog inserted container titles into the page as HTML, so an authenticated back-end user who can edit a container's title could store markup that runs as script in the browser session of an administrator or other user who tries to delete a content type that uses the container. Second, any back-end user with READ on a content type could list every container that uses it, with titles, identifiers and site names, including containers they had no permission to read. Fixed in 26.11.06-03 and later. The DWR method has been removed; the delete dialog now lists containers through the containers REST API, which returns only the containers the user can read, and displays their titles as text. From 26.11.09-01 the legacy Content Types portlet is retired.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126111": {
+    "cvss": 9.0,
+    "description": "Missing secure processing in the XSLT transformer of the Velocity $xslttool view tool in dotCMS allows a back-end user who can author Velocity code that is allowed to call the tool (the Scripting Developer role, with scripting enabled through ENABLE_SCRIPTING) to call Java methods from an XSLT stylesheet and so execute arbitrary code on the server as the dotCMS service user. Whether the code runs depends on the Java runtime's default for XSLT extension functions: it is exploitable with a default configuration on releases that run on Java 21 or earlier, which includes every 25.07.10 LTS release and mainline releases through 26.06.02-01. Mainline releases 26.06.04-01 through 26.10.29-01 run on Java 25, which blocks extension functions by default, and are exploitable only when the JVM is started with extension functions enabled. Fixed in 26.11.02-01 and later: the tool's XSLT transformer now always enables secure processing, which disables extension functions regardless of the Java version.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126113": {
+    "cvss": 7.1,
+    "description": "Improper privilege management in the Job Scheduler in dotCMS allows a back-end user who can save scheduled jobs to schedule the built-in content import job, which then imported the user's CSV file as the system user. The user can create and publish content in content types and sites they have no permission to write, and the job also creates a directory and writes an import report on the server. On releases before 26.10.29-01 any back-end user with access to a single tool could reach the Job Scheduler (see SI-119); from 26.10.29-01 it takes a non-administrator who holds the Scheduler tool. Fixed in 26.11.06-03 and later: a scheduled content import now runs as the user who saved the job, with that user's content permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126114": {
+    "cvss": 8.2,
+    "description": "Use of a shared cache containing sensitive information in the content REST API in dotCMS through 26.11.03-01 allows later readers of a contentlet to receive the related content that an earlier, more privileged user loaded for it. When a user read content with related content included (GET /api/v1/content/{id}?depth=N, which the content editor requests whenever an editor opens existing content), the related contentlets as that user saw them, including items others may not read, unpublished drafts and never-published content, were written into the cached copy of the contentlet. Every later reader of that contentlet through the content REST endpoints or content search then received them until the entry left the cache. Under the default anonymous content API setting (CONTENT_APIS_ALLOW_ANONYMOUS=READ) no authentication is required; otherwise any authenticated user who can read the parent contentlet can see the leaked data. Fixed in 26.11.06-03 and later: reading related content no longer changes the cached contentlet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126115": {
+    "cvss": 6.3,
+    "description": "Inclusion of sensitive information in the starter export (Maintenance, Download Starter, /api/v1/maintenance/_downloadStarter) in dotCMS through 26.11.03-01 wrote the installation's company encryption key into the starter zip. The key is never used when a starter is imported, but it decrypts data that the same installation stores encrypted, including push publishing endpoint authentication keys (API tokens of receiving servers and AWS S3 access keys) and one layer of Apps secrets. Only a CMS Administrator with the Maintenance tool can export a starter, but anyone who later obtains the zip together with a database dump or backup of the same installation can decrypt those credentials. Fixed in 26.11.06-03 and later: the starter export no longer contains the company key.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126116": {
+    "cvss": 5.3,
+    "description": "Incorrect authorization in the module loader of the server-side JavaScript engine (/api/js) in dotCMS through 26.11.09-01 allows a back-end user who can run or publish server-side JavaScript (the Scripting Developer role, or permission to publish script files under an /application folder) to read JavaScript modules stored under the /application/ folder of another site by importing them through a site-qualified path, even when the user has no permission on that site or module. Modules imported this way were read with system privileges. An anonymous visitor could also receive such a module through a published folder script that imports it. Fixed in 26.11.10-02 and later: imported modules are now read with the permissions of the user the script runs as, and a module that user cannot read is reported as not found.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126117": {
+    "cvss": 4.9,
+    "description": "Server-side request forgery in the Edit Mode Anywhere (EMA) proxy (EMAWebInterceptor) in dotCMS versions before 26.11.06-03 allows any authenticated back-end user, without any portlet access, to override the configured EMA proxy endpoint through a request parameter and make the dotCMS server send the full edit-mode page render, including the page's content, containers and template data, as a POST request to an arbitrary URL. The override was not validated against an allowlist or a private-network check, so it could also be used to reach internal network services from the dotCMS server. Only sites that have the Edit Mode Anywhere App configured are affected. Fixed in 26.11.06-03 and later. Edit Mode Anywhere has been removed; sites that used it should use the Universal Visual Editor App, for which dotCMS makes no server-side request to the external site.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129921": {
+    "cvss": 2.3,
+    "description": "When creating or updating a table or namespace, the default (list-based) sibling check skipped any sibling whose name equaled the entity being validated, regardless of whether the sibling was a table or a namespace. Because a table and a namespace may share the same name under one parent namespace, a table could be created at the same storage location as a sibling namespace of the same name (and vice versa), and the two were never compared. A principal allowed to create tables in a namespace could therefore obtain storage credentials, vended for its own table, that also cover the data of tables subsequently created in the same-named child namespace, which that principal is not authorized to access through Polaris. Exploitation requires an authenticated principal with permission to create a table in the parent namespace, and a child namespace whose name matches that table's name. The check is enabled by default; deployments that set ALLOW_TABLE_LOCATION_OVERLAP to true accept overlapping locations by design, and deployments using the optimized sibling check (OPTIMIZED_SIBLING_CHECK) were not affected. This issue affects Apache Polaris: from 0.9.0 before 1.9.0. Users are recommended to upgrade to version 1.9.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129962": {
+    "cvss": 2.1,
+    "description": "When a catalog is created or updated, Polaris rejects allowed locations that overlap those of another catalog, comparing them as supplied. When a table location is later validated against the catalog's allowed locations, Polaris removed one trailing slash from each allowed location first. A location ending in an empty path segment, such as a bucket root followed by an extra slash, was therefore treated as distinct from a sibling catalog's location during the overlap check, yet was interpreted as the whole bucket (or container path) during later validation. A principal able to set the allowed locations of one catalog could thereby place tables, and obtain storage credentials, under the storage prefix of another catalog. The same inconsistency existed in the Azure location comparison for paths with an empty leading segment. Exploitation requires an authenticated principal holding CATALOG_WRITE_PROPERTIES (or an equivalent privilege) on one catalog. The vended credentials come from that catalog's own storage configuration, so the other catalog's data is only reachable if that storage role or identity already has access to it. Amazon S3, Google Cloud Storage and Azure Data Lake Storage (for paths below the container root) are affected. Deployments that set ALLOW_OVERLAPPING_CATALOG_URLS to true allow overlapping catalog locations by design. This issue affects Apache Polaris: from 0.9.0 before 1.9.0. Users are recommended to upgrade to version 1.9.0, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129974": {
+    "cvss": 7.7,
+    "description": "When a table was renamed into a different namespace, Polaris did not validate the table's stored locations against the destination namespace, as it does when a table is created: neither the catalog's allowed locations, nor the namespace boundary (unless ALLOW_UNSTRUCTURED_TABLE_LOCATION is enabled), nor overlap with the destination's sibling tables was checked, and the renamed table kept its old location. In addition, the location checks applied to existing tables when committing and when vending storage credentials did not compare the table's location with its parent namespace's location. A principal able to create and drop tables in one namespace and create tables in another could therefore cause a table to point outside the boundaries of its namespace, including at the location of tables that are created later by other principals. Storage credentials vended for the renamed table then covered that data and remained valid for access after the principal's privileges on the original namespace were revoked, allowing the data to be read, overwritten or deleted. Views are affected by the same rename gap, but Polaris does not vend credentials for views. Exploitation requires an authenticated principal with permission to create and drop tables in the source namespace, to create tables in the destination namespace, and to read and write data on the renamed table, plus another principal that later creates tables under the location the attacker has claimed. The optimized sibling check (OPTIMIZED_SIBLING_CHECK), when enabled, prevents the overlap part of the issue but not the missing namespace-boundary validation. This issue affects Apache Polaris: from 0.9.0 before 1.9.0. Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, a table or view rename validates locations as if the entity were created in the destination namespace, and existing tables are validated against their parent namespace's location on commit and credential vending. Note that this is a behavior change: with ALLOW_UNSTRUCTURED_TABLE_LOCATION=false (the default), renaming a table into another namespace is only possible if its location lies within the destination namespace's location, and existing tables whose location lies outside their namespace's location are refused at commit and credential vending with HTTP 403.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130015": {
+    "cvss": 2.3,
+    "description": "An Iceberg table may keep data or metadata outside its base location through the write.data.path and write.metadata.path properties, and storage credentials vended for the table cover those paths. The overlap checks that run when a table or namespace is created compared only the base locations of sibling tables, and never the write paths. A principal allowed to create tables in a namespace could therefore create a table whose write path points at the default location of a table or namespace that did not exist yet, and obtain storage credentials that cover it. When another principal then created a table or namespace at that location, the overlap check did not detect the conflict, and the credentials issued earlier gave access to that principal's data. Tables with write paths outside their own location were also accepted at creation although every later load of them was refused. By default (ALLOW_UNSTRUCTURED_TABLE_LOCATION disabled), only the credentials issued when the table was created cover the write path, and they are valid for a limited time (one hour by default). When ALLOW_UNSTRUCTURED_TABLE_LOCATION is enabled, and for EXTERNAL catalogs, credentials vended on every load of the table cover its write paths. Exploitation requires an authenticated principal with permission to create tables in a namespace, and that another principal later creates a table or namespace at a location the attacker can predict. Deployments that set ALLOW_TABLE_LOCATION_OVERLAP to true accept overlapping locations by design. This issue affects Apache Polaris: from 0.9.0 before 1.9.0. Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, sibling overlap checks include the write paths of sibling tables, tables with write paths outside their own location are rejected at creation unless ALLOW_UNSTRUCTURED_TABLE_LOCATION is enabled, and credentials are no longer vended for a table whose write paths overlap another table or namespace.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130017": {
+    "cvss": 6.1,
+    "description": "When a table is dropped with purge, and when old metadata files are deleted after a commit (write.metadata.delete-after-commit.enabled), Polaris deleted file paths that it read from files stored in the table's own storage (the table metadata file, manifest lists and manifests) without checking that they were located under the table. In addition, the storage location used to scope the credentials of a purge task was read from the table metadata file instead of from the table recorded in Polaris. A principal able to write to a table's storage could therefore add paths belonging to other tables or buckets to those files, so that Polaris deleted them using the cleanup credentials, or widen the scope of the purge credentials. The impact depends on the storage credentials used for the cleanup. With per-table scoped credentials (for example STS credential vending), deletes outside the table's own locations are refused by the storage service unless the credentials also cover the other data; with catalogs that do not use scoped credentials (for example stsUnavailable), or storage roles that span several tables or buckets, objects of other tables can be deleted. Exploitation requires an authenticated principal that can write to a table's storage and either holds the privilege to drop the table with purge (the DROP_WITH_PURGE_ENABLED feature flag must be enabled, which is not the default since 1.0.0) or can commit to a table with write.metadata.delete-after-commit.enabled. This issue affects Apache Polaris: from 0.9.0 before 1.9.0. Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, purge tasks and metadata cleanup after a commit only delete files under the locations recorded on the table, and purge task credentials are scoped from the recorded locations. Purging a table whose metadata does not match its recorded locations is refused. Tables last committed by Polaris before 1.3.0 do not have their custom write.data.path and write.metadata.path locations recorded; for these tables, purge still takes these two locations from the table metadata until the table is next committed, which validates and records all of its locations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130019": {
+    "cvss": 8.7,
+    "description": "When a table is loaded or committed, Polaris read the table metadata file from the table's own storage and used the location and the write.data.path / write.metadata.path values it contained, without comparing them to the locations recorded for the table in Polaris. A commit then persisted these values as the table's stored locations, and storage credentials vended for the table were scoped to them. A principal with write access to the storage of one table could therefore modify that table's metadata file so that it named the location of another table, and then obtain vended storage credentials covering the other table's data. These credentials allow reading, writing and deleting that data, and are issued even when per-table credential scoping (for example STS) is in use and with default settings. Exploitation requires an authenticated principal that can write to a table's storage (for example with the credentials vended for its own table) and commit to that table. The data that can be reached is bounded by the storage role the catalog is configured with. This issue affects Apache Polaris: from 0.9.0 before 1.9.0. Users are recommended to upgrade to version 1.9.0, which fixes the issue. In 1.9.0, loading a table whose metadata location or write paths differ from those recorded in Polaris is refused. Tables last committed by Polaris before 1.3.0 do not have these values recorded and are not protected until their next commit, which then validates and records all their locations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132094": {
+    "cvss": 6.9,
+    "description": "Improper access control in the content search and asset delivery paths (GraphQL search and collection queries, the REST content search and content endpoints, and the /dA and /contentAsset asset servlets) in dotCMS versions before 26.11.06-03 allows anonymous users and front-end users to list and read content that is live only in a non-default variant, in practice the variant content of running A/B experiments, including file assets that exist only in a variant. Variant content was not limited to the visitors routed into that variant, so anyone could retrieve every variant of a running experiment, and any content left live in a variant after an experiment ended. Unpublished content in the default variant was not exposed. Fixed in 26.11.06-03 and later. For callers who are not back-end users, content searches and lookups by identifier or inode now resolve to the default variant, and asset requests for a version that lives in another variant are refused. Back-end users keep access to variant content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132095": {
+    "cvss": 5.3,
+    "description": "Weak authentication in WebDAV (DotWebdavHelper) in dotCMS versions before 26.11.06-03 and the 25.07 LTS line before v27 allows anyone who holds any valid dotCMS JSON Web Token for a user, including the browser login token issued at back-end login, to use it as the Basic authentication password and get read and write access to the content store over WebDAV as that user. The token was accepted without checking its type or that it belonged to the named account, so a leaked or stolen login token became a long-lived WebDAV credential. Fixed in 26.11.06-03 and later, and in 25.07 LTS v27. By default WebDAV now accepts only a valid, non-revoked API token belonging to the named account; browser login tokens are rejected, and real passwords are no longer accepted unless an administrator enables them with ALLOW_BASIC_AUTH=ALL. From 26.11.17-01, each token-based WebDAV authentication decision is also recorded in the security log.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132096": {
+    "cvss": 6.1,
+    "description": "Path traversal in the legacy DWR methods CalendarAjax.saveEvent and ContentletAjax.saveContent in dotCMS versions before 26.11.17-01 allows any authenticated back-end user, with no portlet access, to use an unsanitized form field name to escape the user's temporary upload folder. Through CalendarAjax.saveEvent this deletes a file elsewhere on the server that the dotCMS process can write, and through ContentletAjax.saveContent it copies a file from outside the temporary folder into the asset store. Exploitation requires that the user's per-field temporary upload folder already exists on the server. Fixed in 26.11.17-01 and later. CalendarAjax.saveEvent has been removed from the DWR interface, and ContentletAjax.saveContent only looks up a staged file for fields that are real binary fields.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132097": {
+    "cvss": 6.9,
+    "description": "Server-side request forgery in the outbound address guard (IPUtils, CircuitBreakerUrl) used by downloads by URL (/api/v1/temp/byUrl), CSV import of binary URLs and the $json/$import Velocity tools in dotCMS versions before 26.11.17-01 allows any authenticated user, and anonymous callers on instances configured to allow anonymous content writes and anonymous temp-file uploads, to make the server request internal addresses when the REMOTE_CALL_SUBNET_BLACKLIST property is set. A configured list replaced the built-in checks instead of adding to them, so loopback, link-local and IPv6 internal addresses not named in the list were reachable, and some reserved ranges were missing from the built-in checks. The URL probe also ran before the administrator-only setting for downloads by URL was checked, and the guard settings could be changed by an administrator through the System Table. Fixed in 26.11.17-01 and later. A configured blacklist now adds to the built-in checks, which cannot be lowered for loopback, unspecified or metadata addresses; the missing reserved ranges are refused; IPv6 targets are refused unless explicitly allowed; the administrator-only check runs before any request leaves the server and the probe is size-capped; downloads by URL are limited to an allow list of file extensions; and the guard settings are read only from environment variables or the properties file.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132098": {
+    "cvss": 8.7,
+    "description": "Deserialization of untrusted data in the XStream reader used for push publishing bundles (XStreamHandler) in dotCMS versions before 26.11.06-03 allows a back-end user who can upload bundles (Publishing Queue access), or a sender holding a push publishing endpoint credential, to have the server rebuild arbitrary Java types from a crafted bundle. The type trusted list was logged but not enforced, and with gadget classes available on the classpath this can lead to remote code execution as the dotCMS service account. Fixed in 26.11.06-03 and later. Bundle reads now rebuild only the types on a narrowed trusted list (shaded third-party libraries are excluded); a bundle naming any other type fails to import and the failure names the refused type. Installations whose bundles legitimately carry custom or plugin classes can add their packages with the xstream.trusted.list.extra.patterns property.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132099": {
+    "cvss": 5.3,
+    "description": "Missing authorization in the legacy DWR tag service (TagAjax) and the REST tag endpoints (/api/v1/tags, /api/v2/tags) in dotCMS versions before 26.11.17-01 allows any authenticated back-end user, with no portlet access, to add tags to and read tags from another user's profile, which feed personalization, and to rename tags. Users with the Tags portlet could also read other users' profile tags and read or link tags on content they had no permission to read or edit. Fixed in 26.11.17-01 and later. Profile tags of another user now require that user, an administrator or Users portlet access; tag management requires the Tags portlet; tag operations on content check READ or EDIT permission on that content; and unused DWR tag methods were removed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132101": {
+    "cvss": 7.1,
+    "description": "Missing authorization in content creation (ESContentletAPIImpl.checkPermission) and in the Variants REST API (/api/v1/variants) in dotCMS versions before 26.11.17-01 allows a back-end user who holds WRITE permission on a content type to create content, including file assets, on any site or folder of the instance, even without any permission on that site, because new content was checked only against the content type. In the same versions any authenticated back-end user could create variants, and promoting a variant replaced page layouts without checking the user's permission on the affected pages. Fixed in 26.11.17-01 and later. Creating content now also requires Add Children permission on the destination site or folder, the Variants API requires the Experiments tool, and promoting a variant checks PUBLISH or EDIT permission on every affected content item and PUBLISH permission on every affected page before any change is made.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132104": {
+    "cvss": 6.3,
+    "description": "Observable timing discrepancy in the forgot password REST endpoint (POST /api/v1/forgotpassword) in dotCMS versions before 26.11.06-03 allows an anonymous attacker to determine whether an account exists. The endpoint returned the same status and body for existing and unknown accounts, but the account lookup, reset token write and email delivery ran on the request thread only for existing accounts, so requests for a valid account took measurably longer. An attacker can use repeated timed requests to confirm valid accounts and then target them with phishing or credential attacks. Only account existence is disclosed. Fixed in 26.11.06-03 and later. The endpoint now validates the input and returns the same response immediately for every value; the account-dependent work runs on a bounded background pool, so response times no longer depend on whether the account exists.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132105": {
+    "cvss": 6.0,
+    "description": "Missing authorization in the $crypt Velocity view tool (CryptWebAPI) in dotCMS versions before 26.11.17-01 allows any back-end user who can author Velocity that renders, such as widget, template, container or VTL file code, without the Scripting Developer role, to decrypt any value that dotCMS stores encrypted with the instance company key. This includes push publishing endpoint authentication keys, which give access to the receiving side of other push publishing environments. The tool could also be used as a general encryption and decryption oracle for the company key. Fixed in 26.11.17-01 and later. $crypt.decrypt now only works in code last saved by a user with the Scripting Developer role, the same rule already applied to other restricted tools; Velocity with no recorded author, such as content fields rendered on a page, can no longer decrypt. Encryption with $crypt.crypt is unchanged.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132106": {
+    "cvss": 5.3,
+    "description": "Incorrect authorization in the $macro Velocity view tool (DotCMSMacroWebAPI methods getMediaGalleryFolderFiles and getEvents) in dotCMS versions before 26.11.10-02 allows a back-end user who can author Velocity that renders on a page to list file assets in folders, and event content, that the viewer has no permission to read, on any site the code names. These methods read folders, files, categories and content as the system user instead of the requesting user, so the listing, including file names, titles, paths and descriptions, is also shown to anonymous visitors of the page. Fixed in 26.11.10-02 and later. Both methods now read as the requesting user (anonymous when nobody is logged in) and honor front-end permissions, so each viewer sees only files and events they can read. Galleries over folders that the visitor cannot read now show fewer files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132107": {
+    "cvss": 5.3,
+    "description": "Missing authorization in the publishing bundle API (BundleAPI.deleteAssetFromBundleAndAuditStatus and the bundle asset REST endpoints under /api/v1/bundles) in dotCMS versions before 26.11.17-01 allows any authenticated back-end user, including one with no portlet access and no publishing permissions, to remove queued assets from publishing bundles owned by other users, including scheduled bundles, and to add assets to them. The same check was missing in the legacy unpushed bundles page and the legacy add-to-bundle action. This disrupts the publishing workflow by silently cancelling or altering pending pushes; the underlying content is not deleted. Fixed in 26.11.17-01 and later. Changing what a bundle contains now requires the bundle owner or a CMS Administrator, the same rule as deleting a bundle; other users receive an access denied response. The 25.07 LTS line is affected through the legacy page and action.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132109": {
+    "cvss": 7.6,
+    "description": "Incorrect authorization in the binary exporter servlet (BinaryExporterServlet, /contentAsset) and in legacy content editing code (the ContentletAjax DWR methods cancelContentEdit and saveContent, and ViewContentletAction) in dotCMS versions before 26.11.10-02 allows an authenticated back-end user who is able to set an attribute in their own HTTP session, for example through Velocity they can author, to delete any content item with all of its versions and to download binary files they have no permission to read. These code paths trusted a list of content identifiers from a session attribute that dotCMS no longer writes, and acted on every listed item as the system user. Fixed in 26.11.10-02 and later. Every read of the unused session attribute was removed, so these paths now apply only the logged-in user's permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132110": {
+    "cvss": 7.1,
+    "description": "Improper authorization in the Scripting Developer check of the restricted Velocity view tools ($dotsecrets, $sql, $xslttool and the SQL method of $macro) in dotCMS versions before 26.11.10-02 allows any authenticated back-end user who can author Velocity code (templates, containers, widgets or files), without holding the Scripting Developer role, to run these tools as if they held it. The check identified the author of the calling code from the Velocity template name, which a template author can influence, so code saved by a non-developer could be attributed to content last saved by a Scripting Developer. On the default configuration this exposes values stored in the Velocity secrets app for the site and the System Host, and the result can be rendered to anonymous visitors. Where scripting or Velocity SQL access to the dotCMS database is enabled, it also reaches those tools. The same flawed check also prevented $xslttool and the $macro SQL method from working for legitimate Scripting Developers. Fixed in 26.11.10-02 and later. The restricted tools now decide access from the author of the code as reported by the renderer, not from the template name, and only users holding the Scripting Developer role pass. Code assembled at render time with #evaluate or $render.eval no longer reaches these tools, and CMS Administrators without the Scripting Developer role no longer pass the check.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132111": {
+    "cvss": 7.7,
+    "description": "Improper authentication in the legacy login path (LoginFactory.doLogin) in dotCMS versions before 26.11.11-01 allows any authenticated user, including a front-end user, to sign in as another account, including a CMS Administrator, with any password on installations configured with the LDAP pre-authenticator (auth.pipeline.pre). When the directory did not authenticate the account, the login accepted the pre-authenticator's fallback result without checking the password stored in dotCMS. The path was reachable through credentials supplied in the request URI to several legacy back-end AJAX actions; in releases where ALLOW_BASIC_AUTH defaults to JWT_TOKEN it additionally requires ALLOW_BASIC_AUTH=ALL. Default installations without the LDAP pre-authenticator are not affected. The REST, Basic and WebDAV logins were not affected. Fixed in 26.11.11-01 and later. The legacy login now requires the password stored in dotCMS after the pre-authenticator answers, as the REST login already did, refuses inactive accounts on the directory path, and the legacy AJAX actions no longer accept user names and passwords in the request URI.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132112": {
+    "cvss": 5.3,
+    "description": "Missing authorization in the legacy workflow task screen (EditWorkflowTaskAction, view command) in dotCMS versions before 26.11.18-01 allows any authenticated back-end user who can reach the legacy portlet layer to open the screen for any workflow task by its identifier, including tasks on content the user has no permission to read. The screen loaded the task's content as the system user. The task's title, comments and history were not displayed to such a user, but the response disclosed the content's internal inode and language and confirmed whether a task identifier exists. Exploitation requires knowing a task identifier, which cannot be guessed. Fixed in 26.11.18-01 and later. The task screen now loads the task and its content with the calling user's permissions and refuses tasks the user cannot access.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132113": {
+    "cvss": 5.3,
+    "description": "Missing authorization in the legacy content import action (ImportContentletsAction, CSV template download command) in dotCMS versions before 26.11.17-01 allows any authenticated back-end user who can reach the content import screen through the legacy portlet layer to download the CSV import template of any Content Type, including types the user has no permission on. The template discloses the variable names and order of the type's importable fields and confirms whether a Content Type identifier exists. No content or stored data is disclosed and nothing is modified. Fixed in 26.11.17-01 and later. The legacy command was removed and the template is now served by a REST endpoint that checks the caller's permission on the Content Type.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132114": {
+    "cvss": 6.3,
+    "description": "Exposure of sensitive information in the workflow Velocity context (VelocityUtil.getWorkflowContext) in dotCMS versions before 26.11.17-01 allows a back-end user with access to the Workflow Schemes portlet, without being an administrator, to read the company encryption key through Velocity evaluated by a workflow sub-action. The company key decrypts push publishing endpoint secrets and other values protected with it. In addition, the key was included in any JSON serialization of the company object unless each writer excluded it explicitly. Fixed in 26.11.17-01 and later. The workflow Velocity context now exposes a view of the company without the key, and the key is excluded from JSON serialization by default.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132115": {
+    "cvss": 8.6,
+    "description": "Missing authorization in legacy DWR role management methods (RoleAjax: addNewRole, updateRole, deleteRole, lockRole, unlockRole and addNewLayout) in dotCMS versions before 26.11.17-01 allows any authenticated back-end user with access to the Users portlet, without being an administrator, to create, modify, move, lock, unlock and delete roles. Because the CMS Administrator role could be moved under a role the user already holds, the user could gain CMS Administrator privileges, and from there any capability available to administrators, including installing plugins that run code on the server. Fixed in 26.11.17-01 and later. The legacy methods were removed, role and tool group changes from the Roles & Tools screen now go through REST endpoints that require a CMS Administrator, and role moves now take effect immediately.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132116": {
+    "cvss": 8.5,
+    "description": "SQL injection in the Integrity Checker conflict-fix logic (POST /api/integrity/_fixconflictsfromremote and the role, content type, folder and site integrity checkers) in dotCMS Enterprise versions before 26.11.17-01 allows a caller holding either an administrator API token or a configured push publishing endpoint secret to read and modify the dotCMS database. Identifiers taken from an uploaded conflict file were stored and later concatenated into SQL statements. On the endpoint-secret path no dotCMS user or administrator check applies, so a compromised or malicious sending server, or anyone holding the endpoint secret, could reach the receiving server's database. Fixed in 26.11.17-01 and later. All values used in the integrity fix statements are now bound as parameters.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132780": {
+    "cvss": 5.3,
+    "description": "Improper logging in the Login As REST endpoint (POST /api/v1/users/loginas, UserResource) in dotCMS versions before 26.11.18-01 causes several refused Login As requests, such as a request with no target user, a request to log in as oneself, or a request with a missing or wrong password for an administrator target, to write a security-log entry stating that the caller successfully logged in as the target user, directly after the error entry for the same request. A back-end user who holds the Login As role can use this to fill the security log with false impersonation records, which can mislead monitoring and incident response. In addition, a refused Login As request sent while the user is already impersonating another user cleared the stored original identity, so Logout As no longer worked and the session had to be ended. No privileges are gained: the session identity does not change on a refused request. Fixed in 26.11.18-01 and later. The success entry is now written only after a Login As completes, every refusal returns before it, and a refused or failed request restores the session state it found, so an active Login As can still be ended with Logout As.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144419": {
+    "cvss": 7.4,
+    "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.29.0 until 1.29.9, 1.30.6, and 1.31.2, AuthorizationPolicy rules using methods in DENY policies or notMethods in ALLOW policies compile to a case-sensitive :method matcher. An HTTP/2 request can change only the method case, such as post instead of POST, avoid the rule, and reach the workload. HTTP/1.1 is not affected because its codec rejects non-uppercase methods. This issue is fixed in versions 1.29.9, 1.30.6, and 1.31.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144427": {
+    "cvss": 7.5,
+    "description": "Note: CVE-2026-144427 corrects the affected versions in the original advisory for CVE-2026-39304. That advisory incorrectly listed the affected Apache ActiveMQ Classic 5.x versions as \"before 5.19.4\". Version 5.19.4 is affected. The fix was released in 5.19.5, so the correct range is \"before 5.19.5\". The affected 6.x range is unchanged. Description from CVE-2026-39304 (with updated version info): Denial of Service via Out of Memory vulnerability in Apache ActiveMQ Client, Apache ActiveMQ Broker, Apache ActiveMQ. ActiveMQ NIO SSL transports do not correctly handle TLSv1.3 handshake KeyUpdates triggered by clients. This makes it possible for a client to rapidly trigger updates which causes the broker to exhaust all its memory in the SSL engine leading to DoS. Note: TLS versions before TLSv1.3 (such as TLSv1.2) are broken but are not vulnerable to OOM. Previous TLS versions require a full handshake renegotiation which causes a connection to hang but not OOM. This is fixed as well. This issue affects Apache ActiveMQ Client: before 5.19.5, from 6.0.0 before 6.2.4; Apache ActiveMQ Broker: before 5.19.5, from 6.0.0 before 6.2.4; Apache ActiveMQ All: before 5.19.5, from 6.0.0 before 6.2.4; Apache ActiveMQ: before 5.19.5, from 6.0.0 before 6.2.4. Users are recommended to upgrade to version 6.2.4 or 5.19.5, which fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144884": {
+    "cvss": 10.0,
+    "description": "A vulnerability was determined in D-Link DIR-505 1.10B02. The affected element is the function get_input_entries of the file webfile_cgi.cgi of the component Web UI. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144886": {
+    "cvss": 7.3,
+    "description": "A security flaw has been discovered in Kinkando Dormitory-Management-System fec1a4d56880483124294772e42369cb319ae99b/4a1e43cc62ec46d92e1380ce2d3baed1a4a24955. This affects the function checkValid of the file validate/register.php of the component Registration. The manipulation of the argument Username results in sql injection. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145238": {
+    "cvss": 7.7,
+    "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, parseAndValidateDebugRequest in pilot/pkg/xds/debuggen.go ignored errors from url.Parse for an istio.io/debug XDS resource name and dereferenced a nil URL. A malformed name such as %zz sent over istio.io/debug XDS on port 15012 crashes istiod before the namespace allowlist check. The caller must have a valid mesh identity, such as a workload certificate or service-account token with audience istio-ca, and can repeatedly deny control-plane service. This issue is fixed in versions 1.30.8 and 1.31.4.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-55109": {
+    "cvss": 8.8,
+    "description": "Missing Authorization vulnerability in Apache Ozone Recon. Recon exposes a state-changing administrative endpoint, PUT /api/v1/datanodes/remove, to any authenticated but non-administrative user. This issue affects Apache Ozone: 2.0.0, from 2.1.0 through 2.1.1. Users are recommended to upgrade to version 2.1.2, 2.2.0 or later, which fix the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-8146": {
+    "cvss": 5.8,
+    "description": "Thermaltake TT RGB PLUS installs CtiIo64.sys version 1.1, which exposes a Windows device object without an effective restrictive DACL and accepts caller-controlled SMBus addresses in public IOCTLs. A local low-privileged user can issue SMBus transactions to platform devices, potentially disclosing device information or disrupting SMBus consumers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144890": {
+    "cvss": 4.3,
+    "description": "A flaw has been found in vgmstream up to r2117. Affected by this issue is the function unpack_frame of the file src/coding/libs/relic_lib.c of the component REELIC Codec. Executing a manipulation can lead to out-of-bounds read. The attack can be launched remotely. Upgrading to version r2168 can resolve this issue. This patch is called cb1e203d249eec0000ffcead20f2c0b70aeee078. Upgrading the affected component is recommended.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145347": {
+    "cvss": 5.9,
+    "description": "repmgr 4.0.0 through 5.5.1 is affected by an OS command injection vulnerability (CWE-78) in the pg_basebackup and pg_rewind commands it builds. During repmgr standby clone, the replication user name (repluser) from the upstream node's record in the repmgr.nodes table is inserted into the pg_basebackup command line without escaping. During repmgr node rejoin with --force-rewind, including the rejoin step of repmgr standby switchover --force-rewind, the primary node's connection string (conninfo) is inserted into the pg_rewind command line without escaping. repmgr runs both commands through the shell. An attacker with the credentials of a non-superuser repmgr database user can write a crafted node record and run OS commands, as the operating system user that runs repmgr (usually postgres), on the node being cloned or rejoined. Deployments whose repmgr database user is a superuser gain no new capability, because a superuser can already run OS commands. The issue is fixed in repmgr 5.5.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145348": {
+    "cvss": 5.9,
+    "description": "repmgr 4.0.0 through 5.5.1 is affected by an OS command injection vulnerability (CWE-78) in the commands it runs on other cluster nodes over SSH. Commands such as repmgr cluster matrix, repmgr cluster crosscheck and repmgr standby switchover build an ssh command line that includes the configuration file path (config_file) and the host name from other nodes' records in the repmgr.nodes table, and run it through the shell without quoting these values. An attacker with the credentials of a non-superuser repmgr database user can write a crafted node record and run OS commands, as the operating system user that runs repmgr (usually postgres), on the node where an operator or automation runs one of these commands. Deployments whose repmgr database user is a superuser gain no new capability, because a superuser can already run OS commands. The issue is fixed in repmgr 5.5.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145353": {
+    "cvss": 5.3,
+    "description": "Avahi through 0.9-rc5 contains an origin validation error in libavahi-client that allows unprivileged local users to deliver forged org.freedesktop.Avahi signals because filter_func() never verifies the D-Bus sender. Attackers can send forged ServiceResolver.Found signals to guessable resolver object paths to crash client processes via assertion failures or spoof resolved host names, addresses, ports and TXT data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145354": {
+    "cvss": 5.5,
+    "description": "Avahi through 0.9-rc5 contains an uncontrolled resource allocation vulnerability that allows local users to bypass the per-group entry limit by calling EntryGroup.AddService with AVAHI_PUBLISH_UPDATE. Attackers can repeatedly call AddService with flag 64 on an uncommitted entry group to grow avahi-daemon memory until the OOM killer terminates it, denying mDNS/DNS-SD service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145355": {
+    "cvss": 7.1,
+    "description": "Turso AgentFS 0.4.0 through 0.6.4 contains a path traversal vulnerability that allows NFS clients to escape the overlay base directory by supplying absolute or '../' filenames in LOOKUP requests. Attackers reaching the unauthenticated NFS listener can read and enumerate host files, including the AgentFS SQLite database, or exhaust memory and disk via large file copies.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145356": {
+    "cvss": 4.7,
+    "description": "open-multi-agent 1.5.0 before 1.27.0 contains a sandbox escape vulnerability in resolvePathWithinCwd that allows attackers to access host files by committing .agent-workspace as a symlink to the filesystem root. Attackers can use prompt injection in repository content to make file_read retrieve .env files, SSH keys and cloud credentials, or abuse file_write and file_edit when enabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145357": {
+    "cvss": 3.1,
+    "description": "Metorial Platform from commit 7d5d360 before 8cfba7b contains an egress policy bypass vulnerability that allows authenticated tenant users to send OAuth secrets to blocked hosts by abusing the direct-egress OAuth token handling in oauthUtils.ts. Attackers can create a remote OAuth connection whose refreshAccessToken calls skip assertUrlAllowedByEgressPolicy, or redirect exchangeCodeForTokens via cross-host 307/308 responses, exfiltrating client secrets, refresh tokens, and authorization codes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
