@@ -44211,7 +44211,7 @@
   },
   "CVE-2026-82489": {
     "cvss": 9.8,
-    "description": "openIMIS before 2026-10 contains an unauthenticated remote code execution vulnerability in the report module (openimis-be-report_py) where the /api/report/reportbro/preview endpoint evaluates printIf expressions server-side using simpleeval with an insufficient name-prefix blocklist. An attacker can craft an expression that reaches sys.modules['os'] via datetime.sys to execute arbitrary operating-system commands as root, and can also exploit the same endpoint's key parameter for unauthenticated arbitrary file read, enabling full host compromise including exposure of database credentials and JWT signing keys.",
+    "description": "openIMIS before 2026-10 (openimis-be-report before 1.8.0) contains an unauthenticated code injection vulnerability in the reportbro/preview endpoint, which lacks authentication and permission checks. Attackers can submit report definitions with printIf expressions that reach os through the exposed datetime module to run OS commands as root, exposing database credentials and JWT signing keys.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -62496,7 +62496,7 @@
   },
   "CVE-2026-135173": {
     "cvss": 7.5,
-    "description": "PdfPig through 0.1.16 contains an uncontrolled recursion vulnerability that allows attackers to crash applications by supplying crafted PDF documents with self-referencing AcroForm /Kids or deeply nested marked content. Attackers can trigger an uncatchable StackOverflowException in AcroFormFactory.GetAcroField or Page.GetOptionalContentsRecursively, terminating any process reading form fields or optional content.",
+    "description": "UglyToad PdfPig through 0.1.16 contains an uncontrolled recursion vulnerability in AcroFormFactory.GetAcroField that allows attackers to crash applications by supplying self-referencing AcroForm field /Kids entries. Attackers can craft PDFs with cyclic or deeply nested form fields that trigger an uncatchable StackOverflowException, terminating any process reading form fields through PdfDocument.TryGetForm.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -62923,7 +62923,7 @@
   },
   "CVE-2026-134316": {
     "cvss": 8.1,
-    "description": "@better-auth/electron 1.5.0-beta.12 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5 accepts any validly signed value as its transfer cookie and returns the full endpoint context, including the auth secret and social provider client secrets, in sign-in responses. Authenticated users can obtain these secrets to forge sessions as other users. Attackers knowing a password can exchange desktop authorization codes issued before two-factor verification to bypass the second factor.",
+    "description": "Better Auth @better-auth/electron 1.5.0-beta.12 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5 contains an information disclosure vulnerability that lets authenticated users read the auth secret because the sign-in after hook returns the endpoint context. Attackers can sign in, read the auth secret and social provider client secrets from the response, then forge signed values to obtain sessions as other users.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -62936,8 +62936,8 @@
     "advisory_links": {}
   },
   "CVE-2026-134320": {
-    "cvss": 3.1,
-    "description": "@better-auth/passkey 1.4.0-beta.16 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5, and the passkey plugin in better-auth 1.2.0-beta.18 before 1.4.0, do not confirm WebAuthn user verification when userVerification is \"required\" and take the expected origin from the request instead of configuration. Users can register or use passkeys without the required PIN or biometric check, and passkey responses created on another origin under the same relying party ID may be accepted.",
+    "cvss": 6.8,
+    "description": "Better Auth passkey 1.4.0-beta.16 before 1.7.16, 1.8.0-beta.0 before 1.8.0-beta.5, and 1.2.0-beta.18 before 1.4.0 contains a WebAuthn origin validation bypass that trusts the request-supplied Origin header when the origin option is unset. Attackers controlling another origin covered by the relying party ID can relay a victim's passkey ceremony response with a matching Origin header to sign in as the victim.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -89368,7 +89368,7 @@
   },
   "CVE-2026-145084": {
     "cvss": 5.3,
-    "description": "FreeRDP before 3.33.1 contains a global buffer overflow in location_send() in the client location dynamic channel, which casts the static location_callbacks table to LOCATION_CALLBACK and reads clientVersion 28 bytes past its end, and location_on_close frees the channel callback without clearing references to it. Sending location updates reads out-of-bounds global memory, so PDUs go out with a random protocol version, and a send after the channel closes uses freed memory.",
+    "description": "FreeRDP before 3.33.1 contains a global buffer over-read vulnerability in location_send() of the location dynamic virtual channel client, which reads a clientVersion field 28 bytes past the static location_callbacks table. Each location update sent through the LocationSend client API reads out-of-bounds global memory, encoding base location and delta PDUs with an arbitrary protocol version and producing malformed PDUs.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -89411,6 +89411,153 @@
   "CVE-2026-145091": {
     "cvss": 7.5,
     "description": "pypdf before 7.1.1 contains a resource exhaustion vulnerability that allows attackers to trigger large memory usage through the inline image fallback parsing path. Attackers can craft a malicious PDF whose content stream invokes the inline image fallback parser, consuming excessive memory and causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134314": {
+    "cvss": 4.8,
+    "description": "Better Auth 1.3.7 before 1.7.16 and 1.8.0-beta.0 before 1.8.0-beta.5 contains a race condition in the emailOTP plugin that allows unauthenticated attackers to bypass allowedAttempts via non-atomic checkVerificationOTP updates. Attackers can send concurrent OTP guesses, including uncounted resetPasswordEmailOTP attempts, to sign in as the victim or reset the victim's password.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134329": {
+    "cvss": 4.3,
+    "description": "ArcadeDB from 26.2.1 before 26.11.1 contains an information disclosure vulnerability in MCPToolUtils.resolveDatabase. It allows authenticated MCP callers to enumerate database names because it checks database existence before access authorization. Attackers can probe candidate names through MCP tools such as query or get_schema and compare 'does not exist' versus 'not authorized' errors to discover unauthorized databases.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130677": {
+    "cvss": 4.2,
+    "description": "Craft CMS 5.0.0 before 5.11.4 contains an insufficient session expiration vulnerability that allows attackers to retain account access because Auth::verify() does not delete other sessions when two-step verification is enabled. Attackers holding a prior session from a compromised password, stolen session cookie, or unattended browser keep full authenticated access without completing two-step verification.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130783": {
+    "cvss": 9.0,
+    "description": "Incus before 7.6.0 contains an information disclosure vulnerability that allows restricted clients to obtain certificate add and cluster join token secrets by subscribing to default project operation events. Attackers with a restricted TLS certificate can listen on /1.0/events with type=operation, capture an administrator's certificate token, and redeem it to gain full administrative access equivalent to host root.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126307": {
+    "cvss": 7.3,
+    "description": "Nezha Dashboard from 2.1.0 before 2.6.0 contains an incorrect authorization vulnerability that allows authenticated members to capture Dashboard hostnames by registering them as NAT domains. Attackers can register an unlisted alternate Dashboard hostname via createNAT or updateNAT so login requests are forwarded to their agent, capturing administrators' credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126455": {
+    "cvss": 7.1,
+    "description": "OpenEMR before 8.5.0 contains a missing authorization vulnerability in interface/patient_file/transaction/add_transaction.php that allows low-privileged users to read and modify any patient's transactions. Authenticated Front Office users can enumerate the transid parameter to read other patients' referrals and overwrite fields, writing forged referrals into charts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-124445": {
+    "cvss": 6.5,
+    "description": "OpenEMR from 7.0.1 before 8.4.0 lacks rate limiting on the OneTimeAuth portal login PIN in src/Common/Auth/OneTimeAuth.php, allowing unauthenticated attackers to brute force PINs. Attackers holding a captured invoice token can iterate login_pin against portal/index.php to gain a patient-portal session exposing PHI and payment actions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-124456": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.3.0 contains a missing authorization vulnerability in the prior-authorizations module's public/reports/list_report.php that allows any authenticated user to view all patients' prior-authorization data. Attackers with no patient or report permissions can request the script directly to obtain every patient's name, MRN, insurance carrier, authorization numbers, dates, and CPT codes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120859": {
+    "cvss": 7.8,
+    "description": "PyMoDAQ before 4.4.13, before 5.1.15, 5.2.0 before 5.2.14, and 5.3.0 before 5.3.10 contains an insecure deserialization vulnerability in StringARRAY.array_to_string() that passes HDF5 string node bytes to pickle.loads(). Attackers can trick users into opening a crafted .h5 file in the h5browser or data loaders to execute arbitrary Python code on the instrument-control computer.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119740": {
+    "cvss": 6.8,
+    "description": "Nexbox A95X board A7_S905X_v2_2 20160713 contains a missing authentication vulnerability that allows physical attackers to access U-Boot and Android shell consoles via the internal UART header. Attackers can connect a USB-to-TTL adapter at 115200 8N1 to interrupt boot, alter boot parameters, and obtain a passwordless shell for full device compromise.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-115355": {
+    "cvss": 6.1,
+    "description": "Mistune before 3.3.0 contains a cross-site scripting vulnerability in render_html_include() that emits non-Markdown included file content without HTML-escaping, ignoring the escape=True setting. Attackers who author Markdown and place a file containing script markup reachable by the Include directive can inject stored scripts into rendered pages.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-77936": {
+    "cvss": 9.8,
+    "description": "Letta through 0.16.8 contains an insecure default configuration that allows unauthenticated attackers to access every REST API route because compose.yaml omits LETTA_SERVER_SECURE, so CheckPasswordMiddleware is never added. Remote attackers can call POST /v1/tools/run on port 8283 to execute Python code in the server container, abuse /v1/admin routes, and access all tenants' agents and data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-112779": {
+    "cvss": 7.5,
+    "description": "Grav API plugin (grav-plugin-api) from 1.0.40 before 1.0.42 contains an uncontrolled resource consumption vulnerability that allows unauthenticated attackers to exhaust cache storage via the GET /api/v1/translations/{lang} endpoint. Attackers can iterate well-formed but unused language codes and distinct prefixes, creating roughly 560 KB cache entries each, filling disk or evicting APCu and taking the site down.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-111696": {
+    "cvss": 6.5,
+    "description": "Shaiwz data-platform-open through commit efeacd3 uses a hardcoded default AES key in AesPasswordEncAndDecServiceImpl, allowing attackers to decrypt stored datasource passwords offline. Authenticated users obtaining ciphertext from the datasource detail API, or attackers with database or backup access, can recover plaintext database credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109319": {
+    "cvss": 4.3,
+    "description": "Grav Guestbook plugin from 0.5.0 before 0.5.2 contains a missing authorization vulnerability in guestbook.php fetchMessages() that skips admin.guestbook or admin.super permission checks. Authenticated Admin users without Guestbook permission can supply the delete, approve or approveAll route parameters to delete entries or approve pending ones, bypassing moderation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-108702": {
+    "cvss": 4.3,
+    "description": "CordysCRM through 1.9.3 contains a missing authorization vulnerability that allows any authenticated user to test webhooks because ApprovalFlowController lacks a PROCESS_SETTING permission check on POST /approval-flow/webhook/test. Attackers can submit a WebHookConfig with an attacker-chosen URL, method, headers and body, forcing the server to send HTTP requests and report whether they succeeded.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105295": {
+    "cvss": 7.5,
+    "description": "GitAhead 2.5.0 through 2.7.1 contains a missing integrity verification vulnerability that allows attackers to execute malicious installers by tampering with auto-update packages. Attackers who intercept update traffic or substitute release artifacts can supply an installer that Updater::install runs without hash or signature checks, executing code with user privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102811": {
+    "cvss": 7.5,
+    "description": "Marmite from 0.4.1 before 0.4.3 contains a missing authentication vulnerability that allows unauthenticated remote attackers to modify site data through development server management endpoints bound to all interfaces. Attackers who can reach the marmite --serve port can call the /__marmite__/content, /__marmite__/config and /__marmite__/file/ endpoints to create, overwrite or delete content, project files and marmite.yaml.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-100863": {
+    "cvss": 5.0,
+    "description": "Heym before 0.0.91 contains a server-side request forgery vulnerability in _load_image_bytes() in llm_service.py, which fetches image URLs after checking only the scheme, bypassing guard_http_url() and the egress-pinning client. Webhook or API callers can supply imageUrl values bound to the image-edit input to make the backend request loopback, RFC1918, link-local, or cloud metadata addresses.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88874": {
+    "cvss": 7.5,
+    "description": "WWBN AVideo before 29.1.0 contains an information exposure vulnerability that allows unauthenticated attackers to obtain stream keys and HLS URLs of password-protected live transmissions via plugin/Live/stats.json.php. Attackers can request stats.json.php, which skips the Live::checkIfPasswordIsGood() check, to retrieve RTMP stream keys and m3u8 playlist URLs and watch protected streams without the password.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86430": {
+    "cvss": 7.5,
+    "description": "league/commonmark from 0.6.0 before 2.9.1 contains a denial of service vulnerability that allows unauthenticated attackers to exhaust CPU by triggering quadratic reference label normalization in CloseBracketParser::tryParseReference(). Attackers can submit Markdown with a short reference definition and tens of thousands of nested brackets on one line, consuming about 22 seconds of CPU per request.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
