@@ -97400,5 +97400,1139 @@
     "advisory_links": {
       "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158": "Vendor Advisory"
     }
+  },
+  "CVE-2026-9217": {
+    "cvss": 5.2,
+    "description": "An insufficient input validation vulnerability in the listed NETGEAR R7000 models allows an attacker with admin access on the local network to tamper with system files by executing unauthorized commands affecting mainly the integrity and confidentiality . This issue only affects devices where the ReadyShare USB storage feature is enabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102283": {
+    "cvss": 5.3,
+    "description": "Apollo Router is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. In 2.16.0, Apollo Router validates a supergraph schema's structure when loading it, but not that the GraphQL values within it, such as default values, are valid for that schema. Rust-native composition in Apollo Federation does not error on or omit invalid values, so subgraphs that are each valid GraphQL can compose into an invalid supergraph in which a field-argument default value references an @inaccessible input field, for example when subgraphs declare different fields for the same input type. The router does not detect the invalid value, API schema validation passes, and the computed API schema keeps the default value containing the @inaccessible field while removing the field itself from the input type. The value of the @inaccessible field is therefore exposed to clients through the default value, for example via introspection or the served API schema. Users of Federation Build Track 2.15 automatically receive the latest composition, which uses the patched Apollo Federation library, and prior build tracks are not impacted. This issue is fixed in version 2.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102284": {
+    "cvss": 5.3,
+    "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. Prior to 2.10.5 and 2.16.1, Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema, which is the supergraph schema with @inaccessible elements removed and the schema operation documents are validated against. As a result, a client issuing an otherwise permitted operation can set an @inaccessible input-object field or supply an @inaccessible enum value by passing it through a variable, and the value passes coercion and is forwarded to the responsible subgraph, even though the same reference written directly in the operation document is rejected. This bypasses the access-control boundary that @inaccessible is intended to enforce on operation inputs; the concrete impact depends on what the hidden field or enum value does in the subgraph, such as writing internal state or selecting a privileged code path. The strict_variable_validation setting does not mitigate the issue, because in enforce mode the affected input-object fields were treated as known fields since they exist in the supergraph schema. The issue is limited to inputs, because @inaccessible output fields are filtered separately on the response path, and deployments that do not use @inaccessible on input-object fields or enum values are not affected. This issue is fixed in versions 2.10.5 and 2.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102285": {
+    "cvss": 7.5,
+    "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 2.0.0 until 2.10.5 and 2.16.1, demand control in Apollo Router can be bypassed when it estimates operation cost. In enforce mode, demand control estimates an operation's cost before execution and rejects operations whose estimate exceeds a configured maximum, sizing list fields from the slicing arguments named by the @listSize directive, such as first, which are read from the client's operation. Negative slicing values were used unchanged and contributed a negative amount to the estimate. Because the costs of sibling fields are summed, a client can include a negative-sized selection that offsets the cost of an otherwise expensive operation and brings the total estimate below the configured maximum, while the expensive portion of the operation still executes. Separately, a configured list_size above the signed 32-bit integer range could wrap to a negative value with the same effect. Only operators who have enabled the opt-in demand control feature in enforce mode are affected. This issue is fixed in versions 2.10.5 and 2.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102286": {
+    "cvss": 5.3,
+    "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 2.12.0 until 2.16.1, when a client sends an operation containing an input-object typed variable and the supplied object includes a field that is not defined on that input type, Apollo Router returns a VALIDATION_INVALID_TYPE_VARIABLE error whose message embeds the full composed definition of the input type. That definition includes federation and composition directives such as @join__type, @join__field, and @tag, together with the internal subgraph names referenced by those directives. The message is returned even when introspection is disabled and even when query validation error redaction is configured, so an unauthenticated client able to send GraphQL operations can extract subgraph names and composition or @tag metadata for any input-object type it can name, bypassing the controls operators rely on to keep internal schema details private. There is no impact to data integrity or availability, and no end-user data is exposed. This issue is fixed in version 2.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102287": {
+    "cvss": 7.5,
+    "description": "Apollo Router is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 1.8.0 until 2.10.5 and 2.16.1, the Apollo Router query planner enters unbounded recursion when an operation contains two nested @defer inline fragments that share an identical label value, resulting in a stack overflow and abnormal termination of the affected Router process. Any party able to submit a GraphQL operation to a supergraph served with @defer support enabled through enable_defer, which is enabled by default, can trigger the condition, requiring no privileges beyond the ability to submit operations and no authentication when the endpoint permits unauthenticated access. Termination of the Router process may disrupt service availability for that instance until it is restarted or otherwise recovers, depending on the deployment's fault tolerance configuration. The issue does not permit unauthorized data access, data modification, or code execution. This issue is fixed in versions 2.10.5 and 2.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103595": {
+    "cvss": 6.9,
+    "description": "A CRLF injection vulnerability in the WatchGuard Fireware OS FTP explicit proxy allows a remote, unauthenticated attacker to inject additional FTP commands into the backend FTP server's command stream by sending specially crafted FTP requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103596": {
+    "cvss": 9.2,
+    "description": "A server-side request forgery (SSRF) vulnerability in Fireware OS's WebFTP proxy allows a remote attacker operating a malicious FTP server to cause the Firebox to attempt connections to arbitrary internal network addresses by returning a specially crafted response when a user connects to the attacker's server through WebFTP.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103597": {
+    "cvss": 6.3,
+    "description": "A use-after-free vulnerability in Fireware OS's H.323 proxy allows a remote, unauthenticated attacker to bypass configured access control list rules by sending a specially crafted H.225 Setup message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103599": {
+    "cvss": 8.9,
+    "description": "A missing input validation vulnerability in Fireware OS's FTP proxy allows a remote, unauthenticated attacker operating a malicious FTP server to redirect the proxy's data channel to an internal network address by returning a specially crafted response, provided a client behind the firewall connects to the attacker's server.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103632": {
+    "cvss": 8.3,
+    "description": "A type confusion vulnerability in Fireware OS's SIP/H.323 proxy allows a remote, unauthenticated attacker to crash the proxy or misdirect media traffic by sending specially crafted network traffic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103633": {
+    "cvss": 8.2,
+    "description": "An incorrect calculation of buffer size vulnerability in the WatchGuard Fireware OS H.323 proxy allows a remote, unauthenticated attacker to cause a denial of service by sending specially crafted, fragmented H.323 network traffic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103934": {
+    "cvss": 10.0,
+    "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.1, two weaknesses in the sandbox could be combined to escape it. Property names computed at runtime, such as a constructor string built with String.fromCharCode, were not checked by the static property access rules, and the secure proxy that wraps host values returned the raw underlying object once its recursion depth exceeded 10. Starting from the then property of the promise returned by callTool, a script could read Function.prototype.bind repeatedly to exceed that depth, obtain an unwrapped host function, and read its constructor to reach the host Function constructor. This allows untrusted code to execute arbitrary code outside the sandbox, for example to read the environment of the host process. This issue is fixed in version 2.15.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129093": {
+    "cvss": 9.3,
+    "description": "An improper authentication vulnerability in the WatchGuard System Manager (WSM) Management Server and other WSM servers allows a remote, unauthenticated attacker with network access to the server to modify logging and service settings, read stored Log Server encryption keys, and obtain CA-signed certificates with their private keys by sending specially crafted requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129106": {
+    "cvss": 8.5,
+    "description": "An out-of-bounds write vulnerability in the FireCluster kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s interface. The attacker must first be able to run code as an unprivileged process on the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129112": {
+    "cvss": 9.4,
+    "description": "An injection vulnerability in the WatchGuard System Manager (WSM) Management Server allows a remote authenticated attacker with network access to the management server to create an account with the Super Administrator role by sending specially crafted requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129183": {
+    "cvss": 9.5,
+    "description": "A stack-based buffer overflow vulnerability in Fireware OS's Management Server connection allows an unauthenticated attacker with an on-path network position between a managed Firebox and its Management Server to crash the management connection process and potentially execute arbitrary code with root privileges by sending a specially crafted response.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129184": {
+    "cvss": 9.3,
+    "description": "An improper verification of cryptographic signature vulnerability in the Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker who has a copy of a trusted peer's certificate to bypass IKEv1 peer authentication and impersonate that peer by sending a specially crafted IKEv1 authentication message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129189": {
+    "cvss": 9.5,
+    "description": "A use-after-free vulnerability in Fireware OS's Management Server connection allows an unauthenticated attacker with an on-path network position between a managed Firebox and its Management Server to crash the management connection process and potentially execute arbitrary code with root privileges by sending a specially crafted response.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129249": {
+    "cvss": 6.4,
+    "description": "An improper certificate validation vulnerability in the Fireware OS IKE daemon (iked) allows a remote attacker with a certificate issued by a certificate authority that the Firebox trusts to impersonate a configured VPN peer and establish a VPN tunnel by presenting a certificate whose identity only partially matches the expected peer identity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129311": {
+    "cvss": 10.0,
+    "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, in the default configuration and at every security level, a sandboxed script could obtain a function object of the host realm and from it reach a working Function constructor. The membrane, implemented by createSecureProxy in libs/core/src/double-vm/parent-vm-bootstrap.ts and by libs/core/src/secure-proxy.ts and libs/core/src/safe-runtime.ts for the single VM, proxied host functions directly and handed out methods as bound functions. Because the engine attributes such a callable to the realm of its innermost target, objects it creates on the callable's behalf, such as the resolving functions passed to then when a thenable is adopted and the fallback prototype of Reflect.construct, were host objects that never passed through the membrane. This applied to the then of the promise returned by callTool(), to functions passed in globals, and to methods read from host values. Two further defects made this reachable under validation: globals removed by security level were deleted from the sandbox object passed to vm.createContext rather than from the realm global object, leaving Function, eval, globalThis, Proxy and Reflect available, and the main function ran in sloppy mode, where this is the realm global object and the static rules did not refuse this as a value. Any script run by the enclave could therefore execute arbitrary code in the host process with its privileges. This issue is fixed in version 2.19.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-131692": {
+    "cvss": 6.9,
+    "description": "A race condition vulnerability in the FireCluster kernel module of WatchGuard Fireware OS can cause a use-after-free that crashes the Firebox kernel, resulting in a denial of service, when crafted cluster synchronization traffic is sent while a cluster member is being updated or removed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133164": {
+    "cvss": 9.3,
+    "description": "A heap overflow vulnerability in WatchGuard Fireware OS's IKE daemon (iked) allows a remote, unauthenticated attacker to read out-of-bounds heap memory and potentially execute code by sending a specially crafted IKEv2 message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133504": {
+    "cvss": 8.5,
+    "description": "An out-of-bounds write vulnerability in the Multi-WAN kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run code as an unprivileged process on the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133507": {
+    "cvss": 8.5,
+    "description": "An out-of-bounds write vulnerability in the IP Spoofing kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run code as an unprivileged process on the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133517": {
+    "cvss": 8.5,
+    "description": "A double free and use-after-free vulnerability in the kernel netlink processing in WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message. The attacker must first be able to run code as an unprivileged process on the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133523": {
+    "cvss": 8.2,
+    "description": "A race condition and use-after-free vulnerability in Fireware OS's PPTP GRE passthrough feature allows a remote, unauthenticated attacker to corrupt kernel memory and create a denial-of-service condition by sending specially crafted requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133527": {
+    "cvss": 4.8,
+    "description": "An incorrect permission assignment vulnerability in Fireware OS's kernel control interfaces, exposed through world-writable system control nodes, allows a local, non-root attacker to modify sensitive operational and security state, such as queue configuration, quota, debug level, and reset controls, by writing directly to these control nodes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142128": {
+    "cvss": 8.2,
+    "description": "Multiple vulnerabilities in how Fireware OS handles responses from a Management Server connection allow an attacker who can impersonate a management server for a centrally managed Firebox to create a Denial of Service condition with a specially crafted response. Repeated exploitation prevents the Firebox from receiving configuration, certificate and license updates from its management server.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142179": {
+    "cvss": 5.1,
+    "description": "A path traversal vulnerability in Fireware OS's certificate import and self-signed certificate generation feature allows an authenticated administrator to write certificate or key files to an arbitrary filesystem location by supplying a specially crafted request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142377": {
+    "cvss": 6.8,
+    "description": "An out-of-bounds read vulnerability in Fireware OS's device security netfilter module (xt_devsec) allows a local, low-privileged attacker with the ability to execute code on the Firebox to cause a kernel panic and denial of service by sending a specially crafted message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142378": {
+    "cvss": 6.8,
+    "description": "An out-of-bounds read vulnerability in Fireware OS's anti-spoofing netfilter module (xt_ipspoof) allows a local, low-privileged attacker with the ability to execute code on the Firebox to cause a kernel panic and denial of service by sending a specially crafted message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142380": {
+    "cvss": 8.2,
+    "description": "A NULL pointer dereference vulnerability in the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to crash the iked process and disrupt all VPN tunnels on the Firebox by sending a specially crafted IKEv1 message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142437": {
+    "cvss": 8.3,
+    "description": "A missing authorization vulnerability in the Fireware OS command line interface (CLI) allows an authenticated attacker with read-only (status) credentials to perform a limited set of state-changing administrative actions by running specific CLI commands.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142458": {
+    "cvss": 8.2,
+    "description": "A stack-based buffer overflow vulnerability in the Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to crash the iked process, disrupting VPN connections, by sending a specially crafted IKEv1 Aggressive Mode message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142464": {
+    "cvss": 8.2,
+    "description": "An out-of-bounds write vulnerability in Fireware OS's FQDN policy feature allows a remote, unauthenticated attacker to crash the FQDN resolution service and disrupt FQDN-based policies by sending a specially crafted DNS message through the Firebox.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142465": {
+    "cvss": 6.9,
+    "description": "A link following vulnerability in WatchGuard Fireware OS's firewall daemon allows a local attacker with code execution as a low-privileged system process to truncate arbitrary files with root privileges, resulting in a denial of service, by planting a crafted file system object before a scheduled update. Written content is not attacker-controlled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142482": {
+    "cvss": 8.7,
+    "description": "A memory leak vulnerability in the Fireware OS Management Web UI allows a remote, unauthenticated attacker with access to the management interface to exhaust memory and crash the Web UI backend by sending repeated specially crafted login requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142508": {
+    "cvss": 6.3,
+    "description": "A NULL pointer dereference vulnerability in the WatchGuard Fireware OS FTP proxy allows a remote, unauthenticated attacker who controls an FTP server, or uses one that allows transfers without login, to crash a proxy process.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142510": {
+    "cvss": 9.2,
+    "description": "A stack-based buffer overflow vulnerability in Fireware OS's SIP proxy allows a remote, unauthenticated attacker to crash the proxy by sending a specially crafted SIP message through a policy that uses the SIP proxy.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142511": {
+    "cvss": 9.9,
+    "description": "A missing authentication vulnerability in WatchGuard System Manager's Management Server agent interface allows a remote, unauthenticated attacker to retrieve sensitive configuration data and modify server configuration or credential store entries through an exposed management endpoint.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142520": {
+    "cvss": 7.6,
+    "description": "An authentication bypass vulnerability in the listed NETGEAR RAX30 firmware version allows an adjacent attacker authenticated to the Wi-Fi or Local Area Network to gain administrative access of the device, including the ability to obtain sensitive information and modify device settings.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142521": {
+    "cvss": 5.2,
+    "description": "An insufficient input validation vulnerability in the listed NETGEAR models allows an attacker authenticated to the Wi-Fi or Local Area Network with administrator credentials to execute unauthorized commands on the device, which can result in obtaining sensitive information and tampering with system files. This vulnerability does not impact the availability of the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142577": {
+    "cvss": 8.7,
+    "description": "A format string vulnerability in Fireware OS's management CLI MUVPN export command allows a remote, authenticated low-privilege (read-only) user to trigger memory disclosure and potentially achieve code execution by submitting a specially crafted request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142599": {
+    "cvss": 5.3,
+    "description": "A missing authorization vulnerability in Fireware OS's CLI allows a remote, authenticated attacker holding only read-only (status) management credentials to execute privileged state-changing operations as root by submitting a specially crafted request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142602": {
+    "cvss": 8.7,
+    "description": "A stack-based buffer overflow vulnerability in the IKE daemon (iked) of WatchGuard Fireware OS allows a remote attacker holding a certificate that chains to a trusted CA to cause a denial of service or potentially execute arbitrary code by presenting a specially crafted certificate during IKEv1 certificate-based authentication.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142605": {
+    "cvss": 8.7,
+    "description": "A type confusion vulnerability in the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to cause an out-of-bounds write and crash the process by presenting a specially crafted certificate during IKE negotiation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142606": {
+    "cvss": 8.8,
+    "description": "An out-of-bounds read vulnerability in the IKEv1 processing of the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to cause the daemon to read memory beyond the bounds of a received network packet by sending a specially crafted IKEv1 message, potentially resulting in a denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142613": {
+    "cvss": 4.6,
+    "description": "An improper null termination vulnerability in the Fireware OS fwdbg utility allows a local, authenticated attacker with the ability to run fwdbg to read a small portion of adjacent root process stack memory by supplying specially crafted input.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142615": {
+    "cvss": 4.8,
+    "description": "A heap-based buffer overflow vulnerability in the Fireware OS fwdbg utility allows a local, authenticated attacker to crash the utility by supplying specially crafted input.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142617": {
+    "cvss": 4.8,
+    "description": "An out-of-bounds stack write vulnerability in the WatchGuard Fireware OS fwdbg debug utility allows a local, low-privileged attacker to crash the process by supplying specially crafted input.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142619": {
+    "cvss": 8.3,
+    "description": "An improper error handling vulnerability in Fireware OS's license update process allows an attacker positioned on-path between the device and the WatchGuard licensing systems to erase all of a device's feature-key licenses by returning a specially crafted response.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142627": {
+    "cvss": 6.3,
+    "description": "An out-of-bounds read vulnerability in Fireware OS's BOVPN Virtual Interface GRE decapsulation processing allows an authenticated BOVPN peer, or a host on a network behind such a peer, to trigger a denial-of-service condition by sending a specially crafted request through an established BOVPN tunnel when the virtual interface fastpath feature is enabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144208": {
+    "cvss": 7.6,
+    "description": "An authentication bypass vulnerability in the listed NETGEAR D6400 router firmware allows an attacker authenticated to the Wi-Fi/WLAN or plugged into Local Area Network to access the router's SOAP management service without credentials, which can result in obtaining sensitive information, tampering with router configuration, or gaining unauthenticated access to the web management interface. This affects mainly the confidentiality and integrity of the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145349": {
+    "cvss": 7.7,
+    "description": "pldebugger before 1.11 is affected by a missing authorization vulnerability (CWE-862) in the path a debugger client uses to attach to a debug session. When the plugin_debugger library is loaded and a user is debugging a PL/pgSQL or SPL function, pldbg_attach_to_port() lets any database role attach to that session without checking which role it belongs to, and pldbg_deposit_value() then evaluates caller-supplied SQL expressions in the debugged backend. Because the pldbg_* functions are executable by PUBLIC by default, any authenticated role can take over another role's debug session and run SQL with that role's privileges, including superuser privileges when a superuser is debugging. Exploitation requires plugin_debugger in shared_preload_libraries, the pldbgapi extension installed, and a debug session in progress that the attacker attaches to before the legitimate debugger client. pldebugger is shipped as a server extension for EDB Postgres Advanced Server, EDB Postgres Extended Server and PostgreSQL. The issue is fixed in pldebugger 1.11, which rejects the attach unless the caller is the debugged role or a superuser, and adds pldbgapi extension version 1.2, which revokes EXECUTE on the pldbg_* functions from PUBLIC.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147478": {
+    "cvss": 5.5,
+    "description": "Mattermost versions 11.7.x <= 11.7.14, 12.0.x <= 12.0.1, 11.11.x <= 11.11.3, 11.10.x <= 11.10.4 fail to redact the Redis password from configuration change audit records which allows a party with access to the audit log to obtain the Redis authentication credential in plaintext via the audit event recorded when a system administrator updates CacheSettings.RedisPassword.. Mattermost Advisory ID: MMSA-2026-00737",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147503": {
+    "cvss": 6.5,
+    "description": "DockPanel 2.16.0 before 2.242.5 contains a broken access control vulnerability in dns.rs handlers that allows authenticated administrators to access other administrators' DNS zones by id. Attackers can list, read, modify, import into, or delete victims' zones and records, altering live Cloudflare DNS through the owner's stored API token.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147504": {
+    "cvss": 5.3,
+    "description": "Linphone SDK (mediastreamer2) 5.3.0 before 5.5.42 contains a heap buffer overflow vulnerability that allows attackers holding the outer SRTP key to corrupt memory by sending crafted RFC 8723 double-encrypted RTP packets. Attackers can set extension header length and CSRC count leaving no payload, causing an integer underflow of payload_size in ms_srtp_process_on_receive and an out-of-bounds memcpy that crashes the receiving endpoint.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147505": {
+    "cvss": 7.5,
+    "description": "jsdiff through 9.0.0 contains an uncontrolled recursion vulnerability in applyPatches() that allows attackers to exhaust the call stack via multi-file patches. Attackers can supply a patch with thousands of file sections, triggering a RangeError when callbacks complete synchronously and crashing the application.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147506": {
+    "cvss": 4.9,
+    "description": "Yunion Cloudpods through 4.1.0-rc.4 contains an insecure direct object reference vulnerability that allows authenticated project users to bind forwards to other projects' SSH proxy endpoints by supplying a foreign proxy_endpoint id. Attackers knowing the target endpoint id can create or update cloudproxy forwards that open tunnels through the victim tenant's server into its internal network or expose remote listeners.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147508": {
+    "cvss": 4.3,
+    "description": "Trudesk through 1.2.11 contains a missing authorization vulnerability that allows any authenticated user to list all groups by calling GET /api/v2/groups with type=all. Attackers with the low-privilege 'User' role can bypass per-group scoping to retrieve every member's username, full name, email, role, and title.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147510": {
+    "cvss": 5.9,
+    "description": "OpenC3 COSMOS before 7.4.0 contains a memory exhaustion vulnerability in LengthProtocol#reduce_to_single_packet that lets interface peers exhaust memory via an unbounded packet length field. Attackers acting as a tcpip_client or tcpip_server peer can declare a huge length and stream data indefinitely, causing an OOM-kill and dropped command/telemetry links.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147525": {
+    "cvss": 4.9,
+    "description": "OpenC3 COSMOS before 7.4.0 contains a path traversal vulnerability in ConfigParser#read_file that allows administrators to read arbitrary files by referencing absolute or '..' paths in plugin configurations. Attackers able to install plugins can use TEMPLATE_FILE or ERB render partials to load credential and key files readable by the COSMOS process user into packet templates.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147526": {
+    "cvss": 4.9,
+    "description": "OpenC3 COSMOS before 7.4.0 contains a path traversal vulnerability in Secrets#setup that allows administrators to read arbitrary files by supplying unrestricted paths in SECRET FILE directives. Attackers able to install plugins can specify absolute or '..' paths to load database credentials, SSH keys, and cloud tokens into the secret store.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147545": {
+    "cvss": 6.9,
+    "description": "XWiki Commons is a set of generic libraries and components used by XWiki Platform and other XWiki projects. Impact The sanitizer in xwiki-commons-xml currently doesn't protect against DOM clobbering attacks. This can disrupt the execution of JavaScript code and lead to vulnerabilities. The worst impact we're currently aware of can be a disruption of the availability of the wiki, denying access to the navigation and disabling many buttons in the UI by creating an image with the name getElementById either in the page content or a comment. Patches The vulnerability has been patched in XWiki 17.10.10, 18.4.2 and 18.6.0RC1 by disallowing the name attribute on all elements except a and map. Workarounds The name attribute can be completely forbidden by setting xml.htmlElementSanitizer.forbidAttributes = name in xwiki.properties. This breaks legacy anchors and image maps, but these should be rarely used features.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147561": {
+    "cvss": 7.2,
+    "description": "HID Global Mercury EP1502 door controller firmware through 1.24.1 contains a format string vulnerability that allows authenticated users to read and write memory via the comments parameter of ~hnotes_handler. Attackers can bypass client-side percent filtering with a crafted HTTP POST containing format specifiers to leak stack memory and potentially execute code on the controller.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15987": {
+    "cvss": 6.9,
+    "description": "An improper input validation vulnerability in WatchGuard Fireware OS's configuration process (wgagent) allows an authenticated administrator to crash the management process by submitting a malformed configuration through the management interface.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-5945": {
+    "cvss": null,
+    "description": "On Arm C1-Pro and Arm Neoverse N4, unprivileged software may infer data belonging to a higher privilege level within the same translation regime.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-6021": {
+    "cvss": null,
+    "description": "Under certain microarchitectural conditions, PSTATE.SSBS can lose its protective effect on Arm C2-Ultra, C1-Ultra and C1-Premium CPUs. Speculative Store Bypass may then allow an attacker to read stale or sensitive data from memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-76636": {
+    "cvss": 9.8,
+    "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an authentication bypass vulnerability in the API getConnection() function that allows unauthenticated remote attackers to perform any application action by sending requests without a User-Agent header. The token and session check is skipped when the User-Agent header is absent, allowing attackers to read site configuration, create administrator accounts and roles, and alter fuel loading gantry parameters and safety interlocks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-76638": {
+    "cvss": 8.1,
+    "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an OS command injection vulnerability in the api/session/fa_auth.php two-factor authentication endpoint that allows unauthenticated remote attackers to execute arbitrary commands when SMS two-factor authentication is configured. The endpoint performs no token or session check and passes the phone and two_factor_code JSON values to shell_exec() without sanitization, executing injected commands as the omega operating system user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-77576": {
+    "cvss": 8.2,
+    "description": "pygeoapi is a Python server implementation of the OGC API suite of standards. From 0.23.0 until 0.23.5, the OGRProvider in pygeoapi.provider.ogr constructs OGRLayer.SetAttributeFilter() expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers. For collections whose OGR data source is SQLite, GeoPackage, or a relational database, an attacker can inject SQL into the underlying database engine through a property filter value or a feature item identifier. This issue is fixed in version 0.23.5.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85282": {
+    "cvss": 10.0,
+    "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.0, createSecureProxy in libs/core/src/double-vm/parent-vm-bootstrap.ts re-wrapped values obtained through its get trap but defined no apply trap, so the return value of a call to a wrapped function reached the sandbox without being wrapped. Calling .then() on the secure proxy returned by callTool() therefore yielded a raw host Promise. By walking the prototype chain of that object, with property names assembled at runtime to evade the static metaprogramming and constructor access rules, a sandboxed script could reach the host Function constructor and execute arbitrary code in the host realm with the privileges of the Node.js process. This issue is fixed in version 2.15.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85283": {
+    "cvss": 10.0,
+    "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.0, sanitizeValue in libs/core/src/value-sanitizer.ts handled an array returned by sandboxed code by calling .map() on the untrusted value with a callback from the host realm. A script could return a Proxy over an empty array, which still passes Array.isArray, whose map trap receives the host callback and reads its constructor property to obtain the host Function constructor. Because the property name can be assembled at runtime, the static rule against constructor access does not block this. A sandboxed script can therefore execute arbitrary code in the host realm with the privileges of the Node.js process. This issue is fixed in version 2.15.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88936": {
+    "cvss": 5.3,
+    "description": "A session disclosure vulnerability in WatchGuard Fireware OS's Access Portal allows an attacker who can observe or control HTTPS traffic to a sibling subdomain of the portal's parent domain to obtain an authenticated user's Access Portal session token, because the portal scopes the reverse-proxy session cookie to the parent domain rather than the portal host itself. An attacker who captures the disclosed cookie can replay it to hijack the victim's authenticated session without re-authenticating.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93887": {
+    "cvss": 9.3,
+    "description": "A heap overflow vulnerability in Fireware OS's IKEv2 EAP-MSCHAPv2 authentication process allows a remote, unauthenticated attacker to execute arbitrary code by sending specially crafted network traffic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102681": {
+    "cvss": 7.5,
+    "description": "eProsima Fast DDS is a C++ implementation of the DDS (Data Distribution Service) standard of the OMG (Object Management Group). In versions 3.6.2 and earlier, the advisory reports that the bounds check in QosPoliciesSerializer ::read_content_from_cdr_message adds an attacker-controlled partition_size to the current buffer position using 32-bit arithmetic. A large value can wrap that addition and bypass the check, after which the code reads out of bounds while checking the partition string's null terminator. An unauthenticated remote peer can trigger the read with a crafted PID_PARTITION parameter in an SEDP reader or writer endpoint-discovery message, before endpoint QoS matching. In a non-secure deployment, this can crash the participant and its hosting process. The demonstrated read uses the byte only in a comparison and does not demonstrate confidentiality or integrity impact. This is a residual flaw in a previous fix for partition deserialization issues. Fixes are present in versions 2.6.13, 2.14.7, 3.2.6 and 3.6.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-103566": {
+    "cvss": 8.2,
+    "description": "Stack-based buffer overflow in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105019": {
+    "cvss": 6.5,
+    "description": "Untrusted pointer dereference in Microsoft Windows Codecs Library allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105550": {
+    "cvss": 4.7,
+    "description": "Use after free in Windows Maps allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105555": {
+    "cvss": 7.0,
+    "description": "Integer underflow (wrap or wraparound) in Windows Maps allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105576": {
+    "cvss": 4.7,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows CNG Key Isolation Service allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-105730": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Subsystem for Linux allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109458": {
+    "cvss": 7.0,
+    "description": "Out-of-bounds read in Windows Parental Controls allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109470": {
+    "cvss": 9.6,
+    "description": "Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-110173": {
+    "cvss": 5.2,
+    "description": "The EC host command framework's verify_rx() in subsys/mgmt/ec_host_cmd/ec_host_cmd_handler.c computed the expected request size rx_header->data_len + RX_HEADER_SIZE into a uint16_t. A host-supplied data_len of 0xFFF8-0xFFFF makes the size wrap to 0-7 bytes. The length check against rx->len then passes, and the checksum is computed over zero or a few header bytes, so the request is accepted. The framework then passes the bogus data_len (up to 65535) to the debug request hexdump and to command handlers as args->input_buf_size, which the API documents as the number of valid bytes in input_buf. The USB backend (CONFIG_EC_HOST_CMD_BACKEND_USB) forwards a request to the framework as soon as its expected length exceeds rx_ctx->len_max. A USB host can therefore trigger the flaw with one bulk OUT transfer that carries only an 8-byte header with data_len = 0xFFF8. The UART, SPI (STM32), SHI (NPCX/ITE) and eSPI backends reject such requests themselves. As a result, the EC reads up to about 64 KiB past the RX buffer. This happens in ec_host_cmd_log_request() when CONFIG_EC_HOST_CMD_LOG_DBG_BUFFERS is enabled, and in any registered handler that trusts input_buf_size. Depending on the handler and memory layout, this can crash the controller by reading past the end of RAM, or leak memory contents back to the host. The fix computes the size as size_t and also rejects requests larger than rx->len_max.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-116709": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-116711": {
+    "cvss": 8.2,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-116713": {
+    "cvss": 7.2,
+    "description": "Null pointer dereference in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118121": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118155": {
+    "cvss": 8.8,
+    "description": "Incorrect authorization in Microsoft Exchange Server allows an authorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118281": {
+    "cvss": 8.2,
+    "description": "Improper handling of length parameter inconsistency in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118284": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118738": {
+    "cvss": 4.7,
+    "description": "External control of file name or path in .NET Core allows an unauthorized attacker to perform spoofing locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119915": {
+    "cvss": 5.5,
+    "description": "Out-of-bounds read in Windows Input System allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119926": {
+    "cvss": 6.5,
+    "description": "Out-of-bounds read in Windows Kerberos allows an authorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119973": {
+    "cvss": 8.2,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120781": {
+    "cvss": 6.5,
+    "description": "Insufficiently protected credentials in Azure CycleCloud allows an authorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-121666": {
+    "cvss": 8.1,
+    "description": "Missing authentication for critical function in Azure CycleCloud allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122185": {
+    "cvss": 7.4,
+    "description": "Improper validation of certificate with host mismatch in Microsoft QUIC allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122187": {
+    "cvss": 7.4,
+    "description": "Improper certificate validation in Microsoft QUIC allows an unauthorized attacker to perform spoofing over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122195": {
+    "cvss": 7.2,
+    "description": "Access of resource using incompatible type ('type confusion') in Microsoft Dynamics 365 (on-premises) allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122199": {
+    "cvss": 8.1,
+    "description": "Remote Code Execution in Windows Routing and Remote Access Service (RRAS) allows attacker to gain an unauthorized access to victim's machine",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122200": {
+    "cvss": 7.5,
+    "description": "Heap-based buffer overflow in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122201": {
+    "cvss": 7.8,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122202": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Local Security Authority (LSA) allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122203": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122205": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Microsoft Windows Codecs Library allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122206": {
+    "cvss": 8.1,
+    "description": "Use after free in Windows DNS allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122207": {
+    "cvss": 8.1,
+    "description": "Use after free in Windows DNS allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122208": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Windows Remote Desktop allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122209": {
+    "cvss": 7.5,
+    "description": "Release of invalid pointer or reference in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122212": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122213": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Remote Desktop allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122214": {
+    "cvss": 7.5,
+    "description": "Heap-based buffer overflow in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122215": {
+    "cvss": 8.2,
+    "description": "Double free in Windows Cryptographic Services allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122216": {
+    "cvss": 7.5,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122217": {
+    "cvss": 8.1,
+    "description": "Improper authentication in Windows Hyper-V allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122218": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122219": {
+    "cvss": 7.5,
+    "description": "Heap-based buffer overflow in Windows GDI+ allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122272": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Hyper-V allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122273": {
+    "cvss": 7.5,
+    "description": "Use after free in Windows Remote Desktop allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122275": {
+    "cvss": 8.1,
+    "description": "Heap-based buffer overflow in Windows Hyper-V allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122277": {
+    "cvss": 8.1,
+    "description": "Use after free in Windows Hyper-V allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122278": {
+    "cvss": 7.5,
+    "description": "Stack-based buffer overflow in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122280": {
+    "cvss": 7.8,
+    "description": "Double free in Windows Encrypting File System (EFS) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122281": {
+    "cvss": 4.3,
+    "description": "Out-of-bounds read in Windows USB Driver allows an authorized attacker to disclose information with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122283": {
+    "cvss": 8.1,
+    "description": "Heap-based buffer overflow in Windows DNS allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122284": {
+    "cvss": 7.8,
+    "description": "Heap-based buffer overflow in Windows Update Stack allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122285": {
+    "cvss": 6.8,
+    "description": "Out-of-bounds read in Windows USB Driver allows an unauthorized attacker to elevate privileges with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122287": {
+    "cvss": 5.3,
+    "description": "Null pointer dereference in Windows IKE Extension allows an unauthorized attacker to deny service over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122289": {
+    "cvss": 5.9,
+    "description": "Insufficiently protected credentials in Windows IKE Extension allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122293": {
+    "cvss": 5.3,
+    "description": "Allocation of resources without limits or throttling in Windows TCP/IP allows an unauthorized attacker to deny service over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122294": {
+    "cvss": 7.0,
+    "description": "Double free in Windows Encrypting File System (EFS) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122295": {
+    "cvss": 7.8,
+    "description": "Heap-based buffer overflow in Windows Management Instrumentation allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122478": {
+    "cvss": 7.0,
+    "description": "Heap-based buffer overflow in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122479": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Push Notification Core allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122480": {
+    "cvss": 5.5,
+    "description": "Weak authentication in Windows Connected Devices Platform Service allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122481": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Microsoft Trace Data Helper allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122487": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows CD-ROM Driver allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122488": {
+    "cvss": 5.5,
+    "description": "Exposure of sensitive system information to an unauthorized control sphere in Microsoft Graphics Component allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122490": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Filtering Platform (WFP) allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122492": {
+    "cvss": 7.5,
+    "description": "Use after free in Microsoft Graphics Component allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122497": {
+    "cvss": 7.0,
+    "description": "Untrusted pointer dereference in Microsoft Bluetooth Driver allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122499": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Bluetooth Port Driver allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122505": {
+    "cvss": 8.8,
+    "description": "Double free in Windows EAP-TTLS allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122506": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Mobile Device Management allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122507": {
+    "cvss": 5.9,
+    "description": "Memory allocation with excessive size value in Windows HTTP.sys allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122508": {
+    "cvss": 5.5,
+    "description": "Missing authorization in Windows Security Center allows an authorized attacker to perform tampering locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122510": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Windows Graphics Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122511": {
+    "cvss": 7.8,
+    "description": "Protection mechanism failure in Windows Defender Application Control (WDAC) allows an authorized attacker to bypass a security feature locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122512": {
+    "cvss": 5.5,
+    "description": "Use of uninitialized resource in Windows Client for NFS allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122513": {
+    "cvss": 5.5,
+    "description": "Null pointer dereference in Windows Local Security Authority (LSA) allows an authorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122514": {
+    "cvss": 7.8,
+    "description": "Untrusted pointer dereference in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122516": {
+    "cvss": 7.0,
+    "description": "Stack-based buffer overflow in Windows DNS allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122517": {
+    "cvss": 7.8,
+    "description": "Out-of-bounds read in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122519": {
+    "cvss": 7.5,
+    "description": "Untrusted pointer dereference in Windows DNS allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122520": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Mobile Device Management allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122523": {
+    "cvss": 5.5,
+    "description": "Improper access control in Windows Update Stack allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122528": {
+    "cvss": 7.0,
+    "description": "Use after free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122530": {
+    "cvss": 7.8,
+    "description": "Heap-based buffer overflow in Storage Port Driver allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122533": {
+    "cvss": 5.5,
+    "description": "Improper access control in Windows Update Stack allows an authorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
