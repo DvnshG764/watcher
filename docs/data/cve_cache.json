@@ -96108,7 +96108,7 @@
   },
   "CVE-2026-147045": {
     "cvss": 9.6,
-    "description": "Sandbox escape in the Graphics: WebRender component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, Firefox ESR 153.9, Thunderbird 162, and Thunderbird 153.9.",
+    "description": "Privilege escalation in the Graphics: WebRender component. This vulnerability was fixed in Firefox 162, Firefox ESR 115.47, Firefox ESR 153.9, Thunderbird 162, and Thunderbird 153.9.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -96395,7 +96395,7 @@
   },
   "CVE-2026-147086": {
     "cvss": 8.8,
-    "description": "Use-after-free in the Networking: HTTP component. This vulnerability was fixed in Firefox 162, Firefox ESR 153.9, Thunderbird 162, and Thunderbird 153.9.",
+    "description": "Sandbox escape due to race condition, use-after-free in the Networking: HTTP component. This vulnerability was fixed in Firefox 162, Firefox ESR 153.9, Thunderbird 162, and Thunderbird 153.9.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -108122,6 +108122,106 @@
     "product": "Langflow OSS",
     "advisory_links": {
       "https://www.ibm.com/support/pages/node/7294467": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-142445": {
+    "cvss": 7.5,
+    "description": "A flaw was found in the XmlFrameDecoder component of netty-codec-xml. An unauthenticated remote attacker can exploit this issue by sending incomplete XML data in small, slow transmissions. Because the application rescans the entire data buffer upon receiving each packet, processing time increases significantly with each read. This excessive resource consumption can result in a Denial of Service (DoS) by causing the application to become unresponsive to legitimate requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-33586": {
+    "cvss": 6.3,
+    "description": "Authenticated users are able to manipulate both the SMTP envelope “Envelope-from” and “From” fields when sending emails through OVH mail servers. Due to OVH's default SPF configuration, which commonly includes include:mx.ovh.com, any authenticated user with a valid OVH email account can send messages that appear to originate from any OVH-hosted domains using the default SPF record. Since the SPF policy explicitly authorizes OVH mail servers (mx.ovh.com) to send mail on behalf of these domains, forged messages successfully pass SPF validation despite not being authorized by the impersonated domain owner.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-94449": {
+    "cvss": 7.5,
+    "description": "A flaw was found in the SmallRye Fault Tolerance library, which is used by Quarkus to provide strategies like retries and circuit breakers for microservices. The issue occurs when using the ApplyGuard or ApplyFaultTolerance annotations, where the library fails to release internal tracking objects after each request. This causes a steady increase in memory usage that eventually leads to the application slowing down and crashing due to lack of memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93494": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Netty's StompSubframeDecoder component. A remote attacker can exploit this vulnerability by sending a specially crafted STOMP frame body without its terminating null byte. This causes the decoder to allocate a ByteBuf (a buffer for bytes) that is never released, leading to a permanent memory leak. Over time, this uncontrolled memory consumption can result in a Denial of Service (DoS) for the application using the affected STOMP codec.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93561": {
+    "cvss": 6.5,
+    "description": "A flaw was found in io.netty/netty-codec-memcache. The Memcache binary protocol codec incorrectly reads `keyLength` and `extrasLength` as signed Java types instead of unsigned, as specified by the protocol. A malicious Memcache server can exploit this type mismatch by sending a specially crafted response. This can lead to frame desynchronization and response smuggling, where one client's data may be inadvertently exposed to another client's response stream in proxy or cache environments.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93563": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Netty's `SmtpResponseDecoder` component. A remote attacker, acting as a malicious or man-in-the-middle (MITM) SMTP server, could exploit this by sending a specially crafted, unbounded multi-line SMTP response without a terminator. This vulnerability leads to unbounded memory accumulation within the client's Java Virtual Machine (JVM) heap, causing an `OutOfMemoryError` and a denial of service (DoS) due to a process crash.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93572": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Netty's `RedisArrayAggregator` component. A remote attacker can exploit this vulnerability by sending specially crafted nested Redis (RESP) array headers. This can cause the `RedisArrayAggregator` to eagerly preallocate a large amount of heap memory, leading to heap memory exhaustion and a Denial of Service (DoS) for applications using `RedisDecoder` with `RedisArrayAggregator` on untrusted traffic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93560": {
+    "cvss": 7.5,
+    "description": "A flaw was found in the Netty STOMP codec. A remote attacker could send a specially crafted STOMP frame with a content-length header exceeding the maximum integer value. This integer truncation vulnerability could lead to an infinite decode loop, causing a Denial of Service (DoS) by exhausting memory and CPU resources.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93576": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Netty netty-codec-smtp. The component does not properly validate Carriage Return (CR) and Line Feed (LF) characters in the SMTP command-name field. A remote attacker, if an application routes untrusted input into this field, can embed CR/LF characters to inject arbitrary SMTP commands. This can lead to SMTP command smuggling, allowing for unauthorized email relay or spoofing of sender/recipient addresses. While the impact is significant, the real-world exploitability is considered lower as applications typically do not place user-controlled data in the command-name field.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-81624": {
+    "cvss": 7.5,
+    "description": "Undertow is a flexible performant web server used in JBoss EAP and WildFly. A flaw was found in how Undertow handles WebSocket connections. Specifically, certain configuration limits like message buffer sizes and session timeouts cannot be adjusted and default to being unlimited. This allows a remote attacker to send large amounts of data or maintain connections indefinitely, potentially crashing the server by exhausting its memory or other resources.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-5680": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Undertow. A remote attacker could exploit this vulnerability by sending specially crafted WebSocket messages with permessage-deflate negotiated. This could lead to excessive memory consumption due to the PerMessageDeflateFunction.largerBuffer() method using exponential doubling, resulting in a Denial of Service (DoS) for the affected application.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15565": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Undertow. A remote attacker can cause Out of Memory on websockets endpoint without authentication on any @ServerEndpoint class that has any @OnMessage method. This allows an attacker to cause Denial of Service attack without authentication and using only a standard WebSocket handshake.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-101892": {
+    "cvss": 8.5,
+    "description": "LibreOffice documents in ODF format can contain form controls, such as buttons and text fields, and each control names the component that implements it. The component a control named was created even when it was not a form control, and the settings stored with the control were applied to it, so a crafted document could change the configuration of LibreOffice in a way that led to code being run. In fixed versions a control whose component is not a form control is ignored.",
+    "vendor": "The Document Foundation",
+    "product": "LibreOffice",
+    "advisory_links": {}
+  },
+  "CVE-2026-141110": {
+    "cvss": 9.4,
+    "description": "Vulnerability in Citrix NetScaler SVM. This issue affects NetScaler SVM: before 14.1-73.64 and before 13.1-64.43.",
+    "vendor": "Citrix",
+    "product": "NetScaler SVM",
+    "advisory_links": {
+      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390": "Citrix"
     }
   }
 }
