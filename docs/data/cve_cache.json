@@ -67328,7 +67328,7 @@
   },
   "CVE-2026-125690": {
     "cvss": 10.0,
-    "description": "A chain of vulnerabilities in TeamViewer Remote, Tensor and ONE clients could allow an unauthenticated attacker to achieve remote code execution (RCE). Fixed versions are available for all affected products and platforms. Users are strongly advised to update immediately. Further technical details are withheld temporarily to reduce the risk of exploitation.",
+    "description": "Multiple security weaknesses in affected TeamViewer Clients, including improper authentication validation and memory corruption vulnerabilities, could be exploited in combination by an unauthenticated remote attacker. An attacker with knowledge of a target device's TeamViewer ID could exploit the vulnerability chain to bypass authentication checks and achieve remote code execution without requiring user interaction or approval of a remote session. On affected systems, successful exploitation could result in arbitrary code execution with SYSTEM/root privileges.",
     "vendor": "TeamViewer",
     "product": "Full Client",
     "advisory_links": {
@@ -74109,37 +74109,47 @@
   "CVE-2026-81572": {
     "cvss": 7.8,
     "description": "In CodeMeter Runtime from version 8.40 to (excluding) 8.41a and 9.00 to (excluding) 9.10, cmu.exe --create-io --file C: creates a predictable temporary file under C:\\CM-Stick. The directory and file paths are not properly checked for NTFS reparse points, such as junctions or symbolic links, before file operations are performed. A local attacker can create a junction at the temporary file that points to an arbitrary system path. Because CodeMeter Runtime runs with System privileges, this could allow arbitrary files to be deleted with System privileges and potentially enable local privilege escalation.",
-    "vendor": "Unknown",
-    "product": "Unknown",
-    "advisory_links": {}
+    "vendor": "wibu-systems-ag",
+    "product": "codemeter-runtime",
+    "advisory_links": {
+      "https://cdn.wibu.com/fileadmin/wibu_downloads/security_advisories/AdvisoryWIBU-103081.pdf": "Vendor Advisory"
+    }
   },
   "CVE-2026-81573": {
     "cvss": 8.6,
     "description": "If CodeMeter Runtime before 8.41a or 9.10 is configured as a server, the configuration command handler does not enforce network- origin restrictions. Commands intended only for local or same-network clients can therefore be executed by arbitrary remote peers. An attacker can read potentially sensitive configuration data and overwrite selected values in Server.ini. This does include the hash of the credentials for the CodeMeter WebAdmin, enabling WebAdmin takeover.",
-    "vendor": "Unknown",
-    "product": "Unknown",
-    "advisory_links": {}
+    "vendor": "wibu-systems-ag",
+    "product": "codemeter-runtime",
+    "advisory_links": {
+      "https://cdn.wibu.com/fileadmin/wibu_downloads/security_advisories/AdvisoryWIBU-103401.pdf": "Vendor Advisory"
+    }
   },
   "CVE-2026-81574": {
     "cvss": 8.2,
     "description": "In CodeMeter Runtime before versions 8.41a and 9.10, the logger does not sanitize input strings in certain cases, allowing an attacker to inject printf-style format specifiers. This can be used to reliably crash CodeMeter and disclose sensitive information such as process memory and stack canaries. The attack works locally, for example by using cmu --set-proxy to set the proxy value, and remotely when combined with CVE-2026-81573 by setting General.ProxyServer and then triggering this vulnerability.",
-    "vendor": "Unknown",
-    "product": "Unknown",
-    "advisory_links": {}
+    "vendor": "wibu-systems-ag",
+    "product": "codemeter-runtime",
+    "advisory_links": {
+      "https://cdn.wibu.com/fileadmin/wibu_downloads/security_advisories/AdvisoryWIBU-103401.pdf": "Vendor Advisory"
+    }
   },
   "CVE-2026-81575": {
     "cvss": 7.5,
     "description": "If configured as a server, CodeMeter Runtime before versions 8.41a and 9.10 accepts requests with opcode 0x5e, which contain the data length and the data itself. Missing bounds checking on the data length value can lead to out of bounds reads, causing a segmentation fault that ultimately crashes the CodeMeter Runtime.",
-    "vendor": "Unknown",
-    "product": "Unknown",
-    "advisory_links": {}
+    "vendor": "wibu-systems-ag",
+    "product": "codemeter-runtime",
+    "advisory_links": {
+      "https://cdn.wibu.com/fileadmin/wibu_downloads/security_advisories/AdvisoryWIBU-103401.pdf": "Vendor Advisory"
+    }
   },
   "CVE-2026-81576": {
     "cvss": 7.7,
     "description": "If configured as a server, CodeMeter Runtime before versions 8.41a and 9.10 issues handles per connection and relies on a cryptographically weak SID as sole authenticator. An attacker can brute-force the SID, recover another session's handle number, and read license information belonging to another handle.",
-    "vendor": "Unknown",
-    "product": "Unknown",
-    "advisory_links": {}
+    "vendor": "wibu-systems-ag",
+    "product": "codemeter-runtime",
+    "advisory_links": {
+      "https://cdn.wibu.com/fileadmin/wibu_downloads/security_advisories/AdvisoryWIBU-103401.pdf": "Vendor Advisory"
+    }
   },
   "CVE-2026-80589": {
     "cvss": 9.8,
@@ -85762,7 +85772,7 @@
     "advisory_links": {}
   },
   "CVE-2026-111182": {
-    "cvss": null,
+    "cvss": 8.2,
     "description": "Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning with 3.10.6 use XXH3, while earlier releases use WyHash or AHash; none of these hash functions are cryptographically secure. In all affected versions, the decoder reuses a cached key on a hash match without comparing the key strings. An attacker can supply a colliding key and thus poison the cache, causing the decoder to assign a value to the wrong field within the same document or in a later request handled by the same process. This can overwrite or hide a field used for authorization, potentially bypassing access controls even when the application first verifies a signature over the byte-level contents as in a JWT. Unfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
     "vendor": "ijl",
     "product": "orjson",
@@ -95736,8 +95746,8 @@
   "CVE-2026-137897": {
     "cvss": 3.1,
     "description": "A vulnerability has been identified in debsbom (All versions < V0.11.0). Affected versions of debsbom do not properly verify the integrity of downloaded source files. This could allow an attacker who can manipulate downloaded file contents to cause debsbom to save modified source files and incorrectly report them as successfully verified.",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "vendor": "Siemens",
+    "product": "debsbom",
     "advisory_links": {}
   },
   "CVE-2026-138156": {
@@ -100624,7 +100634,7 @@
     "advisory_links": {}
   },
   "CVE-2026-124244": {
-    "cvss": 5.3,
+    "cvss": 6.5,
     "description": "Heap-based buffer overflow in SQL Server allows an authorized attacker to deny service over a network.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -100638,7 +100648,7 @@
     "advisory_links": {}
   },
   "CVE-2026-124246": {
-    "cvss": 7.1,
+    "cvss": 7.5,
     "description": "Improper neutralization of special elements used in an sql command ('sql injection') in SQL Server allows an authorized attacker to elevate privileges over a network.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -108339,6 +108349,13 @@
   "CVE-2026-146700": {
     "cvss": null,
     "description": "",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122090": {
+    "cvss": 8.4,
+    "description": "Pelican 4.12.0 contains an OS command injection vulnerability in pelican-import. An attacker-controlled wp:post_name from a WordPress XML export is used in an output filename that is interpolated into a Pandoc command passed to subprocess.call with shell=True. On POSIX systems, command substitution in the slug is evaluated when a user imports the crafted export.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
