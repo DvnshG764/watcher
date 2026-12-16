@@ -114308,5 +114308,635 @@
     "advisory_links": {
       "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697419": "Citrix"
     }
+  },
+  "CVE-2026-137113": {
+    "cvss": 7.4,
+    "description": "LimeSurvey 7.10.0–7.14.0 is affected by stored cross-site scripting in the LSA survey-archive import and quota-administration data flow. An authenticated principal holding global Surveys: Create permission can supply HTML in Question.title. The archiveimport scenario excludes the normal alphanumeric question-code validator, persists the untrusted value, and restores its quota_members relation. The quota-rules view emits Question.title without context-appropriate HTML encoding; a principal authorized to read the imported survey's quotas triggers attacker-controlled JavaScript execution in the LimeSurvey origin under the victim's authenticated session.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-100165": {
+    "cvss": 7.5,
+    "description": "The WPCargo Track & Trace plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 8.0.5 via the 'shipmentID' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to enumerate internal WordPress post IDs and disclose sensitive shipment records belonging to arbitrary customers, including tracking numbers, shipment status, shipper and receiver names, phone numbers, addresses, emails, package details, and shipment history.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118978": {
+    "cvss": 5.5,
+    "description": "A flaw was found in CUPS. The cupsd service does not properly handle stalled connections when processing chunked HTTP requests, which can lead to a denial of service (DoS). An attacker able to connect to the service—locally by default, or remotely if network access is enabled—can open multiple connections and deliberately withhold request data. This exhausts the available connection pool, preventing legitimate users from accessing the printing service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125057": {
+    "cvss": 7.5,
+    "description": "The Material Dashboard plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 1.4.13 via the '_avatar' parameter parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. The vulnerable _avatar branch executes before the plugin's API gate check, and the plugin auto-creates the [amd-api] shortcode page during normal setup, meaning the endpoint is reachable on any typical installation without any additional configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146716": {
+    "cvss": 5.9,
+    "description": "A flaw was found in rsyslog. The RainerScript replace() function, also used by the three-argument form of wrap(), calculates the expanded output length in a 32-bit unsigned integer. A result of 2^32 bytes wraps that length to zero, and the following write goes past the allocated buffer. A remote sender can cause rsyslogd to terminate when a ruleset applies these functions to untrusted message content and the maximum message size is large enough to carry that input. The default small-message configuration does not expose this flaw.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147412": {
+    "cvss": 5.3,
+    "description": "`QuicCodecDispatcher.channelRead` in Netty's QUIC codec (`netty-codec-classes-quic`) calls `getDestinationConnectionId` without a `try`/`finally` or `catch`. When a short-header datagram is too short to contain the expected connection ID, `QuicHeaderParser.sliceCid` throws a `QuicException`. The exception escapes `channelRead`, and the pooled `DatagramPacket` is never released. Neither `QuicCodecDispatcher` nor `QuicheQuicCodec` handles the exception, so the pipeline only logs a warning and the buffer stays allocated. A remote, unauthenticated attacker can trigger this before any handshake by sending very small UDP datagrams (a few bytes) with the high bit of the first byte cleared. No IP spoofing or validation is needed. Each such datagram leaks its pooled direct receive buffer, which is the full receive-buffer allocation (around 2 KB) rather than the few bytes sent. Repeated datagrams exhaust direct memory, causing `OutOfDirectMemoryError` and a denial of service that can take down the QUIC endpoint or the whole process. Affected are users of `netty-codec-classes-quic` from 4.2.0.Final through 4.2.21.Final that place `QuicCodecDispatcher` in front of the QUIC codec, as in the documented `SO_REUSEPORT` pattern. ---",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147417": {
+    "cvss": 4.3,
+    "description": "`DnsNameResolver` in `netty-resolver-dns` authenticates UDP DNS responses only by nameserver address, UDP source port and the 16-bit transaction id. It did not support the additional protections recommended by RFC 5452 (0x20 case randomization of the query name) or RFC 7873 (DNS cookies). The OPT pseudo-record was always encoded with no client cookie, and none was expected in responses. Response validation also compared the question name case-insensitively, so a response differing from the query only in letter case was accepted, and a randomized-case query would not have added any protection. An off-path attacker who can obtain or guess the UDP source port can therefore inject a forged DNS answer by guessing only the 16-bit transaction id within the query timeout (5 seconds by default). The source port may be easy to obtain because the default `ChannelPerResolver` strategy uses a single, long-lived UDP socket, or it can be inferred through ICMP side channels such as SAD DNS. A successful forgery allows the resolver cache to be poisoned with attacker-controlled answers. This can lead to traffic redirection and weakens integrity guarantees for any application that relies on the resolver. The issue was found by automated analysis and has not been exploited end-to-end against a live resolver. Users of `netty-resolver-dns` that resolve names through `DnsNameResolver` over UDP are affected, in versions up to 4.1.139.Final and from 4.2.0.Final through 4.2.19.Final. This includes the in-tree `OcspServerCertificateValidator.createDefaultResolver`, which builds a `DnsNameResolver` with default settings to resolve OCSP responder host names during TLS certificate validation. ---",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147418": {
+    "cvss": 5.3,
+    "description": "Netty's HTTP/2 codec contains an unbounded queue of unacknowledged SETTINGS frames. When an application disables automatic SETTINGS acknowledgment with `autoAckSettingsFrame(false)` on `Http2FrameCodecBuilder`, `Http2MultiplexCodecBuilder` or `Http2ConnectionHandlerBuilder`, `DefaultHttp2ConnectionEncoder` buffers every received SETTINGS frame until the application calls `writeSettingsAck`. SETTINGS frames are not subject to flow control, so a remote peer can send an arbitrary number of them and exhaust the JVM heap. The impact is denial of service through memory exhaustion. A remote peer can drive a server or client to `OutOfMemoryError` over a single connection, which can terminate the process or stall all event-loop threads serving the application. No authentication is required beyond establishing an HTTP/2 connection. Only users of `netty-codec-http2` who explicitly set `autoAckSettingsFrame(false)` are affected. This is a non-default setting, used mostly by proxies and gateways that inspect peer settings before acknowledging. Exposure also depends on the application being slow to call `writeSettingsAck`, or failing to call it on some code path. Applications using the default automatic acknowledgment are not affected. ---",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147426": {
+    "cvss": 5.3,
+    "description": "`HttpPostMultipartRequestDecoder` in `netty-codec-http` is vulnerable to algorithmic complexity abuse through long multipart boundaries. The method `io.netty.handler.codec.http.multipart.HttpPostBodyUtil.findDelimiter` finds each occurrence of the delimiter's first byte and compares the candidate position byte by byte. After a late mismatch it restarts one byte later. A remote peer can choose a long boundary and send body content that nearly matches it at many positions, so the work grows with the scanned length multiplied by the boundary length. Boundary length is not limited. The decoder uses `findDelimiter` both for the preamble search (`readDelimiterOptimized`) and for the delimiter search inside part bodies (`loadDataMultipartOptimized`). The impact is denial of service through excessive CPU consumption on the thread that decodes the request. In measurements, a 128 KiB preamble with a 4 KiB boundary took roughly 180–320 ms, and a 1 MiB preamble with a 6000-byte boundary, which fits within Netty's default 8 KiB header limit, took about 2.0–2.7 s. In event-loop integrations this blocks unrelated requests assigned to the same loop, and a small number of concurrent unauthenticated requests can stall all event loops. Users of `netty-codec-http` that decode multipart requests with `HttpPostMultipartRequestDecoder` are affected. Exposure is greater for applications that aggregate requests (for example with `HttpObjectAggregator`) and pass a `FullHttpRequest` to the decoder, because the entire body is then handed over as a single buffer. Versions up to 4.1.141.Final and 4.2.0.Alpha1 through 4.2.21.Final are affected. The same issue exists in netty-contrib/codec-multipart. Exposure can be reduced by rejecting unusually long boundary parameters (for example, longer than 70 bytes as per RFC 2046) before constructing the decoder, and by avoiding passing large aggregated bodies to the decoder in a single buffer. ---",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147427": {
+    "cvss": 5.3,
+    "description": "`HttpPostStandardRequestDecoder` in `netty-codec-http` streams a URL-encoded form value into a mixed `Attribute` that can spill to disk. When the field completes, `setFinalBuffer` calls `currentAttribute.getByteBuf()` on the entire attribute before percent decoding. For disk-backed data, this reads the whole file into a heap array, and `decodeAttribute` then produces a further copy. By default, nothing bounds the accumulated field size. A client that sends a very large URL-encoded field can therefore cause the JVM to run out of heap when the field completes, even though the data was spilled to disk while streaming. This results in denial of service through an `OutOfMemoryError`. In a bounded test with a 96 MiB heap, a 256 MiB disk-backed value triggered the error only on its final chunk. An equal-sized multipart field handled by `HttpPostMultipartRequestDecoder` stayed disk-backed and completed normally. Users of `netty-codec-http` that use `HttpPostStandardRequestDecoder` to process URL-encoded request bodies are affected. Exploitation requires an application that accepts very large URL-encoded bodies without a per-field size limit. The same behavior exists in the `netty-codec-multipart-vintage` adapter of netty-contrib/codec-multipart, which inherited it from Netty's legacy decoder. Exposure can be reduced by setting a per-field limit with `DefaultHttpDataFactory.setMaxLimit(...)`, which makes `addContent` fail once a field exceeds the limit, and/or by enforcing a whole-request body limit before the decoder. ---",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149254": {
+    "cvss": 7.6,
+    "description": "DSpace before 8.5, 9.4, and 10.1 allows a submitter to trigger directory traversal (for write operations) via traversal sequences in a bitstream name.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143952": {
+    "cvss": 5.5,
+    "description": "A flaw was found in dbus-daemon. When a system service makes a method call on a D-Bus system bus implemented by dbus-daemon, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. Even if the service correctly ignores the forged reply, dbus-daemon may treat the expected reply as already received and fail to deliver the legitimate reply. This can lead to a denial of service as the service waits for a reply that never arrives, often until a timeout.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-101291": {
+    "cvss": 5.9,
+    "description": "A flaw was found in QEMU's WebSocket server implementation. The qio_channel_websock_set_watch method checks that the encinput buffer does not exceed a maximum limit but fails to check the rawinput buffer size. Since data read into encinput is usually immediately decoded into rawinput, the encinput size check is effectively a no-op, allowing rawinput to grow without bound. An unauthenticated client connected to a reachable WebSocket server endpoint can exhaust memory and CPU in the QEMU process by streaming binary payload data faster than the backend consumes it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141195": {
+    "cvss": 7.5,
+    "description": "The viewer inserts the file name from server file-transfer packets into a local path without any check. A hostile or compromised TightGate server writes files to arbitrary paths on the workstation, for example .bashrc, which leads to command execution as the user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141196": {
+    "cvss": 7.6,
+    "description": "The viewer sends the user's standing PulseAudio cookie to the server, also with sound disabled, and tunnels server bytes unchecked into the local sound daemon. A hostile or compromised TightGate server holds an authenticated PulseAudio session on the workstation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145923": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xen/events: take xenbus device reference for events A concurrent spurious event for a device which is just being torn down might access the already freed per-device data when incrementing the spurious event counter. In order to avoid UAF, take a device reference when allocating a xenbus event and put the reference only when freeing the event. This is part of XSA-544.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145924": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xen/pciback: fix config space access validation The validation of config space accesses regarding especially the offset of the access is broken, as the offset should be within the config space page, but it is checked to only be properly aligned. This is XSA-545.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145925": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xen-netback: serialise multicast filter list updates across queues The frontend adds and removes multicast filter addresses with XEN_NETIF_EXTRA_TYPE_MCAST_ADD/DEL extra info segments, which it can send on any of its transmit queues. xenvif_tx_build_gops() handles them by calling xenvif_mcast_add() and xenvif_mcast_del(). These update the per-vif fe_mcast_addr list and fe_mcast_count without a lock, based on the assumption that they \"are only ever invoked from NAPI poll\". With a multi-queue frontend, each queue has its own NAPI instance, and the polls of different queues can run at the same time on different CPUs. Two queues can then update the shared list concurrently: two deletions of the same address can both unlink the entry and queue it for kfree_rcu(), concurrent additions and deletions can corrupt the list, and several concurrent additions can all pass the XEN_NETBK_MCAST_MAX check. Serialise the updates with a per-vif spinlock. xenvif_mcast_match() still walks the list under RCU. Both update functions only run from NAPI poll, so a plain spin_lock() is sufficient. This is XSA-546.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145926": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xen-netback: reset the hash configuration when the control ring goes away The hash configuration (algorithm, hash types, key and mapping size) is set up by the frontend through the control ring, but it is kept when the control ring is disconnected. xenvif_disconnect_ctrl() only flushes the hash cache, and only if a control ring was connected. Whether to provide a control ring is up to the frontend on every connection: connect_ctrl_ring() simply skips it when the frontend has not published \"ctrl-ring-ref\". If the frontend connects again without a control ring and with more than one queue, xenvif_select_queue() keeps hashing packets with the old algorithm and hash types and populates the hash cache. Nothing flushes the cache when that connection goes away, because there is no control ring. When the frontend later connects with a control ring again, xenvif_init_hash() finds a non-empty cache and hits BUG_ON(vif->hash.cache.count). The configuration has outlived the control ring since the control protocol was added. Commit c0fcded2e687 (\"xen-netback: only deinitialized hash if it was initialized\") made the flush conditional on a connected control ring, and commit a2288d4e3559 (\"xen-netback: don't populate the hash cache on XenBus disconnect\") added the BUG_ON() that now fires. With the stale algorithm, the backend also keeps passing hash values to a frontend that has not enabled hashing on the new connection. Reset the hash configuration in xenvif_deinit_hash(), right after the cache has been flushed. In xenvif_disconnect_ctrl(), unbind the control interrupt before calling xenvif_deinit_hash(), so that no control request still being handled can set the configuration again. A connection without a control ring then no longer hashes packets into the cache, and the cache is empty when the next control ring is connected. This is XSA-547.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148842": {
+    "cvss": 5.3,
+    "description": "A flaw was found in the client policy engine of Keycloak, an open-source identity and access management solution. When multiple client policies are configured to apply to the same request, a subsequent policy that changes the authentication flow may incorrectly retain the Level of Assurance (LoA) value from a previous policy. This can allow an attacker with a users password to bypass multi-factor authentication requirements and receive a token that falsely claims a higher level of security was used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-10728": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE identifier has been rejected or withdrawn by its CVE numbering authority because the vulnerability was a duplicate.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141171": {
+    "cvss": 6.9,
+    "description": "Joomla Extension - joomboost.com - SSRF in Test Tools in JoomGrabber extension 1.0.0-6.1.7 - The Test Tools did not restrict fetched addresses to http(s) and were available to users below Super User, allowing server-side requests to arbitrary addresses and schemes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141211": {
+    "cvss": 6.3,
+    "description": "Joomla Extension - joomboost.com - Timing attack on cron secret key in JoomGrabber extension 1.0.0-6.1.7 - The cron secret key was compared using a non-constant-time comparison, potentially allowing unauthenticated users to recover the key and trigger cron runs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141214": {
+    "cvss": 5.3,
+    "description": "Joomla Extension - joomunited.com - CSRF in administrator write, sync and disconnect tasks in Dropfiles extension 1.0.0-6.5.17 - File upload, copy, version upload, remote URL, category ordering, settings import and the cloud sync and disconnect tasks did not check the form token, making them vulnerable to cross-site request forgery.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141957": {
+    "cvss": 9.5,
+    "description": "Joomla Extension - extensionsforjoomla.com - Unauthenticated unrestricted file upload in custom fields in VikAppointments extension 1.0.0-1.7.11 - The file upload custom field in the booking form and the order fields update task did not block dangerous file extensions, allowing unauthenticated users to upload executable files when the allowed extensions are configured permissively.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145522": {
+    "cvss": 4.6,
+    "description": "Joomla Extension - seblod.com - CSRF in saveFieldAjax task in SEBLOD < 6.1.0 - The saveFieldAjax task did not validate the CSRF token, allowing attackers to modify content fields in the name of a logged-in user with edit permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145523": {
+    "cvss": 8.6,
+    "description": "Joomla Extension - kunena.org - Stored XSS via soundcloud BBCode tag in Kunena < 6.4.19, < 7.1.2 - The soundcloud BBCode tag inserted the tag content into HTML attributes without escaping, allowing users who can post to inject script that is executed in the browser of anyone viewing the topic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146722": {
+    "cvss": 3.3,
+    "description": "A flaw was found in rsyslog. A local unprivileged user who can submit system journal entries can inject control characters, such as line feeds, into log tag fields because the imjournal input plugin only sanitizes null bytes. An attacker can exploit this vulnerability to emit fake log entries, leading to log forging in downstream line-oriented log handling systems.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104173": {
+    "cvss": 6.7,
+    "description": "In the device tree configuration, there is a possible bypass of hypervisor memory isolation due to an unrestricted Data Capture and Compare debug peripheral. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104174": {
+    "cvss": 6.7,
+    "description": "In smmuv2_cbar_write of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to an incomplete bitmask check. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104175": {
+    "cvss": 6.7,
+    "description": "In smmuv2_s2cr_write of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to a missing bounds check. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104176": {
+    "cvss": 6.7,
+    "description": "In smmuv2_write_global_region_0 of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to improper input validation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104177": {
+    "cvss": 6.7,
+    "description": "In arm_smmu_tlb_add_page_s2 and arm_smmu_tlb_inv_walk_s2 of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to incomplete translation lookaside buffer invalidation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104178": {
+    "cvss": 6.7,
+    "description": "In qcom_smmu_nesting_idmap of qcom_smmu_dispatcher.c, there is a possible bypass of hypervisor memory isolation due to improper error handling when a memory pool is exhausted. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104179": {
+    "cvss": 6.7,
+    "description": "In CryptSecretEncrypt of CryptUtil.c, there is a possible out of bounds stack write due to an incorrect buffer size calculation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104180": {
+    "cvss": 6.7,
+    "description": "In update_engine.rs, there is a possible bypass of firmware anti-rollback protection due to improper input validation of the update base address. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104206": {
+    "cvss": 6.8,
+    "description": "In fw_update_ep_impl.rs, there is a possible unauthorized execution of security chip vendor commands over the Universal Serial Bus firmware update endpoint due to a missing command-source restriction. This could lead to physical escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104207": {
+    "cvss": 6.7,
+    "description": "In PCRComputeCurrentDigest of PCR.c and TPMS_PCR_SELECTION_Unmarshal of Marshal.c, there is a possible bypass of attestation and policy verification due to improper input validation of Platform Configuration Register selections. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104208": {
+    "cvss": 6.5,
+    "description": "In rma_challenge.rs, there is a possible replay of a Return Merchandise Authorization unlock code due to a logic error that fails to invalidate authentication state after use. This could lead to local escalation of privilege with System execution privileges needed. User interaction is needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104209": {
+    "cvss": 2.4,
+    "description": "In tpm_disable_and_wipe.rs, there is a possible retention of in-memory PinWeaver state and key material across a security wipe due to a logic error. This could lead to physical information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104210": {
+    "cvss": 2.4,
+    "description": "In tpm_disable_and_wipe.rs, there is a possible retention of platform owner entropy across a physical security wipe due to a logic error. This could lead to physical information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104211": {
+    "cvss": 6.2,
+    "description": "In reset_factory.rs, there is a possible bypass of physical presence checks when enabling factory mode due to a missing capability check. This could lead to physical escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104212": {
+    "cvss": 2.3,
+    "description": "In write of weaver.rs, there is a possible bypass of lock screen credential rate limiting due to a hardcoded, non-escalating delay schedule. This could lead to local information disclosure with System execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145927": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xen/blkback: avoid freeing xenbus-device before end of use The struct xen_blkif memory is freed by xen_blkif_free() via a worker thread. xen_blkif_free() calls xen_blkif_disconnect(), which might use the xenbus-device. Avoid to free the xenbus-device before xen_blkif_free() is being called by letting connect_ring() take a reference to the device and drop that reference in xen_blkif_disconnect(). This is part of XSA-544.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149241": {
+    "cvss": 7.8,
+    "description": "A ZIP archive containing a symbolic-link entry followed by a regular-file entry with the same name causes zip4j to write a file outside the directory it is extracting into. The path-traversal check is bypassed because it does not resolve a symlink whose target does not yet exist. The attacker controls the file's location, content, permissions and modification time, which can lead to code execution when an application extracts an untrusted archive. This issue affects versions 2.4.0 through 2.11.6.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149242": {
+    "cvss": 5.5,
+    "description": "When reading a zip64 archive, zip4j allocates a buffer whose size is taken directly from a field in the archive, without comparing it to the actual file size. A 98-byte archive can request an allocation of about 2 GiB, causing an out-of-memory error and denial of service in any application that opens the archive. This issue affects versions prior to 2.12.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149243": {
+    "cvss": 9.1,
+    "description": "When extracting an entry marked as a symbolic link, zip4j allocates a buffer sized from the entry's declared uncompressed size without any upper limit. A 117-byte archive declaring a link target of about 2 GiB causes an out-of-memory error during extraction, regardless of the configured Java heap size. This issue affects versions 2.4.0 through 2.11.6.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149244": {
+    "cvss": 5.5,
+    "description": "zip4j does not check whether several central-directory entries point at the same local file header. An archive with one small compressed payload and many entries referencing it makes zip4j decompress the same data repeatedly, consuming CPU and disk-write capacity far out of proportion to the archive size. Because every entry rewrites the same output file, defences based on disk quotas do not stop it. This issue affects versions prior to 2.12.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149245": {
+    "cvss": 6.5,
+    "description": "zip4j creates and keeps an object in memory for every extra-data record of every entry while reading an archive's headers, with no limit on their number. Each few bytes in the archive hold roughly twelve times as much memory, so a crafted archive of about 26 MB can exhaust a 256 MB Java heap in any application that opens it. This issue affects versions prior to 2.12.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149246": {
+    "cvss": 4.3,
+    "description": "zip4j keeps a decoded string for every entry name and comment, with no limit on individual or total length. Names made of non-ASCII bytes take about 2.3 times their on-disk size in memory, so a large archive of long names (about 128 MB) can exhaust a 256 MB Java heap. The amplification is small, and the attack needs an archive nearly as large as the memory it consumes. This issue affects versions prior to 2.12.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149247": {
+    "cvss": 4.3,
+    "description": "zip4j applies no limit to the directory depth of entry names before resolving them and creating directories, and the cost of those operations grows much faster than the depth. An 11 KB archive with entries nested thousands of levels deep can stall extraction for minutes. This issue affects versions prior to 2.12.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-116611": {
+    "cvss": 5.4,
+    "description": "A flaw was found in the VMnc video decoder (vmncdec) in GStreamer's gst-plugins-bad package. When a specially crafted VMnc media stream changes its pixel format after a cursor has been displayed, the decoder fails to reinitialize the cursor image buffers to match the new format. This causes the renderer to read beyond the allocated cursor buffer during subsequent frame rendering. An attacker who convinces a user to open a crafted VMnc media file or stream can cause adjacent heap memory contents to appear in the decoded video output (information disclosure) or crash the decoding application (denial of service).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120352": {
+    "cvss": 8.8,
+    "description": "In the Apache Airflow FAB provider (apache-airflow-providers-fab), the FAB auth manager's API token endpoint (POST /auth/token) fell back to checking the local password database for every configured authentication type, and its password check could be passed with a password made only of NUL characters. An unauthenticated network client who knows a user name or e-mail address could use this to obtain a valid API token for any account that has no local password, including Admin accounts. This affects deployments that use the FAB auth manager with OAuth, LDAP or REMOTE_USER login, where accounts are registered at first login without a local password (this bypasses single sign-on and any second factor in front of it), and deployments using the default database authentication whose users were loaded with \"airflow users import\". Accounts created with a real local password, and deployments using the default Simple auth manager, are not affected. Users are recommended to upgrade to apache-airflow-providers-fab 3.12.0 or later, which uses only the configured authentication type when creating tokens and rejects empty and NUL-only passwords.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-121807": {
+    "cvss": 8.7,
+    "description": "Allocation of Resources Without Limits or Throttling vulnerability in the socket transports of phoenixframework phoenix allows an unauthenticated remote attacker to exhaust memory via a single large long-poll request body or WebSocket text frame. Phoenix.Transports.LongPoll.publish/4 in lib/phoenix/transports/long_poll.ex reads the body at Plug's default limit of 8,000,000 bytes, and the transport has no option to lower it. The WebSocket transport accepts frames of up to 10,000,000 bytes unless the application sets :max_frame_size. Both transports pass the whole message to the socket serializer, and the decoded JSON term is 8 to 11 times the wire size. One message of about 7.9 MB raises the memory of a default application by about 300 MB. The request needs no credentials: a long-poll session token is issued on a GET request without a session, and a request without an Origin header passes the origin check. This issue affects phoenix: from 0.11.0 before 1.5.17, from 1.6.0-rc.0 before 1.6.19, from 1.7.0-rc.0 before 1.7.26, and from 1.8.0-rc.0 before 1.8.18.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-140280": {
+    "cvss": 8.1,
+    "description": "In the Apache Airflow FAB auth manager (apache-airflow-providers-fab), changing or resetting a user's password did not end the access that user already held: the API/UI JWTs already issued to them stayed valid, and once the session table grew past its size cap, their existing UI sessions were not invalidated either. An attacker who had already obtained a user's token or session cookie could keep using it, and renew the token through the token endpoint, with that user's permissions after the password was changed or reset. Users are advised to upgrade apache-airflow-providers-fab to 3.12.0 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141125": {
+    "cvss": 6.5,
+    "description": "In the Apache Airflow Hugging Face provider (apache-airflow-providers-huggingface), when a Dag uses StreamDatasetOperator to copy a dataset from the Hugging Face Hub, anyone who can commit to that source dataset could name local files or URLs in a media column (such as an Image or Audio column). The Airflow worker then read those files or URLs and published their contents into the target repository, which could expose worker secrets such as a service account token or credential files. The attacker needs no Airflow account. Users are recommended to upgrade to apache-airflow-providers-huggingface 0.1.1 or later, which no longer embeds such external files unless the Dag author explicitly opts in.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141357": {
+    "cvss": 7.5,
+    "description": "With the Apache Airflow FAB auth manager and an Airflow 2 style plugin mounted at /pluginsv2, sessions opened at /pluginsv2 were signed-cookie sessions not stored in the session table. A password reset, logout or the session's maximum lifetime did not end them, so someone already holding such a cookie kept obtaining API tokens for the user. Users are advised to upgrade apache-airflow-providers-fab to 3.12.0 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141403": {
+    "cvss": 4.3,
+    "description": "In the Apache Airflow FAB provider (apache-airflow-providers-fab), the FAB auth manager returned every asset as readable to any authenticated user, including users whose role does not grant read access to Assets. A user whose role allows reading Dags but not Assets could therefore see the names and URIs of the assets those Dags are scheduled on, through the Dag details API and the Dag dependencies view, even though the assets endpoints correctly refused them. Only deployments that use the FAB auth manager with custom roles granting Dag read without Assets read are affected. Users are recommended to upgrade to apache-airflow-providers-fab 3.12.0 or later.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-111186": {
+    "cvss": 8.4,
+    "description": "Affects orjson 3.12.0 and 3.13.0. The default compact serializer reserves output space for a Python list or tuple before writing its elements. Encoded strings can consume the space reserved for subsequent numbers, which the serializer writes without rechecking the remaining capacity in release builds. An attacker who can cause a service to serialize a crafted list of strings followed by numbers with orjson.dumps() can trigger a heap buffer overflow. The overflow can crash the process or disclose data from an earlier request in the returned JSON. With a suitable heap layout, subsequent use of a corrupted object can also allow the attacker to execute arbitrary code. Unfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-111189": {
+    "cvss": 6.8,
+    "description": "Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the buffer address and length from a C-contiguous memoryview without checking whether the view has been released. If an application erroneously passes a released view after its backing storage has been freed, the decoder reads through a dangling pointer. This can crash the process or, if the allocator has reused the storage for another request, disclose that request’s data to the caller. Unfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130902": {
+    "cvss": 2.5,
+    "description": "Race condition enabling link following in htcacheclean in Apache HTTP Server 2.4.71 and earlier on Unix platforms allows a local user with write access to the cache directory to delete files outside the cache directory if the htcacheclean process is run as root. Users are recommended to upgrade to version 2.4.72, which fixes this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-135118": {
+    "cvss": 3.7,
+    "description": "Incorrect authorization vulnerability in Apache HTTP Server's mod_authnz_ldap with both of \"AuthLDAPCompareDNOnServer ON\" and \"Require ldap-dn\" configured. This issue affects Apache HTTP Server: from 2.4.0 through 2.4.71.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-140065": {
+    "cvss": 3.1,
+    "description": "Improper certificate validation in mod_ssl in Apache HTTP Server 2.4.20 through 2.4.71 allows a client holding a certificate issued by a trusted CA to access a location restricted by a lower per-directory SSLVerifyDepth via a certificate chain longer than that depth allows. Users are recommended to upgrade to version 2.4.72, which fixes this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144878": {
+    "cvss": 9.1,
+    "description": "An authenticated Remote Code Execution (RCE) vulnerability was identified in Administration Console. A user with access to the panel can send crafted requests that allow the execution of arbitrary operating system commands with the privileges of the application service user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149291": {
+    "cvss": 5.3,
+    "description": "A vulnerability was determined in Nova-Hunting nova-proximity 1.2.0. This impacts the function _scan_scripts_directory of the file lib/skill_scanner_lib.py of the component Skill Scanner. This manipulation causes protection mechanism failure. It is possible to launch the attack on the local host. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-58577": {
+    "cvss": 3.7,
+    "description": "Incomplete cleanup in mod_http2 in Apache HTTP Server 2.4.58 through 2.4.71 leaves a stale reference to an HTTP/2 stream reset by the client before request processing starts. This issue affects Apache HTTP Server: from 2.4.58 through 2.4.71. GitHub releases of mod_http2 from v2.0.25 through v2.0.42 are affected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-131172": {
+    "cvss": 1.3,
+    "description": "The team management interface in the backend allowed to request the removal of users from a team even if they were not a member of the team referencing the numerical ID of a user. This did not cause any changes to the team, but created a log record that includes the email address of the user. Theoretically, this would allow an attack to enumerate the email address of backend users.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141126": {
+    "cvss": 9.5,
+    "description": "In Eclipse Hono versions 2.0.0 through 2.7.0, the JDBC based Device Registry does not enforce authentication for its HTTP based Device Registry Management API even when authentication is required by configuration. The registry does not install an authentication handler for the management endpoint. A remote attacker with network access to the endpoint can invoke management operations without credentials, potentially reading, modifying, or deleting tenant, device registration, and credential data and disrupting device connectivity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143855": {
+    "cvss": 8.2,
+    "description": "Inefficient Algorithmic Complexity vulnerability in dashbitco nimble_csv allows an attacker to exhaust CPU via a CSV row with many quoted fields. The row parser that NimbleCSV.define/2 generates in lib/nimble_csv.ex appends each quoted field to the row under construction with ++, which copies the whole row every time. A row with K quoted fields therefore takes O(K²) time: a 240 KB row of 80,000 empty quoted fields takes about 15 seconds to parse, while the same number of unquoted fields takes milliseconds. parse_string/2, parse_stream/2 and parse_enumerable/2 share the row builder, and no option limits the number of fields per row or the line length. This issue affects nimble_csv: from 0.1.0 before 1.3.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148586": {
+    "cvss": 1.2,
+    "description": "A feature in the backend allows to bulk-revert many selected check-ins. Before the action is completed, a preview is shown with the number of records that will be changed. The system did not correctly check permissions for this preview page, meaning a user with access to the event but without access to order data could gain access to the number of check-ins. Also through applying filters, this worked as an oracle to figure out whether e.g. a given name or email address matches any orders on the check-in list.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148588": {
+    "cvss": 5.9,
+    "description": "When authorizing an OAuth app, users can select which organizers the app should have access to. This restriction was not properly respected in two places: * OAuth apps were able to use events from other organizers as a template for creating new events. * OAuth apps were able to see data from other organizers through shared gift cards and the owner_ticket relation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148589": {
+    "cvss": 0.5,
+    "description": "When creating vouchers through the API, the system did not correctly verify that the selected date belongs to the correct event series. This could cause an attacker to gain access to meta data (name, date, location) of the referenced date.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148590": {
+    "cvss": 2.1,
+    "description": "The fix for CVE-2026-131165 published in 2026.9.3 is incomplete: One can expand an export from \"some events\" to \"all events\" implicitly by sending no event filter at all. This was not checked correctly by the newly introduced permission check. In a future version, we will change the API to make sending an event filter required.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148668": {
+    "cvss": 2.1,
+    "description": "When an OAuth app is authorized for read-only access, it was still able to see the initialization tokens of devices. This matches the behavior that was normal before the introduction of our new permission model in version 2026.3.0, but not the behavior of all other authentication channels where read-only access no longer grants access to these tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142342": {
+    "cvss": 7.2,
+    "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the DHCP pool configuration function that allows authenticated attackers with configuration privileges to execute arbitrary commands as root. Attackers can embed newline characters in the DHCP pool interface field to inject a dnsmasq conf-script directive into /etc/dnsmasq.conf, which dnsmasq runs as root when it reloads its configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142343": {
+    "cvss": 7.2,
+    "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the Inex configuration import function that allows authenticated attackers with configuration privileges to execute arbitrary commands as root. Attackers can upload an Inex configuration file whose arbitrary key-value pairs are written to NVRAM without the validation applied to normal web settings, after which a status handler concatenates the imported wan_iface value into a command executed through popen().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142347": {
+    "cvss": 8.1,
+    "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the SMS management function that allows unauthenticated remote attackers to execute arbitrary commands as root by sending crafted SMS messages to the device SIM card. When OVDP SMS management is enabled with WAN1 cellular dial-up, attackers can bypass the message digest check by ending the SMS with a semicolon, pass the default empty trusted-number list, and set a PPP username containing a newline that injects a pppd init directive executed as root when WAN1 redials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142351": {
+    "cvss": 7.2,
+    "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the serial number handling function that allows authenticated attackers with configuration privileges to execute arbitrary commands as root. Attackers can set the router serial number to a value containing shell command substitution, which wifi.cgi concatenates into an unquoted file name passed to system().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142352": {
+    "cvss": 7.2,
+    "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the WDS configuration function that allows authenticated attackers with configuration privileges to execute arbitrary commands as root. Attackers can place $() command substitution in the WDS SSID, which is inserted into a double-quoted iwpriv command passed to system() when Wi-Fi restarts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142356": {
+    "cvss": 7.2,
+    "description": "InHand Networks ER805 prior to 2.0.30 contains an OS command injection vulnerability in the Captive Portal deletion function that allows authenticated attackers to execute arbitrary commands as root. Attackers can append a semicolon and shell commands to a valid 16-character portal ID in the JSON delete key; the service looks up the record using only the first 16 characters but concatenates the full key into an rm -rf command passed to system().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142357": {
+    "cvss": 7.2,
+    "description": "InHand Networks ER805 prior to 2.0.30 contains an OS command injection vulnerability in the DDNS configuration function that allows authenticated attackers to execute arbitrary commands as root. Attackers can embed a newline and an Inadyn checkip-command directive in the DDNS hostname, which the agent writes directly to /etc/inadyn.conf, causing Inadyn to execute the injected command through popen() as root.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142361": {
+    "cvss": 7.2,
+    "description": "InHand Networks ER805 prior to 2.0.30 contains an OS command injection vulnerability in the link quality monitoring function that allows authenticated attackers to execute arbitrary commands as root. Attackers can place shell expressions in the link quality detection DNS domain, which is passed to lqm without character validation and concatenated into a dig command executed through system() when DNS detection mode is used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142365": {
+    "cvss": 7.2,
+    "description": "InHand Networks ER805 prior to 2.0.30 contains an OS command injection vulnerability in the static routing function that allows authenticated attackers to execute arbitrary commands as root. Attackers can add a static route whose gateway begins with a valid IPv4 address followed by a newline and shell syntax, which passes the IP check and is concatenated by ih_route into an ip route command executed through the shell.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142366": {
+    "cvss": 7.2,
+    "description": "InHand Networks ER805 prior to 2.0.30 contains an OS command injection vulnerability in the IPsec peer configuration function that allows authenticated attackers to execute arbitrary commands as root. Attackers can insert a strongSwan leftupdown directive into the IPsec peer address, which passes the IP/domain check and is written as two lines in ipsec.conf, causing the updown plugin to execute the command as root when the tunnel establishes a CHILD_SA.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-16242": {
+    "cvss": 9.4,
+    "description": "A flaw was found in the Konnectivity proxy-server configuration for hosted control planes. The agent-facing listener was started without --cluster-ca-cert (and without token-based agent authentication), so client certificates were not validated. A remote attacker who can reach the Konnectivity cluster endpoint could connect as an unauthenticated agent, join the routing pool, and potentially proxy, inspect, modify, or drop control-plane-to-node traffic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-42012": {
+    "cvss": 7.1,
+    "description": "A flaw was found in gnutls. A remote attacker could exploit this vulnerability by presenting a specially crafted certificate that contains Uniform Resource Identifier (URI) or Service (SRV) Subject Alternative Names (SANs). This could cause the certificate validation process to incorrectly fall back to checking DNS hostnames against the Common Name (CN), potentially allowing the attacker to spoof legitimate services or intercept sensitive information.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-42013": {
+    "cvss": 8.2,
+    "description": "A flaw was found in gnutls. When validating certificates, an oversized Subject Alternative Name (SAN) could cause the validation process to incorrectly fall back to checking the Common Name (CN) field. This could allow a remote attacker to bypass proper certificate validation, potentially leading to spoofing or man-in-the-middle attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-5260": {
+    "cvss": 8.2,
+    "description": "A flaw was found in libgnutls. A remote attacker, by sending an extremely short premaster secret during an RSA key exchange to a server using an RSA key backed by a PKCS#11 token, could trigger a short heap overread. This memory corruption vulnerability could lead to information disclosure.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-42011": {
+    "cvss": 7.4,
+    "description": "A flaw was found in gnutls. This vulnerability occurs because permitted name constraints were incorrectly ignored when previous Certificate Authorities (CAs) only had excluded name constraints. A remote attacker could exploit this to bypass critical name constraint checks during certificate validation. This bypass could lead to the acceptance of invalid certificates, potentially enabling spoofing or man-in-the-middle attacks against affected systems.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145930": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tls: set the copy cursor before cloning plaintext tls_sw_sendmsg_locked() copies into the open record by cloning space with tls_clone_plaintext_msg() and filling it with sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak as left by whatever last added to the record. The copy trusts other paths to leave that cursor in the right state, and they have not. Since commit d829e9c4112b (\"tls: convert to generic sk_msg interface\"), the path that adds the caller's own pages (sendpage, later splice) did not move sg.curr, so the next copy wrote into those pages. Commit c5a595000e26 (\"net: tls, update curr on splice as well\") fixed that by making the splice path leave sg.curr at sg.end with copybreak 0. That is only correct if the clone adds a new element. sk_msg_clone() instead grows the last element when the cloned range is contiguous with it, so sg.end does not move, and the copy starts at an unused slot, wraps around the ring and writes from sg.start, into the spliced pages again. The spliced pages can be page cache pages of a file the caller opened read-only, so an unprivileged user can change the cached contents of a file it cannot write. The copy path always appends after the data already in the record, so set the cursor there before cloning: on the last element with copybreak at its length, or at sg.start when the record is empty, as sk_msg_reset_curr() does. That holds whether the clone grows the last element or adds a new one, and it covers every path that adds to the record, whatever state it left the cursor in. This is where the cursor should have been set all along. With it set here, the copy never depended on the splice path moving sg.curr, so neither the original bug nor the one introduced by its fix would have existed. I found this bug during an LLM-based audit. Kyle Zeng and Eddy Tsalolikhin independently reported it before and are credited below.",
+    "vendor": "Linux",
+    "product": "Linux",
+    "advisory_links": {}
   }
 }
