@@ -113105,5 +113105,124 @@
     "advisory_links": {
       "https://github.com/givanz/Vvveb/security/advisories/GHSA-hcpj-pcpx-2744": "Vendor Advisory"
     }
+  },
+  "CVE-2026-122255": {
+    "cvss": 3.7,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.46.13, 3.130.2-beta.0, and 3.132.1, gallery logout records a gallery JWT in the revocation store, but the gallery access authorization path does not consistently consult that store. An attacker possessing a retained or stolen previously valid gallery session token can continue accessing the protected gallery after logout until the token expires or another applicable access restriction stops access. The weakness concerns post-logout reuse of an already valid token, not obtaining an initial gallery credential. This issue is fixed in versions 3.46.13, 3.130.2-beta.0 and 3.132.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122257": {
+    "cvss": 9.2,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.133.3 and 3.135.2-beta.0, startup validation accepts the public JWT_SECRET assignment shipped in backend/.env.example. An installation that copies and retains this known value allows an unauthenticated attacker to sign valid administrator JWTs and impersonate an existing administrator. The weakness is conditional on use of the published example key and does not affect every installation or establish weakness in independently generated secrets. Changing JWT_SECRET invalidates existing sessions and may affect encrypted MFA, SSO, and recoverable-password values derived from the same key. This issue is fixed in versions 3.133.3 and 3.135.2-beta.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122259": {
+    "cvss": 6.3,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.133.3 and 3.135.2-beta.0, fresh installations run core migrations, but the login_attempts table is created only by a legacy migration. When this table is absent, failure recording and account-lockout checks silently skip configured protections, weakening resistance to password guessing across source addresses. The independent per-IP authentication limiter remains effective, and the report does not demonstrate unconditional account takeover or arbitrary proxy-header spoofing. Existing login history on installations that already have the legacy table is not the missing-storage condition. This issue is fixed in versions 3.133.3 and 3.135.2-beta.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-139831": {
+    "cvss": 6.5,
+    "description": "Missing critical step in authentication in login in Devolutions Server 2026.3.16.0 and earlier and 2026.2.26.0 and earlier allows an attacker who knows a user's password to obtain a full session without completing required MFA enrollment via the partialMode=false login parameter.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141458": {
+    "cvss": 4.2,
+    "description": "Improper access control in entry move in Devolutions Server 2026.3.16.0 and earlier allows an authenticated low-privilege user to escalate privileges on another user's entry via a crafted destination folder permission block.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144430": {
+    "cvss": 5.4,
+    "description": "Improper access control in entry check-in in Devolutions Server 2026.3.16.0 and earlier and 2026.2.26.0 and earlier allows an authenticated user to end another user's privileged account check-out via the entry check-in endpoint of a linked entry.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144433": {
+    "cvss": 5.4,
+    "description": "Incorrect authorization in session validation in Devolutions Server 2026.3.16.0 and earlier and 2026.2.26.0 and earlier allows an authenticated user who must change their password to modify data via PUT requests and paths containing api/password.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144434": {
+    "cvss": 6.5,
+    "description": "Information disclosure in the PAM account endpoint in Devolutions Server 2026.3.16.0 and earlier and 2026.2.26.0 and earlier allows a low-privilege user with View permission to obtain SSH private key material via the single-account API.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146664": {
+    "cvss": 6.5,
+    "description": "Information disclosure in entry read and vault load in Devolutions Server 2026.3.16.0 and earlier and 2026.2.26.0 and earlier allows a low-privilege user with view access to a vault to obtain stored secrets of BeyondTrust and data report entries via incomplete server-side masking of sensitive fields.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146665": {
+    "cvss": 3.8,
+    "description": "Improper access control in role save in Devolutions Server 2026.3.16.0 and earlier and 2026.2.26.0 and earlier allows an authenticated user with a delegated user group editing role to remove administrator status from an existing administrator group via a crafted role save request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147385": {
+    "cvss": 7.1,
+    "description": "apko uses a repository’s JWKS kid value as a filename for APK signing keys. An attacker who controls a configured repository or intercepts its HTTP key discovery can write key files outside the intended directory or replace an existing trusted key. With apko install-keys, which runs as root, these writes affect the build host. With apko build, they affect the image. Replacing a trusted key can break package verification or change which key the image trusts. The issue affects apko build starting in 0.17.0 and apko install-keys starting in 0.18.0. Version 1.5.4 fixed path traversal, and 1.5.11 fixed trusted key replacement.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149019": {
+    "cvss": 8.1,
+    "description": "Two releases of psqlODBC introduced or made reachable again five defects while fixing earlier ones. 18.00.0007 introduced the first two, and 18.00.0008 the other three. SQL injection with the BIG5 client encoding (18.00.0007 and 18.00.0008). With client encoding BIG5 and a database encoded in EUC_TW or MULE_INTERNAL, anyone who controls one bound string parameter, or one name passed to a catalog function such as SQLTables, can run SQL with the privileges of the application's database role. This affects statements whose parameters the driver writes into the SQL text itself: static and keyset cursors by default, and forward-only cursors with UseServerSidePrepare=0 or UseDeclareFetch=1. UTF8 databases are not affected. The fix for CVE-2026-136500 in 18.00.0007 introduced it. Out-of-bounds write after a failed backward scroll (18.00.0007 and 18.00.0008). With UseDeclareFetch=1, when the server answers a backward scroll with an unexpected row count, a later SQLBulkOperations or SQLSetPos with SQL_ADD writes past the end of a driver buffer. A hostile server, or the owner of a view the application reads, can cause it. The application can crash. The fix for CVE-2026-136514 in 18.00.0007 introduced it. Unterminated connection string from SQLDriverConnect (18.00.0008). When the completed connection string does not fit the application's output buffer, SQLDriverConnect can return it without a terminating NUL. On unixODBC, a Unicode application that uses the ANSI driver then gets bytes written past its buffer and can crash. Other applications read past the buffer. A user who can choose the length of their own password can cause it. The defect is older; 18.00.0008 made it reachable again. SQL injection when batched INSERTs are folded (18.00.0008). When an application executes an INSERT with a parameter array, 18.00.0008 folds the rows into one multi-row INSERT. For some statements that contain an ODBC {fn ...} escape, whoever supplies the value of one row can run SQL with the privileges of the application's database role. MSDTC commit hangs (18.00.0008, Windows only). When a connection enlisted in an MSDTC transaction loses its session and the application then disconnects it, the commit of the distributed transaction never returns. The other participants stay prepared and keep their locks until an administrator resolves the transaction. A dropped network connection, a server restart or pg_terminate_backend() is enough to cause it. This is fixed in psqlODBC 18.00.0009.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-83815": {
+    "cvss": 6.1,
+    "description": "Composable Data Stack is an open framework for building data platforms. Prior to 0.2.0-alpha, a profile module's source field is resolved without an allowed-root containment check in cli/planner.py through build_plan for cds plan and cds render, and in cli/validator.py through load_module_instances for cds validate. The planner's CDS_MODULE_PATH override has the same missing check. A victim processing an untrusted profile can therefore be induced to read a module.yaml-shaped file outside the intended modules/ tree wherever the victim account has read access, and to embed external module contents in generated docker-compose.yml output. The cds security command does not detect this traversal because security/rule-set.json has no applicable rule. An external module can contribute a Docker build.context to the rendered output; execution of an attacker-controlled build context requires the victim to subsequently run docker compose up without reviewing that output. This issue is fixed in 0.2.0-alpha.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118469": {
+    "cvss": 7.5,
+    "description": "A flaw was found in 389 Directory Server. The Virtual List View (VLV) request control's beforeCount field is not validated to be within its documented non-negative range. A VLV request using the byIndex option with a negative beforeCount value causes an integer underflow when the server computes the result window size, leading to an attempted oversized memory allocation and denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119584": {
+    "cvss": 7.5,
+    "description": "A memory leak was found in 389 Directory Server (389-ds-base). When processing an LDAP SearchRequest whose SubstringFilter contains a duplicate initial component, a duplicate final component, or a substring component with an unrecognized tag, the server's filter parser fails to release the associated memory before rejecting the request. A remote attacker who can reach the LDAP service, without needing to authenticate, can repeatedly send such malformed requests to exhaust server memory, resulting in a denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-151084": {
+    "cvss": null,
+    "description": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags. Image::ExifTool reads and writes meta information. GetValue treats a hash value of any tag with a ValueConv as the tags a Composite tag requires, and calls itself on each entry. An entry that is itself a hash is taken as tag information, and its ValueConv string is passed to eval. With the Struct option set, the JSON reader stores a JSON object as such a hash, and the AdjustmentsSettingsStatisticsLightMap tag has a ValueConv. A JPEG can carry the JSON in EXIF tag 0x9999 (XiaomiSettings). SetNewValuesFromFile, which serves exiftool -tagsFromFile and tag redirections, enables Struct by default. An attacker who supplies an image or JSON file can run arbitrary Perl code as the user who copies its tags or reads it with the Struct option.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120017": {
+    "cvss": 10.0,
+    "description": "SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.",
+    "vendor": "SAP_SE",
+    "product": "SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider)",
+    "advisory_links": {}
   }
 }
