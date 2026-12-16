@@ -113075,5 +113075,35 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-92148": {
+    "cvss": 8.8,
+    "description": "SkillTree is a micro-learning gamification platform. Prior to 4.6.1, an authenticated user in a deployment using Form authentication, the default mode, can request GET /app/projects/Inception/users/{userId}/token for another user because getInceptionUserToken in UserTokenController.groovy does not require userId to match the caller. TokenServletRequestWrapper supplies the selected identity as skills_proxy_user, and OAuthUtils.groovy loads the target user's full authorities into JWT authentication, including ROLE_SUPER_DUPER_USER for a root administrator. ResourceServerConfig.groovy checks proxyingSystemId against projectId only when the request contains a project identifier; /root/** routes have no project identifier and skip the check. A token for a known or discoverable root-administrator username therefore permits complete system takeover, access to all projects and user data, modification of users and settings, sending email to all users, and granting persistent root privileges. This issue is fixed in version 4.6.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-122249": {
+    "cvss": 8.7,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.46.13, 3.131.4-beta.0, and 3.132.1, an authenticated administrator holding users.edit can assign another account a non-super_admin role containing permissions beyond the actor's own permissions. The user-update path restricts the special super_admin role and self-role changes but does not verify that the actor holds every permission in the target role. A delegated administrator can therefore promote a controlled or colluding account to a more powerful role. Existing restrictions on assigning super_admin remain applicable. This issue is fixed in versions 3.46.13, 3.131.4-beta.0 and 3.132.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113495": {
+    "cvss": 5.0,
+    "description": "A flaw was found in cockpit-machines. Red Hat Subscription Management (RHSM) authentication tokens are passed as command-line arguments to background helper processes during image retrieval operations. A local, unprivileged attacker on a system permitting cross-user process inspection can view these arguments while the process is active. This flaw can lead to information disclosure, potentially allowing unauthorized access to RHSM resources within the token's validity period.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126380": {
+    "cvss": 9.1,
+    "description": "Vvveb before 1.0.9.0 contains a denylist bypass in system/traits/media.php where '.phar' is misconfigured with a leading dot, allowing authenticated administrators to upload .phar PHP files. Attackers can upload a GIF magic-byte polyglot webshell bypassing binary inspection and execute arbitrary OS commands as the web-server user.",
+    "vendor": "givanz",
+    "product": "Vvveb",
+    "advisory_links": {
+      "https://github.com/givanz/Vvveb/security/advisories/GHSA-hcpj-pcpx-2744": "Vendor Advisory"
+    }
   }
 }
