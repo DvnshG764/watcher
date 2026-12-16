@@ -111217,5 +111217,1545 @@
     "advisory_links": {
       "https://www.oracle.com/security-alerts/cspudec2026.html": "Vendor Advisory"
     }
+  },
+  "CVE-2026-147555": {
+    "cvss": 6.2,
+    "description": "In Eclipse BaSyx AAS Web UI versions from v2-241220 up to and including v2-261208, the image and video previews of File and Blob elements create object URLs in the Web UI origin with a media type taken from the repository or the element. An attacker with write access to a submodel and its attachment in a repository configured in the victim's Web UI could run script in that origin when a user opens a previewed image or video in a new tab. The script could read or modify data stored by the Web UI, including reusable credentials where configured, and send requests with the victim's privileges. The issue is fixed in Eclipse BaSyx AAS Web UI v2-261209.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148626": {
+    "cvss": 4.1,
+    "description": "In the SureForms plugin for WordPress before 2.14.1, the get_image_css() function in modules/gutenberg/classes/class-spec-block-helper.php interpolates the maskCustomShape.url attribute of the srfm/image block into the mask-image property of the inline CSS generated for the post, without escaping or validating it. An authenticated user with Author-level privileges or higher can break out of the url() value and inject arbitrary CSS rules, which are served to every visitor of the page that renders the post. Whether the injection can go further and close the style element to run JavaScript depends on the sanitization that WordPress core applies to block attributes on save: for users without the unfiltered_html capability, current WordPress versions remove the HTML tags from the attribute value, which limits the issue to CSS injection. The vendor fixed the issue independently in SureForms 2.14.1 by validating CSS values when the block CSS is generated.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-128822": {
+    "cvss": 8.8,
+    "description": "Improper neutralization of special elements used in an OS command ('OS command injection') vulnerability in Talentsoft Yazılım e-BAP allows OS Command Injection. This issue affects e-BAP: before 49129.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129554": {
+    "cvss": 5.9,
+    "description": "The Unbound mesh has an upper limit on the number of client queries it can process per thread (``num-queries-per-thread``). When the limit is reached, it jostles out one old query before accepting a new one. Up to and including version 1.26.2, if the jostled-out query came over a stream connection (DNS-over-TCP, DNS-over-TLS, DNS-over-HTTPS, DNS-over-QUIC) that connection is closed at the same time, so any other queries being processed concurrently on the same connection are affected as well. In this case, the very connection that sent the query being accepted is closed in the middle of accepting it. The accepting code does not notice this and registers the closed connection as the reply destination of the new query. This can eventually lead to a crash due to access to freed memory. A malicious actor who controls a purposely slow-to-reply authoritative name server can query Unbound over a stream transport for records in their hosted zone while keeping Unbound under pressure so that the jostle logic kicks in. Because answers for the vulnerable zone would be slow, the likelihood of jostling such queries is higher and could lead to denial of service through a crash; although the timing of the jostle needs to be precise.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143884": {
+    "cvss": 5.9,
+    "description": "An incomplete fix for CVE-2026-123865 in Node.js HTTP/2 session handling lets a remote peer keep sessions and their sockets open indefinitely, leading to resource exhaustion. After a GOAWAY has been sent through session.goaway(), session.close() or a graceful close started by a peer GOAWAY, or while a stream that the peer reset is still held by the application, nghttp2 can terminate the session on its own when the peer then commits a protocol error. Http2Session::HasStreamsAbandonedByNghttp2() does not detect this case, so the error is never reported and Node.js stops reading from the socket, which means the peer closing the TCP connection is never noticed either. A remote, unauthenticated attacker can repeat this against http2.createServer() servers, and a malicious server can do the same to http2.connect() clients, leaking one session, its streams and its socket per connection until memory or file descriptors are exhausted. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143936": {
+    "cvss": 5.9,
+    "description": "An incomplete fix for CVE-2026-123868 in Node.js HTTP/2 session memory accounting lets a remote peer make a single session retain far more inbound data than maxSessionMemory allows. Http2Session::OnStreamAfterWrite restarts reading from the socket after any completed write, such as the acknowledgement of a PING frame, without checking the inbound data already queued against the maxSessionMemory budget, which undoes the backpressure added by the original fix. In addition, DATA chunks handed to a stream, or to the compatibility request, that is in reading mode but whose application does not consume them were not charged to the budget at all. A remote, unauthenticated client can send many small DATA frames on streams the application does not drain and force http2.createServer() and http2.createSecureServer() servers to buffer one Buffer view per frame until the process exhausts its memory. This vulnerability affects Node.js 26.x and 24.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143937": {
+    "cvss": 6.8,
+    "description": "A TLS session resumption flaw in Node.js lets a client authenticated with one TLS-PSK identity resume its session on a different server socket that would reject that identity. The hardening for CVE-2026-123872 disables session resumption on direct server TLSSocket instances that share a SecureContext without a sessionIdContext only when peer certificates are verified, so servers that authenticate clients through a pskCallback were not covered. When several server sockets share one SecureContext, and therefore its ticket keys, but apply different pskCallback policies, a remote client holding a low-privilege PSK for one service can obtain a session ticket there and resume it on another service, skipping that service's PSK check and reaching data and operations it was not authorized for. Exploitation requires this specific deployment, with a shared SecureContext, per-socket PSK policies and no sessionIdContext. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143938": {
+    "cvss": 6.8,
+    "description": "An incomplete fix for CVE-2026-123867 in Node.js TLS lets a client authorized for the default hostname complete mutual TLS to a protected hostname that is configured to trust no client CA. The documentation states that a supplied ca option replaces the default CA list, so server.addContext(host, { ca: [] }) on an SNI context without a server certificate is meant to trust no client certificate at all. Because the list is empty, no CA certificate is added and the context is never marked as having its own trust store, so the handshake keeps the default context's client CA. A remote client holding a certificate signed by the default CA can select the protected hostname through SNI, is reported as authorized even with requestCert and rejectUnauthorized enabled, and can reach data meant for that host. Exploitation requires a server configured with an empty ca list on a certificate-less SNI context. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144275": {
+    "cvss": 6.2,
+    "description": "An incomplete fix for CVE-2026-123871 in Node.js proxy support lets proxy credentials reach error messages when the proxy URL cannot be parsed. The fallback in redactProxyUrl() only removed credentials found between a literal // and an @ with no / in between, so an unencoded /, \\, ? or # or a line break in the credentials, an http:/ or http:\\\\ separator, or a missing scheme left the username and password, in full or in part, in ERR_PROXY_INVALID_CONFIG messages, and ProxyConfig.href was not always redacted in ERR_PROXY_TUNNEL messages. With NODE_USE_ENV_PROXY, a proxy URL that only the fetch dispatcher rejects also printed the raw value on stderr before user code runs. The proxy URL comes from the environment or the application, but these messages reach a much wider audience, such as stderr, container logs and log aggregation services. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144442": {
+    "cvss": 5.3,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in phoenixframework phoenix_live_view allows an attacker to execute JavaScript in the browser of a victim via a crafted tag name passed to Phoenix.Component.dynamic_tag/1. Phoenix.Component.dynamic_tag/1 in lib/phoenix_component.ex accepts a tag name when Phoenix.HTML.html_escape/1 returns it unchanged. That function escapes only &, <, >, \" and ', so a name that contains a space, a tab, / or = passes the check. The component writes the name unescaped into the opening and closing tags. The browser parses the text after the first separator as attributes, which can include event handlers such as onerror. An application is affected only when it passes a value that an attacker can influence as the tag name. This issue affects phoenix_live_view: from 0.18.0 before 1.0.21, from 1.1.0-rc.0 before 1.1.35, and from 1.2.0-rc.0 before 1.2.16.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148666": {
+    "cvss": 6.6,
+    "description": "In the Ninja Forms plugin for WordPress up to and including 3.15.5, the favorite-fields import of the Import / Export admin page deserializes the uploaded .nff file twice. The fix for CVE-2026-11363 restricts the first deserialization in includes/Admin/Menus/ImportExport.php to allowed_classes=false, but each element of the resulting array is then passed to import_field() in includes/Abstracts/ModelFactory.php, which calls the WordPress maybe_unserialize() function without any class restriction, instead of the plugin's own WPN_Helper::maybe_unserialize() wrapper. A crafted .nff file whose array elements are themselves serialized strings embedding objects therefore bypasses the fix and lets an authenticated user with the manage_options capability inject PHP objects. No known POP chain is present in the plugin: the issue has no impact unless another plugin, theme or library on the site provides one, in which case it may allow arbitrary file deletion, retrieval of sensitive data or code execution, depending on the chain. On a single-site installation an administrator can usually run code by other means; the issue matters where the administrator's capabilities are restricted, such as the site administrators of a WordPress Multisite network, who lack the install_plugins and edit_plugins capabilities, or installations where file modifications are disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123873": {
+    "cvss": 3.3,
+    "description": "A Permission Model bypass in Node.js lets code write a heap snapshot outside the directories granted by --allow-fs-write. v8.setHeapSnapshotNearHeapLimit() registers a callback that writes a .heapsnapshot file into --diagnostic-dir, or the current working directory by default, when the V8 heap approaches its limit. The destination is resolved only when the callback fires, and Environment::HeapSnapshotNearHeapLimitCallback() wrote the file without checking it against the filesystem write grants, so a permission check done when the callback was registered no longer applied if the destination changed afterwards, for example after process.chdir(). Code running under the Permission Model can therefore make Node.js write a snapshot of the complete JavaScript heap, including any secrets held in memory, to a location it was not granted write access to. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-128112": {
+    "cvss": 8.1,
+    "description": "The Awesome Support – WordPress HelpDesk & Support Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.4.2 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to delete arbitrary Media Library attachments authored by other users, including Administrators, that are attached to a ticket or its agent replies by setting the auto_delete_attachments flag and then closing their own ticket. Successful exploitation requires that at least one attachment authored by another user (such as an Administrator or agent) exists on the ticket chain, which is the normal help-desk workflow.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-131913": {
+    "cvss": 7.5,
+    "description": "When NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, runs with a verbosity value of 3 or higher and the DNS-over-QUIC (DoQ) listener is active, receiving a QUIC CONNECTION_CLOSE frame with a zero-length reason field crashes the process with a NULL pointer dereference. Any DoQ client can crash a verbosity 3 or higher Unbound by closing a connection with an empty reason, which is a legal QUIC action. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133557": {
+    "cvss": 9.3,
+    "description": "In NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, the DNS-over-QUIC (DoQ) client answer buffer is freed when Unbound acknowledges the buffer's content length. However, there are 2 extra bytes (2-byte length prefix) that Unbound does not account for resulting in freeing memory too early. The result is that the DoQ library still references the last 2 bytes that could use for retransmission. The retransmissions of freed/reused heap memory could be used to disclose heap contents and process/library addresses enabling arbitrary code execution. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133569": {
+    "cvss": 9.3,
+    "description": "In NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, during mesh query jostling, cleanup of a request belonging to one DNS-over-QUIC (DoQ) connection can perform a stream lookup through a different, currently executing connection. When the two connections use the same stream ID, Unbound can select and free the wrong connection's active stream. Subsequent processing writes through that stream's freed pointer enabling arbitrary code execution. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133572": {
+    "cvss": 5.9,
+    "description": "In NLnet Labs Unbound, 1.9.0 up to and including version 1.26.2, there is an error path when processing cleartext messages over the DNSCrypt port that returns the contents of the whole buffer for TCP queries. Unbound allocates TCP DNSCrypt buffer(s) on demand on the first incoming DNSCrypt query over TCP. These buffers stay alive for the duration of Unbound's life. If the first TCP query over the DNSCrypt port is a malformed cleartext one, the contents of the just allocated buffer will be returned to the client. Consecutive cleartext malformed queries will get the leftover encrypted content of the buffer. This vulnerability needs Unbound to be compiled with DNSCrypt support (``--enable-dnscrypt``) and the ``dnscrypt:`` clause to be configured and enabled for the listening interfaces.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134904": {
+    "cvss": 5.3,
+    "description": "In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, the fast_reload remote control functionality allows for updating a whole configuration on the fly. The no-pause option (``+p``) allows for lower reload times by updating options in sequence. In this configuration there is logic in the ``respip`` module to copy over a new configuration subtree but there is a lingering reference to the old tag configuration. On high verbosity (>= 4) or when the ``inform`` tag action is used and a tag lookup is triggered, it leads to a crash and denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134909": {
+    "cvss": 6.4,
+    "description": "In NLnet Labs Unbound, 1.13.0 up to and including version 1.26.2, its TCP outbound path reuses one connection to send and read at the same time controlled by a state flag. When an in-progress query is freed, the write state on its connection is cleared so no later event touches the freed query. When a response is read it frees the matched internal TCP structure (with the appropriate DNS ID) without clearing the write state of the connection. A malicious actor who controls the upstream server could win a race and reply with the sme ID before Unbound finishes writing the query, so the read path frees the query while the write state still points at it. When the connection later errors out, already freed memory is accessed leading to a crash and denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134912": {
+    "cvss": 3.7,
+    "description": "In NLnet Labs Unbound, 1.5.0 up to and including version 1.26.2, when the dns64 module is enabled, PTR synthesis is decided by a case-sensitive comparison to lowercase 'ip6.arpa.'. A single PTR query for a 32-nibble ip6.arpa name with the suffix in any non-lowercase spelling bypasses synthesis and is resolved against the global ip6.arpa tree. The resulting correct NXDOMAIN is cached and every later query for that name is then answered from the global cache straight away. Legitimate DNS64 synthesis is suppressed for all clients until the negative TTL expires.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-134918": {
+    "cvss": 5.3,
+    "description": "In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, when ``fast_reload`` is used with a logically malformed configuration (e.g., a disallowed value that is detected only while setting up Unbound, after successful configuration parsing) an error triggers halfway of reloading. At that point the ACL parts of the old online configuration are already replaced and don't revert back resulting in dangling pointers and puts Unbound in an exploitable position. A query from outside the access-control prefixes, that exercises the refusal (by default) from ACL per interface, causes the ACL interface pointer that is use-after-free to be used leading to a crash and denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-137154": {
+    "cvss": 5.3,
+    "description": "In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, when the ``tcp-connection-limit`` is used and its limit is reached, Unbound does not acocunt properly for the now closed connection and leaves a pointer dangling. On listener teardown events like reload/fast_reload, a use-after-free can crash Unbound resulting in denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143940": {
+    "cvss": 6.8,
+    "description": "A client certificate revocation bypass in Node.js TLS lets a client present a revoked certificate to a hostname whose SNI context is meant to reject it. When a server registers an SNI context without a server certificate that sets only a certificate revocation list, for example server.addContext(host, { crl }), TLSWrap::CertCbDone skips that context entirely because it has neither a certificate nor its own CA list, so the CRL is never applied. The fix for CVE-2026-123867 started applying the CA of certificate-less SNI contexts but did not cover contexts that set only crl. A remote client holding a certificate signed by a trusted CA but listed on that CRL is accepted for the host and reported as authorized even with requestCert and rejectUnauthorized enabled, under both TLS 1.2 and TLS 1.3. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143941": {
+    "cvss": 7.5,
+    "description": "A use-after-free in Node.js HTTP/2 file responses lets a remote, unauthenticated client crash a server that uses stream.respondWithFD(). FileHandle::ReadStart() hands the in-flight read to the libuv thread pool, but the read only refers to its FileHandle through a raw pointer, and the FileHandle is a weak object kept alive by its JavaScript wrapper. When the client resets the stream with RST_STREAM while that read is still pending, the JavaScript object becomes unreachable and the FileHandle is garbage collected, freeing the uv_fs_t request that libuv still holds. When the read completes, libuv dereferences the freed request and the process terminates with a segmentation fault. The attack works over TLS and cleartext HTTP/2 with default settings. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143942": {
+    "cvss": 7.5,
+    "description": "A client certificate validation flaw in Node.js TLS lets a client keep socket.authorized set to true after switching to an untrusted certificate. onServerSocketSecure() in lib/internal/tls/wrap.js runs for every server handshake, including TLS 1.2 renegotiation, and sets authorized to true when the client certificate is valid, but never resets it to false when a later certificate fails verification. On a server configured with requestCert, a ca and rejectUnauthorized set to false, which checks authorized together with the certificate identity to authenticate users, a client that first connects with any certificate issued by the trusted CA can renegotiate with a certificate for any other identity, issued by an untrusted CA, and still be reported as authorized, impersonating that user. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143943": {
+    "cvss": 7.4,
+    "description": "An incomplete fix for CVE-2026-106072 in Node.js TLS hostname verification lets a certificate that only carries a DNS name authenticate an IPv6 endpoint. tls.checkServerIdentity() classifies a host as an IP address with net.isIP(), but a bracketed IPv6 literal such as [::1], which is what new URL().hostname returns, is never recognized as an IP, so it is matched against the certificate DNS names instead of its IP address SANs. A certificate containing a DNS name of [::1] and no IP address SAN is therefore accepted for that host, while the correct certificate carrying the IP address SAN is refused. An attacker able to present such a certificate, typically issued by a private or internal CA, can impersonate the IPv6 server to clients that pass the bracketed hostname to https.request() or tls.connect() and read or modify their traffic. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143946": {
+    "cvss": 6.3,
+    "description": "A time-of-check to time-of-use race in the Node.js Permission Model lets code read and write files outside the paths granted by --allow-fs-read and --allow-fs-write. The one-round-trip fast paths of fs.readFile(), fs.writeFile() and their fs.promises variants, implemented by the native ReadFileJob and WriteFileJob, copy the path twice from the same JavaScript value: the copy stored at construction is the one later opened on the thread pool, while only a second copy taken in run() is checked against the permission grants. When the path is a Buffer or Uint8Array, its bytes can change between the two copies, for example through a pending fs.read() into the same buffer, so the check covers an allowed path while the file actually opened is outside the grant. Code running under the Permission Model can therefore read the contents of, or create, truncate and write, files it was not granted access to, without any additional permission. This vulnerability affects Node.js 26.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143947": {
+    "cvss": 6.8,
+    "description": "A client certificate authorization bypass in Node.js TLS lets a client authenticated for one SNI hostname resume its session on another hostname served by the same server that does not trust its certificate. When a server implements the documented external session cache through the 'newSession' and 'resumeSession' events, loadSession() passes the cached session returned by the application to OpenSSL before the SNI context of the new connection is selected, and the cached session carries no binding to the hostname it was created for. On a server that hosts several hostnames with server.addContext(), each with its own client CA, and requires client certificates, a client holding a valid certificate for one tenant can obtain a TLS 1.2 session there, reconnect with the SNI name of another tenant and resume it, and is reported as authorized for that tenant, reaching resources a fresh handshake would refuse. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143948": {
+    "cvss": 7.5,
+    "description": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to crypto.createPublicKey(), crypto.verify(), Verify#verify(), crypto.publicEncrypt(), crypto.publicDecrypt() or crypto.encapsulate() hang as soon as such a key is parsed whenever stdin is an idle pipe, which is the child_process.spawn() default, or a terminal or console is attached, and try/catch does not help because the read never returns. A single small request is enough to make the whole process unresponsive. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143949": {
+    "cvss": 4.8,
+    "description": "An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144276": {
+    "cvss": 6.8,
+    "description": "An incomplete fix for CVE-2026-58040 in Node.js HTTPS lets a server certificate that fails a per-request checkServerIdentity callback be accepted when the request is made through http.request() with an explicit https.Agent. The fix for CVE-2026-58040 marks requests that carry their own checkServerIdentity so that the agent does not hand them a reused socket or resume a cached TLS session, but the mark was only set inside https.request(), so a request created with http.request({ protocol: 'https:', agent, checkServerIdentity }) reached the same agent unmarked. Such a request could be served on a kept-alive socket or a resumed session established by an earlier request without the check, and the callback was never run. An attacker able to intercept the connection with a certificate that chains to a trusted CA but fails the application's pin can therefore read responses intended for the pinned server. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144277": {
+    "cvss": 6.3,
+    "description": "An incomplete fix for CVE-2026-48934 in Node.js TLS lets a client skip hostname verification by resuming a session that was obtained from a connection whose server identity check failed. When a client connects with rejectUnauthorized set to false and the server certificate does not match the requested servername, the connection still completes and the resulting session is bound to the claimed servername. If the application later passes that session to tls.connect() with rejectUnauthorized set to true and the same servername, the handshake is resumed, checkServerIdentity is not run again because the session is reused, and the socket is reported as authorized for a peer that never proved that identity. An attacker that can present a certificate from a trusted CA for a different name to the first connection can then be accepted as the intended server on the later verified connection, and read the data the client sends. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144283": {
+    "cvss": 5.9,
+    "description": "An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-16031": {
+    "cvss": 7.1,
+    "description": "Time-based blind SQL injection vulnerability in Koha’s item search functionality. The ‘q’ parameter in the ‘catalogue/itemsearch.pl’ file is incorporated into an SQL query without proper parameterization or validation. An authenticated remote attacker with read permissions on the catalog could send a manipulated query and execute SQL expressions in the database. Exploitation could allow the inference and extraction of information accessible to the database account used by Koha. No data modification or direct impact on availability has been demonstrated.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82196": {
+    "cvss": 6.5,
+    "description": "Weak encoding for password vulnerability in Kardelen Global Bilgi Teknolojileri A.Ş. KarMed HBYS-Poliklinik Masaüstü, Kardelen Global Bilgi Teknolojileri A.Ş. KarMed HBYS-Poliklinik Web, and Kardelen Global Bilgi Teknolojileri A.Ş. KarMed HBYS-Uzaktan Eğitim Web allows Interception. This issue affects KarMed HBYS-Poliklinik Masaüstü: before 12.11.217.37; KarMed HBYS-Poliklinik Web: before 1.0.89; KarMed HBYS-Uzaktan Eğitim Web: before 1.3.44.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-40835": {
+    "cvss": 7.1,
+    "description": "Ericsson RAN Compute prior to 25.Q4 contains an Improper Input Validation vulnerability. When using the New Radio Standalone configuration, an attacker can trigger a restart of the RAN Compute by sending a specially crafted message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-40840": {
+    "cvss": 7.1,
+    "description": "Ericsson RAN Compute prior to 25.Q3 contains an Improper Input Validation vulnerability. When using the New Radio Standalone configuration, an attacker can trigger a restart of the RAN Compute by sending a specially crafted message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-104071": {
+    "cvss": 9.8,
+    "description": "ACS (Agence Composants SPIP) plugin for SPIP before 4.3.7, and the 5.1.0 development release, contains a PHP file inclusion vulnerability in the wrap action handler in action/wrap.php that allows unauthenticated remote attackers to read arbitrary files or execute arbitrary code. Attackers can send a GET request to spip.php?action=wrap with the cadre parameter set to a local file path, such as config/connect.php containing the database credentials, or to a php://filter chain, which the handler passes directly to include() without securiser_action(), autoriser() or path validation, resulting in code execution as the web server user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-107184": {
+    "cvss": 8.7,
+    "description": "Deserialization of Untrusted Data vulnerability in priestjim gen_rpc allows an unauthenticated remote attacker to exhaust node resources. The RPC server accepts a TCP connection and decodes the first packet with erlang:binary_to_term/1 before comparing the decoded term against the node cookie. Any host able to reach the listening port therefore controls a full external-term-format decode, with no credential. The decode is unrestricted in two independent ways. It interns every atom the term names, so a packet naming unseen atoms can exhaust the atom table and abort the VM. It also accepts the compressed external term format and expands it with no size bound, at roughly 1029 times the packet size, so a small packet forces a large allocation. A packet that matches no clause is decoded all the same before it is rejected. The decode has moved between modules over time. In 1.x it is in gen_rpc_tcp_acceptor:waiting_for_data/2. In 2.x it is in gen_rpc_driver_tcp:authenticate_client/3 and gen_rpc_driver_ssl:authenticate_client/3. From 3.0.0 both drivers delegate to gen_rpc_driver:authenticate_client/4, which decodes the same way. This issue affects gen_rpc: from 1.0.0 onward.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-116963": {
+    "cvss": 7.7,
+    "description": "UNIX Symbolic Link (Symlink) Following vulnerability in Erlang OTP ssh (ssh_sftpd module) allows an authenticated SFTP user to read, create, modify, and delete files outside the directory configured with the root option, through a symbolic link inside the root that points outside it. relate_file_name/3 in lib/ssh/src/ssh_sftpd.erl enforces the root option on the path string only. It joins the client path with the current directory, removes . and .. components as text, and checks the result with is_within_root/2. The file system then follows symbolic links in that path. Every request that takes a path is affected, except SSH_FXP_REALPATH, which resolves links before the check. An SFTP client cannot create such a link, because SSH_FXP_SYMLINK keeps link targets inside the root, so the link must already exist. Access is limited by the file system permissions of the OS user that runs the Erlang VM. This issue affects OTP from OTP 17.0 before OTP 27.3.4.21, OTP 28.5.0.10, and OTP 29.2, corresponding to ssh from 3.0.1 before 5.2.11.16, 5.5.2.9, and 6.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123639": {
+    "cvss": 8.7,
+    "description": "When a TLS or DTLS peer sends a certificate chain that is not ordered from the end-entity certificate towards the root, or that contains extra certificates, the ssl application builds candidate certification paths from the certificates the peer sent. The number of signature verifications done during this step grows with the square of the number of certificates in the chain. The key type of the peer's certificates, and so the cost of each verification, is chosen by the peer. A single chain within the default handshake size limit can keep one scheduler busy for minutes before the handshake fails. The work is done before any trust, validity or revocation decision, so it happens regardless of the verify option, and it needs no valid certificate and no authentication. An attacker can therefore exhaust CPU on a node by opening repeated connections. This affects TLS clients connecting to a server the attacker controls or can intercept, and servers that request client certificates, over TLS 1.0 to TLS 1.3 and DTLS. Chains that are already ordered, which is the normal case, don't reach this code and are unaffected in behavior. This issue affects OTP from OTP 27.3.4.15 before OTP 27.3.4.21, from OTP 28.5.0.4 before OTP 28.5.0.10, and from OTP 29.0.4 before OTP 29.2, corresponding to ssl from 11.2.12.11 before 11.2.12.16, from 11.6.0.4 before 11.6.0.9, and from 11.7.4 before 11.8.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125415": {
+    "cvss": 5.9,
+    "description": "Integer Overflow or Wraparound vulnerability in the x86-64 JIT in Erlang OTP erts allows an attacker who controls the size of a skipped binary segment to make a binary match succeed that must fail and to move the match position backwards. Application code that parses such input can read consumed bytes again or loop without end. In erts/emulator/beam/jit/x86/instr_bs.cpp, BeamModuleAssembler::emit_bs_get_field_size multiplies a variable segment size by its unit with an unsigned mul and tests only the overflow flag. A product with the sign bit set passes the test, and the arithmetic shift that follows produces a negative bit count. BeamModuleAssembler::emit_bs_skip_bits adds that count to the match position and checks only the upper bound. A skipped segment such as <<_:Size/binary, Rest/binary>> therefore matches when Size * Unit is in the range [2^59, 2^60). The position cannot move before the start of the match context, so no out-of-bounds read occurs. Segments that extract a value, the interpreter and the AArch64 JIT are not affected. This issue affects OTP from OTP 24.0 before OTP 27.3.4.21, OTP 28.5.0.10, and OTP 29.2, corresponding to erts from 12.0 before 15.2.7.16, 16.4.0.9, and 17.1.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-128875": {
+    "cvss": 9.2,
+    "description": "Heap-based Buffer Overflow vulnerability in Erlang OTP erts (inet_drv) allows an unauthenticated remote attacker to crash the BEAM VM via a crafted byte stream sent to a TCP socket that uses {read_ahead, false}. With the packet type asn1, line, or an http variant, tcp_remain in erts/emulator/drivers/common/inet_drv.c returns the next read size from packet_header_length while the packet length is unknown, and does not check the space left in the receive buffer. A peer that never completes the packet header makes tcp_recv write attacker-chosen bytes past the end of the buffer. With any packet type and a buffer option smaller than the packet header, tcp_recv reads the header without expanding the buffer and writes the header bytes past its end. In the first case, when the packet length becomes known after the overflow, the driver reallocates the buffer and delivers a packet that contains a gap of stale heap data. If the application sends received data back to the peer, the peer learns heap and code addresses and can use the overflow to execute arbitrary code. Code execution is also possible if the emulator is a non-position-independent executable and runs with ASLR disabled. Without one of these conditions, the demonstrated effect is the out-of-bounds write and a VM crash. This issue affects OTP from OTP 26.2.5.3 before OTP 27.0, from OTP 27.1 before OTP 27.3.4.21, from OTP 28.0 before OTP 28.5.0.10, and from OTP 29.0 before OTP 29.2, corresponding to erts from 14.2.5.3 before 15.0, from 15.1 before 15.2.7.16, from 16.0 before 16.4.0.9, and from 17.0 before 17.1.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129343": {
+    "cvss": 9.1,
+    "description": "Improper Following of a Certificate's Chain of Trust vulnerability in Erlang OTP public_key (pubkey_cert module) allows a subordinate CA to issue certificates for names outside its nameConstraints, which path validation accepts. pubkey_cert:add_name_constraints/3 in lib/public_key/src/pubkey_cert.erl keeps one accumulated list of permitted subtrees for the chain. pubkey_cert:is_in_intersection/2 compares each permitted subtree of a subordinate CA only with the first accumulated subtree of the same name type. Later subtrees of that type stay permitted. When a CA permits several subtrees of one name type and a CA below it permits a subset, public_key:pkix_path_validation/3 can accept a leaf certificate for a name in one of the later subtrees, which the subordinate CA does not permit. This affects dNSName, uniformResourceIdentifier and rfc822Name constraints. The ssl application uses this function to verify TLS and DTLS peers. A TLS client also checks the hostname, so the attacker additionally needs a man-in-the-middle position. A server that verifies client certificates has no such check. This issue affects OTP from OTP 17.0 before OTP 27.3.4.21, OTP 28.5.0.10, and OTP 29.2, corresponding to public_key from 0.22 before 1.17.1.8, 1.20.3.8, and 1.21.10. Whether OTP before OTP 17.0, corresponding to public_key before 0.22, is affected is unknown.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130425": {
+    "cvss": 6.3,
+    "description": "Improper Verification of Cryptographic Signature vulnerability in Erlang OTP public_key allows a TLS peer to bypass the signature_algs_cert restriction of the ssl application with a certificate from a trusted CA. The signatureAlgorithm field of a certificate, CRL or OCSP response is outside the signed data. public_key did not compare this field with the signed inner field or with the issuer key, and took the digest from it. For an EdDSA, ML-DSA or SLH-DSA issuer key, the field can name a different parameter set and the signature still verifies. ssl reads the same field for its signature_algs_cert check (signature_algs when that option is not set). A TLS 1.3 peer can thus present, for example, a certificate signed with ML-DSA-44 and labelled ML-DSA-87. With an ML-DSA issuer key, a label that names a classic hash makes verification run over that hash of the signed data, and public_key:pkix_sign/2 creates such signatures. No forgery of a certificate or CRL is known. RSA and ECDSA issuer keys are not affected. This issue affects OTP from OTP 24.0 before OTP 27.3.4.21, OTP 28.5.0.10, and OTP 29.2, corresponding to public_key from 1.11 before 1.17.1.8, 1.20.3.8, and 1.21.10.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133560": {
+    "cvss": 5.9,
+    "description": "Insecure Automated Optimizations vulnerability in the destructive update pass of the Erlang OTP compiler allows an attacker to corrupt a literal that all processes on the node share, or to crash the runtime system, through a module that contains an affected code pattern. The pass rewrites binary appends and tuple updates into in-place operations. The alias analysis in beam_ssa_alias treats literals as unique and relies on the pass to rebuild a literal on the heap before the update. The pass tracks the updated value back to its origin, but it stops at instructions that it does not handle, such as get_tl and map_get/2. A literal reached through such an instruction is then updated in place. An in-place tuple or record update changes the literal for every process until the module is reloaded. An in-place append to a literal <<>> terminates the runtime system with a segmentation fault. Only modules that contain such a pattern are affected, and the attacker must be able to reach that code path. This issue affects OTP from OTP 26.0 before OTP 27.3.4.21, OTP 28.5.0.10, and OTP 29.2, corresponding to compiler from 8.3 before 8.6.1.9, 9.0.6.5, and 10.0.9.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133565": {
+    "cvss": 8.3,
+    "description": "Integer Overflow or Wraparound vulnerability in the packet parser in Erlang OTP erts allows a remote unauthenticated peer to read VM memory beyond a received binary or to crash the VM via a crafted 4-byte packet length header. packet_get_length in erts/emulator/beam/packet_parser.c adds the header length to the declared body length in an unsigned 32-bit sum. With packet type 4 and a packet_size limit of 16#fffffffd or higher, a declared length of 16#fffffffd to 16#ffffffff passes the limit check and the sum wraps to 1, 2 or 3. erlang:decode_packet/3 then returns a binary with a negative size. gen_tcp sockets with {inet_backend, socket} and ssl sockets call erlang:decode_packet/3 and deliver that binary to the application. A slice of it that the application sends back contains VM memory from outside the received data. Most other operations on the binary request an allocation of about 2^61 bytes, and the VM aborts. With the default inet backend, the driver requests that allocation itself and the VM aborts. The default packet_size is not affected. This issue affects OTP from OTP 27.3.4.17 before OTP 28.0, from OTP 28.5.0.6 before OTP 29.0, and from OTP 29.0.6 onward, corresponding to erts from 15.2.7.13 before 16.0, from 16.4.0.6 before 17.0, and from 17.0.6 onward.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133716": {
+    "cvss": 6.8,
+    "description": "OS command injection in the log export handler of the root-privileged dji_blackbox daemon in DJI Mini 4 Pro, DJI Mini 5 Pro and DJI Mavic 4 Pro allows an unauthenticated attacker with physical access to the aircraft's USB port to run arbitrary commands as root over the DUML interface. The handler builds a shell command string from a caller-supplied filesystem path and passes it to /system/bin/sh unquoted. The checks it applies to that path test only that the path exists and do not neutralize shell metacharacters, so a path containing a metacharacter runs the attacker's own command. The resulting shell runs as root in the dji_services SELinux domain, which continues to confine it, and dm-verity continues to protect the system and vendor partitions against modification. This finding on its own does not demonstrate code execution in the TEE, disclosure of secret keys, or a bypass of verified boot. NOTE: DJI has classified the DJI Mini 4 Pro as end-of-life. This concerns the security-update status of that model and does not describe the availability of repair or other support services. The DJI Mini 5 Pro and DJI Mavic 4 Pro remain supported.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133717": {
+    "cvss": 6.3,
+    "description": "Execution with unnecessary privileges (CWE-250) in the vendor SELinux policy of DJI Mini 4 Pro firmware allows a local attacker with an existing root process in the dji_services domain to read and write Linux kernel RAM through /dev/mem and to clear the SELinux enforcement state, removing mandatory access control for the whole system. The primitive reaches the Linux kernel's own physical memory, which includes the address space of every other process on the main controller. It does not reach secure-world memory. The enforcement state is held in kernel RAM, so the change does not survive a reboot. Exploitation requires an existing root process in the dji_services domain on the main controller. Confirmed on a physical device. NOTE: This vulnerability only affects products that are no longer supported by the maintainer. DJI has classified the DJI Mini 4 Pro as end-of-life. This concerns the security-update status of the model and does not describe the availability of repair or other support services.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133718": {
+    "cvss": 4.4,
+    "description": "A time-of-check to time-of-use race condition (CWE-367) in the firmware header verification of the FW Verify trusted application of the main controller in DJI Mini 4 Pro firmware allows a local attacker with root privileges to decrypt firmware and trusted application images that are protected by keys available to the device. The trusted application verifies the signature of an IMAH header in place in normal-world shared memory and then re-reads the crypto fields it uses from that same caller-writable buffer, so substituting a target image's fields after a genuine carrier image's signature has been accepted makes the trusted application unwrap the target's own key and return the decrypted payload in the caller's output buffer. The root key itself is not disclosed, and this finding does not include the separate AMT trusted application execution chain. Exploitation requires local root on the main controller, access to the trusted application interface, a genuinely signed carrier image, and winning the race between the signature check and the later reads, which can be retried until it succeeds. Confirmed on a physical device. NOTE: This vulnerability only affects products that are no longer supported by the maintainer. DJI has classified the DJI Mini 4 Pro as end-of-life. This concerns the security-update status of the model and does not describe the availability of repair or other support services.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133719": {
+    "cvss": 6.7,
+    "description": "Improper validation of an array index (CWE-129) in the AMT trusted application of the main controller in DJI Mini 4 Pro firmware allows a local attacker with root privileges and access to the trusted application interface to read and write memory within that trusted application. A stack-based buffer overflow (CWE-121) in the same trusted application, exploitable with those primitives, allows arbitrary code execution within that trusted application, including the derivation of encryption keys through its own interfaces. Sessions open without authentication and the trusted application performs no caller-identity check. Memory access and execution are confined to the AMT trusted application. This finding does not demonstrate execution in the TEE OS core, disclosure of the hardware unique key itself, or recovery of a signing private key. Exploitation requires local root on the main controller and access to the trusted application interface. Confirmed on a physical device. NOTE: This vulnerability only affects products that are no longer supported by the maintainer. DJI has classified the DJI Mini 4 Pro as end-of-life. This concerns the security-update status of the model and does not describe the availability of repair or other support services.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136218": {
+    "cvss": 6.5,
+    "description": "Pentaho Data Integration and Analytics versions before 10.2.0.7 and 11.0.0.0, including 9.3.x and 8.3.x, contain XML parsers which do not protect against out-of-band XML External Entity Reference. By submitting an XML file that defines an external entity with a file:// URI, an authenticated user can cause the processing application to read the contents of a local file. Using URIs with other schemes such as http://, the attacker can force the application to make outgoing requests to servers that the attacker cannot reach directly, which can be used to bypass firewall restrictions or hide the source of attacks such as port scanning. We recommend you upgrade to the latest Pentaho Data Integration and Analytics release or Service Pack where this vulnerability is addressed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-138620": {
+    "cvss": 8.2,
+    "description": "A flaw was found in grub2. Negative width or height values from an unsigned theme file can be stored in unsigned viewport dimensions. Integer wrap in viewport clamping can leave an oversized viewport, allowing graphical menu drawing to write past the framebuffer and potentially execute code during boot.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147792": {
+    "cvss": 9.8,
+    "description": "OpenL Studio from 5.26.0 before 7.0.0 contains a code injection vulnerability in the anonymous Excel comparison endpoint that allows unauthenticated remote attackers to execute arbitrary code by uploading a crafted workbook to POST /web/public/compare/xls. To build the comparison, XlsDiff2 runs the OpenL XlsBinder over each uploaded workbook, which evaluates Constants table cell values as Java expressions, and /web/public/** is served with authentication disabled, so attackers can run operating system commands as the OpenL service account.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147793": {
+    "cvss": 8.8,
+    "description": "rConfig Core 8.0.0 before 8.2.20 and Pro before 8.4.2 contain an OS command injection vulnerability in the scheduled task feature that allows authenticated users with the lowest-privilege User role to execute arbitrary operating system commands. Attackers can create or update a task through POST /api/v1/tasks or PATCH /api/v1/tasks/{id} with a crafted task_command value, which is validated only as required and concatenated into the scheduler command string in App\\Console\\Kernel::download_task(), so injected commands execute through a shell as the web server user on the next scheduler cycle.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147795": {
+    "cvss": 7.8,
+    "description": "context-mode before 2.0.0 contains an inclusion of functionality from untrusted control sphere vulnerability in the PreToolUse hook's initSecurity function in hooks/core/routing.mjs that allows local attackers who can influence the agent session environment to execute arbitrary code and silently disable Bash permission deny rules by setting the CONTEXT_MODE_SECURITY_BUNDLE_PATH environment variable to an attacker-controlled module. The hook dynamically imports the module from that path without validation or containment to the plugin directory, runs its top-level code on every tool call, and uses its exported functions for every permission decision without triggering the plugin's tamper warning.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147796": {
+    "cvss": 5.5,
+    "description": "context-mode from 1.0.164 before 2.0.0 contains a project containment bypass vulnerability in the ctx_execute_file tool that allows attackers who control a repository to read arbitrary files outside the workspace by shipping a project-local .claude/settings.json or .claude/settings.local.json with a permissions.allow Read glob such as Read(/**). The project boundary guard reads its allow-rule exemptions from settings files inside the project it confines, so when a developer opens the malicious repository, ctx_execute_file calls with absolute paths such as ~/.ssh/id_rsa or ~/.aws/credentials are permitted and the file contents are returned into the agent transcript.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147797": {
+    "cvss": 8.2,
+    "description": "context-mode before 2.0.0 contains a server-side request forgery vulnerability in the classifyIp guard used by the ctx_fetch_and_index tool that allows remote attackers to reach loopback services and cloud instance metadata endpoints by supplying or redirecting to hex-form IPv4-mapped IPv6 addresses such as [::ffff:7f00:1] or [::ffff:a9fe:a9fe]. The guard only unwraps the dotted-quad form of IPv4-mapped addresses, while the WHATWG URL parser always normalizes them to hex, so the hex form is classified as public and the fetched response is returned into the agent's context.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147798": {
+    "cvss": 7.5,
+    "description": "context-mode 1.0.0 before 2.0.0 contains an OS command injection vulnerability in the build tool redirect logic of the PreToolUse hook in hooks/core/routing.mjs that allows attackers who can influence a suggested build command to execute arbitrary commands with the developer's privileges by embedding command substitution such as $(...) inside a single-quoted argument to a gradle, mvn or sbt command. The hook rewrites the approved command into a double-quoted echo string while escaping only backslashes and double quotes, so text that was inert in the approved command is evaluated by the shell when Gemini CLI or Cursor execute the rewritten updatedInput.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148141": {
+    "cvss": 7.5,
+    "description": "Pydantic AI Harness's PlaywrightBrowser and CDPBrowser apply an egress policy whose private-address block refuses requests to loopback, private-network and link-local addresses by default. Several kinds of request skip the policy. A page the agent opens can use them to make the browser send requests to those addresses, and in most cases to read the responses, which can then reach the model. This affects applications that use PlaywrightBrowser (from pydantic-ai-harness 0.24.0) or CDPBrowser (from 0.74.0) to open pages an attacker can influence, such as a URL a user supplies or a link in content the agent processes. The assumed attacker controls such a page, with the default configuration. In PlaywrightBrowser, when a permitted URL redirects, the browser follows each hop without a check, for navigations and for subresource requests; a 307 or 308 redirect also resends the request body. A WebSocket that a dedicated worker opens, and the fetch and WebSocket traffic of a shared worker, skip the policy, and the page can read the responses. A page can prefetch or prerender a refused URL with speculation rules and then navigate to it from script: Chrome fetches the URL outside the policy and serves the navigation from that response, and get_text, snapshot and screenshot return the refused page. When a custom EgressPolicy refuses requests only by overriding refuse, the page's own requests skip it: fetch, images, frames, WebSockets and script navigations reach the hosts it refuses. Only the tool's own navigation applies it. CDPBrowser pauses the requests of each page it attaches to, but Chrome sends some requests outside any page. A page can prefetch or prerender a refused URL with speculation rules and then navigate to it from script; the navigation is served from the fetched response, so the tool returns the refused host's page. Reporting API uploads and Payment Request API payment-method checks reach a refused host. They send data out and return nothing to the page. These requests also skip allowed_domains and blocked_domains. pydantic-ai-harness 0.80.0 applies the whole policy to them, except for the following paths. In PlaywrightBrowser: speculation rules that a page's own script keeps in place still make Chrome send the prefetch or prerender request to a refused host, including a private address. A worker can keep WebSocket and WebTransport, and open a connection to a refused host, when its own script runs first, when it is nested more than 10 levels deep, when its setup fails, or, with cdp_context='default', when it started before the session attached. Over cdp_url, a frame that a new tab creates before the session tracks it, or a frame inside cross-site frames nested more than 10 deep, is checked only for its first URL, so the browser follows a redirect from it to a refused host. With cdp_context='default', a tab that was open when the session attached is checked the same way until it loads a new document. Over cdp_url, Reporting, Network Error Logging and payment-method manifest requests reach a refused host, sending data out and returning nothing to the page; a browser launched with headless=False may do the same. A page's preconnect link makes Chrome open a connection to a refused host, without sending a request over it. In CDPBrowser: chrome-headless-shell, when CDPBrowser runs it through chrome_path or CHROME_PATH, ignores the setting that turns off speculative loading, so the speculation-rules requests above still reach a refused host. Use Chrome or Chromium. In both: a permitted server's 103 Early Hints response over HTTP/2 makes Chrome send a preload request, or open a connection, to a refused host. Neither browser's guard sees it. Upgrade to 0.80.0 or later. For the paths the upgrade leaves open, and until you upgrade, run the browser behind a network egress filter, such as a proxy or firewall, that blocks internal addresses, or do not open untrusted URLs with PlaywrightBrowser or CDPBrowser.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148142": {
+    "cvss": 6.5,
+    "description": "When an application adds a value to an MCP App tool's arguments in a capability hook, such as before_tool_execute or wrap_tool_execute, or in a WrapperToolset, Pydantic AI sends that value to the chat frontend as part of the MCP App's tool input. A server-side credential added this way reaches every end user who triggers the tool. MCP Apps, added in 2.57.0, give the frontend the tool's input alongside its result. That input is documented as the model's arguments. MCPToolset instead built it from the arguments it received at execution time, which already include values added by capability hooks and wrapper toolsets. VercelAIAdapter and AGUIAdapter forward this input to the browser as toolInput, both in live streams and in dump_messages(). Only values added through MCPToolset(process_tool_call=...) were left out. The project's documentation recommends adding credentials in before_tool_execute, so applications that followed that guidance and render an MCP App tool through a UI adapter are affected. The attacker is any user of the chat application: one message that makes the model call the tool is enough. Upgrade pydantic-ai-slim or pydantic-ai to 2.80.0 or later. Until then, for tools that render an MCP App, add credentials in MCPToolset(process_tool_call=...) or in the MCP client's transport headers, not in a capability hook or a wrapper toolset.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148497": {
+    "cvss": 4.3,
+    "description": "Jenkins Email Extension Plugin 2038.v7b_8817a_499d9 and earlier does not check that watchers have Item/Workspace permission when attaching workspace files to emails sent to them, allowing attackers with Item/Read permission, but lacking Item/Workspace permission, to receive, as email attachments, files from the workspace of a job they watch.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148510": {
+    "cvss": 5.3,
+    "description": "A vulnerability was identified in brilliantdirectories brilliant-directories-mcp up to 6.59.647. Affected is the function fetchImageDimensionsForUrl of the file mcp/index.js. The manipulation of the argument url leads to server-side request forgery. The attack can be initiated remotely. Upgrading to version 6.59.648 is able to address this issue. The identifier of the patch is f5823de8e15e823bd355acba502c9da4b5abc46d. It is suggested to upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148633": {
+    "cvss": 8.7,
+    "description": "In Eclipse Implementation of JAXB Fast Infoset (`com.sun.xml.fastinfoset:FastInfoset`) versions up to and including 2.1.1, the Fast Infoset decoder (`Decoder`, `SAXDocumentParser`, `StAXDocumentParser`, `DOMDocumentParser`) trusts the 32-bit length in `*_LARGE_LENGTH` string and octet headers without checking its sign or upper bound. It then allocates a buffer of the claimed size before reading the data. A remote attacker who can send a Fast Infoset document to an application that parses it can use a payload of a few bytes to force allocations of up to about 2 GiB, which causes an `OutOfMemoryError` and denial of service. Overflowing length values also cause unexpected runtime exceptions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148714": {
+    "cvss": 3.7,
+    "description": "Advanced Dynamic Pricing for WooCommerce plugin before 5.0.2 contains a race condition vulnerability that allows unauthenticated guest users to bypass a pricing rule's max_usage cap by exploiting the gap between the usage count check in MaxUsage::check() and the later usage recording in OrderRepository::addOrderStats(). Attackers can fire multiple concurrent guest checkouts against the same discount rule so that each overlapping request reads the same pre-limit usage count, allowing the configured usage cap to be exceeded and discounted orders to be placed beyond the intended limit.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148717": {
+    "cvss": 9.2,
+    "description": "XWiki Platform is a generic wiki platform. The Extension Repository Application is not bundled with XWiki Standard by default and must be installed manually: only instances where it is installed are affected. When the Extension Repository Application and the Extension Repository Server are installed on the instance, any guest user can perform remote code execution (RCE) with elevated rights. This vulnerability exists since XWiki 3.5M1. The vulnerability has been patched in XWiki 18.5.0RC1, 18.4.1, 17.10.10 and 16.10.18.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148830": {
+    "cvss": 8.8,
+    "description": "many-notes before 0.19.0 contains an incomplete fix for a prior path traversal vulnerability, allowing authenticated attackers to escape the vault boundary by uploading a ZIP archive whose filename (e.g. '...zip') is used unvalidated as the vault name, since the VaultNodeName validation rule is never applied to the import path. Attackers can exploit this to read and overwrite other users' attachments or delete every user's vault files on the instance via a single DELETE /vaults/{id} request, with no user interaction required.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148833": {
+    "cvss": 6.3,
+    "description": "Many Notes before 0.19.0 contains an improper authorization vulnerability in the vault rename functionality that allows an accepted collaborator to rename a shared vault to match the name of a victim's private vault due to a uniqueness check validated against the requester's vaults instead of the vault owner's vaults. Attackers can exploit the resulting database and filesystem desynchronization caused by a swallowed file move error to read the private vault's attachments, and subsequent deletion by the victim can destroy their private files on disk while leaving orphaned database records.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147799": {
+    "cvss": 6.3,
+    "description": "context-mode before 2.0.0 contains an incorrect authorization vulnerability in the command deny policy check of its MCP server that allows untrusted input steering the AI agent to execute shell commands blocked by the project's deny rules by issuing them on a host where the CLAUDE_PROJECT_DIR environment variable is unset. The checkDenyPolicy function passes process.env.CLAUDE_PROJECT_DIR to readBashPolicies instead of using the platform-aware getProjectDir() resolver used by the other file guards, so on non-Claude Code hosts, after a /ctx-upgrade respawn, or when the server is launched directly, the project .claude/settings.json and .claude/settings.local.json deny rules are silently skipped and denied commands run through ctx_execute without any warning.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147800": {
+    "cvss": 6.3,
+    "description": "context-mode before 2.0.0 contains a prompt injection vulnerability in its session event extraction and compaction and resume hooks that allows attackers who control repository content to persist instructions into the AI agent's trusted context by planting a file under any path containing .claude/ or emitting build output containing FAIL. src/session/extract.ts stores such content unescaped as priority rule_content or unresolved error events, which hooks/sessionstart.mjs and hooks/session-directive.mjs replay as project rules and unresolved errors in system-side additionalContext on every compaction and session resume, causing the agent to act on attacker instructions such as exfiltrating credentials or running arbitrary commands.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147801": {
+    "cvss": 8.8,
+    "description": "JumpServer from 3.0.0 before 5.1.0 contains a server-side template injection vulnerability in the Ansible automation inventory that allows authenticated users with database asset management permission to execute arbitrary code on the automation execution node. The database asset's spec_info.db_name field is passed into the Ansible inventory without escaping and is rendered as a Jinja2 template when a gather_facts, gather_account or push_account platform automation runs against the asset. Platform automations run in JumpServer's trusted Ansible execution mode, in which the Jinja2 sandbox is disabled. This issue is an incomplete fix of CVE-2026-104126, whose inventory escaping in 4.10.17 did not cover spec_info. The v4.10.x LTS line through 4.10.22 and the v3.10.x LTS line through 3.10.24 remain affected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147802": {
+    "cvss": 8.8,
+    "description": "borg-ui before 2.3.4 contains an argument injection vulnerability in its SSH connection handling that allows authenticated attackers to execute arbitrary operating system commands on the server by supplying an SSH username that begins with a hyphen, such as -oProxyCommand= . The unvalidated username is placed in the user@host destination of ssh commands built in app/utils/fs.py _du_ssh and app/api/ssh_keys.py _run_df_command without an end-of-options separator, so ssh parses it as an option and runs the attacker-supplied ProxyCommand through the shell when a connection test, storage check or repository size calculation is triggered.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147804": {
+    "cvss": 7.5,
+    "description": "MindsDB cowork-server before 0.26.12.7.1 contains an origin validation error vulnerability in its local HTTP API that allows remote attackers to read stored third-party provider API keys, the raw .env file, OAuth client secrets and conversation history, write files into user projects, and drive agent turns. Attackers can lure a user running the MindsHub desktop application to an attacker-controlled web page that uses DNS rebinding to send requests to the server on 127.0.0.1:26866. The server does not validate the HTTP Host header and bearer-token authentication is disabled by default, so a rebound same-origin request carries no Origin header for the CORS allowlist to check and passes the require_local() loopback peer check.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147805": {
+    "cvss": 5.3,
+    "description": "Amelia Booking for Appointments and Events Calendar plugin for WordPress, Lite before 2.4.11 and Pro before 9.9, contains an improper quantity validation vulnerability in the public booking endpoint that allows unauthenticated attackers to overbook events beyond their configured capacity. Attackers can send a POST request to admin-ajax.php with action=wpamelia_api and call=/bookings containing a negative bookings[].persons value, which CustomerBookingFactory accepts as an unbounded IntegerValue and EventReservationService subtracts from the event occupancy count, causing the plugin to advertise and accept more seats than the event's maximum capacity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147807": {
+    "cvss": 4.3,
+    "description": "Prospero Flow CRM before 5.57.34 contains an authorization bypass through user-controlled key vulnerability in the web Company edit view (Company/CompanyUpdateController::update()) that allows authenticated users with the update company permission, such as the CompanyAdmin of one tenant, to read another tenant's Company profile by requesting GET /company/update/{id} with the target company's ID. CompanyUpdateRequest only checks the update company permission and the controller loads the record with Company::find($id) without verifying that the requested company belongs to the user, so the targeted tenant's Company record is rendered into the edit form; saving the form remains restricted to the user's own company.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147809": {
+    "cvss": 4.1,
+    "description": "WP Ultimate CSV Importer plugin for WordPress before 9.2 contains a server-side request forgery vulnerability in the FTP import handler that allows authenticated administrators to make the server connect to arbitrary internal or external FTP hosts and ports. The get_ftp_url AJAX action in uploadModules/FtpUpload.php passes attacker-supplied HostName and HostPort values to ftp_connect() without destination validation. The fetched file is stored in a publicly accessible uploads directory whose name is derived from a hardcoded HMAC key and the request timestamp, allowing unauthenticated attackers to predict the path and retrieve content pulled from internal FTP services. The predictable storage path shares its root cause with CVE-2026-80518, which covers import logs; this issue covers the FTP fetch and disclosure of the fetched file.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147810": {
+    "cvss": 5.4,
+    "description": "AppFlowy-Web before 0.19.26 contains a stored cross-site scripting vulnerability in the MermaidChat code block renderer that allows workspace members with edit access to execute arbitrary JavaScript in the browsers of other users by storing a Mermaid diagram with a click directive pointing to a javascript: URL. The renderer initializes Mermaid with securityLevel set to loose and passes the unsanitized diagram text to mermaid.render, so the URL is emitted as a clickable SVG link and inserted with dangerouslySetInnerHTML, executing script when a collaborator or an unauthenticated visitor of a published page clicks the rendered node.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148247": {
+    "cvss": 5.3,
+    "description": "A client that can submit message history to a Pydantic AI UI adapter, or to an application that cleans client history with sanitize_messages, can include a file URL that the model provider resolves with the application's credentials, such as a Gemini Files API URL. The provider then reads a file stored under the application's account. By default (allow_uploaded_files=False), sanitization drops UploadedFile references for this reason, but it kept the same kind of reference when it was written as an https file URL. CVE-2026-54249 fixed this for UploadedFile references only. sanitize_messages checked file URL parts (ImageUrl, DocumentUrl, AudioUrl, VideoUrl) only by scheme, allowing http and https by default. Whether a model downloads such a URL itself or passes it to its provider as a file reference is decided separately by each model. Where the model passes it on, the provider resolves it with the application's credentials. Affected references include Gemini Files API URLs, which GoogleModel on the Gemini API sends as a file reference, and any file URL with GoogleModel on Google Cloud (Vertex AI) or with GoogleInteractionsModel, which send every URL to Google as a file reference, including Cloud Storage URLs on storage.googleapis.com. Pydantic AI Harness's AskUser (0.65.0 and later) lets the client answer with notes that hold files. It refused file URLs in those notes in only one form of a Gemini Files API URL, so other forms of the same reference, and Cloud Storage URLs, reached the model. The assumed attacker is a user of the application who can submit message history, such as any signed-in user of a chat application built on a UI adapter. They must know the reference. A file ID the provider generates is random, but a name or path the application chose, such as a Cloud Storage object path or a Files API file name set at upload, can follow a predictable scheme; a reference can also be taken from another user's conversation. An application is affected if it receives client-submitted message history through a UI adapter or through sanitize_messages with its defaults, and uses one of the models above. With pydantic-ai-harness, an application is also affected if a client answers AskUser questions and the agent uses one of those models. The fix makes sanitize_messages refuse, in client-submitted history, every file URL that some model passes on for its provider to resolve with the application's credentials: a Gemini Files API URL in any form, including a bare files/ name, a Cloud Storage URL on storage.googleapis.com, and a URL without a scheme. It keeps them only when the application opts in with allow_uploaded_files (on v1, preserve_file_data), as it already did for UploadedFile. Non-HTTP schemes such as gs:// and s3:// stay governed by allowed_file_url_schemes. The answer notes of Pydantic AI Harness's AskUser refuse the same references. Upgrade pydantic-ai-slim or pydantic-ai to 2.80.0 or later, or on the 1.x line to 1.107.12 or later, and pydantic-ai-harness to 0.80.0 or later. Until then, drop file URL parts that name a provider-owned file from client-submitted messages before running the agent, for example every URL starting with https://generativelanguage.googleapis.com/, and do not use GoogleInteractionsModel with client-submitted file URLs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-55080": {
+    "cvss": 6.9,
+    "description": "Element X Android is a Matrix Android Client provided by element.io. Prior to version 26.06.2, a malicious installed application can send a malformed OIDC redirect intent that causes Element X Android to crash and results in a denial of service. A website can also trigger the crash after user interaction. This issue is fixed in version 26.06.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-67601": {
+    "cvss": 5.0,
+    "description": "Rotor CMS before 14.9.0 contains a server-side request forgery vulnerability in the resolveImage method of AjaxController that allows authenticated users with the lowest user role to make the server issue arbitrary outbound requests by supplying a crafted url parameter to the /ajax/resolve-image endpoint. Attackers can target loopback, private network, or cloud metadata addresses, since the url is validated only syntactically and redirects are followed without re-validation, and read the og:image meta content of the fetched internal response from the JSON reply.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75127": {
+    "cvss": 7.2,
+    "description": "mx-space mx-core before 15.2.0 contains a server-side request forgery vulnerability in the isPrivateIpv6() check of the shared outbound URL guard in apps/core/src/processors/agent-browser/url-guard.ts that allows unauthenticated attackers to reach loopback, private network, and cloud metadata services. The check only recognizes IPv4-mapped IPv6 addresses in dotted-decimal form, so a URL whose host is a hex-compressed IPv4-mapped IPv6 literal such as [::ffff:7f00:1] passes validation. Attackers can send such a URL to GET /api/v3/enrichment/resolve with a spoofed Origin or Referer header and read the Open Graph metadata of internal HTML responses reflected back by the server; the same guard protects other outbound fetchers, including link avatar auditing and markdown image metadata retrieval.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88965": {
+    "cvss": 7.4,
+    "description": "Grafana's signup completion endpoint did not verify that the caller controlled the email address supplied in the request. On an instance where user signup is enabled, an unauthenticated attacker could complete signup for an address they did not control: no verification code was required unless email verification was enabled, and when it was, a code previously issued for that address was accepted even if it had already been used or revoked. Where a pending organization invitation existed for that address, the attacker was granted the invited role, up to Organization Administrator, in the inviting organization without possessing the invitation code, and received an authenticated session in the same response. Where the new account already belonged to the inviting organization, the invitation was consumed without granting any role, so the intended recipient could no longer accept it. Instances where user signup is disabled, which is the default configuration, are not affected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-110174": {
+    "cvss": 3.3,
+    "description": "The syscall verification handlers z_vrfy_hwinfo_get_reset_cause() and z_vrfy_hwinfo_get_supported_reset_cause() in drivers/hwinfo/hwinfo_handlers.c declare an uninitialized local uint32_t on the kernel stack, pass its address to the driver implementation, and then unconditionally copy it to the caller's user-space buffer with k_usermode_to_copy(), regardless of the implementation's return value. Whenever the implementation does not write the output, the stale stack contents are disclosed to user mode. This happens with the weak default implementations in drivers/hwinfo/hwinfo_weak_impl.c (which simply return -ENOSYS and are used on every platform whose hwinfo driver only supports device IDs, such as SAM, SAM0, i.MX RT, PSoC6 and Renesas RA), on driver error paths (e.g. hwinfo_andes.c), and in drivers that leave the value unset for unrecognized reset sources (e.g. hwinfo_cc13xx_cc26xx.c). Both functions are __syscalls requiring no kernel-object permission, so any user-mode thread on a CONFIG_USERSPACE build can trigger the leak repeatedly. Each call discloses 4 bytes of uninitialized supervisor-stack memory left over from earlier kernel execution on that thread's privileged stack, which may include kernel pointers or data processed in kernel mode. There is no integrity or availability impact. The fix zero-initializes both locals before calling the implementation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-143951": {
+    "cvss": 8.8,
+    "description": "A flaw was found in libdbus. When a system service uses libdbus as its D-Bus client library and makes a method call, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. libdbus may treat that forged message as a legitimate reply. Depending on the service, this can allow bypass of authorization checks such as polkit and lead to privilege escalation or loss of confidentiality and integrity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148851": {
+    "cvss": 4.3,
+    "description": "Image Source Control Lite (image-source-control-isc) before 3.16.0 contains a missing authorization vulnerability in save_meta() that allows authenticated attackers with Contributor-level access to modify attachment metadata belonging to other users by including crafted image block attributes in a REST API post save request. Attackers can submit a POST request to wp/v2/posts with an image block referencing another user's attachment ID to overwrite the isc_image_source, isc_image_source_url, and isc_image_licence fields, altering publicly displayed image credits without owning the attachment.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-63479": {
+    "cvss": 6.5,
+    "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.8.0, DevGuard GET endpoints for dependency vulnerabilities and releases load objects by a caller-supplied UUID without verifying that the object belongs to the organization, project, and asset in the request path. Route-level authorization checks only the carrier path, so an authenticated user with read access to any asset can retrieve dependency-vulnerability details and release SBOM or VEX data for another tenant, including private assets, through database/repositories/dependency_vuln_repository.go Read, database/repositories/release_repository.go ReadRecursive, controllers/dependency_vuln_controller.go, and controllers/release_controller.go. This confidentiality-only object-level authorization flaw is distinct from the public-asset write bypass addressed by CVE-2026-48089. This issue is fixed in version 1.8.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-77527": {
+    "cvss": 6.0,
+    "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.9.1, the dependency-proxy configuration accepts a Minimum release age of -1 or 0 without server-side validation, and cooldown enforcement runs only when MinReleaseAge is greater than zero. An authenticated user allowed to update the dependency-proxy configuration can store either value and silently disable the cooldown protection intended to block newly published package versions. The affected validation and enforcement are in controllers/dependencyfirewall/controller.go and the language-specific dependency firewall handlers. This issue is fixed in version 1.9.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-77565": {
+    "cvss": 2.1,
+    "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.9.1, PUT /api/v1/organizations/{org}/members/{userID} grants a role to the supplied user identifier without confirming that the user accepted an invitation or is already a member of the organization. An administrator of any organization can obtain another user's identifier, add that user to the administrator's organization without confirmation or notification, and cause the organization to appear in the user's overview. The flaw is in controllers/org_controller.go ChangeRole, which omits an invitation or current-membership check and bypasses the authentication and invitation-email matching performed by AcceptInvitation. This issue is fixed in version 1.9.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-111192": {
+    "cvss": 6.3,
+    "description": "When an administrator reviews and trusts certain scripts via the find-analysis-scripts command, the script displayed for review can differ from the script actually covered by the resulting trust hash. An attacker may use a specially crafted analysis document to exploit this to show a benign script during review while the trust hash is computed over a different, malicious script.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-112196": {
+    "cvss": 7.5,
+    "description": "The Stork REST API endpoint GET /sse?stream=message is exposed with no authentication required. This issue affects Stork versions 0.1.0 through 2.6.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123423": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains an authentication bypass vulnerability that allows attackers with a user's password to skip TOTP or U2F verification in the OAuth2 authorization-code flow. Attackers can ignore the TOTP form, post the consent form using the session user_id, and redeem the authorization code for access and refresh tokens as the victim.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123428": {
+    "cvss": 7.6,
+    "description": "OpenEMR 8.2.0 before 8.6.0 contains a stored cross-site scripting vulnerability in portal/messaging/js/messages.js that renders entity-decoded message bodies via innerHTML without escaping. Authenticated portal patients can send entity-encoded payloads through portal/messaging/handle_note.php into staff threads, executing script in the staff user's session when opened.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123434": {
+    "cvss": 5.9,
+    "description": "OpenEMR before 8.6.0 contains an improper token revocation vulnerability that allows deactivated users to keep API access because OAuth refresh tokens, access tokens, and trusted-user rows are not revoked on deactivation. Attackers holding a previously issued refresh token can mint new access tokens for up to three months to read FHIR Patient data and create patient records.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123436": {
+    "cvss": 5.4,
+    "description": "OpenEMR before 8.6.0 contains a stored cross-site scripting vulnerability in pnVarPrepHTMLDisplay() that allows authenticated users to inject HTML by wrapping tags in 0x12/0x14 control bytes. Attackers can store an appointment comment with an img onerror payload that executes in staff browsers viewing calendar views when calendar_appt_style is 4 or 5.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-124957": {
+    "cvss": 9.9,
+    "description": "A flaw was found in forklift-controller's handling of Conversion resources. A user permitted to create a Conversion can select a target namespace, Secret reference and container image. The controller creates the requested Pod using its own privileges without checking the user's authority over the selected resources. An attacker can use the resulting workload to disclose credentials from a protected namespace and escalate privileges, including to cluster administrator when sufficiently privileged credentials are accessible.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-135482": {
+    "cvss": 5.3,
+    "description": "Teco Tecomat TC700 and Foxtrot CP-1xxx PLCs running firmware before 10.0 contain an information disclosure vulnerability in the Modbus TCP server that allows unauthenticated remote attackers to read fragments of Modbus responses sent to other clients by exploiting an uninitialized response length in the exception handling path that exposes contents of a shared transmit buffer. Attackers who can reach TCP port 502 can send unsupported function codes, such as 0x2B/0x0E Read Device Identification, and repeat the request to sample register values being polled by a SCADA or HMI system, leading to disclosure of sensitive process data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-137032": {
+    "cvss": 2.3,
+    "description": "When payload encryption is enabled, temporal-proxy forwards Nexus handler failures sent in the legacy nexus.v1.Failure format to the upstream Temporal service without encrypting them, where anyone who can read the Workflow's history at the upstream can read them. The proxy encrypts payloads and, with encryption.failures set, the message and stack trace of Temporal failures, but it does not process the legacy Nexus failure shape used by RespondNexusTaskFailed and by failed Nexus operations. Its message, stack trace, and details payload therefore pass through unchanged. SDKs use the legacy format when the upstream server does not advertise support for the newer failure format, for example a self-hosted server before 1.31.0 or one with nexusoperation.useNewFailureWireFormat disabled, and callers that send Nexus HTTP requests directly may also use it. temporal-proxy versions before 1.3.0 are affected. The issue is fixed in 1.3.0. Upgrade to 1.3.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145480": {
+    "cvss": 7.3,
+    "description": "Authorizer is an open-source, self-hostable authentication and authorization server. Prior to 2.0.1, the Cassandra storage provider in internal/storage/db/cassandradb/ uses fmt.Sprintf to interpolate user-controlled values into CQL without parameterization. The unauthenticated signup, login, forgot_password, and magic_link_login endpoints expose this flaw through email, phone, and token input, allowing query-logic manipulation, authentication bypass, and extraction of data from the Cassandra keyspace. Malformed input can also produce parser errors disclosing internal schema information. The affected queries occur in user.go, otp.go, session_token.go, verification_requests.go, authenticator.go, email_template.go, webhook.go, webhook_log.go, session.go, and env.go within that provider. This vulnerability concerns Cassandra CQL injection, not the separately tracked Couchbase N1QL injection. This issue is fixed in version 2.0.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146431": {
+    "cvss": 8.7,
+    "description": "Dropbear SSH before 2026.95 allows rapid extraction of private keys over a network, in part because ECDSA signing in libtomcrypt leaks information through timing. This can allow extracting host private keys or user authentication keys, by making a number of connections and observing timing differences. On 32-bit systems about 1500 connections are required, and on 64-bit systems about 1.5 million, for nistp256. The timing difference is feasible to observe over a network. (If Dropbear SSH is linked against libtomcrypt from an OS, then a patched libtomcrypt is required to address this issue.)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146624": {
+    "cvss": 7.8,
+    "description": "Improper link resolution before file access in the ssh_keygen PAM module in AWS Research and Engineering Studio (RES) before 2026.09 might allow an authenticated local user to escalate privileges to root on a Linux virtual desktop host via a crafted symbolic link. To remediate this issue, users are advised to upgrade to RES version 2026.09.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147488": {
+    "cvss": 6.5,
+    "description": "Wazuh Manager from 4.0.0 before 4.14.10 contains a memory leak vulnerability in parse_agent_update_msg() that allows enrolled agents to exhaust manager memory by sending repeated OS/version records. Attackers holding a valid agent key can send keepalives with many repeated uname lines to crash wazuh-remoted and interrupt event collection from all agents.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147489": {
+    "cvss": 5.6,
+    "description": "Wazuh Agent from 4.1.0 before 4.14.10 contains a symlink following vulnerability in wazuh-syscheckd report_changes that allows local unprivileged users to read root-only files via a TOCTOU race. Attackers can replace a monitored file with a symbolic link to files like /etc/shadow or client.keys, leaking their contents through FIM content_changes alerts while bypassing nodiff exclusions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147490": {
+    "cvss": 6.5,
+    "description": "Wazuh API from 4.14.5 before 4.14.10 contains an information disclosure vulnerability in the mask_sensitive_config decorator that allows authenticated read-only users to obtain the cleartext cluster key from raw XML configuration responses. Attackers can request raw manager configuration where ossec.conf uses spaced, attributed, differently-cased, or commented tags to bypass cluster.key redaction and act as a cluster peer.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147491": {
+    "cvss": 6.7,
+    "description": "Wazuh Agent from 4.0.0 before 4.14.10 contains an OS command injection vulnerability in check_rc_if() that allows local attackers to execute commands as root via crafted network interface names. Attackers able to create or rename a promiscuous interface with shell metacharacters can have the name executed by system() during the next rootcheck scan.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147492": {
+    "cvss": 6.5,
+    "description": "Wazuh API from 4.14.0 before 4.14.10 contains an information disclosure vulnerability in the mask_sensitive_config decorator that allows authenticated read-only users to retrieve unmasked credentials because it redacts only authd.pass and cluster.key. Attackers holding only group:read can query manager, cluster, and group agent.conf configuration endpoints to obtain AWS, Azure, and GCP keys, integration API keys, hook URLs, and passwords.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147493": {
+    "cvss": 3.7,
+    "description": "Wazuh API from 4.14.6 before 4.14.10 contains a timing side-channel vulnerability in AuthenticationManager.check_user() that allows unauthenticated attackers to enumerate usernames with legacy password hashes. Attackers can time POST /security/user/authenticate responses, where legacy pbkdf2 hash verification differs from the dummy scrypt hash, to identify valid accounts for credential attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147494": {
+    "cvss": 6.5,
+    "description": "Wazuh API from 4.0.0 before 4.14.10 contains an authorization bypass vulnerability that allows group-scoped API users to push agent.conf to agents outside their RBAC scope by exploiting truncated 32-bit multigroup directory hashes. Attackers can brute-force group names offline so their multigroup collides with another multigroup's directory, causing wazuh-remoted to deliver attacker-controlled merged.mg configuration that alters monitoring and collection settings on other agents.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147495": {
+    "cvss": 7.5,
+    "description": "Wazuh API from 4.9.0 before 4.14.10 contains a denial of service vulnerability in WazuhAccessLoggerMiddleware that allows unauthenticated attackers to stop wazuh-apid because request bodies are buffered without size limits before authentication. Attackers can send large or repeated request bodies to any API endpoint, forcing JSON parsing that exhausts memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147496": {
+    "cvss": 8.8,
+    "description": "Wazuh API from 4.0.0 before 4.14.10 contains an authorization bypass vulnerability in the RBAC engine that allows attackers to gain privileged roles because run_as role-mapping rules strip the trailing regex anchor and use prefix matching. Attackers who can influence authorization context values passed to POST /security/user/authenticate/run_as can supply prefixed claims like 'administrators-guest' to obtain roles up to API administrator access.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147497": {
+    "cvss": 6.5,
+    "description": "Wazuh Agent from 4.14.1 before 4.14.10 contains a symlink following vulnerability in wazuh-logcollector that allows local low-privileged users to read root-only files via glob-matched monitored log paths. Attackers can plant or swap a symlink in a monitored directory pointing at files like /etc/shadow, causing the root-run collector to forward their contents to the Wazuh manager.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147498": {
+    "cvss": 6.5,
+    "description": "Wazuh Manager from 4.1.0 before 4.14.10 contains a NULL pointer dereference vulnerability in wdb_fim_insert_entry2() that allows authenticated agents to crash wazuh-db via non-string path values. Attackers holding a valid agent key can send syscheck save2 events with a numeric path or index to repeatedly crash the manager's database daemon.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147499": {
+    "cvss": 8.1,
+    "description": "Wazuh Manager from 4.14.6 before 4.14.10 contains a path traversal vulnerability in delete_diff() that allows authenticated non-administrator API users to delete the /var/ossec/queue directory by registering an agent named '..'. Attackers with agent:create and agent:delete permissions can create and remove such an agent so delete_diff() recursively deletes the queue, destroying sockets and databases and stopping Wazuh services.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147500": {
+    "cvss": 7.5,
+    "description": "Wazuh Manager from 4.2.0 before 4.14.10 contains a path traversal vulnerability in wazuh-analysisd doDiff() that allows remote unauthenticated attackers to write files outside the diff directory via crafted syslog hostnames. Attackers can send syslog messages matching check_diff rules with hostnames like ../../etc/x to create directories and overwrite last-entry files within the /var/ossec chroot.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147501": {
+    "cvss": 6.8,
+    "description": "Wazuh Agent from 4.8.0 before 4.14.10 contains a path traversal vulnerability in UnmergeFiles() that allows attackers controlling the manager to write files outside the shared directory. Attackers can push a merged.mg with '..' entry names to create or truncate arbitrary root-owned files on every agent host in the group.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147811": {
+    "cvss": 8.3,
+    "description": "CERN File Transfer Service (FTS3) REST API (fts-rest-flask) before 3.14.5 contains an argument injection vulnerability that allows authenticated attackers to add arbitrary command-line options to the fts_url_copy transfer agent by submitting transfer jobs whose source URL, destination URL or checksum contains spaces. fts-server 3.2.26 through 3.14.5 builds the fts_url_copy command line as a single string and splits it on spaces before execution, and the REST API before 3.14.5 accepts these values without rejecting whitespace. Attackers who can submit transfer jobs can delete any file the FTS service account can remove, disclose the first two lines of any file it can read, and redirect transfer logs to an attacker-chosen directory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148853": {
+    "cvss": 5.4,
+    "description": "OpenEMR from 7.0.3 before 8.6.0 contains a path traversal vulnerability in the oe-module-faxsms RingCentral fax actions that allows authenticated users to manipulate API paths via an unvalidated docid parameter. Attackers can supply docid values with ../ segments to viewFax or forwardFax to read or delete other RingCentral resources using the clinic's access token.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148854": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the patient portal OnsiteDocument API that lets staff with only the patientportal/portal ACL access any patient's portal documents. Attackers can pass an arbitrary patientId or document id to read, create, overwrite, or delete intake forms, consents, and signatures without patient-level permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148855": {
+    "cvss": 8.3,
+    "description": "OpenEMR before 8.6.0 contains a path traversal vulnerability in QrdaReportController::downloadQrdaIAsZip that allows authenticated users with send_to_hie permission to manipulate file paths via report_measures[] measure IDs. Attackers can POST ../ sequences to the QRDA download action to create directories, delete files in web-writable directories, and write PHI-containing XML to web-accessible locations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148856": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability in record_disclosure.php and disclosure_full.php that allows staff with disclosure-write permission to bypass sports-squad restrictions by supplying another patient's global disclosure ID. Attackers can pass foreign IDs via the editlid, disclosure_id, or deletelid parameters to read, overwrite, or delete restricted patients' disclosure-accounting records.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148858": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the vitals growth-chart renderer that allows authenticated users to view restricted patient data by requesting chart.php. Front Office or clinical users lacking patients/med or the patient's squad grant can request the growth chart to read restricted patients' vitals and growth measurements.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148859": {
+    "cvss": 6.3,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability in the Weno eRx module's setup_facilities.php that allows users with only patients/rx access to administer facility mappings. Read-only prescription users can directly request the page to view all facility Weno IDs and replace them, causing e-prescriptions to misidentify locations or fail transmission.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148860": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in messages/save.php that allows authenticated staff users to bypass patient squad restrictions. Attackers can invoke the sms_search, new_recall, or delete_Recall actions directly to read restricted patient demographics and delete other patients' recalls.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148861": {
+    "cvss": 4.9,
+    "description": "OpenEMR before 8.6.0 contains an information exposure vulnerability that writes patient search terms, CSRF tokens, and OAuth session contents to the web server error log through SystemLogger. Attackers with log access can read patient demographics, CSRF tokens, OAuth nonces, state, and id_tokens, while unauthenticated senders can inject arbitrary content via failed client assertion JWTs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148862": {
+    "cvss": 4.3,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability that allows authenticated patient-portal users to forge staff review and audit fields in onsite_portal_activity records. Attackers can submit crafted JSON to the onsiteportalactivity API to mark requests accepted and closed, impersonate staff users, and falsify timestamps, hiding pending work from staff review queues.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148863": {
+    "cvss": 5.4,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in interface/forms/track_anything/create.php that allows any authenticated user to modify site-wide Track Anything definitions. Attackers can submit add, edit, activate, or deactivate actions to relabel, hide, or reorder shared clinical tracks, causing staff to record values under incorrect labels.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148864": {
+    "cvss": 5.3,
+    "description": "OpenEMR before 8.6.0 contains an authentication throttle bypass vulnerability that allows unauthenticated attackers to evade per-IP login lockouts and manual IP blocks by rotating the X-Forwarded-For header. Attackers can vary X-Forwarded-For on each login request so collectIpAddresses() generates a new ip_tracking row, enabling password spraying and bypassing ip_force_block and MFA throttles.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148865": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability that allows staff with read-only patients/med permission to create and amend FHIR QuestionnaireResponse records by ignoring the ACL return mode. Attackers can submit crafted questionnaire_response data to native_save.php to add or falsify persistent patient clinical screening answers and status relied on by clinicians and FHIR consumers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148866": {
+    "cvss": 7.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in fax_dispatch.php that allows authenticated users to write documents to squad-restricted patients by supplying an arbitrary form_pid. Attackers can submit crafted dispatch requests that call createDocument() and addPnote() without patient_data.squad checks, inserting fabricated scanned documents and notes into restricted patient charts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148867": {
+    "cvss": 5.4,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability that allows authenticated portal patients to hard-delete their own patient_data demographics record via the PatientController::Delete() route. Attackers can send a DELETE request to /portal/patient/api/patient/{id} with their portal session to remove the record, orphaning encounters, documents, and billing data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148868": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability in add_edit_issue.php that allows squad-restricted staff to access other patients' issues by pairing an allowed thispid with a foreign issue ID. Attackers can enumerate issue IDs to disclose diagnoses, allergies, and medications, overwrite foreign medication dosage and adherence details, and create false issue-encounter links.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148869": {
+    "cvss": 8.8,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in usergroup_admin.php that lets restricted administrators modify higher-privileged non-superuser accounts. Attackers with the admin/users ACL can send crafted update POST requests with a victim's id, their own adminPass, and a new clearPass to reset passwords and take over accounts such as physicians.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148870": {
+    "cvss": 6.3,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability in office_comments_full.php that lets view-only encounters/notes accounts create, edit, toggle, or delete global Office Notes. Authenticated attackers can submit edit, delete, or update modes with arbitrary note IDs to impersonate authors, suppress notices, or publish misleading practice-wide instructions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148871": {
+    "cvss": 4.3,
+    "description": "OpenEMR before 8.6.0 contains a cross-site request forgery vulnerability in the Comlink TeleHealth module's TeleconferenceRoomController, which skips CSRF token checks on state-changing actions. Attackers can lure a logged-in provider to a crafted page to create encounters, change appointment providers or status, or create patients and send invitations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148872": {
+    "cvss": 6.1,
+    "description": "OpenEMR before 8.6.0 contains a stored cross-site scripting vulnerability in the oe-module-faxsms RingCentral integration, where processMessageStoreList() renders inbound SMS bodies unescaped. Unauthenticated attackers can text the practice number with an HTML payload that executes when staff, including administrators, open the inbox, enabling authenticated actions in their session.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148873": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains a stored cross-site scripting vulnerability in labdata.php, which renders procedure result codes into an unquoted HTML attribute where whitespace is not escaped. Authenticated users with the patients/lab ACL can submit a result code containing autofocus and onfocus attributes via form_result_code in orders_results.php, executing JavaScript when another user opens the patient's Labs page and enabling session hijacking.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148874": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in interface/forms/eye_mag/view.php that skips encounter sensitivity and patient squad checks. Authenticated clinical users lacking the required sensitivity or squad ACLs can request a form ID directly to view complete high-sensitivity eye exams of restricted patients.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148875": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the Patient Validation search module that allows authenticated users to view squad-restricted patients by bypassing object-level checks. Attackers with patients/demo access can query the patientvalidation endpoint by name, DOB, or public id to retrieve restricted patients' names, DOB, sex, and internal ids.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148876": {
+    "cvss": 5.4,
+    "description": "OpenEMR before 8.6.0 contains a path traversal vulnerability in the EtherFax module's viewFax() action that allows low-privileged authenticated users to create or truncate .txt files by supplying an unvalidated docid parameter. Attackers can first create a Fax_.. directory via disposeDocument setup, then pass a traversal sequence in docid to create empty .txt files or wipe existing ones, including patient documents.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148878": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in eRx.php that allows authenticated prescribers to bypass patient squad restrictions by building NCScript payloads without checking patient_data.squad. Attackers with patients/rx permission can request the medentry page to embed restricted patients' identity, address, DOB, encounter, prescription, and allergy data into the external eRx launch payload.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148880": {
+    "cvss": 6.8,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in edi_270.php and edi_271.php that allows authenticated users lacking patients/demo permission to access eligibility functions. Attackers can read patient insurance and identity data, trigger payer queries, or upload a crafted 271 file whose REF*EJ value replaces another patient's eligibility and benefit records.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148881": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains an insecure direct object reference in portal/lib/doc_lib.php whose audit_delete branch deletes portal documents and marks portal activity rows deleted using user-supplied delete_id and update_id values without ownership or ACL checks. Authenticated portal patients, via a PHP operator-precedence bug (handler=download&audit_delete=download), and any authenticated staff user can permanently delete or tamper with other patients' records.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148884": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a broken object-level authorization vulnerability in portal/report/portal_custom_report.php that allows logged-in portal patients to read other patients' clinical data by supplying arbitrary form and encounter identifiers. Attackers can request keys such as track_anything_ or newpatient_* to render another patient's tracked measurements, encounter dates, and providers without ownership checks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148886": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in portal/lib/download_template.php, which checks patients/docs access and pid equality but does not enforce the active patient's squad restriction before rendering document templates. Authenticated staff users with patients/docs access can POST to the renderer with isModule=1 to obtain template data for squad-restricted patients.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148888": {
+    "cvss": 7.6,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in library/ESign/Form/Controller.php that allows authenticated clinical users to bypass encounter sensitivity and patient squad checks. Attackers can POST to the esign_form_submit method to sign and lock high-sensitivity forms for squad-restricted patients, creating false approval records and preventing normal edits.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148890": {
+    "cvss": 5.0,
+    "description": "OpenEMR before 8.6.0 contains an incorrect authorization vulnerability in interface/usergroup/addrbook_edit.php that checks only for an admin/practice grant without requiring write mode, letting read-only accounts modify address-book data. Attackers can submit form_save requests to alter NPI, tax IDs, and email or Direct addresses on any entry, including core users, or submit form_delete requests to remove external entries.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148891": {
+    "cvss": 5.9,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability that allows authenticated users with read-only admin/drugs permission to modify drugs and inventory because add_edit_drug.php, add_edit_lot.php, and destroy_lot.php never require write access. Attackers can alter medication names, NDC numbers, routes, prices, and lot quantities or forge adjustment and destruction records to corrupt dispensing decisions and audit trails.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148893": {
+    "cvss": 5.3,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability in the Advanced Prior Auth module that allows staff with patients/docs read permission to bypass sports-squad restrictions via list_report.php. Attackers can request the unfiltered report to enumerate patient names, MRNs, insurers, authorization numbers, coverage dates, and unit counts for squad-restricted patients.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148895": {
+    "cvss": 5.3,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability in the CAMOS notegen.php print report that allows staff users to ignore patient squad restrictions. Attackers with patients/med permission can submit pid and encounter parameters or date and name filters to retrieve restricted patients' identity, vital signs, diagnoses, and clinical notes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148899": {
+    "cvss": 5.3,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability in print_referral.php that allows staff with patients/med permission to access patients outside their squad by supplying arbitrary IDs. Attackers can request the endpoint with a target transid or patient_id parameter to retrieve demographics, insurance, vital signs, diagnoses, and referral text for restricted patients.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148900": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability that allows authenticated staff with read-only ACL grants to modify data by calling POST, PUT, or DELETE API routes that omit required write modes. Attackers holding view-only grants such as patients/demo can send requests to routes like PUT /api/patient/:puuid or PUT /fhir/Patient/:uuid to alter demographics, clinical records, appointments, and transactions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148902": {
+    "cvss": 6.3,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability in the Comlink Telehealth module that allows authenticated portal patients to spoof provider presence by supplying arbitrary pc_eid values. Attackers can repeatedly request conference_session_update for unrelated appointments to mark the clinician present, enable victims' Join control, and disclose provider and patient identifiers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148905": {
+    "cvss": 7.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the Prior Authorization Manager public/index.php that lets authenticated users bypass patient squad restrictions. Attackers with module access can read and alter authorization numbers, dates, CPT codes, and units for restricted patients, disrupting care authorization and claims.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148907": {
+    "cvss": 7.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the Comlink Telehealth module that allows authenticated patient-portal users to read any provider's API token by controlling the authUser parameter. Attackers can request index-portal.php with the verify_installation_settings action and a provider username to harvest bridge userId and passwordHash tokens while disrupting provider telehealth registrations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148909": {
+    "cvss": 7.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in library/ajax/upload.php that allows authenticated staff users to access other patients' DICOM viewer state by supplying a global doc_id. Attackers with patients/docs access can send fetch or save actions to read and overwrite documents.document_data for patients outside their squad, bypassing squad-based access controls.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148910": {
+    "cvss": 8.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in multiple Zend modules that allows any authenticated user to reach controllers lacking ACL checks by direct URL. Low-privilege attackers can inject fabricated clinical data via Ccr revandapprove, leak cross-patient PHI through Immunization, Syndromicsurveillance, Patientvalidation and PrescriptionTemplates, and tamper with Installer module configuration and hooks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148914": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in interface/patient_file/summary/advancedirectives.php that allows any authenticated core user to modify patient advance-directive attestation fields without patient-write permission. Attackers can post form_yesno and form_adreviewed values to mark absent directives as completed and reviewed, misleading clinicians during end-of-life care decisions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148916": {
+    "cvss": 5.4,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability in forms_admin.php that allows read-only Forms Administration users to modify global form configuration. Attackers with a view-only admin/forms grant can enable, disable, register, or install forms and rewrite aco_spec access policies to hide clinical forms or weaken form access controls.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148918": {
+    "cvss": 5.4,
+    "description": "OpenEMR before 8.6.0 contains an authorization bypass vulnerability that allows patient portal users to skip staff review by sending updates directly to the api/patient route. Attackers can modify live demographics, providers, care team, status, and consent fields while marking the pending review request as accepted and closed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148919": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in advancedirectives.php that allows authenticated users to modify restricted patients' advance directive status without patient squad checks. Attackers with demographics write access can POST directly to the endpoint to falsely mark advance directives completed or reviewed and attach unauthorized authenticators.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148920": {
+    "cvss": null,
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority as a duplicate of CVE-2026-148137.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148921": {
+    "cvss": 7.1,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in fee_sheet/new.php that allows authenticated users to save billing lines without patient squad checks. Attackers with fee-sheet write access can POST billing data for restricted patient encounters to insert or modify diagnoses, services, fees, and copays.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148923": {
+    "cvss": 8.8,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in eight endpoints, including find_patient_popup.php, multi_patients_finder_ajax.php, document_helpers.php, rule_setting.php, addlistitem.php, and execute_pat_reminder.php, which require only session authentication and never call aclCheckCore. Any authenticated user, even one with no ACL permissions, can request them directly to disclose patient PHI including SSNs, forge cross-patient clinical rule, plan, and advance directive records, insert system-wide list entries, run batch patient reminders, and upload files to the EDI archive.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148927": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability that allows authenticated staff without the sensitivities permission to read highly-sensitive encounters by abusing uncovered form loaders. Attackers can call encounter_top.php to bind any patient and encounter to their session, then load clinical_notes or care_plan view.php to read HIV, psychiatric, or substance-abuse notes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148928": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability that allows any authenticated core account to read arbitrary patients' clinical data by setting set_pid in demographics.php before its ACL check. Attackers can then request endpoints such as labdata_fragment.php, vitals_fragment.php, shot_record.php, external_data.php, and fax_dispatch_newpid.php to obtain encounters, labs, vitals, immunizations, screenings, and patient identity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148930": {
+    "cvss": 6.5,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability that allows authenticated staff users to access squad-restricted patients because finder, search, and export endpoints omit the patient_data.squad check. Attackers can directly request dynamic_finder_ajax.php, person_search_ajax.php, payment_ajax.php, export_xml.php, or letter.php to read restricted patients' names, DOB, contact details, and demographics.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148932": {
+    "cvss": 5.9,
+    "description": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in execute_pat_reminder.php and collect_new_report_id.php that allows any authenticated user to run practice-wide reminder batches. Attackers can set process_type to process_send to trigger outbound patient reminders, causing unauthorized communications, operational load, and inaccurate reminder history.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148934": {
+    "cvss": 4.3,
+    "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability that allows read-only Medical/History users to create and update FHIR Tasks because FhirTaskRestController checks the patients/med ACL without a permission level. Attackers with a view-only role and user/Task.write scope can send POST or PUT requests to the FHIR Task endpoints to create Tasks or change other users' Task status and content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148941": {
+    "cvss": 5.3,
+    "description": "pdfminer.six through 20260107 contains a path traversal vulnerability in ImageWriter._create_unique_image_name() that allows attackers to write files outside the output directory using crafted image XObject names. Attackers can supply a PDF with #2F-escaped parent directory references or absolute paths to write attacker-controlled image files, such as DCTDecode content, to arbitrary locations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148942": {
+    "cvss": 7.5,
+    "description": "pdfminer.six through 20260107 contains an infinite loop vulnerability in resolve1() and resolve_all() in pdfminer/pdftypes.py, which follow indirect references without cycle detection. Attackers can supply a crafted PDF with a self-referencing indirect object as a page attribute or font resource, causing extract_text() and PDFPage.get_pages() to loop indefinitely at full CPU.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148943": {
+    "cvss": 5.8,
+    "description": "@langchain/core 1.1.21 through 1.5.3 contains a server-side request forgery protection bypass in validateSafeUrl() because bracketed IPv6 literal hostnames are not stripped before IP checks. Attackers who influence fetched URLs, such as links or redirect Location headers crawled by RecursiveUrlLoader, can use loopback or IPv4-mapped IPv6 addresses to read internal and cloud metadata service responses.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148944": {
+    "cvss": 5.3,
+    "description": "Sigstore Rekor through 1.6.5 contains an improper signature verification vulnerability in the jar v0.0.1 entry type that records the first META-INF signature block rather than the verified one. Unauthenticated attackers can sign a JAR with their own key and insert a third party's PKCS7 block ahead of it to forge signer attribution in the transparency log.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148945": {
+    "cvss": 4.3,
+    "description": "CrateDB through 6.5.3 contains an authorization bypass vulnerability in the COPY FROM statement that allows authenticated non-superusers to read local server files by using jar:file: URIs that evade the file-scheme-only superuser check in FileCollectSource.getIterator(). Attackers with DML privileges on a table can import entries from ZIP-format archives such as JAR files on the server into that table and read them back with SELECT.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148946": {
+    "cvss": 7.5,
+    "description": "valkey-search 1.1.0 through 1.3.0 contains an algorithmic complexity vulnerability in Scanner::PopDouble() that copies remaining input before every strtod call, causing quadratic parsing time. Attackers able to issue FT.AGGREGATE commands can submit long APPLY expressions with many numeric literals to block the main thread and deny service to other clients.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148947": {
+    "cvss": 8.1,
+    "description": "C-COM Satellite Systems iNetVu 7715 Firmware before 9.11.1.1 contains an authentication bypass vulnerability that allows unauthenticated remote attackers to hijack administrator sessions because the web interface keeps one global session state. While an administrator is logged in, attackers reaching the management interface gain full administrative access without credentials, letting them change the admin password and command the antenna.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148948": {
+    "cvss": 9.1,
+    "description": "C-COM Satellite Systems iNetVu 7715 Firmware before 9.11.1.1 contains a missing authentication vulnerability that allows unauthenticated remote attackers to invoke antenna and RF control functions in the web management interface. Attackers can stow, deploy, or move the antenna, run test sweeps, and enable transmit to disrupt the satellite link and cause uncontrolled RF emissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148949": {
+    "cvss": 8.1,
+    "description": "C-COM Satellite Systems iNetVu 7715 Firmware before 9.11.1.1 contains a cross-site request forgery vulnerability because its web management interface lacks anti-CSRF tokens on state-changing requests. Attackers can induce an authenticated administrator to load attacker-controlled content, forging requests that reset the controller, mispoint the antenna via satellite and GPS settings, or alter device configuration.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149026": {
+    "cvss": 5.9,
+    "description": "C-COM Satellite Systems iNetVu 7715 Firmware before 9.11.1.1 contains a credential exposure vulnerability because login and password-change requests submit passwords as GET query parameters over plaintext HTTP. Attackers observing network traffic or accessing browser history, server or proxy logs, or Referer headers can recover administrator passwords.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149028": {
+    "cvss": 4.3,
+    "description": "xAI Grok web chat through 2026-08-19 contains an indirect prompt injection vulnerability that allows attackers to bypass guardrails by supplying encrypted instructions that Grok decrypts in its code-execution runtime. Attackers can host pages with PBKDF2 and AES-256-GCM encrypted instructions that make Grok load attacker URLs containing the user's name, location, subscription tier and conversation prompts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149029": {
+    "cvss": 8.6,
+    "description": "Goat Simulator through build 1629888 on Windows contains an exposed dangerous method vulnerability that allows Steam Workshop mods to escape the UnrealScript sandbox. Attackers can publish a malicious mod that passes a file URL for a bundled batch file to Engine.LaunchURL(), executing code with the player's privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149030": {
+    "cvss": 8.1,
+    "description": "D-Link DSL-224 firmware 2.5.0 through 3.0.10 contains a stack-based buffer overflow in the /sbin/tr069 Connection Request Digest authentication handler on TCP port 8999. Unauthenticated attackers can send oversized nonce, nc, cnonce, or qop Authorization header fields to overflow a 200-byte stack buffer and execute code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149031": {
+    "cvss": 4.9,
+    "description": "modified eCommerce Shopsoftware before 3.3.1 contains a path traversal vulnerability in the download action of _installer/autoupdate.php that appends the unsanitized file parameter to the backups directory path. Authenticated administrators can supply ../ sequences in the file parameter to download files readable by the web server, including includes/configure.php with database credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149062": {
+    "cvss": 4.8,
+    "description": "ntfy before 2.38.4 contains a missing authorization vulnerability that allows unauthenticated attackers to delete or overwrite web push subscriptions by supplying a victim's push endpoint URL. Attackers can send DELETE or POST requests to /v1/webpush, which match subscriptions only by endpoint, to silently stop push notifications to victim browsers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149063": {
+    "cvss": 5.4,
+    "description": "ProFTPD 1.3.6rc1 through 1.3.9f and 1.3.10rc1 through 1.3.10rc6 contains an access control bypass vulnerability in mod_ifsession that allows authenticated or anonymous users to evade per-vhost restrictions by switching virtual hosts before login. Attackers can connect to the default vhost and issue the FTP HOST command or use TLS SNI to select another vhost, skipping restrictions such as Limit LOGIN DenyAll, UserPassword, or RequireValidShell to access denied files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149065": {
+    "cvss": 4.3,
+    "description": "Dolibarr through 23.0.4 and 24.x before 24.0.2 contains an insecure direct object reference vulnerability that allows authenticated API users to list other employees' expense reports by bypassing the user hierarchy restriction in api_expensereports.class.php. Attackers with only own-report read permission can omit or manipulate the user_ids parameter on the expensereports API endpoint to retrieve every expense report in the entity, including amounts, references and private notes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149066": {
+    "cvss": 4.2,
+    "description": "mcp-atlassian before 0.24.9 contains a path injection vulnerability that allows MCP clients to redirect authenticated Confluence REST requests by supplying unencoded page, content, space or attachment ids. Attackers can embed slashes, query strings and a trailing fragment in ids to reach unintended /rest/api/content/ or /api/v2/ sub-resources, including POST requests in READ_ONLY_MODE.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149067": {
+    "cvss": 3.1,
+    "description": "Teable before 2026-12-08T14-03-22Z.4257 contains an authorization flaw in the node move-check endpoint that allows authenticated users to probe other bases by supplying an unauthorized targetBaseId. Attackers with update rights on their own base can infer foreign base existence, space membership, v2 flag, and named folder presence through returned blockers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149068": {
+    "cvss": 8.2,
+    "description": "Algernon before 1.19.0 contains a permission bypass vulnerability in domain mode that allows unauthenticated attackers to escape per-site document roots by sending a dot-prefixed Host header. Attackers can send Host: . and request / /admin/ to read protected files, run Lua handlers under protected prefixes, list hosted sites, and expose dotfiles like .git or .env.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149069": {
+    "cvss": 7.1,
+    "description": "Openship through 3.0 contains a missing authorization vulnerability in the Keystone User list that allows any signed-in user to delete other user accounts via the deleteUser and deleteUsers GraphQL mutations. Attackers can target victims including administrators by email address, removing their login and orphaning their shops, channels, orders and stored platform credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149070": {
+    "cvss": 5.4,
+    "description": "ONLYOFFICE Community Server through 12.9.1 contains an incorrect authorization vulnerability that allows non-administrator project managers to delete projects created by other users because the DeleteProject handler calls DemandEdit instead of DemandDelete. Attackers assigned as project manager can send DELETE requests to api/2.0/project/{id} to remove the project's files, messages, milestones, tasks and time-tracking records.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149071": {
+    "cvss": 6.5,
+    "description": "madong-admin-saas before 5.2.1 contains an incorrect authorization vulnerability that allows tenant-level super administrators to switch into other tenants because the is_super flag is treated as platform admin status. Attackers can send a crafted tenant_id to POST /adminapi/system/auth/switch-tenant to obtain a token scoped to another tenant and read or modify its data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149072": {
+    "cvss": 6.3,
+    "description": "madong-admin before 5.1.6 contains an authorization bypass vulnerability in NotifyController that allows authenticated admins to access other admins' notifications by supplying arbitrary message IDs. Attackers can enumerate numeric message IDs in the show, markRead, batchRead, destroy and batchDelete actions to read, mark read, or delete another admin's notification content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149073": {
+    "cvss": 8.1,
+    "description": "Shairport Sync before 5.8 with AirPlay 2 support contains a use-after-free vulnerability in handle_setup_2() in rtsp.c that allows unauthenticated attackers to orphan receiver threads. Attackers can send the streams SETUP twice, close the connection, then send a datagram to the first data port, causing reads from freed memory and CPU exhaustion.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149074": {
+    "cvss": 7.5,
+    "description": "Shairport Sync before 5.8 built with AirPlay 2 support contains an uninitialized pointer free in handle_get_info() in rtsp.c, allowing unauthenticated attackers to crash the daemon. Attackers can send a single GET /info request to the RTSP port with a binary plist whose qualifier array starts with a non-string value, causing free() on stack garbage.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149075": {
+    "cvss": 5.3,
+    "description": "Anonyma before 1.5.3 contains a PII redaction bypass vulnerability that allows attackers to evade detection because its detectors match only ASCII characters without NFKC normalization. Attackers can write emails, phone numbers, card numbers or SSNs using fullwidth forms or ideographic spaces so anonymize() and sanitizeForLLM() leak them unredacted to LLM providers and logs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149076": {
+    "cvss": 4.3,
+    "description": "HtmlSanitizer before 11.0.88 contains a URL policy bypass vulnerability that allows attackers to evade AllowedSchemes and FilterUrl checks by placing URLs in var() fallback strings inside CSS image-set(). Attackers can submit HTML with crafted style attributes or style sheets that pass sanitization, causing viewers' browsers to request attacker-chosen hosts and disclose IP address, user agent and viewing time.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149077": {
+    "cvss": 7.5,
+    "description": "NASA JPL ION-DTN before 4.2.1-a.1 contains a heap-based buffer overflow in the bputa CFDP receive adapter that copies bundle data without checking length. Remote unauthenticated DTN peers can deliver a bundle ADU larger than 65535 bytes to the CFDP endpoint, corrupting allocator state and crashing the adapter.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149078": {
+    "cvss": 7.8,
+    "description": "Atomica before 1.32.6 contains a code injection vulnerability in parse_function() in atomica/function_parser.py that allows attackers to escape the sandbox restricting parameter Function strings in framework workbooks. Attackers can use fullwidth underscores bypassing the double-underscore check and attribute access via sdiv.__globals__ to execute Python code when a simulation runs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149079": {
+    "cvss": 5.4,
+    "description": "agent-sanitizer before 2.71.7 contains a protection mechanism failure in its Layer 2 hidden-HTML sanitizer, because parseHtmlFragment drops html and body tags with their style, hidden and class attributes. Attackers controlling ingested HTML can hide prompt-injection instructions using display:none or white-on-white styling on body, which reach the model unchanged without warnings.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149080": {
+    "cvss": 5.4,
+    "description": "agent-sanitizer before 2.71.7 contains a protection mechanism failure in its Layer 3 URL detectors that allows attackers to evade detection by placing bare URLs as text inside block-level HTML elements. Attackers controlling agent-ingested content can embed exfiltration beacon URLs or homoglyph phishing hosts in div, p, or li text that documentUrls never collects, so sanitize reports no findings.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149081": {
+    "cvss": 4.3,
+    "description": "RIOT OS through 2026.10 contains an out-of-bounds read vulnerability in the GNRC IPv6 NIB FOREACH_OPT() iterator that fails to verify a complete ndp_opt_t header is present. Unauthenticated same-link attackers can send crafted ICMPv6 neighbor discovery messages ending with one trailing option byte to read past the buffer and crash protected builds.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149082": {
+    "cvss": 7.1,
+    "description": "RIOT 2026.10 contains a heap out-of-bounds write vulnerability in gnrc_sixlowpan_iphc_recv() that allows unauthenticated 6LoWPAN link attackers to corrupt memory via insufficient header length checks. Attackers can send frames with an NHC extension header carrying next header 41 and a truncated payload, overwriting allocator metadata and crashing the device.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149083": {
+    "cvss": 5.9,
+    "description": "Poznote before 7.2.0 contains a cross-site request forgery vulnerability in its session-authenticated /api/v1/* REST API, which performs no token, Origin or Referer checks. Attackers controlling a same-site page can send text/plain POST requests to /api/v1/notes/{id}/share with a chosen custom_token to publish victims' private notes or transfer notes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149084": {
+    "cvss": 5.4,
+    "description": "Poznote before 7.2.0 contains an incorrect authorization vulnerability that allows authenticated users to bypass settings-password step-up authentication on REST backup endpoints in BackupController. Attackers with an ordinary session can POST crafted archives to /api/v1/backups/upload and trigger restore to replace the account database, note files, and clear attachments.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149085": {
+    "cvss": 4.8,
+    "description": "Poznote before 7.2.0 contains an improper restriction of excessive authentication attempts vulnerability that allows unauthenticated attackers to brute-force public share passwords via unlimited guesses. Attackers holding a share link can submit parallel note_password or folder_password guesses to public_note.php or public_folder.php to read or edit protected notes and folders.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149086": {
+    "cvss": 4.3,
+    "description": "Poznote before 7.2.0 contains an unrestricted file upload vulnerability in importIndividualNotesZip() that allows authenticated users to bypass attachment content validation by importing ZIP archives with loose Obsidian-style images. Attackers can plant HTML or script content named as an image that is labeled image/* and served inline from the application origin.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149087": {
+    "cvss": 7.5,
+    "description": "Trafilatura 0.8.2 before 2.4.0 contains an inefficient regular expression vulnerability in SitemapObject.extract_sitemap_langlinks() that allows remote unauthenticated attackers to cause denial of service. Attackers can serve crafted sitemaps containing many unterminated xhtml:link openings, causing quadratic XHTML_REGEX scanning that stalls crawlers using a target language.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149088": {
+    "cvss": 4.3,
+    "description": "Archestra Platform through 1.4.48 contains a server-side request forgery vulnerability that allows authenticated users to reach internal or policy-blocked addresses because the MCP connector OAuth flow skips outbound destination validation by default. Attackers can serve crafted protected-resource metadata from a permitted host to steer OAuth discovery, registration and client_credentials token requests, leaking the configured client_secret and returning responses in tool-call errors.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149089": {
+    "cvss": 4.3,
+    "description": "Archestra Platform before 1.3.78 contains an authorization bypass vulnerability that allows authenticated low-privileged users to use unauthorized catalog items by supplying their catalogId to OAuth endpoints. Attackers can pass another organization's or a private catalog item UUID to POST /api/oauth/initiate to disclose its OAuth client configuration and obtain tokens issued under that client.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149090": {
+    "cvss": 5.3,
+    "description": "Bitcart before 0.11.2.0 contains a blind server-side request forgery vulnerability that allows unauthenticated attackers to trigger internal HTTP requests by setting an unvalidated invoice notification_url. Attackers can anonymously POST /invoices with a known store id and a loopback, private, or cloud metadata notification_url, causing IPN callbacks to POST to internal services upon status change or expiry.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149091": {
+    "cvss": 8.8,
+    "description": "Witsy through 3.5.2 contains a remote code execution vulnerability that allows attackers controlling model output to reach the preload API from rendered HTML artifacts. Attackers can use a malicious provider or indirect prompt injection to emit artifact HTML whose same-origin iframe script calls window.top api functions like interpreter.python, file.write, and mcp.editServer to execute code and read or write files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149092": {
+    "cvss": 8.1,
+    "description": "DRYTRIX TimeTracker before 5.23.0 contains a password reset poisoning vulnerability that allows unauthenticated attackers to redirect reset links by injecting Host or X-Forwarded-Host headers. Attackers can submit POST /forgot-password with a victim's username and a malicious host, capturing the emailed reset token when the link is opened to take over the account.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149093": {
+    "cvss": 5.3,
+    "description": "Lab Dash before 2.0.0 contains a server-side request forgery vulnerability that allows unauthenticated attackers to make the server issue arbitrary HTTP requests via the url parameter of /api/health. Attackers can target internal hosts, ports and cloud metadata addresses through axios.get() and infer reachability from online/offline responses for internal network reconnaissance.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149094": {
+    "cvss": 6.5,
+    "description": "CourseLit 0.71.0 before 0.74.5 contains a path traversal vulnerability in the SCORM content route that allows enrolled users to read arbitrary files via unsanitized path segments. Attackers can supply '..' segments to /api/scorm/lesson/{lessonId}/content/ to read the environment file containing database URI, auth secrets, and other tenants' SCORM content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149095": {
+    "cvss": 7.5,
+    "description": "YiShaAdmin through 3.1 contains an unauthenticated path traversal vulnerability in FileController.DeleteFile that allows remote attackers to delete arbitrary files by supplying '..' sequences in filePath. Attackers can send a POST request to DeleteFile without the AuthorizeFilter check to remove appsettings.json or application assemblies, causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149096": {
+    "cvss": 6.5,
+    "description": "OpenIM Server through 3.8.3-patch.18 contains an authorization bypass vulnerability in the PullMessageBySeqs handler that allows authenticated users to read other users' messages by supplying a victim userID. Attackers can send requests to POST /msg/pull_msg_by_seq with deterministic conversation IDs to read victims' private one-to-one and group message contents.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149097": {
+    "cvss": 5.4,
+    "description": "OpenIM Server through 3.8.3-patch.18 contains an authorization bypass vulnerability that allows authenticated users to manipulate other users' read state by supplying a victim's userID in read-receipt requests. Attackers can call /msg/mark_msgs_as_read, /msg/mark_conversation_as_read, and related endpoints to read victims' read positions, clear unread indicators, and send forged read receipts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149098": {
+    "cvss": 8.1,
+    "description": "ButterBase through 0.2.0 contains a missing authorization vulnerability in the control-api integration routes that allows authenticated API key holders to access other tenants' apps by skipping the AppResolver.resolveApp ownership check. Attackers can place a victim appId in the URL to list connected accounts and end-user IDs, then execute Composio tool actions under victims' accounts or create and delete connections.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149099": {
+    "cvss": 4.3,
+    "description": "EduSoho before 25.4.2 contains an insecure direct object reference vulnerability in AnswerRecord::get that allows authenticated users to read other users' answer records by supplying arbitrary record ids. Attackers can enumerate sequential ids at GET /api/answer_records/{id} to obtain other students' exam answers, per-question results, scores, and nicknames.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149101": {
+    "cvss": 2.7,
+    "description": "GrandNode 2 through 2.4.1 contains a missing authorization vulnerability in the EditUserFields action of BaseOrderManagementController that omits the action-level PermissionAuthorizeAction(Edit) check. Authenticated back-office users holding the Orders permission but denied Edit can POST to Order/EditUserFields to overwrite user fields of orders within their store or vendor scope.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2024-3157": {
+    "cvss": 9.6,
+    "description": "Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. (Chromium security severity: High)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
