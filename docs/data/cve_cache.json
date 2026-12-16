@@ -112778,5 +112778,89 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-149102": {
+    "cvss": 6.8,
+    "description": "MetaMCP through 2.4.22 contains an authorization bypass vulnerability that allows authenticated users to create API keys bound to other users by supplying a user_id field to the tRPC apiKeys.create handler. Attackers can use the forged key to access a victim's private endpoints, invoke their MCP tools, and obtain forwarded downstream bearer tokens and environment secrets.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149103": {
+    "cvss": 3.1,
+    "description": "MetaMCP through 2.4.22 contains an insecure direct object reference vulnerability that allows authenticated users to read other accounts' MCP server tools by supplying a server UUID to tools.getByMcpServerUuid. Attackers who know a victim's private MCP server UUID can retrieve its tool names, descriptions, and JSON input schemas because no ownership check is performed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149104": {
+    "cvss": 5.4,
+    "description": "MetaMCP through 2.4.22 contains a missing authorization vulnerability in the tRPC logs.get and logs.clear procedures, which access the process-wide metamcpLogStore without per-user partitioning or administrator checks. Any authenticated user can read other accounts' private MCP server names and raw process stderr, and can clear the log history for the entire instance.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149105": {
+    "cvss": 7.5,
+    "description": "Lakasir before 1.2.0 contains a missing authentication vulnerability that allows unauthenticated attackers to download shop reports via the /member/*-report/generate routes in routes/tenant.php. Attackers can request selling, cashier, product and purchasing report PDFs to obtain sales ledgers, cost prices, profit margins, cashier emails and supplier wholesale prices.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149107": {
+    "cvss": 5.4,
+    "description": "GS Youtube Gallery WordPress plugin before 3.0.7 contains a missing authorization vulnerability that allows authenticated users to overwrite plugin settings via the gsyt_save_shortcode_pref AJAX action. Subscriber-level attackers can POST arbitrary prefs to admin-ajax.php without a nonce, replacing the YouTube API key, channel ID, playlist ID and custom CSS to alter or break site galleries.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149108": {
+    "cvss": 4.3,
+    "description": "GS Youtube Gallery before 3.0.7 contains a missing authorization vulnerability that allows authenticated users to retrieve plugin settings by calling the gsyt_get_shortcode_pref AJAX action without capability or nonce checks. Subscriber-level attackers can POST to admin-ajax.php to obtain the gs_yt_shortcode_prefs option, including the administrator-configured YouTube Data API key, channel IDs, and playlist IDs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21611": {
+    "cvss": 7.6,
+    "description": "This High severity Improper Authorization vulnerability was introduced in versions 10.2.0, 11.0.0, 12.0.0, 12.1.0, and 13.0.1 of Bamboo Data Center. This Improper Authorization vulnerability, with a CVSS Score of 7.6, allows an authenticated attacker to gain unintended access and can lead to the exposure of resources or functionality, possibly providing attackers with sensitive information or even execute arbitrary code. Atlassian recommends that Bamboo Data Center customers upgrade to latest version, if you are unable to do so, upgrade your instance to one of the specified supported fixed versions: Bamboo Data Center 10.2: Upgrade to a release greater than or equal to 10.2.27 Bamboo Data Center 12.1: Upgrade to a release greater than or equal to 12.1.14 Bamboo Data Center 13.0: Upgrade to a release greater than or equal to 13.0.2 See the release notes (https://confluence.atlassian.com/bambooreleases/bamboo-release-notes-1189793869.html). You can download the latest version of Bamboo Data Center from the download center (https://www.atlassian.com/software/bamboo/download-archives). This vulnerability was reported via our Penetration Testing program.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-35511": {
+    "cvss": 8.7,
+    "description": "Authorizer is an open-source, self-hostable authentication and authorization server. Prior to 2.4.0-rc.16, the OAuth callback in internal/http_handlers/oauth_callback.go can link an incoming OAuth identity to an existing account solely by matching the email address, without requiring the existing account's email to have been verified. An unauthenticated attacker can pre-register a victim's email address with an attacker-known password and leave EmailVerifiedAt unset. When the legitimate owner later performs an ordinary OAuth login, GetUserByEmail finds the staged account, the callback merges the provider into SignupMethods, marks the email verified, and saves the account through UpdateUser without invalidating the existing password or notifying the owner of the link. The attacker retains password-based access to the victim's account and data created after the OAuth login, including after the victim changes providers or revokes the OAuth connection. The flaw affects the shared callback used by configured Google, GitHub, Facebook, Apple, LinkedIn, Twitter, Discord, Twitch, Roblox, and Microsoft providers; the victim need not perform any unusual action beyond normal OAuth login. This issue is fixed in version 2.4.0-rc.16.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-42292": {
+    "cvss": 6.5,
+    "description": "EVerest is an EV charging software stack. Prior to 2026.02.1, the Huawei FusionCharge V100R023C10 driver is vulnerable when GOOSE reception is active and an attacker with raw Ethernet access on the same Layer-2 broadcast domain supplies a malformed secure-looking GOOSE frame with the expected go_id. The receiver in modules/HardwareDrivers/PowerSupplies/Huawei_V100R023C10/fusion_charger_lib/fusion-charger-dispenser-library/lib/dispenser.cpp constructs SecureGooseFrame and parses the application payload before connector-specific HMAC verification. PowerRequirementResponse::from_pdu() in modules/HardwareDrivers/PowerSupplies/Huawei_V100R023C10/fusion_charger_lib/huawei-fusioncharge-driver/libs/fusion_charger_goose_driver/include/fusion_charger/goose/power_request.hpp throws an uncaught exception for an unexpected APDU entry count. An APDU entry count other than nine terminates the receiver thread and dispenser process before authentication, without requiring the connector HMAC key. The result is loss of charging availability until the process or service is restarted, and repeated frames can cause repeated crashes. This is not a generic MQTT or internet-wide issue: the Huawei driver and active receive interface must be enabled, and Layer-2 isolation or filtering may prevent attacker reachability. Code execution is not claimed. This issue is fixed in version 2026.02.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-55828": {
+    "cvss": 6.0,
+    "description": "qbee transport is a remote access transport protocol implementation. Prior to 1.26.27, the extractTar routine uses strictly lexical path validation that does not account for on-disk symlinks created earlier in the extraction process. A crafted tar archive can use a symlink chain to write or overwrite files one directory level above the intended extraction path. When qbee-agent performs the extraction with root privileges, this permits a root-privileged file write outside the intended destination. Version 1.26.25 contains an incomplete fix, and version 1.26.27 contains an updated fix.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-18430": {
+    "cvss": 7.2,
+    "description": "HumHub 1.18.4 contains stored cross-site scripting in comment-deletion notifications. A Space administrator can delete another user's comment, notify its author, and submit HTML or JavaScript as the deletion reason. HumHub stores the reason in the notification payload and renders it without HTML encoding when the author opens the notification dropdown. The injected script executes in the recipient's authenticated HumHub origin and can perform actions allowed by that account, including global administrative actions if the recipient is a global administrator.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-18403": {
+    "cvss": 6.0,
+    "description": "LimeSurvey Community Edition 7.0.5 contains authenticated SQL injection in the Central Participant Database (CPDB) workflow that copies survey tokens to central participants. A user with participant-panel access can submit a token-to-CPDB attribute mapping whose value is passed to an SQL SELECT clause without verifying that it is a token-column name. The resulting expression executes with the LimeSurvey database connection; its result is stored in a visible CPDB attribute and can be retrieved through the participant JSON endpoint. The published proof of concept extracts administrator usernames and password hashes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
