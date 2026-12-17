@@ -117298,5 +117298,126 @@
     "vendor": "PX-lab",
     "product": "Zombify",
     "advisory_links": {}
+  },
+  "CVE-2026-150258": {
+    "cvss": 4.7,
+    "description": "f-ck_data_brokers from 1.0.0.post202612051237 before 1.0.0.post202612102153 contains a server-side request forgery vulnerability in persona.fetch_robots() that follows unvalidated robots.txt redirects. A malicious website named in a persona can redirect the robots.txt request to localhost, private networks, or cloud metadata addresses, causing the user's local client to send blind GET requests to internal services during a persona run.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-150259": {
+    "cvss": 3.1,
+    "description": "ngx-cookie-service from 1.0.0 before 22.2.2 contains a cookie prefix bypass in CookieService.getAll() because it URL-decodes cookie names read from document.cookie. Attackers who can set ordinary cookies, such as from a sibling subdomain, can set %5F_Host-csrf to shadow genuine __Host- cookies and subvert CSRF token checks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-150263": {
+    "cvss": 5.3,
+    "description": "Concord-mcp from 0.3.0 before 0.7.2 contains an encryption downgrade vulnerability that allows a malicious Concord server to disable end-to-end encryption by reporting e2ee=false in room info responses. Attackers controlling the server can make concord_join, concord_await_approval, or the CLI join command overwrite the encrypted identity, causing subsequent messages and file uploads to be sent in plaintext.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-73520": {
+    "cvss": 3.3,
+    "description": "SDL_image 3.4.0 through 3.4.10 contains an uninitialized memory use vulnerability in the ANI cursor loader in src/IMG_ani.c that allows attackers to disclose heap memory. Attackers can supply a crafted .ani file with truncated INAM or IART chunks, exposing previously freed heap contents through the title and author metadata properties.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-96517": {
+    "cvss": 7.3,
+    "description": "A flaw was found in scap-security-guide (ComplianceAsCode/content). The Ansible remediation playbooks for the accounts_users_home_files_ownership and accounts_users_home_files_groupownership rules use ansible.builtin.file with recurse: yes but without setting follow: false. Since Ansible defaults to following symlinks, the remediation follows symbolic links in user home directories into arbitrary system directories and recursively changes file ownership. A local low priviledged attacker or user can exploit this by creating a symbolic link in their home directory pointing to a system directory such as /etc. When Ansible remediation runs as root, it follows the symlink and recursively changes ownership of all files in the target directory to the attacker, resulting in a privilege escalation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129313": {
+    "cvss": 6.3,
+    "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, when the reference sidecar was enabled with allowComposites: false, which is the default at the STRICT and SECURE security levels, the policy was enforced only where the + operator built a composite of stored references, not where a composite handle was resolved. Because resolve() in libs/core/src/sidecar/reference-resolver.ts did not check the policy and a composite handle is plain data of a known shape, a script could write an object with that shape and have the host expand it when the value was passed to a tool. At the levels that forbid composites, a script could therefore have several stored values joined into one tool argument, although the maxResolvedSize limit still applied. Applications that do not enable the sidecar are not affected. This issue is fixed in version 2.19.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136492": {
+    "cvss": 6.5,
+    "description": "PostgreSQL Anonymizer contains a vulnerability that allows a masked role to read the authentic data when transparent dynamic masking is enabled. The query inside a CREATE TABLE AS, SELECT INTO or CREATE MATERIALIZED VIEW statement is not rewritten by the masking engine, so the new table contains the original values instead of the masked ones. This problem can be exploited by any masked user with the TEMPORARY privilege, which is granted to PUBLIC by default. The issue is fixed in PostgreSQL Anonymizer 3.4.0 and later versions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136493": {
+    "cvss": 6.8,
+    "description": "PostgreSQL Anonymizer contains a vulnerability that allows a user who owns a table, or a database, to inject arbitrary SQL into the masking queries and have it run with the privileges of the role that applies the masking rules. A table owner can declare a sampling rule with a security label such as `TABLESAMPLE BERNOULLI(10)`. The validation of this label only checks that it parses as a single statement; it does not enforce the `anon.restrict_to_trusted_schemas` protection and does not constrain the structure of the clause. An owner can therefore embed a function owned by the user inside the sampling arguments or the REPEATABLE clause, or extend the clause with a WHERE condition or a UNION that selects from an unrelated relation. The clause is inserted as-is into the masking queries, so the injected code runs when a privileged user applies static masking or when a masked role queries the table with transparent dynamic masking. This lets the owner execute a chosen function, or read the data that the masking role can read, as a confused deputy. The impact is limited to the privileges of the role that applies the masking rules, which cannot be a superuser while `anon.nosuperuser` is enabled (the default). The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136494": {
+    "cvss": 9.9,
+    "description": "PostgreSQL Anonymizer contains a vulnerability that allows any login role to execute arbitrary code with the privileges of the PostgreSQL superuser who installed the extension. The eight anon.pseudo_*() pseudonymization functions are declared SECURITY DEFINER, are executable by PUBLIC, and accept a polymorphic seed argument of type ANYELEMENT. Inside the superuser security context, that seed is cast to text. A non-superuser can define a composite type and a cast to text backed by its own function in the temporary schema, then pass a value of that type to one of these functions, so that the attacker's cast function runs as the superuser. This bypasses the anon.nosuperuser and anon.restrict_to_trusted_schemas protections, which are only enforced in the masking engine. Exploitation requires that the fake-data tables have been loaded with anon.init(), the standard installation step for the pseudonymization functions. The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136495": {
+    "cvss": 4.3,
+    "description": "PostgreSQL Anonymizer contains a vulnerability that allows masked roles to run RESTRICTED functions, such as anon.hash(), which they are not supposed to call. With transparent dynamic masking enabled, the check that forbids a masked role from calling a RESTRICTED function only inspects ordinary function calls in the top-level query. A masked role can bypass it by calling the function through a user-defined operator, inside a CREATE TABLE AS statement, or through a column default evaluated by a DDL statement. A masked role can then collect pairs of seed and hash values to brute-force the secret salt offline, or hash candidate values to recover the original data of masked columns. This extends a similar issue, fixed in 3.2.3, where the same check could be bypassed through a sub-select. The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136496": {
+    "cvss": 5.7,
+    "description": "PostgreSQL Anonymizer contains a vulnerability that exposes the statistics of masked columns and the secret salt to masked roles that use a non-default masking policy. The rules that mask the system catalogs are declared only for the default anon policy. When a deployment configures an additional masking policy through the anon.masking_policies setting and masks a role under it, that role is not covered by the catalog rules. It can read the raw statistics of the masked columns in pg_stats and pg_stats_ext, and the secret anon.salt in pg_db_role_setting, both of which are hidden from a role masked under the default policy. This re-exposes, for every non-default policy, the two information leaks that were fixed in PostgreSQL Anonymizer 3.3.0. The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136498": {
+    "cvss": 9.9,
+    "description": "PostgreSQL Anonymizer provides SECURITY DEFINER functions, owned by the role that installed the extension and executable by PUBLIC, that use unqualified type casts: anon.hash() and anon.random_hash() cast to BYTEA in anon.digest(), and the anon.pseudo_*() functions cast to TEXT in anon.projection_to_oid(). Although these functions set an empty search_path, PostgreSQL still resolves types and relations in the session temporary schema (pg_temp) before anything else. Any user able to connect and create objects in pg_temp (granted to PUBLIC by default via the TEMPORARY privilege) can create a domain named pg_temp.bytea or pg_temp.text whose CHECK constraint runs arbitrary code; when the definer function evaluates the unqualified cast, that code runs with the privileges of the extension owner, allowing escalation to superuser. The issue is fixed in PostgreSQL Anonymizer 3.4.0 and later versions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-148129": {
+    "cvss": 8.8,
+    "description": "Cross-Site Request Forgery (CSRF) vulnerability in tychesoftwares Order Delivery Date for WooCommerce order-delivery-date-for-woocommerce allows Cross Site Request Forgery.This issue affects Order Delivery Date for WooCommerce: from n/a before 5.0.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-72002": {
+    "cvss": 8.8,
+    "description": "Homarr from 1.65.0 prior to 2.5.0 contains a cross-site request forgery vulnerability in the MCP OAuth authorization endpoint that allows unauthenticated attackers to obtain a persistent API key bound to a logged-in user. The GET /api/mcp/oauth/authorize handler issues an authorization code for any session cookie sent with the request, without a consent step or origin check, and dynamic client registration is unauthenticated. Attackers can register a client with their own redirect URI and lure a logged-in user to a page that navigates to the authorization endpoint, then exchange the returned code for an API key that carries the victim's full privileges, including administrative access when the victim is an administrator.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-129527": {
+    "cvss": 6.3,
+    "description": "Observable discrepancy vulnerability in elixir-mint hpax lets an attacker who can get chosen header values stored in an HPACK encoder's dynamic table, and who can see the size of the encoded header blocks, confirm guesses of a header value the caller encodes with :never_store. HPAX.encode/2 and HPAX.encode/3 accept the :never_store action, which maps to RFC 7541's literal header field never indexed (section 6.2.3), the representation RFC 7541 section 7.1.3 defines as the protection for sensitive values against compression side channels. HPAX looks the header up in the table before it checks the action, and when the exact name and value are already in the table it emits a one-byte indexed field regardless of the action. The encoded size of the sensitive header therefore shows whether a guessed value stored earlier on the same connection matches it. This issue affects hpax: from 0.1.1 before 1.1.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-107412": {
+    "cvss": 9.5,
+    "description": "Multiple Memory overflow vulnerabilities can lead to unpredictable or erroneous behavior and Denial of Service in Citrix NetScaler ADC and Citrix NetScaler Gateway.",
+    "vendor": "Citrix NetScaler",
+    "product": "ADC",
+    "advisory_links": {
+      "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697305": "Citrix"
+    }
+  },
+  "CVE-2026-115487": {
+    "cvss": 9.1,
+    "description": "Missing authentication for critical function in Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0 allows unauthenticated remote attackers to execute privileged tools and modify downstream Google Cloud resources via tool-level Authorized() method overrides when UseClientOAuth is disabled.",
+    "vendor": "Google",
+    "product": "MCP Toolbox",
+    "advisory_links": {}
   }
 }
