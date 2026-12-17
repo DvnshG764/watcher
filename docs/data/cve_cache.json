@@ -61955,7 +61955,7 @@
   },
   "CVE-2026-65320": {
     "cvss": 8.1,
-    "description": "fastcore through 2.2.44 contains a path traversal vulnerability in the fastcore.xtras.untar_dir() archive extraction helper that allows attackers who supply a crafted tar archive to write files outside the intended extraction directory. The internal _unpack() function passes the archive to shutil.unpack_archive() without a tar extraction filter, member path validation, or a containment check, so archive members with absolute paths or ../ traversal sequences are written to arbitrary locations writable by the application process when running on Python versions before 3.14. Applications that extract untrusted archives with untar_dir() can have application files, configuration, or importable code overwritten, which can lead to code execution, data modification, or denial of service.",
+    "description": "fastcore through 2.3.20 contains a path traversal vulnerability in the fastcore.xtras.untar_dir() archive extraction helper that allows attackers who supply a crafted tar archive to write files outside the intended extraction directory. The internal _unpack() function passes the archive to shutil.unpack_archive() without a tar extraction filter, member path validation, or a containment check, so archive members with absolute paths or ../ traversal sequences are written to arbitrary locations writable by the application process when running on Python versions before 3.14. Applications that extract untrusted archives with untar_dir() can have application files, configuration, or importable code overwritten, which can lead to code execution, data modification, or denial of service.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -75143,7 +75143,7 @@
   },
   "CVE-2026-135278": {
     "cvss": 5.4,
-    "description": "A vulnerability has been identified in Mendix Runtime V10 (All versions), Mendix Runtime V11 (All versions < V11.17.0), Mendix Runtime V11.12 (All versions < V11.12.9), Mendix Runtime V11.6 (All versions), Mendix Runtime V9 (All versions < V9.24.45). Affected versions of Mendix Runtime do not end existing sessions when a user account is set to inactive. The account state is checked at sign-in, but not on later requests made with a session that already exists. A user who is deactivated while signed in can keep using that session for as long as the client keeps it alive. This could allow an authenticated remote attacker to read and change data within previous permissions for a persistent session.",
+    "description": "A vulnerability has been identified in Mendix Runtime V10 (All versions < V10.24.30), Mendix Runtime V11 (All versions < V11.17.0), Mendix Runtime V11.12 (All versions < V11.12.9), Mendix Runtime V11.6 (All versions), Mendix Runtime V9 (All versions < V9.24.46). Affected versions of Mendix Runtime do not end existing sessions when a user account is set to inactive. The account state is checked at sign-in, but not on later requests made with a session that already exists. A user who is deactivated while signed in can keep using that session for as long as the client keeps it alive. This could allow an authenticated remote attacker to read and change data within previous permissions for a persistent session.",
     "vendor": "Siemens",
     "product": "Mendix Runtime V10",
     "advisory_links": {}
@@ -114417,21 +114417,21 @@
     "advisory_links": {}
   },
   "CVE-2026-145923": {
-    "cvss": null,
+    "cvss": 9.3,
     "description": "In the Linux kernel, the following vulnerability has been resolved: xen/events: take xenbus device reference for events A concurrent spurious event for a device which is just being torn down might access the already freed per-device data when incrementing the spurious event counter. In order to avoid UAF, take a device reference when allocating a xenbus event and put the reference only when freeing the event. This is part of XSA-544.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-145924": {
-    "cvss": null,
+    "cvss": 8.4,
     "description": "In the Linux kernel, the following vulnerability has been resolved: xen/pciback: fix config space access validation The validation of config space accesses regarding especially the offset of the access is broken, as the offset should be within the config space page, but it is checked to only be properly aligned. This is XSA-545.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-145925": {
-    "cvss": null,
+    "cvss": 8.8,
     "description": "In the Linux kernel, the following vulnerability has been resolved: xen-netback: serialise multicast filter list updates across queues The frontend adds and removes multicast filter addresses with XEN_NETIF_EXTRA_TYPE_MCAST_ADD/DEL extra info segments, which it can send on any of its transmit queues. xenvif_tx_build_gops() handles them by calling xenvif_mcast_add() and xenvif_mcast_del(). These update the per-vif fe_mcast_addr list and fe_mcast_count without a lock, based on the assumption that they \"are only ever invoked from NAPI poll\". With a multi-queue frontend, each queue has its own NAPI instance, and the polls of different queues can run at the same time on different CPUs. Two queues can then update the shared list concurrently: two deletions of the same address can both unlink the entry and queue it for kfree_rcu(), concurrent additions and deletions can corrupt the list, and several concurrent additions can all pass the XEN_NETBK_MCAST_MAX check. Serialise the updates with a per-vif spinlock. xenvif_mcast_match() still walks the list under RCU. Both update functions only run from NAPI poll, so a plain spin_lock() is sufficient. This is XSA-546.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -114613,7 +114613,7 @@
     "advisory_links": {}
   },
   "CVE-2026-145927": {
-    "cvss": null,
+    "cvss": 8.8,
     "description": "In the Linux kernel, the following vulnerability has been resolved: xen/blkback: avoid freeing xenbus-device before end of use The struct xen_blkif memory is freed by xen_blkif_free() via a worker thread. xen_blkif_free() calls xen_blkif_disconnect(), which might use the xenbus-device. Avoid to free the xenbus-device before xen_blkif_free() is being called by letting connect_ring() take a reference to the device and drop that reference in xen_blkif_disconnect(). This is part of XSA-544.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -117657,5 +117657,189 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-130296": {
+    "cvss": 5.5,
+    "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130314": {
+    "cvss": 8.8,
+    "description": "Use of uninitialized resource in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-131661": {
+    "cvss": 8.8,
+    "description": "Integer underflow (wrap or wraparound) in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-131662": {
+    "cvss": 8.8,
+    "description": "Out-of-bounds read in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133283": {
+    "cvss": 7.5,
+    "description": "Untrusted pointer dereference in SQL Server allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133372": {
+    "cvss": 7.2,
+    "description": "Deserialization of untrusted data in Microsoft Office SharePoint allows an authorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133375": {
+    "cvss": 8.8,
+    "description": "Heap-based buffer overflow in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144379": {
+    "cvss": 6.8,
+    "description": "Heap-based buffer overflow in Windows Kernel allows an unauthorized attacker to execute code with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-100007": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ntfs: persist the dirty state after the final put_super() commits The just-in-case mftmirr/mft commits and the final write_inode_now() in ntfs_put_super() can record NVolErrors() after the dirty state has been persisted, so errors from those points would leave the volume unmounted with a clean on-disk dirty bit - contradicting the \"cannot unmount clean\" guarantee ntfs_sync_volume_dirty_state() is meant to provide. Move the persistence to the end of ntfs_put_super(): keep the gated re-commits and the tail commits where they are, run ntfs_sync_volume_dirty_state() and the $Volume commit after the last write_inode_now(), and release vol->vol_ino only after the sync. The release order of the special inodes matters for the $Volume commit: writing the $Volume record mirrors it through ntfs_sync_mft_mirror() (record number 3 is below vol->mftmirr_size), which fails with -EIO and leaves the mirror stale once vol->mftmirr_ino is gone, so the mirror inode is released only after that commit. vol->vol_ino is then put before vol->mft_ino is dropped: if the commit failed before it could clear the dirty flag, ntfs_evict_big_inode() commits the inode again on its way out, and __ntfs_write_inode() resolves the runlist through vol->mft_ino.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-139069": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: media: sunxi-cir: Ensure no more interrupts can occur before free Only call rc_free_device() once the hardware has been stopped.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-124743": {
+    "cvss": 5.5,
+    "description": "A flaw was found in BusyBox. When processing filesystem metadata, the volume identification component does not properly validate header values in HFS+ filesystems. An attacker able to attach a storage device or supply a specially crafted filesystem image can trigger an application crash, resulting in a Denial of Service (DoS) and preventing device resolution.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113496": {
+    "cvss": 5.0,
+    "description": "A flaw was found in cockpit-machines. When saving Virtual Network Computing (VNC) console settings, the configured password is passed directly as a command-line argument to an underlying system utility. A local unprivileged attacker on a host that allows cross-user process inspection could read the exposed password from the process list while another user modifies settings. This credential disclosure can allow unauthorized access to the guest virtual machine's graphical console.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85231": {
+    "cvss": 6.5,
+    "description": "A flaw was found in libtirpc. An authenticated remote attacker could exploit this vulnerability by sending oversized wrapped data requests to an RPC (Remote Procedure Call) service configured with RPCSEC_GSS (Remote Procedure Call Security-Generic Security Service) integrity or privacy. This can lead to unbounded memory allocation, resulting in a Denial of Service (DoS) by exhausting system resources and causing the service to become unstable or terminate.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-4123": {
+    "cvss": 4.3,
+    "description": "The RW Elephant Rental Inventory plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 2.3.13. This is due to a missing capability check on the toggle_cache() function which is hooked to the wp_ajax_toggle_cache AJAX action. The function also lacks nonce verification. This makes it possible for authenticated attackers, with Subscriber-level access and above, to toggle the plugin's cache setting on or off by sending a POST request to admin-ajax.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15973": {
+    "cvss": 8.4,
+    "description": "LimeSurvey Community Edition 7.0.5 contains a stored cross-site scripting vulnerability in the Survey Menu Entries administration page. An authenticated user with the global settings:read permission can create a survey menu entry containing attacker-controlled data. The value is stored in the surveymenu_entries.data field and later inserted into a single-quoted HTML title attribute without context-appropriate encoding. An authorized user who opens the page can execute the stored payload in the user's authenticated LimeSurvey origin.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-63360": {
+    "cvss": 7.4,
+    "description": "LimeSurvey Community Edition 7.0.5 contains an authenticated reflected Cross-Site Scripting vulnerability in the user activation confirmation endpoint. The endpoint copies the attacker-controlled action query parameter into a hidden input attribute without HTML attribute encoding. An unauthenticated attacker can send a crafted URL to an authenticated user with the global users:update permission and execute arbitrary JavaScript in that user's LimeSurvey origin.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-43961": {
+    "cvss": 7.8,
+    "description": "A flaw was found in Vim's netrw plugin. A crafted filename containing quote characters and expression fragments can break out of the quoted context during mark/unmark operations, allowing arbitrary Vimscript execution. This can be leveraged to run shell commands with the privileges of the user running Vim.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-63361": {
+    "cvss": 8.5,
+    "description": "LimeSurvey Community Edition 7.0.5 contains an authenticated reflected cross-site scripting vulnerability in the HTML editor popup endpoint. The text and name query parameters are passed through a blacklist sanitizer and then rendered without context-appropriate output encoding.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-18949": {
+    "cvss": 8.8,
+    "description": "A flaw was found in odh-dashboard. This vulnerability allows an attacker, who has compromised the dashboard's Service Account (SA) token, to exploit overly broad permissions granted to the SA. This enables the attacker to escalate their privileges to cluster-administrator level, gain access to sensitive data like credentials and keys across the entire cluster, and disrupt multi-tenant isolation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14871": {
+    "cvss": 7.1,
+    "description": "osTicket 1.17.7 and 1.18.3 contain a broken object-level authorization vulnerability in the AJAX ticket field viewing endpoint. An authenticated agent can supply ticket and field identifiers to viewField(), which renders the field without checking access to its parent ticket. This allows disclosure of field data from tickets outside the agent's authorized department.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-39693": {
+    "cvss": 5.9,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in fesomia FSM Custom Featured Image Caption fsm-custom-featured-image-caption allows DOM-Based XSS. This issue affects FSM Custom Featured Image Caption: from n/a through <= 1.25.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2024-13151": {
+    "cvss": 9.8,
+    "description": "CWE - 89 - Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in ESBI Information and Telecommunication Industry and Trade Limited Company Auto Service Software allows SQL Injection. This issue affects Auto Service Software: before v.2025.10.01.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-58609": {
+    "cvss": 6.5,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Iulia Cazan Latest Post Shortcode latest-post-shortcode allows Stored XSS.This issue affects Latest Post Shortcode: from n/a through 14.0.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2024-56211": {
+    "cvss": 8.8,
+    "description": "Missing Authorization vulnerability in DeluxeThemes Userpro userpro.This issue affects Userpro: from n/a through 5.1.9.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2023-4674": {
+    "cvss": 9.8,
+    "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Yaztek Software Technologies and Computer Systems E-Commerce Software allows SQL Injection. This issue affects E-Commerce Software: through 20231229. NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-91575": {
+    "cvss": 6.8,
+    "description": "Vulnerability in the Oracle Identity Manager Connector product of Oracle Fusion Middleware (component: Cisco WebX Connector). Supported versions that are affected are 12.2.1.4.0 and 14.1.2.1.0. Difficult to exploit vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Identity Manager Connector. While the vulnerability is in Oracle Identity Manager Connector, attacks may significantly impact additional products (scope change). Successful attacks of this vulnerability can result in unauthorized access to critical data or complete access to all Oracle Identity Manager Connector accessible data. CVSS 3.1 Base Score 6.8 (Confidentiality impacts). CVSS Vector: (CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N).",
+    "vendor": "Cisco",
+    "product": "Oracle Identity Manager Connector",
+    "advisory_links": {
+      "https://www.oracle.com/security-alerts/cspunov2026.html": "Vendor Advisory"
+    }
   }
 }
