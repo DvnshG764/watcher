@@ -117433,5 +117433,19 @@
     "vendor": "datalayer",
     "product": "jupyter-mcp-server",
     "advisory_links": {}
+  },
+  "CVE-2026-139970": {
+    "cvss": 6.9,
+    "description": "Inefficient algorithmic complexity vulnerability in elixir-mint hpax lets a remote HTTP/2 peer make the other side's HPACK header encoding cost grow with every message on a connection, so encoding N messages costs O(N²) CPU, and lets the encoder table's memory grow up to 2^32-1 bytes. The HPAX.resize/2 documentation tells callers to use it when an HTTP/2 SETTINGS frame is received, and the table takes the whole size it is permitted. SETTINGS_HEADER_TABLE_SIZE is chosen by the peer and can be up to 4,294,967,295. HPAX.encode/2 and HPAX.encode/3 look up every header without a full static table match by scanning the dynamic table linearly. A caller that follows the documentation and encodes headers with per-message values using :store adds entries on every message and never evicts them, so each message costs more to encode than the one before. This issue affects hpax: from 1.0.1 before 1.1.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145179": {
+    "cvss": 8.2,
+    "description": "StoreEngine plugin for WordPress before 2.7.1 contains a missing authorization vulnerability that exposes webhook signing secrets and incoming endpoint keys through storeengine/v1 REST routes. Unauthenticated attackers can read these secrets and send validly signed requests to the incoming webhook receiver to mark unpaid orders as paid, change order status, adjust stock, or modify customers.",
+    "vendor": "Kodezen",
+    "product": "StoreEngine",
+    "advisory_links": {}
   }
 }
