@@ -102032,7 +102032,7 @@
     "advisory_links": {}
   },
   "CVE-2026-130242": {
-    "cvss": 6.5,
+    "cvss": 5.3,
     "description": "Out-of-bounds read in Microsoft Office allows an unauthorized attacker to disclose information over a network.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -127651,5 +127651,61 @@
     "advisory_links": {
       "https://www.dell.com/support/kbdoc/en-us/000429141/dsa-2026-103": "Vendor Advisory"
     }
+  },
+  "CVE-2026-130229": {
+    "cvss": 8.8,
+    "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130230": {
+    "cvss": 7.5,
+    "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130231": {
+    "cvss": 7.8,
+    "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130241": {
+    "cvss": 7.0,
+    "description": "Use after free in Microsoft Office Excel allows an unauthorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130251": {
+    "cvss": 8.8,
+    "description": "Double free in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130258": {
+    "cvss": 8.1,
+    "description": "Numeric truncation error in Microsoft Office Excel allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-40303": {
+    "cvss": 7.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: btrfs: ensure no dirty metadata is written back for an fs with errors [BUG] During development of a minor feature (make sure all btrfs_bio::end_io() is called in task context), I noticed a crash in generic/388, where metadata writes triggered new works after btrfs_stop_all_workers(). It turns out that it can even happen without any code modification, just using RAID5 for metadata and the same workload from generic/388 is going to trigger the use-after-free. [CAUSE] If btrfs hits an error, the fs is marked as error, no new transaction is allowed thus metadata is in a frozen state. But there are some metadata modifications before that error, and they are still in the btree inode page cache. Since there will be no real transaction commit, all those dirty folios are just kept as is in the page cache, and they can not be invalidated by invalidate_inode_pages2() call inside close_ctree(), because they are dirty. And finally after btrfs_stop_all_workers(), we call iput() on btree inode, which triggers writeback of those dirty metadata. And if the fs is using RAID56 metadata, this will trigger RMW and queue new works into rmw_workers, which is already stopped, causing warning from queue_work() and use-after-free. [FIX] Add a special handling for write_one_eb(), that if the fs is already in an error state, immediately mark the bbio as failure, instead of really submitting them. Then during close_ctree(), iput() will just discard all those dirty tree blocks without really writing them back, thus no more new jobs for already stopped-and-freed workqueues. The extra discard in write_one_eb() also acts as an extra safenet. E.g. the transaction abort is triggered by some extent/free space tree corruptions, and since extent/free space tree is already corrupted some tree blocks may be allocated where they shouldn't be (overwriting existing tree blocks). In that case writing them back will further corrupting the fs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-38039": {
+    "cvss": 5.5,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: net/mlx5e: Avoid WARN_ON when configuring MQPRIO with HTB offload enabled When attempting to enable MQPRIO while HTB offload is already configured, the driver currently returns `-EINVAL` and triggers a `WARN_ON`, leading to an unnecessary call trace. Update the code to handle this case more gracefully by returning `-EOPNOTSUPP` instead, while also providing a helpful user message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
