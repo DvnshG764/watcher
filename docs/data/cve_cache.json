@@ -128141,5 +128141,21 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-143945": {
+    "cvss": 9.8,
+    "description": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
+    "vendor": "nodejs",
+    "product": "node",
+    "advisory_links": {
+      "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-123349": {
+    "cvss": 5.3,
+    "description": "Kestra is an open-source control plane for workflows across data, infrastructure, and applications. Prior to versions 1.3.39 and 2.0.1, the anonymous webhook route /api/v1/{tenant}/executions/webhook/{namespace}/{id}/{key} used ExecutionController.webhook to call flowRepository.findById before validating the webhook key. An absent flow returned a Flow not found error, while an existing flow with a nonmatching key returned a Webhook not found error. An unauthenticated caller could use those differences to enumerate namespaces and flow identifiers, although executing a webhook still required the correct key. This issue is fixed in versions 1.3.39 and 2.0.1.",
+    "vendor": "kestra-io",
+    "product": "kestra",
+    "advisory_links": {}
   }
 }
