@@ -44766,7 +44766,7 @@
   },
   "CVE-2026-67209": {
     "cvss": 7.1,
-    "description": "metasfresh through 5.175 contains a SQL injection vulnerability in the stressTest_massCacheInvalidation handler of DebugRestController, which concatenates the caller-supplied tableName request parameter into SELECT statements without parameterization or validation and only checks that the caller is authenticated. Authenticated WebUI users with any role can send GET requests to /rest/api/debug/stressTest/massCacheInvalidation with SQL in the tableName parameter to run time-based and error-based blind queries against the PostgreSQL database, extracting sensitive ERP data such as user credentials and financial records while also degrading availability through sleep payloads.",
+    "description": "metasfresh 5.160 through 5.175 contains a SQL injection vulnerability in the stressTest_massCacheInvalidation handler of DebugRestController, which concatenates the caller-supplied tableName request parameter into SELECT statements without parameterization or validation and only checks that the caller is authenticated. Authenticated WebUI users with any role can send GET requests to /rest/api/debug/stressTest/massCacheInvalidation with SQL in the tableName parameter to run time-based and error-based blind queries against the PostgreSQL database, extracting sensitive ERP data such as user credentials and financial records while also degrading availability through sleep payloads.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -133306,6 +133306,76 @@
   "CVE-2026-131672": {
     "cvss": 7.0,
     "description": "Use after free in Windows Resilient File System (ReFS) Deduplication Service allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-84453": {
+    "cvss": 8.7,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.45.1 and 3.89.0-beta.0, an administrator with photos.upload permission can supply an unsanitized filename to POST /api/admin/photos/:eventId/chunked-upload/init in backend/src/routes/adminPhotos.js. The initializeUpload() function in backend/src/services/chunkedUploadService.js stores req.body.filename without sanitization. When POST /api/admin/photos/:eventId/chunked-upload/:uploadId/complete invokes completeUpload(), path.join(tempDir, uploadMeta.filename) permits traversal outside the temporary merge directory. Attacker-controlled upload contents can overwrite files writable by the application, including public logos or the .env configuration file, with credential exposure on restart or code execution possible in source deployments when route files are overwritten. This issue is fixed in versions 3.45.1 and 3.89.0-beta.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-84454": {
+    "cvss": 9.9,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.45.1 and 3.89.0-beta.0, an authenticated administrator with backup.restore permission can restore a crafted .picpeak backup through /api/admin/picpeak/import to replace all administrator accounts. In backend/src/routes/adminBackup.js, the handler passes req.user.id as currentAdminId even though adminAuth supplies req.admin.id. The resulting undefined identifier prevents picpeakImportService from preserving the current operator through reinjectCurrentAdmin(), allowing the backup's admin_users table to replace legitimate accounts with attacker-controlled credentials. This permits elevation to super_admin, locks out legitimate administrators, and enables application data manipulation and deletion. This issue is fixed in versions 3.45.1 and 3.89.0-beta.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-84455": {
+    "cvss": 8.6,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.45.1 and 3.89.0-beta.0, the POST /api/admin/archives/:id/restore endpoint in backend/src/routes/adminArchives.js extracts ZIP entries through node-stream-zip v1.x without checking that entry paths remain within the intended event extraction directory. An administrator with archives.restore permission who can supply or select a crafted archive can cause zip.extract(null, eventDir) to write traversal entries outside that directory. Files writable by the application, including public logos, favicons, and .env configuration, can be overwritten; credential exposure on restart or remote code execution through overwritten route files is possible depending on deployment configuration, particularly source deployments. This issue is fixed in versions 3.45.1 and 3.89.0-beta.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-84468": {
+    "cvss": 8.8,
+    "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.45.2 and 3.90.1-beta.0, the legacy /api/events router in backend/src/routes/events.js, mounted by backend/server.js, applies only adminAuth and omits the requirePermission and requireEventOwnership checks used by /api/admin/events. On multi-user instances, any authenticated staff role, including a read-only viewer or an editor who owns no galleries, can enumerate every gallery's password_hash, share_token, and client name and email. PUT /api/events/:id can reset another owner's gallery password, alter customer details and settings, and take over access to private photographs; DELETE /api/events/:id can deactivate another owner's gallery. The bypass defeats both role permissions and per-photographer isolation, enabling data disclosure, unauthorized modification, and loss of gallery availability without super_admin privileges. This issue is fixed in versions 3.45.2 and 3.90.1-beta.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86402": {
+    "cvss": 9.1,
+    "description": "An out-of-bounds write vulnerability in Forcepoint NGFW Security Engine allows an unauthenticated remote attacker to cause a denial of service or potentially execute arbitrary code by sending crafted network traffic through the engine. This issue affects Forcepoint NGFW Security Engine 6.10.0 before 6.10.22, 7.1.0 before 7.1.15, 7.3.0 before 7.3.5, 7.4.0 before 7.4.2, and 7.5.0 before 7.5.1. Not affected: * Engines running in Layer 2/IPS mode are not affected. * Security Management Center (SMC) is not affected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87050": {
+    "cvss": 4.2,
+    "description": "A flaw was found in operator-foundry. GitHub Actions and reusable workflows within the component are referenced using mutable tags (e.g., `@v0`, `@v4`) instead of fixed commit SHAs. This allows an attacker to potentially alter the code executed in the Continuous Integration (CI) pipeline through an upstream compromise or by re-pointing a tag, leading to unauthorized code execution or manipulation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87051": {
+    "cvss": 2.6,
+    "description": "A flaw was found in operator-foundry. The path-containment check, designed to restrict file access within a build context, only performs string-based validation. It fails to resolve symbolic links (symlinks), allowing an attacker to create a symlink within the build context that points to files or directories outside of it. This could enable unauthorized access to files beyond the intended confinement.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-131670": {
+    "cvss": 7.5,
+    "description": "Heap-based buffer overflow in Windows Graphics Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88834": {
+    "cvss": 3.7,
+    "description": "A flaw was found in BusyBox's httpd web server. When configured with system password authentication, a user existence oracle may exist in certain build configurations. An attacker could distinguish existing from non-existing usernames by observing authentication failure behavior. Impact is limited to username enumeration and requires non-default compile options or uncommon password file states; default BusyBox builds with shadow password support are not affected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88830": {
+    "cvss": 7.5,
+    "description": "A unit confusion in BusyBox TLS Montgomery reduction buffer allocation causes a pre-authentication heap buffer overflow when processing a crafted ClientKeyExchange message.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
