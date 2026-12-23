@@ -21909,8 +21909,8 @@
   },
   "CVE-2026-125615": {
     "cvss": 9.8,
-    "description": "Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed.",
-    "vendor": "Six Apart Ltd.",
+    "description": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+    "vendor": "Six Apart",
     "product": "Movable Type",
     "advisory_links": {}
   },
@@ -90271,7 +90271,7 @@
   },
   "CVE-2026-128884": {
     "cvss": 9.9,
-    "description": "Source review identified potential authorization weaknesses in cert-manager Operator's IstioCSR handling. A tenant-created resource can generate a ServiceAccount with broader ConfigMap permissions. Tenant-supplied labels can also affect generated RBAC aggregation, while namespace references can direct Role creation and Secret reads outside the resource namespace. These actions may grant access beyond the requester's authority.",
+    "description": "A flaw was found in the cert-manager Operator's IstioCSR reconciler. The controller watches IstioCSR resources cluster-wide and, on reconcile, creates a ServiceAccount in the resource namespace and binds it with a ClusterRoleBinding to a ClusterRole that grants cluster-wide ConfigMap create, list, and watch, plus TokenReview create, without checking that the requesting user is authorized for those privileges. Tenant-supplied IstioCSR fields can also influence generated RBAC aggregation labels and can direct Role creation and Secret reads to namespaces other than the resource namespace.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -133938,6 +133938,278 @@
     "description": "Black is the uncompromising Python code formatter. Starting in version 24.1.1 and prior to version 26.3.1, Black writes a cache file, the name of which is computed from various formatting options. The value of the --python-cell-magics option was placed in the filename without sanitization, which allowed an attacker who controls the value of this argument to write cache files to arbitrary file system locations. Fixed in Black 26.3.1.",
     "vendor": "Unknown",
     "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-150049": {
+    "cvss": 5.3,
+    "description": "express-restify-mongoose before 8.0.0 allows disclosure of possibly sensitive information because its default onError middleware does not remove enough error details.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120378": {
+    "cvss": 4.9,
+    "description": "An **out-of-bounds read** flaw has been found in the wb_getgrsid_got_alias_members_names() function in wb_getgrsid.c of the winbind group lookup in the **Samba** package. The function uses the domain index from a name lookup reply as an array index. The index 0xFFFFFFFF means the name has no domain, and this function does not check that value before using it. A high-privileged network attacker or user who controls a domain controller that winbindd queries can answer a lookup of a domain local group's members with a user or computer name that has no domain. winbindd then reads far past the list of domains, and the main winbindd process crashes. The crash takes down user and group lookups and authentication that depend on winbind until winbindd is started again. The read does not disclose process memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-126983": {
+    "cvss": 7.4,
+    "description": "A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from the SMB message id. Those ids are unique on one connection and start again when the session is bound to another connection, while the binding exchange stays on the existing session's signing key. The server also signs the error reply to a session-setup request that carries an invalid signature, using the signing key of the session named in the request and the message id from that request. A network attacker or user who can intercept the traffic can collect two signatures under the same key and nonce, then forge signed requests and responses for that session. The attacker can read the files available to that user, which discloses those files, and can change them.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-84466": {
+    "cvss": 7.5,
+    "description": "Sync-in Desktop is a full-featured application for file synchronization and server access. Prior to 2.2.0, the server diff endpoint supplied remote file paths, and core/components/handlers/parser.ts parsed the newline-delimited diff response. core/components/models/syncpath.ts implemented the vulnerable localRealPathFrom path conversion without proving that the resolved destination remained below the selected synchronization directory. A malicious configured server or compromised legitimate server could return a path containing traversal segments, while core/components/handlers/sync.ts created parent directories and renamed downloaded content to the resolved path. Download, directory creation, removal, copy, move, or property operations could therefore target user-writable locations outside the sync root. Writing attacker-controlled content to a startup or shell initialization location could produce deferred code execution when the operating system or shell later processed the file. Exploitation requires the user to have configured and authenticated the server, or compromise of an existing configured server, and is limited to filesystem locations writable by the operating-system user running the client. This issue is fixed in version 2.2.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85710": {
+    "cvss": 7.4,
+    "description": "middleware-if-unless invokes Connect-style middleware when if or unless routing criteria match. In 1.6.0, fastHashEndpoints() in index.js builds cache keys from only an endpoint array length and its first and last elements. When a consuming application creates two middleware.unless() or iff() wrappers under one factory instance with arrays that have equal lengths and identical first and last endpoints but different middle endpoints, cache.get(cacheKey) can return a router built for the first array. router.lookup(req, res) then evaluates a request against stale exclusions, allowing the wrapper to call next() instead of authentication or authorization middleware for a protected route. A remote unauthenticated attacker can consequently read or modify protected application resources, although exploitation requires the application to have created the colliding route configuration. This issue is fixed in version 1.6.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85996": {
+    "cvss": 6.0,
+    "description": "Gardens v2 is a modular governance framework that enables communities to create and manage multiple governance pools with customizable parameters and voting mechanisms. Prior to commit 30e9f3f1b78667a6633d93d62e127fedf7565913, a proposal submitter can withdraw all active support until proposal.stakedAmount is zero, use CVProposalFacet.editProposal to raise requestedAmount, and then use CVAllocationFacet.distribute to evaluate the new amount against preserved convictionLast without requiring current support. This permits historical conviction for a smaller request to authorize a materially larger payout, affecting pool funds and governance outcomes even though editing a proposal after support withdrawal is otherwise intended behavior. This issue is fixed with commit 30e9f3f1b78667a6633d93d62e127fedf7565913.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86004": {
+    "cvss": 9.6,
+    "description": "ILDIS is an Indonesian Law Documentation Information System for managing legal documents. Prior to 4.17.1, the create, update, and delete actions in frontend/controllers/BeritaController.php allow unauthenticated users to create, overwrite, or remove public news content, and frontend/views/berita/view.php renders attacker-controlled judul and isi content without sanitization. An attacker can deface public pages and store script-capable HTML that executes for visitors, including privileged users. This issue is fixed in version 4.17.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86007": {
+    "cvss": 7.5,
+    "description": "ILDIS is an Indonesian Law Documentation Information System for managing legal documents. From 4.0.0 until 4.2.0, DokumenController::actionDownload($id) in frontend/controllers/DokumenController.php concatenates attacker-controlled $id with common/dokumen and passes an existing path to sendFile() without canonicalization or containment validation. An unauthenticated attacker can use traversal sequences to retrieve local files readable by the PHP process outside the intended document directory. This issue is fixed in version 4.2.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86048": {
+    "cvss": 9.5,
+    "description": "Dango is a decentralized perpetual futures exchange. From 0.20.0 until 0.28.0, process_index_price_for_pair selected the EWMA branch during non-Regular or stale sessions, and compute_impact_price used permissionless resting order-book liquidity. During recurring commodity-market closures, an unauthenticated participant could open positions against the market-making vault, repeatedly place recoverable resting orders within a price band that was itself centered on the manipulated index_price, and compound the index away from the last oracle price. compute_user_equity and compute_available_margin marked positions using index_price. Because the same index determined available margin, the participant could withdraw fabricated profit as real settlement USDC before the market reopened. Subsequent oracle normalization and liquidation could not recover the withdrawn funds and instead allocated the deficit to vault liquidity providers, existing counterparties through automatic deleveraging, and insurance. Exploitation requires sufficient closed-session duration, order-book conditions, and counterparty capacity, but requires no privileged key or oracle compromise. This issue is fixed in version 0.28.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86053": {
+    "cvss": 6.5,
+    "description": "Gardens v2 is a modular governance framework that enables communities to create and manage multiple governance pools with customizable parameters and voting mechanisms. Prior to commit 9209f09406e5e94fdf0fb7ec9db99e97bf38340d, _setThresholdSnapshot in pkg/contracts/src/CVStrategy/CVStrategy.sol records only increases in totalPointsActivated, and _getThresholdPoints consequently preserves the peak governance power observed during a proposal's lifetime. An attacker with temporary governance power can activate points, cause a target proposal to capture the inflated value, and then withdraw support and recover the capital while the proposal retains a permanently elevated execution threshold. The attack can target one proposal through allocation or affect proposals that update while the pool-wide value is inflated, causing denial of proposal execution at a net cost limited primarily to transaction fees. This issue is fixed with commit 9209f09406e5e94fdf0fb7ec9db99e97bf38340d.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86057": {
+    "cvss": 6.7,
+    "description": "btrfs-backup-ng is a btrfs backup solution with automated snapshots, incremental transfers, restore functionality, snapper integration, migration support, and systemd scheduling. Prior to 0.8.4, a raw:// or raw+ssh:// target configured with encrypt set to gpg or openssl_enc silently writes an unencrypted backup because the configuration loader drops encrypt, gpg_recipient, gpg_keyring, and openssl_cipher before endpoint construction. The raw endpoint receives no encryption method and creates plaintext stream files without an error or warning, exposing backup contents on offsite or untrusted destinations. Existing backups created through the affected path remain cleartext and are not retroactively protected by the code fix. This issue is fixed in version 0.8.4.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86999": {
+    "cvss": 5.6,
+    "description": "Supernote (Unofficial) is an Obsidian community plugin that integrates Supernote devices with Obsidian vaults. Prior to 3.0.2-beta.25, the device auto-sync workflow accepts a device-controlled uri field from the unauthenticated local HTTP directory listing without ensuring that it matches the separately validated name field. scanDeviceSupernoteTree() accepts the entry based on name, while deviceUriToVaultPath() preserves dot-dot path segments from uri and runDeviceSync() passes the resulting path to Obsidian file-creation APIs. A malicious device or an adjacent attacker impersonating the configured device can therefore cause a user who invokes auto-sync to create an attacker-controlled new file outside the configured sync folder and outside the vault at any path writable by the desktop process. Existing destination files cannot be silently overwritten, and other import and attachment paths that use getAvailablePathForAttachment() are not affected. This issue is fixed in version 3.0.2-beta.25.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87001": {
+    "cvss": 4.7,
+    "description": "OpenLore analyzes source repositories and generates OpenSpec specifications. Prior to 2.1.8, the openlore generate command sends raw analyzed-repository content to the Stage-3 extraction call, accepts an attacker-influenced ExtractedService.domain value, and passes it through OpenSpecFormatGenerator into OpenSpecWriter without traversal sanitization or project-root confinement. An operator who runs the LLM-backed generation command against a malicious repository can therefore be induced to write partially attacker-controlled Markdown outside the target project, while the deterministic analyze, orient, and MCP guardrail paths are not affected. This issue is fixed in version 2.1.8.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87002": {
+    "cvss": 7.0,
+    "description": "Note Toolbar is an Obsidian plugin that adds customizable, context-aware toolbars to notes. Prior to 1.34.13, Note Toolbar substitutes raw note frontmatter values referenced through {{prop_NAME}} in src/Toolbar/VariableResolver.ts replaceVars() before checking whether the resulting text begins with a {{js: ...}} directive. When the Scripting setting is enabled, an attacker who can modify a note in a shared or synchronized vault can supply a property value that JavaScriptAdapter evaluates through an unsandboxed AsyncFunction when a toolbar label, tooltip, or link references that property. Opening or viewing the note automatically renders the toolbar, so exploitation does not require a toolbar click and can execute arbitrary code with the privileges of the local Obsidian user. This issue is fixed in versions 1.34.13.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87003": {
+    "cvss": 5.5,
+    "description": "Gortex is a high-performance code-intelligence engine for AI agents and integrated development environments. Prior to 0.63.0, the repository file walk in internal/indexer/indexer.go admits a symlinked file whose target is outside the indexed repository because path-based language detection accepts the link name without verifying its resolved target. The search_text tool then uses internal/search/trigram/searcher.go to open the indexed path without repository-root confinement, so a matching literal or regular expression can return the target file's content. A repository containing such a link can therefore expose any file readable by the daemon user, including files in sibling repositories managed by a multi-repository daemon. This read-path issue is distinct from the earlier write-path flaw in CVE-2026-62964. This issue is fixed in version 0.63.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87005": {
+    "cvss": 5.3,
+    "description": "linux-entra-sso is a browser plugin for Linux to SSO on Microsoft Entra ID. Prior to 1.10.2, the onBeforeSendHeaders handler in platform/firefox/js/platform-firefox.js uses startsWith to compare request URLs with Platform.SSO_URL for login.microsoftonline.com instead of validating the parsed origin. After a victim grants the Firefox extension host access covering an attacker-controlled look-alike origin and navigates to it, the prefix check accepts the request, passes the attacker's URL to broker.acquirePrtSsoCookie(), and injects the returned Entra ID PRT SSO cookie into the outbound request to the attacker-controlled server. The cookie can be replayed against the legitimate Microsoft login service to obtain access and ID tokens for applications the victim has consented to. The Chrome adapter uses an anchored domain filter and is unaffected, while Thunderbird does not currently expose the arbitrary-origin permission path needed to reach the flawed check. This issue is fixed in versions 1.10.2 and 1.11.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-87007": {
+    "cvss": 7.5,
+    "description": "fastCRW is a fast, lightweight Rust web scraper, crawler, and search API with an MCP server for AI agents. Prior to 0.30.0, crw-server applies crw_core::url_safety only to the caller-supplied URL before a request with renderJs:true enters the Chrome or LightPanda CDP rendering tiers in crates/crw-renderer/src/cdp.rs. The shared Page.navigate path then permits browser-followed redirects, script-driven navigations, and in-page requests to proceed without another destination check, so a caller can pivot a self-hosted deployment to private, loopback, or link-local services and receive their responses through the scrape, crawl, map, extract, batch, v2, or equivalent MCP interfaces. The non-JavaScript HTTP tier is not affected because it revalidates redirect hops. This issue is fixed in version 0.30.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-97393": {
+    "cvss": 7.5,
+    "description": "Horilla is an HR and CRM software. From 1.3.1 until 1.6.0, the media-serving view in base/views.py joins an attacker-controlled media path to MEDIA_ROOT with os.path.join without containment validation, allowing encoded traversal segments to escape the media directory. The view also trusts the attacker-controlled Referer header when deciding whether authentication is required, so an unauthenticated attacker can select a public-page path and read filesystem files accessible to the application process. This issue is fixed in version 1.6.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-55492": {
+    "cvss": 6.5,
+    "description": "OpenWrt mdnsd is a multicast DNS daemon used by OpenWrt. Prior to commit 1b5e7bf1cec775b89f1a6068dc0b9df3593b5986, umdns caches unsolicited mDNS answers without an entry limit, relies only on TTL-based eviction, accepts attacker-controlled extreme TTL values, and dereferences unchecked cache_answer() and cache_service() allocation results. An unauthenticated host on the adjacent LAN or Wi-Fi segment can flood unique records until memory is exhausted, causing device-wide memory pressure and a NULL-pointer daemon crash that can repeat after service restart. The fault is not an attacker-controlled write and does not provide code execution. This issue is fixed with commit 1b5e7bf1cec775b89f1a6068dc0b9df3593b5986.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-75515": {
+    "cvss": 3.1,
+    "description": "async-upnp-client is an asynchronous UPnP client library for Python. Prior to 0.47.1, automatic UPnP discovery accepts controlURL, SCPDURL, and eventSubURL values from a device description without ensuring that the resolved URLs remain on the device-description host, while is_valid_location() uses bypassable substring checks for loopback and link-local locations. A malicious local-network UPnP device or injected SSDP response can therefore make an application issue blind HTTP requests to arbitrary internal or external hosts, including loopback services and cloud metadata endpoints. The attacker does not receive the target responses, and exploitation requires the victim to discover the attacker-supplied device on the local segment. This issue is fixed in version 0.47.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85273": {
+    "cvss": 7.7,
+    "description": "Braintrust is a JavaScript tracing and evaluation library. From 0.4.0 until 3.23.1, Claude Agent SDK instrumentation added an apiKey passed through query({ options: { apiKey } }) to Braintrust span metadata. The key was transmitted to Braintrust and stored in customer traces, where users with access to the affected project could view it. This behavior affected wrapClaudeAgentSDK() from 0.4.0 and auto-instrumentation from 3.2.0, but did not capture ANTHROPIC_API_KEY supplied through process.env or values supplied through options.env. Upgrading prevents new traces from recording the key but does not remove previously stored values. This issue is fixed in version 3.23.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85722": {
+    "cvss": 5.9,
+    "description": "tinyhttp is a minimal, fast web framework for Node.js intended as an Express alternative. Prior to 2.2.6, the @tinyhttp/send res.sendFile() and res.download() functions validate upward traversal only when the root option is supplied. An application that constructs an absolute path from attacker-controlled input without root can therefore pass .. segments that escape the intended directory and disclose any file readable by the Node.js process. This issue is fixed in 2.2.6.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85989": {
+    "cvss": 4.3,
+    "description": "tinyhttp is a minimal, fast web framework for Node.js intended as an Express alternative. From 2.2.11 until 2.2.13, the @tinyhttp/res setLocationHeader function used by res.redirect() and res.location() in packages/res/src/headers.ts leaves a backslash delimiter in the authority portion of a URL unencoded. When attacker-controlled URLs reach either response method, clients that interpret a backslash as a slash-like delimiter can navigate to a different host than an allowlist or string check expects, enabling an open redirect and phishing. This issue is fixed in 2.2.13.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85991": {
+    "cvss": 6.7,
+    "description": "deja-vu is a local memory and search tool for coding-agent session histories. Prior to 0.13.0, backupOnce and writeIfChanged in cmd/deja/install.go create credentials-bearing agent configuration backups and new configuration files with mode 0644, allowing other local users on multi-user Unix systems to read secrets stored in MCP environment blocks. Separately, resumeCommand, runResume, and formatResumeCommand in cmd/deja/resume.go accept transcript-controlled session identifiers without validation, allowing whitespace or shell metacharacters to add harness arguments under execution mode or alter commands printed for the user to paste. Imported synchronized records remain non-resumable, but attacker-influenced local transcript files or SQLite stores can trigger the command-construction weakness. These issues are fixed in version 0.13.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92264": {
+    "cvss": 7.5,
+    "description": "Lutece Blobstore is a filesystem-backed blob storage plugin for Lutece applications. Prior to 2.1.3, the unauthenticated /jsp/site/plugins/blobstore/DoDownloadBlob.jsp endpoint built a served file path directly from its blob_key parameter without path sanitization or a signed-request check. An unauthenticated remote attacker could supply traversal sequences to escape the blobstore base directory and read any file accessible to the Tomcat or Lutece process, potentially exposing configuration credentials and private keys. Deployments using the filesystem blob store and exposing the blobstore download JSP are affected, and the JSP is enabled by default. This issue is fixed in version 2.1.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93415": {
+    "cvss": 9.9,
+    "description": "HAProxy OpenManager is a web-based platform for centrally managing and monitoring HAProxy environments. Prior to 1.8.10, POST /api/agents/script-templates/{platform} in backend/routers/agent.py allows any authenticated JWT holder, including the viewer role, to replace script_content in agent_script_templates without the agents.version permission. The poisoned template is distributed through generate-install-script and agent self-upgrade, and HAProxy nodes execute the resulting shell script as root. This permits root command execution, credential and TLS private-key theft, lateral movement, and persistent compromise when an affected node installs or upgrades. This issue is fixed in version 1.8.10.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-93416": {
+    "cvss": 6.1,
+    "description": "HAProxy OpenManager is a web-based platform for centrally managing and monitoring HAProxy environments. Prior to 1.8.10, the GET /api/settings/acme/test-connection?directory_url= endpoint in backend/routers/settings.py allows an administrator to supply an arbitrary URL to test_acme_connection without scheme, host, resolved-address, or redirect restrictions. The backend can therefore request private, link-local, metadata, or other internal services from its network position and returns top-level JSON keys in the endpoints response. The same unvalidated URL can be stored through POST /api/letsencrypt/accounts and used by background ACME directory requests. This issue is fixed in version 1.8.10.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85280": {
+    "cvss": 8.2,
+    "description": "go-openapi swag provides utility packages used by go-openapi projects. Prior to 0.27.1, yamlutils.YAMLToJSON repeatedly expands the subtree referenced by each YAML alias without bounding cumulative alias expansion, and its yamlNode AliasNode handling re-walks and re-expands the aliased node tree on every reference rather than memoizing resolved aliases. An unauthenticated attacker who can supply YAML to an application that uses YAMLToJSON directly or through a go-openapi or go-swagger consumer can submit a compact chain of anchors whose repeated aliases expand disproportionately, exhausting resources and causing a fatal runtime error that terminates the process and its in-flight requests. This issue is fixed in 0.27.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86010": {
+    "cvss": 8.7,
+    "description": "Move Examples Gallery is a web application for browsing and rendering Move language example projects. Prior to 0.1.1, the README and source-file API routes join the user-controlled directory and file route parameters into filesystem paths without verifying that the resolved paths remain under the examples root. A remote client can use traversal components to read arbitrary local files that the server process is permitted to open. The advisory identifies version 0.1.1 as fixed, but publication of that version could not be verified as of this review.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-96779": {
+    "cvss": 9.8,
+    "description": "NewClaw is a local-first cognitive assistant with persistent semantic memory, native tool calling, provider fallback, and a web dashboard. Prior to 2.0.1, the dashboard signs and verifies session tokens in src/dashboard/routes/auth.ts with an HMAC key that falls back to a publicly known value when the DASHBOARD_PASSWORD environment variable is not set. Earlier source revisions used an empty key even when a password was configured through the web UI, and version 2.0.0 used a hardcoded fallback key when authentication was enabled without a stored password hash. A remote attacker who can reach the dashboard can forge a bearer or cookie token that authMiddleware accepts and access protected configuration, maintenance, restart, chat, trace, memory, and tool metadata routes. This issue is fixed in version 2.0.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-127963": {
+    "cvss": 7.4,
+    "description": "Out-of-bounds write in Windows Failover Cluster allows an authorized attacker to elevate privileges over an adjacent network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-127964": {
+    "cvss": 7.3,
+    "description": "Heap-based buffer overflow in Windows Private Character Editor allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-112610": {
+    "cvss": 6.1,
+    "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 26.7.2 and iPadOS 26.7.2, iOS 27.2 and iPadOS 27.2, macOS Sequoia 15.8.2, macOS Tahoe 26.7.2. Processing a maliciously crafted PDF file may lead to memory corruption.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88840": {
+    "cvss": 5.3,
+    "description": "BusyBox TLS get_client_hello() reads past the end of the input buffer when parsing a truncated ClientHello message.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-37171": {
+    "cvss": 9.6,
+    "description": "A lack of tenant separation in SuperTokens Inc. SuperTokens Core v6.0.0 to v11.4.0 allows an authenticated party in one tenant to access sessions, data, and endpoints of another tenant. NOTE: this is disputed by multiple parties because the SuperTokens threat model states \"SuperTokens Core is a backend component designed to run on a private, trusted network and to be accessed only by your application's own backend.\"",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156442": {
+    "cvss": 7.7,
+    "description": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+    "vendor": "Quantum",
+    "product": "CatDV",
+    "advisory_links": {
+      "https://www.quantum.com/en/service-support/security-bulletins/": "Vendor Advisory",
+      "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-156441": {
+    "cvss": 9.1,
+    "description": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+    "vendor": "Quantum",
+    "product": "CatDV",
+    "advisory_links": {
+      "https://www.quantum.com/en/service-support/security-bulletins/": "Vendor Advisory",
+      "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-144980": {
+    "cvss": 7.5,
+    "description": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+    "vendor": "Six Apart",
+    "product": "Movable Type",
     "advisory_links": {}
   }
 }
