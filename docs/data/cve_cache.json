@@ -117279,7 +117279,7 @@
   },
   "CVE-2026-149639": {
     "cvss": 2.1,
-    "description": "Vaadin Flow did not prevent application data from using the reserved keys of JSON objects passed as parameters of Element.executeJs, callJsFunction or a JsFunction capture. An application that passes a JsonNode, a Map or a bean whose keys come from data, such as a stored profile, settings or a CMS document, therefore lets whoever wrote that data send specially crafted JSON structures that the browser interprets as Flow's own. On Vaadin 25.2 and 25.3 such a structure can run script, so data stored by one user runs in the session of another user who views it. On Vaadin 25.0 and 25.1 it cannot run script, but it can make the page call its own server callbacks or reference other page elements. Plain string and number parameters are not affected. Vaadin 24 and older are not affected. Users of affected versions should apply the following mitigation or upgrade. Releases that have fixed this issue include: Product version Vaadin 25.0.0 - 25.0.13 Vaadin 25.1.0 - 25.1.13 Vaadin 25.2.0 - 25.2.14 Vaadin 25.3.0 - 25.3.8 Vaadin 25.4.0-alpha1 - 25.4.0-rc4 (prereleases) Mitigation No fixed release on this line, upgrade to 25.3.10 or newer No fixed release on this line, upgrade to 25.3.10 or newer No fixed release on this line, upgrade to 25.3.10 or newer Upgrade to 25.3.10 Upgrade to 25.4.0-rc5",
+    "description": "Vaadin Flow did not prevent application data from using the reserved keys of JSON objects passed as parameters of Element.executeJs, callJsFunction or a JsFunction capture. An application that passes a JsonNode, a Map or a bean whose keys come from data, such as a stored profile, settings or a CMS document, therefore lets whoever wrote that data send specially crafted JSON structures that the browser interprets as Flow's own. On Vaadin 25.2 and 25.3 such a structure can run script, so data stored by one user runs in the session of another user who views it. On Vaadin 25.0 and 25.1 it cannot run script, but it can make the page call its own server callbacks or reference other page elements. Plain string and number parameters are not affected. Vaadin 24 and older are not affected. Users of affected versions should apply the following mitigation or upgrade. Releases that have fixed this issue include: Product version Vaadin 25.0.0 - 25.0.13 Vaadin 25.1.0 - 25.1.14 Vaadin 25.2.0 - 25.2.15 Vaadin 25.3.0 - 25.3.8 Vaadin 25.4.0-alpha1 - 25.4.0-rc4 (prereleases) Mitigation No fixed release on this line, upgrade to 25.3.10 or newer No fixed release on this line, upgrade to 25.3.10 or newer No fixed release on this line, upgrade to 25.3.10 or newer Upgrade to 25.3.10 Upgrade to 25.4.0-rc5",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -134210,6 +134210,20 @@
     "description": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
     "vendor": "Six Apart",
     "product": "Movable Type",
+    "advisory_links": {}
+  },
+  "CVE-2026-137152": {
+    "cvss": 6.9,
+    "description": "Allocation of Resources Without Limits or Throttling vulnerability in ericmj decimal allows Denial of Service. Decimal.parse/1, Decimal.new/1 and Decimal.cast/1 raise SystemLimitError on a well-formed decimal string of about 1.26 MB that is within the default parse limits (34 digits, exponent 6144). The string has an all-zero integer part, a fraction with a long run of leading zeros followed by 18 to 34 significant digits, and an exponent that brings the final exponent back into range. The parser computes ten to the power of the fraction length, an integer with more than a million digits, before it raises. The exception carries that integer in its stacktrace, so code that formats the exception with its stacktrace, such as a web server's crash log, converts it to text. On OTP 27 and 28 that conversion takes about 23 seconds of CPU time for one 1.26 MB request and about 46 seconds for a 5 MB request. Any application that parses untrusted strings as decimals is exposed, for example through an Ecto :decimal field cast from request parameters. This issue affects decimal: from 3.2.0 before 3.2.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12423": {
+    "cvss": 7.5,
+    "description": "A flaw was found in Foreman. The Red Hat Satellite /unattended/provision API endpoint is vulnerable to an authentication bypass due to a semantic logic flaw in host_verifier.rb. The application verifies the database state of a provisioning token rather than its actual presence in the incoming HTTP request. Because a host actively undergoing provisioning has an unexpired token in the database, the server's valid_host_token? method evaluates to true, granting access to the kickstart template even if the requester provides no token at all in the URL.",
+    "vendor": "Unknown",
+    "product": "Unknown",
     "advisory_links": {}
   }
 }
