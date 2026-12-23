@@ -97849,7 +97849,7 @@
   },
   "CVE-2026-147505": {
     "cvss": 7.5,
-    "description": "jsdiff through 9.0.0 contains an uncontrolled recursion vulnerability in applyPatches() that allows attackers to exhaust the call stack via multi-file patches. Attackers can supply a patch with thousands of file sections, triggering a RangeError when callbacks complete synchronously and crashing the application.",
+    "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -123239,7 +123239,7 @@
   },
   "CVE-2026-112363": {
     "cvss": 5.3,
-    "description": "Crawl4AI from 0.8.7 through 0.9.5 contains a server-side request forgery vulnerability in the Docker API server that allows unauthenticated attackers to bypass destination checks via URL userinfo parsing differences. Attackers can set fetch_ssl_certificate=true with crafted userinfo URLs so SSLCertificate.from_url connects to internal hosts on port 443, probing reachability and leaking certificate details.",
+    "description": "Crawl4AI from 0.8.7 before 0.9.6 contains a server-side request forgery vulnerability in the Docker API server that allows unauthenticated attackers to bypass destination checks via URL userinfo parsing differences. Attackers can set fetch_ssl_certificate=true with crafted userinfo URLs so SSLCertificate.from_url connects to internal hosts on port 443, probing reachability and leaking certificate details.",
     "vendor": "unclecode",
     "product": "crawl4ai",
     "advisory_links": {}
@@ -132889,6 +132889,76 @@
   "CVE-2026-120778": {
     "cvss": 7.8,
     "description": "Creation of temporary file in directory with insecure permissions in .NET Aspire allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-81191": {
+    "cvss": 7.5,
+    "description": "Micronaut gRPC provides integration between Micronaut and gRPC. From 4.11.0 to before 4.13.0 and 5.0.1, the JSON-to-gRPC proxy in the protobuff-json-support module collects server-streaming responses in memory without any limit on message count or size before returning the HTTP response. GrpcProxyController exposes POST /{serviceName}/{methodName} under the configurable grpc-json path and forwards the caller-selected service, method, and JSON body to GrpcProxyService. GrpcProxyService appends every streamed message to a list, converts each message to a second list of JSON strings, and joins them into one JSON array. The proxy path performs no authentication, authorization, or quota checks before these allocations. A remote unauthenticated attacker who can reach an exposed proxy and invoke a method that emits many or large streaming messages can exhaust the JVM heap and cause a denial of service. This issue is fixed in versions 4.13.0 and 5.0.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-81510": {
+    "cvss": 8.0,
+    "description": "Tiny Tiny RSS is a free, flexible, open-source, web-based news feed reader and aggregator. Prior to 20260715-174933, an untrusted feed item can execute JavaScript in the authenticated application origin when the victim enables af_youtube_embed and opens the item. In classes/Sanitizer.php, iframe_whitelisted() accepts a frame's src host using the YouTube whitelist in plugins/af_youtube_embed/init.php, then grants allow-scripts and allow-same-origin sandbox permissions while the attribute filter retains feed-controlled srcdoc. The browser prefers the supplied srcdoc document over the whitelisted source URL, enabling attacker-controlled markup to run with the authenticated origin's authority. The output of Sanitizer::sanitize is inserted by js/Article.js during ordinary article rendering without a later filter removing srcdoc. Earlier iframe sandbox changes did not remove this attribute. Script execution can disclose the ttrss_sid session cookie or perform actions available to the victim account. This issue is fixed in build 20260715-174933.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-81512": {
+    "cvss": 6.7,
+    "description": "Holocron is a tool for syncing GitHub repositories to GitLab. Prior to 1.4.1, the --webhook listener passes a push event's repository.clone_url without URL-scheme validation through sync_one_repo to _ensure_local_mirror in src/holocron/mirror.py, where the value is used by git clone. An attacker able to supply a crafted accepted webhook can select Git's ext:: transport to execute arbitrary commands on the host. A leading hyphen in the clone URL also permits Git argument injection. The affected Docker image runs as root, making command execution occur as root inside the container. This issue is fixed in version 1.4.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-81513": {
+    "cvss": 4.9,
+    "description": "Holocron is a tool for syncing GitHub repositories to GitLab. Prior to 1.4.1, a crafted repository.name received in --webhook mode is used without validation as a filesystem path component by os.path.join in src/holocron/mirror.py. A name containing parent-directory traversal or an absolute path escapes the configured storage directory and causes Git to write a mirror, and optionally a sidecar checkout of attacker-controlled repository content, to an attacker-chosen location. An attacker able to supply such an accepted webhook can write controlled files outside the intended storage directory. Writing to a sensitive writable location, such as a startup-script location, cron directory, or served web root, can lead to code execution. This issue is fixed in version 1.4.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-81514": {
+    "cvss": 4.9,
+    "description": "Holocron is a tool for syncing GitHub repositories to GitLab. Prior to 1.4.1, GitHubProvider.get_remote_url in src/holocron/providers/github.py inserts the configured GitHub OAuth token into a repository's clone_url without verifying the destination host. In --webhook mode, an attacker able to supply a crafted accepted webhook can direct an HTTPS clone URL to an attacker-controlled server, causing the configured GITHUB_TOKEN to be sent to that server as a clone credential. The exposed token can be a repository-scoped personal access token granting read and write access to private repositories, depending on the configured token's permissions. This issue is fixed in version 1.4.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82400": {
+    "cvss": 8.1,
+    "description": "OpenA2A AIM provides cryptographic identity, capability authorization, and audit trails for AI agents. From 1.0.0 to before 1.0.3, the verifyDelegation and verifyDelegationChain functions in the @opena2a/aim-sdk npm package checked a delegation's Ed25519 signature, delegator identity binding, and scope narrowing. They did not evaluate the signed createdAt and expiresAt validity window. As a result, expired delegations still verified as valid, and a chain could validate a child delegation after the parent delegation had expired. An actor holding a previously legitimate but expired delegation could keep passing verification indefinitely in applications that use these functions to authorize agent-to-agent actions. This issue is fixed in version 1.0.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-83802": {
+    "cvss": 7.2,
+    "description": "Snuba is a service that provides a rich data model on top of ClickHouse together with a fast ingestion consumer and a query optimizer. From 26.3.0 until 26.7.0, the Events Analytics Platform (EAP) query layer handles user-supplied array-attribute input unsafely when constructing queries for the backing ClickHouse database. An authenticated user can cause unintended queries to execute against the analytics store, potentially accessing data belonging to other organizations in multi-tenant deployments. The affected path is reachable only when the organizations:trace-item-details-array-fields feature is enabled. Default self-hosted Sentry installations do not enable this feature and are not exposed unless an operator explicitly enables it through SENTRY_FEATURES. Disabling the feature or restricting the user-facing ClickHouse account to read-only reduces exposure but does not replace upgrading. This issue is fixed in Snuba and self-hosted Sentry version 26.7.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-83804": {
+    "cvss": 9.8,
+    "description": "MagnusBilling is an open-source VoIP billing, routing, and management platform. In MagnusBilling 7 through 7.3.0 and later source builds, the call0800Web endpoint in Call0800WebController.php copies the request parameters number, user, callerid, and max_duration into a generated Asterisk call file without rejecting carriage return or line feed characters. Because Asterisk call files are line-oriented, an unauthenticated attacker who supplies a valid SIP account name can inject additional call-file directives and execute arbitrary commands on the server. No fixed version is available as of this review.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-83824": {
+    "cvss": 9.9,
+    "description": "IXP Manager is a full-stack web application for managing Internet Exchange Points. From 4.7.1 until 7.3.1, authenticated custom-email forms, including the Peering Manager subsystem, interpret PHP expressions supplied through the message field as executable template content. An authenticated superuser, or an authenticated customer user with access to Peering Manager, can cause server-side code execution as the PHP/web process user. The resulting application-environment compromise can disclose application secrets such as .env and database credentials, modify application data and write files accessible to the PHP/web process. Lateral movement depends on the server permissions available to that process. This issue is fixed in 7.3.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-118855": {
+    "cvss": 7.0,
+    "description": "Akaunting 3.3.0 through 3.3.2 contains a stored cross-site scripting vulnerability in the XLSX invoice-import workflow. An authenticated Manager can import an invoice whose status contains HTML. When a second user opens the invoice's edit page, Akaunting renders the stored status in a hidden input with raw Blade output, allowing attacker-controlled markup to execute in that user's authenticated browser session. Akaunting 3.3.3 constrains document status values and refuses import rows containing HTML.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
