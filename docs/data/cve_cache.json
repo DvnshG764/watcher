@@ -58393,8 +58393,8 @@
   "CVE-2026-94599": {
     "cvss": 6.1,
     "description": "NukeViet CMS is a multi Content Management System. From 4.5.00 until 4.5.13 and 4.6.02, an unauthenticated attacker can place a multiply encoded value in the news module search q parameter. $nv_Request->get_title() decodes and sanitizes the input once, but modules/news/funcs/search.php subsequently applies urldecode() after sanitization. The resulting raw keyword reaches the {KEY} search-input attribute through search_theme() and the no-results element through search_result_theme() in the default and mobile themes, permitting attribute or tag injection and same-origin JavaScript execution when a victim opens the crafted search URL. This issue is fixed in versions 4.5.13 and 4.6.02.",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "vendor": "nukeviet",
+    "product": "nukeviet",
     "advisory_links": {}
   },
   "CVE-2026-54023": {
@@ -124677,8 +124677,8 @@
   "CVE-2026-64854": {
     "cvss": 9.8,
     "description": "Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, when LDAP IAM is configured through --iam-ldap-*, LdapIAMService.buildSearchFilter() in auth/iam_ldap.go interpolates an unescaped access-key ID into an LDAP filter before the request signature is verified. Presigned URL X-Amz-Credential and browser POST x-amz-credential values can inject filter syntax; the Authorization header path limits full sub-filter injection but permits wildcard enumeration. The different InvalidAccessKeyId and SignatureDoesNotMatch responses create a blind oracle that an unauthenticated network attacker can use to recover LDAP-backed users' S3 secrets and other attributes readable by the gateway bind account, then authenticate with the victim's privileges. The CLI-configured gateway root account and the internal, IPA, Vault, and S3 IAM backends are not affected. This issue is fixed in version 1.7.0.",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "vendor": "versity",
+    "product": "versitygw",
     "advisory_links": {}
   },
   "CVE-2026-104819": {
@@ -133852,8 +133852,8 @@
   "CVE-2026-95858": {
     "cvss": 9.0,
     "description": "CircleCI MCP Server enables MCP-compatible clients to interact with CircleCI. From 0.16.1 until 0.19.2, the remote transport can run with REQUIRE_REQUEST_TOKEN=false while MCP_BIND_HOST selects a non-loopback interface, and its Host and Origin checks do not authenticate non-browser clients because those clients control the headers. A network-adjacent unauthenticated caller can invoke the /mcp tools with the server-held organization Personal API Token, including submitting arbitrary pipeline configuration, resulting in code execution in the organization CI environment with access to CI secrets and OIDC identity. This issue is fixed in version 0.19.2.",
-    "vendor": "Unknown",
-    "product": "Unknown",
+    "vendor": "CircleCI-Public",
+    "product": "mcp-server-circleci",
     "advisory_links": {}
   },
   "CVE-2026-127989": {
@@ -142556,6 +142556,25 @@
     "description": "A **missing certificate validation** flaw has been found in the cert_from_request function in container_gateway_api.rb of the container registry gateway in the **smart_proxy_container_gateway** package. The gateway accepts a certificate supplied by the client and reads only the certificate subject's common name. It does not check that a trusted authority issued the certificate. A network attacker or user who knows the UUID of a registered host can submit a certificate that uses that UUID as its common name. The registry treats the caller as that host. The caller can list the container repositories that host is allowed to pull and can download those images' manifests and layers. This discloses the container images that host is allowed to pull. Attacker can obtain container image names and blobs, but even these can contain secrets.",
     "vendor": "Unknown",
     "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-44573": {
+    "cvss": 7.5,
+    "description": "Next.js is a React framework for building full-stack web applications. From 12.2.0 to before 15.5.16 and 16.2.5, Applications using the Pages Router with i18n configured and middleware/proxy-based authorization can allow unauthorized access to protected page data through locale-less /_next/data/ / .json requests. In affected configurations, middleware does not run for the unprefixed data route, allowing an attacker to retrieve SSR JSON for protected pages without passing the intended authorization checks. This vulnerability is fixed in 15.5.16 and 16.2.5.",
+    "vendor": "vercel",
+    "product": "next.js",
+    "advisory_links": {
+      "https://access.redhat.com/errata/RHSA-2026:40974": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:37272": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:34608": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:54435": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-119155": {
+    "cvss": 7.5,
+    "description": "The wpForo Forum plugin for WordPress is vulnerable to time-based SQL Injection via the 'href[locale]' parameter in all versions up to, and including, 3.2.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The nonce required for exploitation is publicly issued to unauthenticated visitors on any forum page via the wpforo.nonces JavaScript object, meaning no account or prior interaction beyond a page load is required to obtain it.",
+    "vendor": "tomdever",
+    "product": "wpForo Forum",
     "advisory_links": {}
   }
 }
