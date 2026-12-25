@@ -44178,7 +44178,7 @@
   },
   "CVE-2026-136915": {
     "cvss": 5.9,
-    "description": "HortusFox through 6.4 contains an information exposure vulnerability in BackupModule::start that allows unauthenticated attackers to download workspace backups stored in the public/backup directory. Attackers can enumerate one-second-precision creation timestamps used as filenames to retrieve archives containing locations, plants, gallery, tasks, inventory and calendar data.",
+    "description": "HortusFox before 6.5 contains an information exposure vulnerability in BackupModule::start that allows unauthenticated attackers to download workspace backups stored in the public/backup directory. Attackers can enumerate one-second-precision creation timestamps used as filenames to retrieve archives containing locations, plants, gallery, tasks, inventory and calendar data.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -79110,7 +79110,7 @@
   },
   "CVE-2026-142237": {
     "cvss": 4.7,
-    "description": "Nextflow through 26.10.7 contains a race condition in LocalSecretsProvider.makeTempSecretsFile that allows local users to read pipeline secrets by opening the temporary .nf- .secrets file before permissions are restricted. Attackers who can traverse the secrets directory can open the file between creation with the process umask and the chmod to 0600, then read plaintext secret exports once written.",
+    "description": "Nextflow through 26.10.9 and 26.12.0-edge contains a race condition in LocalSecretsProvider.makeTempSecretsFile that allows local users to read pipeline secrets by opening the temporary .nf- .secrets file before permissions are restricted. Attackers who can traverse the secrets directory can open the file between creation with the process umask and the chmod to 0600, then read plaintext secret exports once written.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -142596,6 +142596,349 @@
   "CVE-2026-93304": {
     "cvss": 3.7,
     "description": "A (D)TLS 1.2 client can accept a ChangeCipherSpec message before it has sent its ClientKeyExchange. No master secret has been derived at that point, so the client installs read keys derived from a known (deterministic) key and checks the server's Finished against that same key. An out-of-order ChangeCipherSpec can therefore be used by an attacker to complete the handshake in place of the server and send data the client accepts as authentic. The client's own traffic still uses correctly derived keys, so the attacker cannot read it, and the genuine server never completes the handshake. DTLS 1.2 clients are exposed because a datagram read can deliver the out-of-order records on its own. TLS 1.2 clients are exposed when the application supplies received bytes with wolfSSL_inject() or enables read ahead. For certificate suites, the attacker must be in a man-in-the-middle position. For PSK (Pre Shared Key) connections, any fake server can succeed without knowing the PSK.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-150654": {
+    "cvss": 5.9,
+    "description": "WWBN AVideo through 29.20.1 contains a missing authorization vulnerability in its shipped NGINX configuration that allows unauthenticated attackers to access password-protected live streams by requesting /live HLS resources directly. Attackers who know a stream path can download the .m3u8 playlist, AES-128 key files, and segments, bypassing Live password protection and HLS encryption.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-147645": {
+    "cvss": 2.2,
+    "description": "gitoxide gix from 0.87.0 before 0.91.0 contains an improper signature verification vulnerability that lets untrusted repository configuration lower gpg.minTrustLevel, because Commit::verify_signature() reads it without the trust filter. Attackers controlling a reduced-trust repository can set minTrustLevel to undefined in .git/config so that Outcome::is_valid() accepts OpenPGP or X.509 signatures from keys the user's policy rejects.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-145083": {
+    "cvss": 8.1,
+    "description": "MONAI before 1.6.1 contains a path traversal vulnerability in download_large_files that allows attackers to write files outside the bundle directory via unvalidated large_files paths. Attackers can distribute a malicious bundle whose large_files.yml uses absolute or ../ paths with attacker-controlled hashes to overwrite files like SSH authorized_keys or cron entries.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-140390": {
+    "cvss": 3.1,
+    "description": "Admidio 4.1.0 before 5.0.19 contains an authorization flaw in messages_send.php that allows authenticated users to modify another user's EMAIL message history by supplying a foreign msg_uuid. Attackers who obtain a valid foreign EMAIL UUID and send a permitted email can store their content under that message and, in versions before 5.0.9, replace its sender ID.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136916": {
+    "cvss": 8.1,
+    "description": "HortusFox (hortusfox-web) before 6.5 contains a password reset poisoning vulnerability in UserModel::restorePassword that builds reset links from the client-controlled Host header. Unauthenticated attackers can request a reset with a forged Host header to capture the victim's reset token and take over accounts including administrators.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-130649": {
+    "cvss": 5.4,
+    "description": "WWBN AVideo 11.1 before 29.7.0 contains a cross-site scripting vulnerability that allows users with streaming permission to inject HTML by supplying an unvalidated url parameter to plugin/LiveLinks/play.php. Attackers can embed a --> sequence to escape the HTML comment in liveVideo.php, creating a shareable link that executes JavaScript in any visitor's session.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-124424": {
+    "cvss": 7.1,
+    "description": "WWBN AVideo contains a path traversal vulnerability in plugin/AI/receiveAsync.json.php that allows holders of any valid AI token to write arbitrary .vtt files by injecting traversal sequences into the unsanitized response[lang] parameter. Attackers can send a type=translation request with a crafted lang value to plant attacker-controlled content in the webroot or overwrite other users' subtitle files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119425": {
+    "cvss": 5.4,
+    "description": "OPNsense core 26.1.6 before 26.7.9 and 26.7.10 through 26.7.11 contains an authentication bypass vulnerability in the captive portal roaming feature that lets unauthenticated attackers hijack authorized client sessions by spoofing unauthenticated MAC-to-IP observations. Attackers on the same Layer-2 segment can send forged gratuitous ARP replies binding their IP to a victim's MAC, gaining portal access with traffic attributed to the victim.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119545": {
+    "cvss": 5.3,
+    "description": "Forgejo through 15.0.15, 16.0.0 through 16.0.7, and 17.0.0 through 17.0.5 contains a server-side request forgery vulnerability that allows unauthenticated attackers to make the server issue requests by submitting arbitrary OpenID identifier URLs. Attackers can POST crafted identifiers to /user/login/openid to trigger blind discovery GET requests to loopback, cloud metadata, and internal addresses for port scanning and probing.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119546": {
+    "cvss": 5.5,
+    "description": "Forgejo through 15.0.15, 16.0.0 through 16.0.7, and 17.0.0 through 17.0.5 contains a path traversal vulnerability in restore-repo that allows attackers to read files outside the dump directory via crafted asset paths. Attackers can supply a dump whose release.yml DownloadURL or PatchURL contains ../ sequences, importing files like app.ini as release attachments when an administrator restores it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-119557": {
+    "cvss": 5.9,
+    "description": "n8n 2.14.0 before 2.47.6, 2.48.x before 2.48.3 contains a path traversal vulnerability in the Databricks node that allows unauthenticated attackers to reach arbitrary Databricks API endpoints by injecting unencoded resource identifiers. Attackers can supply ../ sequences and query strings via webhook, chat, or form inputs mapped to spaceId, indexName, or filePath to read secrets using the stored credential.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-111920": {
+    "cvss": 4.3,
+    "description": "Vikunja 2.6.0 before 2.7.0 contains a broken access control flaw in getProjectAccessForUser (pkg/models/project_access.go), which resolves a user's effective project permission as the maximum over the project tree, silently overriding explicit lower-permission shares on sub-projects. A collaborator with write access on a parent project but read-only access to a child project can modify the child project's tasks and content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-101883": {
+    "cvss": 5.4,
+    "description": "OpenClaw Windows Node through 2026.12.16 contains a server-side request forgery vulnerability in the canvas.present capability that bypasses URL risk evaluation enforced by canvas.navigate. Attackers with gateway or agent access can issue canvas.present to make the node's WebView send requests to localhost, private networks, or tailnet services from the user's machine.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92914": {
+    "cvss": 8.1,
+    "description": "AVideo before 29.1.0 LoginControl contains an authentication bypass vulnerability in the PGP second factor verification that compares challenge responses using loose equality against an uninitialized session variable. Attackers with a victim's password can bypass the second factor by sending a parameter-less GET request to verifyChallenge.json.php, which evaluates null == null and marks authentication complete.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92915": {
+    "cvss": 7.3,
+    "description": "WWBN AVideo before 29.1.0 contains a broken access control flaw in objects/userVerifyEmail.php. The script disables the login requirement ($global['ignoreUserMustBeLoggedIn'] = 1), takes users_id directly from the query string, and calls User::sendVerificationLink() with no session requirement, no CSRF/global token, no relationship check between caller and target, and no enforceRateLimit() call. The only intended throttle is keyed to the caller's own session, so cookie-less requests are never limited. An unauthenticated remote attacker can therefore cause an arbitrary number of verification emails to be sent to any account ID, and can enumerate accounts and their verification status from the three distinct JSON responses (\"Verification Sent\", \"Already verified\", \"Unknown error\"). In addition, createVerificationCode() invokes $user->setRecoverPass() and saves the user, so each anonymous request writes a live password-recovery token onto the targeted account; that token is embedded in base64 in the verification link emailed to the account owner and is accepted by objects/userRecoverPassSave.json.php as the credential for setting a new password.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92804": {
+    "cvss": 7.1,
+    "description": "Nango through 0.72.10 fails to validate caller-supplied connection configuration values interpolated into provider token and proxy URL templates. Authenticated attackers can supply malicious configuration values to direct server requests at internal addresses or cloud metadata endpoints (0.71.3 and later block cloud metadata and loopback addresses by default but still permit private network addresses), potentially exfiltrating provider credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92577": {
+    "cvss": 7.5,
+    "description": "In AVideo before 29.1.0, the API get_api_video endpoint contains a broken access control vulnerability in the clean_title branch that returns user-group-restricted videos with owner PII to anonymous callers. Attackers can query videos by their public slug to bypass group restrictions and retrieve sensitive user fields including email, phone, address, birth date, and administrator status.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92578": {
+    "cvss": 8.1,
+    "description": "WWBN AVideo before 29.1.0 contains an authentication bypass vulnerability where the stored password hash is accepted as a valid login credential through two independent code paths in loginFromRequest() and encryptPasswordVerify(). Attackers who obtain the stored users.password hash value can authenticate as any user by submitting the hash directly to login endpoints, completely bypassing password verification.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92579": {
+    "cvss": 5.4,
+    "description": "In AVideo before 29.1.0, the autoCSRFGuard() function maintains a hardcoded allowlist of exempt basenames tested without directory context, allowing plugin files matching core filenames to inherit CSRF exemptions. The LoginWordPress plugin file login.json.php inherits an exemption and unconditionally logs out authenticated users on cross-site POST requests before validating credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92580": {
+    "cvss": 8.8,
+    "description": "In AVideo before 29.1.0, the CloneSite plugin is vulnerable to stored OS command injection. In plugin/CloneSite/cloneClient.json.php (line ~270) the stored SSH password is substituted into the command string `sshpass -p '{password}' rsync ...` with a plain str_replace and no escaping, so a single quote in the password breaks out of the quoted word and injects arbitrary shell. The password is written through the admin-only endpoint objects/pluginAddDataObject.json.php, whose only CSRF defense (isUntrustedRequest()/forbidIfIsUntrustedRequest()) is a no-op when the request source appears to be loopback — as happens behind a same-host TLS-terminating reverse proxy with $global['trustedProxies'] unset — or when an attacker-controlled application is co-hosted on the same hostname; on HTTPS the session cookie is issued with SameSite=None, so a cross-site POST carries it. An unauthenticated remote attacker can therefore lure an authenticated administrator into planting a malicious password (and an attacker-controlled cloneSiteURL), after which the plugin's documented crontab entry executes the injected command with no further administrator action, as the crontab owner (commonly root or www-data). Exploitation requires the CloneSite plugin to be enabled with the documented crontab installed and one of the above CSRF channels; default single-process Apache deployments are reported as not CSRF-exploitable. This is a residual sink of CVE-2026-41304.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92581": {
+    "cvss": 4.3,
+    "description": "In AVideo before 29.1.0, Like::__construct() performs counter arithmetic on raw request values before validation, allowing array-typed parameters to desynchronize stored votes from counters. Authenticated attackers can send array-typed like parameters followed by ordinary requests to drive video like counts arbitrarily negative, with the corruption persisting in the denormalized counter until manual repair.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92583": {
+    "cvss": 6.5,
+    "description": "AVideo before 29.1.0 contains a race condition in the enforceRateLimit() function that fails to atomically increment rate limit counters, allowing attackers to bypass all rate limits including login brute-force protection by issuing concurrent requests. Attackers can submit parallel credential attempts to exceed the documented 30-attempts-per-5-minutes login limit by an arbitrary factor determined only by their connection concurrency.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92585": {
+    "cvss": 4.3,
+    "description": "AVideo before 29.1.0 fails to validate video access permissions in the API like endpoint, allowing logged-in users to vote on password-protected and group-restricted videos. Attackers can submit like and dislike requests to increment vote counters on videos they cannot watch by calling the set.json.php endpoint with APIName parameters.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92586": {
+    "cvss": 4.3,
+    "description": "AVideo before 29.1.0 fails to verify video access permissions in the set_api_comment function, allowing authenticated users to post comments on password-protected and group-restricted videos. Attackers can submit POST requests to the comment API endpoint with arbitrary video IDs to write comments on videos they cannot watch.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-91965": {
+    "cvss": 7.5,
+    "description": "WWBN AVideo before 29.1.0 fails to enforce user-group restrictions in the plugin/Live/stats.json.php and plugin/Live/calendar.json.php endpoints. Unauthenticated attackers can retrieve restricted live transmission details including stream keys, titles, descriptions, owner information, and direct HLS playback URLs by accessing these endpoints.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-91966": {
+    "cvss": 5.8,
+    "description": "AVideo before 29.1.0 contains an unauthenticated server-side request forgery vulnerability in the check_site_availability function that accepts attacker-controlled HTTP Host headers. Attackers can send requests to submitIndex.php or ajax.php with arbitrary Host headers to probe internal network hosts and ports, following redirects without authentication.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-91967": {
+    "cvss": 5.0,
+    "description": "AVideo before 29.1.0 contains a blind server-side request forgery vulnerability in the getHeaderContentTypeFromURL function that issues get_headers() calls guarded only by format validation. Authenticated users with canUpload permission can store attacker-chosen URLs as video links, triggering vulnerable function execution on every video watch page render to probe internal hosts using content-type oracles and timing-based detection.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-88937": {
+    "cvss": 8.8,
+    "description": "knowns through 0.37.8 fails to properly validate template destination paths in the code generation template engine, allowing attackers to read and write arbitrary files outside the project root. Attackers can supply malicious templates that traverse directories to overwrite shell profiles, steal credentials, or achieve persistent code execution on victim systems.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-86539": {
+    "cvss": 7.2,
+    "description": "knowns through 0.37.8 contains a server-side request forgery vulnerability in the POST /api/embedding-models/test endpoint that issues outbound requests to caller-supplied destinations without validation. Attackers can enumerate internal hosts and cloud metadata endpoints by observing transport error messages that reveal network reachability information.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85577": {
+    "cvss": 5.4,
+    "description": "AVideo before 29.1.0 contains a reflected cross-site scripting vulnerability in userLogin.php that allows unauthenticated attackers to inject arbitrary JavaScript by closing the script tag with . Attackers can craft a malicious URL with an error parameter containing script breakout sequences to execute arbitrary JavaScript in the victim's browser context on the login page.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85158": {
+    "cvss": 5.4,
+    "description": "AVideo before 29.1.0 contains a reflected cross-site scripting vulnerability in videoEmbeded.php that echoes the link parameter inside an HTML comment with zero escaping. Attackers can close the comment with --> and inject arbitrary JavaScript that executes when victims visit the crafted embed URL.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85159": {
+    "cvss": 5.4,
+    "description": "AVideo before 29.1.0 contains a reflected cross-site scripting vulnerability in userLogin.php where the cancelUri parameter is echoed in an href attribute after isSafeRedirectURL checks protocol only, not HTML characters. Unauthenticated attackers can inject event handlers via relative URLs with embedded quotes to execute arbitrary JavaScript when users interact with the Cancel button.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85160": {
+    "cvss": 8.1,
+    "description": "AVideo before 29.1.0 contains a cross-site request forgery and path traversal vulnerability in stopLive.php that allows attackers to delete directories by exploiting missing token validation and unsanitized key parameter concatenation. Attackers can craft an image tag with a traversal payload like key=../../videos to trigger recursive deletion of the videos directory when an admin visits a malicious page.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85161": {
+    "cvss": 4.3,
+    "description": "AVideo before 29.1.0 contains a cross-site request forgery vulnerability in removePoster.php that lacks forbidIfNotPost or forbidIfInvalidToken checks. Attackers can craft malicious image tags to delete authenticated victims' live poster and thumbnail files via GET requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85162": {
+    "cvss": 6.5,
+    "description": "AVideo before 29.1.0 contains a cross-site request forgery vulnerability in plugin/Live/saveLive.php that lacks forbidIfNotPost and forbidIfInvalidToken protections. Attackers can craft malicious image tags to overwrite authenticated streamers' RTMP keys, passwords, and titles, hijacking live broadcasts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85163": {
+    "cvss": 6.5,
+    "description": "AVideo before 29.1.0 contains a server-side request forgery vulnerability in the EPG parser that allows authenticated uploaders to fetch arbitrary internal URLs. An attacker can supply an internal URL via the epg_link parameter during video upload, which is validated only for syntax and later fetched server-side during EPG generation without SSRF protection checks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85164": {
+    "cvss": 7.1,
+    "description": "WWBN AVideo before 29.1.0 contains a server-side request forgery vulnerability in the set_api_userImages API endpoint that fails to validate profileImg and backgroundImg URLs before fetching them. Authenticated API clients can supply internal URLs to fetch cloud metadata or internal services, with responses written to publicly accessible web paths for retrieval.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82643": {
+    "cvss": 6.5,
+    "description": "WWBN AVideo before 29.1.0 contains an unauthenticated credential submission vulnerability in plugin/Live/api/preauthorize.json.php that accepts credentials over GET without rate limiting. Attackers can submit correct credentials repeatedly to trigger uncapped two-factor confirmation emails and perform sustained password guessing attacks against user accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82644": {
+    "cvss": 7.5,
+    "description": "WWBN AVideo before 29.1.0 contains a brute-force rate limiting bypass in enforceRateLimit(), which protects login.json.php and 13 other endpoints. The function stores its attempt counter via a cache layer (ObjectYPT::setCacheGlobal) that silently discards writes for any client identified as a bot by isBot(). Because isBot() treats a missing User-Agent header as a bot by default — and also matches common bot identifiers such as 'curl', 'bot', 'crawler', and 'spider' — the counter never increments for such clients, so the rate limit never fires. An unauthenticated attacker can therefore submit unlimited login attempts (e.g., by omitting the User-Agent header or using curl's default User-Agent), enabling unrestricted password-guessing attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82645": {
+    "cvss": 8.6,
+    "description": "AVideo before 29.1.0 exposes stream credentials through the plugin/Live/view/Live_restreams/getLiveKey.json.php endpoint. Supplying a 'token' request parameter waives both the Live::canRestream() access gate and the restream ownership check, causing the endpoint to return any restream's stream_key and stream_url (credentials for external platforms such as YouTube, Facebook, and Twitch) without authentication. The token is merely encryptString() of an integer id with no user binding, expiry, or authentication tag. Because encryption uses AES-256-CBC with a deterministic IV and no MAC, and because intval() accepts any string beginning with a digit, an unauthenticated attacker can forge valid tokens using the public encryption oracle in view/url2Embed.json.php, disclosing arbitrary users' stream credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82646": {
+    "cvss": 6.1,
+    "description": "WWBN AVideo before 29.1.0 contains an unauthenticated reflected cross-site scripting vulnerability in the url2Embed.json.php endpoint that allows attackers to inject malicious scripts by supplying URLs with HTML metacharacters. Attackers can mint an encrypted evideo payload containing unescaped markup, then deliver it as a legitimate-looking link on the site's own domain to execute JavaScript in victims' sessions and steal cookies or CSRF tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82647": {
+    "cvss": 6.1,
+    "description": "WWBN AVideo before 29.1.0 contains a cross-site request forgery vulnerability in sendEmail.json.php that allows authenticated administrators to send mail from the site's contact address by bypassing origin checks and captcha validation. Attackers can craft a malicious web page that, when visited by an authenticated admin, sends emails with attacker-controlled subject and body to arbitrary recipients, passing SPF/DKIM/DMARC validation for phishing and brand impersonation attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-82648": {
+    "cvss": 7.1,
+    "description": "WWBN AVideo before 29.1.0 contains a server-side request forgery filter bypass vulnerability in the isSSRFSafeURL function that fails to normalize NAT64 addresses written in hexadecimal form. Attackers can bypass SSRF protections by supplying hex-encoded NAT64 addresses like 64:ff9b::a9fe:a9fe to reach cloud metadata services and loopback interfaces.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-72747": {
+    "cvss": 7.2,
+    "description": "AVideo before 29.1.0 fails to sanitize the phone field during user registration, allowing unauthenticated attackers to inject malicious JavaScript that persists in the database. When administrators visit the users management page, the unsanitized phone value is rendered via innerHTML, executing the injected script in the admin's browser session.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-72748": {
+    "cvss": 9.1,
+    "description": "AVideo before 29.1.0 contains an unauthenticated arbitrary file write vulnerability in the aVideoEncoderChunk.json.php endpoint that allows remote attackers to write up to 4 GB of arbitrary content to the server filesystem via HTTP PUT requests without authentication. Attackers can exhaust disk space causing denial of service, poison the video encoding pipeline, or chain this with local file inclusion to achieve remote code execution.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-65604": {
+    "cvss": 8.2,
+    "description": "Skipper before 0.27.35 contains an incomplete fix for CVE-2026-50197 in which oversized request bodies bypass Open Policy Agent (OPA) deny-on-presence Rego policies. When a request body exceeds the configured maxBodyBytes limit, Skipper forwards the full payload to the upstream service while OPA evaluates against an empty parsed_body, so policies that deny requests based on body content are not enforced and forbidden actions proceed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-64626": {
+    "cvss": 6.4,
+    "description": "AVideo versions from commit 0dbadbca before commit 5d074825 contain a server-side request forgery vulnerability in the encoder download-by-URL flow due to an unpinned retry fallback that bypasses DNS pinning validation. An authenticated attacker can supply a downloadURL that redirects to an internal address, causing the unpinned retry to follow the redirect and reach internal targets for blind SSRF attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-40035": {
+    "cvss": 9.1,
+    "description": "Unfurl before 2026.04 contains an improper input validation vulnerability in config parsing that enables Flask debug mode by default. The debug configuration value is read as a string and passed directly to app.run(), causing any non-empty string to evaluate truthy, allowing attackers to access the Werkzeug debugger and disclose sensitive information or achieve remote code execution.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-32857": {
+    "cvss": 8.6,
+    "description": "Firecrawl before 2.11.39 contains a server-side request forgery (SSRF) protection bypass vulnerability in the Playwright scraping service where network policy validation is applied only to the initial user-supplied URL and not to subsequent redirect destinations. Attackers can supply an externally valid URL that passes validation and returns an HTTP redirect to an internal or restricted resource, allowing the browser to follow the redirect and fetch the final destination without revalidation, thereby gaining access to internal network services and sensitive endpoints. This issue is distinct from CVE-2024-56800, which describes redirect-based SSRF generally. This vulnerability specifically arises from a post-redirect enforcement gap in implemented SSRF protections, where validation is applied only to the initial request and not to the final redirected destination.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
