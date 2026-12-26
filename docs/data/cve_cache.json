@@ -143399,5 +143399,257 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-152179": {
+    "cvss": 9.1,
+    "description": "The Debian package parser read every control.tar member of an uploaded package, gave each one its own decompression limit, and kept every decompressor allocated until parsing finished. A user who can upload Debian packages, which by default includes any user for their own namespace, could send one small package with many repeated control.tar members and make the server hold gigabytes of memory, which can get the Gitea process killed and the service interrupted for all users. The parsing happens before size limits and quotas are checked. The parser is replaced by an in-tree ar reader that stops after the first control.tar member.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152618": {
+    "cvss": 6.5,
+    "description": "The Gitea Actions job view read a step's log once for every entry in a client-supplied list of log cursors, without limiting the list or skipping repeated steps, and kept every copy in memory until the response was written. Anyone who can read a repository's Actions unit, including anonymous visitors on public repositories, could make the server allocate gigabytes of memory with one small request against a job with a large log, which can end the Gitea process with an out-of-memory error. The job view now serves each step's log at most once per request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152758": {
+    "cvss": 3.7,
+    "description": "### Summary On Windows NTFS volumes, `StaticFiles` accepted colons (`:`) in request paths, allowing clients to request NTFS Alternate Data Streams attached to files in a served directory (such as `/ :Zone.Identifier`). ### Impact Unauthenticated clients could read hidden NTFS alternate data streams attached to published static files, such as `Zone.Identifier` metadata left by Windows browsers ([CWE-200](https://cwe.mitre.org/data/definitions/200.html)). You are only affected if all of the following are true: - The application runs on Windows and serves files from an NTFS volume via `StaticFiles` - A served file has a named alternate data stream attached to it POSIX systems (Linux and macOS) and applications not using `StaticFiles` are not affected. ### Mitigation Upgrade to Starlette `1.11.2` or later, which rejects request paths containing `:` in `StaticFiles` on Windows.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-153059": {
+    "cvss": 9.6,
+    "description": "A security issue was discovered in Cluster API Provider Azure (CAPZ) versions 1.18.0 and later where setting AzureClusterIdentity.spec.certPath causes the CAPZ controller manager to read an arbitrary file from its own pod filesystem, and the ASO credential controller copies the file contents into the -aso-secret Secret in the cluster's namespace. On management clusters where non-cluster-admin users can create or update AzureClusterIdentity objects, a tenant can read any file readable by the controller, including its Kubernetes ServiceAccount token (which can read and write Secrets across the management cluster) and any mounted Azure workload identity token. This issue is fixed in v1.26.3, v1.27.2, and v1.28.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-153060": {
+    "cvss": 9.9,
+    "description": "A security issue was discovered in Cluster API Provider Azure (CAPZ) where the namespace field of AzureClusterIdentity.spec.clientSecret was not validated against the identity's own namespace. On management clusters where non-cluster-admin users can create or update AzureClusterIdentity objects, a tenant can reference a service principal credentials Secret in another namespace they cannot read. Because the CAPZ controller has cluster-wide Secret access, it uses those credentials to authenticate to Azure and copies them into -aso-secret and azure.json Secrets in the tenant's namespace (allowedNamespaces does not prevent this because the tenant owns the identity). This issue is fixed in v1.26.3, v1.27.2, and v1.28.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-153061": {
+    "cvss": 8.5,
+    "description": "Two flaws were discovered in Cluster API Provider Azure (CAPZ) versions 1.19.0 and later affecting AzureClusterIdentity objects of type UserAssignedIdentityCredential: (1) spec.userAssignedIdentityCredentialsPath was not restricted to operator-allowed directories, allowing a tenant to point at another identity's credentials file mounted on the CAPZ controller manager, and (2) the credential cache keyed UserAssignedIdentityCredential entries only by Azure authority host and credential type (ignoring the path), causing subsequent identities on the same cloud to reuse the first cached credential. While file contents are not copied to the tenant, a tenant who can create or update an AzureClusterIdentity on a management cluster with multiple mounted managed identities can cause CAPZ to act in Azure as another managed identity. This issue is fixed in v1.26.3, v1.27.2, and v1.28.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154137": {
+    "cvss": 8.2,
+    "description": "Origin Validation Error vulnerability in nerves-networking nerves_discovery (NervesDiscovery.Generic module) allows a remote attacker to make device discovery return an attacker-chosen hostname and address via forged unicast mDNS responses. The generic backend accepted every UDP datagram arriving on its mDNS socket from source port 5353, without checking that the sender is on a local subnet as RFC 6762 requires or that the response belongs to its query. Any host that can send UDP to the scanning machine can inject records, so the caller's next connection to the \"discovered\" device (firmware push, SSH) goes to an endpoint the attacker controls. This issue affects nerves_discovery: from 0.1.0 before 0.1.6.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154207": {
+    "cvss": 5.9,
+    "description": "Improper Neutralization of Null Byte or NUL Character vulnerability in nerves-project uboot_env (UBootEnv.Serializer module) allows an attacker who controls a key or value written to a U-Boot environment to inject arbitrary extra variables, such as the active firmware slot or a partition device path. UBootEnv.write/1,2 stored entries as NUL-separated key=value records without rejecting NUL in keys or values, or = in keys. A NUL byte in a value ends its record early, and the rest is read back as a separate variable that takes effect on the next boot. Nerves devices reach this through Nerves.Runtime.KV.put/1,2 and put_active/1,2 in nerves_runtime, whose default UBootEnv backend passes application data straight to the writer. nerves_runtime has no change of its own, so its users are fixed by updating the uboot_env dependency. This issue affects uboot_env: from 0.1.0 before 1.0.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154208": {
+    "cvss": 7.5,
+    "description": "The repository file list rendered the full first line of the latest commit message for every file row, and the commit body was also rendered in full, without a length limit. A user who can push to a public repository, including one they create, could push a small commit with a very long subject or body that made each view of the repository page, including anonymous views, cost many seconds of CPU or gigabytes of memory, which can terminate the Gitea process. The impact is limited to availability. Commit titles and bodies are now cut to a bounded display size.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154261": {
+    "cvss": 6.5,
+    "description": "When an administrator disables the change_full_name feature through [admin] USER_DISABLED_FEATURES or EXTERNAL_USER_DISABLE_FEATURES, the profile form refuses a new full name, but the user settings API (PATCH /api/v1/user/settings) did not check this setting. Any user with a write:user token or Basic auth could set or clear their own full name, for example to impersonate a colleague in places that show the full name, such as notification mail sender names. Only the user's own account is changed and no access rights are gained. The API now answers 403 like the profile form.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154282": {
+    "cvss": 8.8,
+    "description": "The package registry (/api/packages and /v2) did not check whether an authenticated account was deactivated or prohibited from signing in, and its site admin override skipped the access check that would otherwise refuse such accounts. A site admin account that has been disabled kept read, publish and delete access to the packages of every user and organization, including private ones, using an access token with a package scope created before it was disabled, or its password if it was only deactivated; the regular API refused the same credentials. Disabled non-admin accounts could still list container image names they could see before through routes without a package access check. Deactivated and login-prohibited accounts are now rejected with 401.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154286": {
+    "cvss": 8.2,
+    "description": "Observable Timing Discrepancy vulnerability in nerves-project nerves_ssh (NervesSSH.UserPasswords module) allows an unauthenticated network attacker to recover a configured SSH password byte by byte via the timing of password login attempts. When the daemon is configured with user_passwords, NervesSSH.UserPasswords.check/5 compared the submitted password with the configured one using ==, which returns at the first differing byte, so the rejection time grows with the length of the correct prefix. The three-attempt disconnect does not limit sampling, because its counter resets on every new connection. This issue affects nerves_ssh: from 0.3.0 before 1.3.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154288": {
+    "cvss": 4.3,
+    "description": "The npm package registry stored every key of a published package's dist-tags object without a limit, and storing each tag cost more the more tags had already been stored. Any user who can publish npm packages to a namespace, such as their own, could send a small publish request with thousands of dist-tags that kept the server busy for tens of seconds of CPU, and on SQLite blocked other users' database writes while it ran. The impact is limited to availability. npm publishes with more than 16 dist-tags are now rejected.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154305": {
+    "cvss": 7.5,
+    "description": "To decide whether a push changed a pull request, Gitea used a combined diff of the new head, the old head and the merge base, which does not notice a file set back to the old head's or the merge base's version, and it treated a push whose merge base could not be determined as no change. On a target branch with \"Dismiss stale approvals\" or \"Ignore stale approvals\" enabled, a user who can push to the head branch of an approved pull request could keep the approval while reverting later changes of the target branch or dropping whole files from the approved change, and by force-pushing an unrelated history, with the rebase merge style, also get content that was never reviewed merged. The changes remain visible in the pull request's file list and history, and the author of a pull request from a fork still depends on someone else to merge it. Such pushes now count as a change, so approvals are marked stale or dismissed.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154311": {
+    "cvss": 9.4,
+    "description": "The partial refresh of the Gitea Actions run list accepted any number of run IDs from the client, repeats included, and re-validated and rendered the jobs of a run once per entry. Against a public repository with a pending workflow run that has many jobs, which any user who can commit a workflow file to a public repository can set up, an anonymous visitor could make the server spend about a minute of CPU time with one small request and slow down other requests. The impact is limited to availability. The refresh now accepts at most one page of run IDs and handles each run once.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154316": {
+    "cvss": 6.5,
+    "description": "The package registry treated the token of a running Gitea Actions job as the owner of the package namespace of the built-in `gitea-actions` system user, without checking the job's token permissions. A user who can get one workflow job running, which default settings allow through a runner registered for their own repository, could publish packages there that every other job on the instance could read and replace. Because the system user has no database row, these packages could not be deleted through the registry API, the admin interface or the package cleanup task, and every page of the site administrator's package list that contained one failed until the rows were removed from the database by hand. System users can no longer own packages.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154332": {
+    "cvss": 6.5,
+    "description": "Under the Collaborator and Collaborator+Committer trust models, the collaborator check was only applied to GPG signatures, so valid SSH signatures by a registered user who is not a collaborator of the repository were shown as trusted. A commit signed by such a user and pushed to the repository by someone with write access displayed a trusted signature badge, which reviewers could take as confirmation that the signer satisfies the repository's trust policy. No signature forgery, unauthorized push or branch protection bypass is involved. The collaborator check now runs for every key type.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154341": {
+    "cvss": 6.3,
+    "description": "When processing a cert chain with alt cert chain enabled, ASN_NO_SIGNER_E and ASN_SELF_SIGNED_E were properly ignored but cleared any previous verification errors stored on the ssl object. This caused applications using the OpenSSL pattern of checking the ssl object for errors after verification with SSL_get_verify_result() to get an incorrect X509_V_OK. This affects wolfSSL with --enable-opensslextra + --enable-altcertchains (e.g. nginx and Apple native trust store configurations). Affected wolfSSL versions are 4.1.0 through 5.9.4.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154621": {
+    "cvss": 6.5,
+    "description": "A flaw was found in the JWS Operator. When a WebServer custom resource is reconciled, a tenant-supplied Route hostname can be written into a Route using the operator’s routes/custom-host privilege, and a tenant-specified ImageStream can be resolved from another namespace. The operator does not check that the requester is authorized for those actions. An optional insights integration can also expose a tenant-reachable channel to a component in the operator namespace that has broader credential access.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154802": {
+    "cvss": 6.5,
+    "description": "DSpace open source software is a repository application which provides durable access to digital resources. In versions 9.0 through 9.4 and 10.0 through 10.1, a Request a Copy access token approved for all files of one item is not bound to that item when used on another item's page. A requester with the valid token can use it to download embargoed or restricted bitstreams belonging to other items. Versions 9.5 and 10.2 fix the issue in their respective release lines.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154985": {
+    "cvss": 8.8,
+    "description": "When a Gitea user or organization blocked a user, the blocked user's collaborations on the blocker's repositories were removed in pages of 25, but every other page was skipped. A blocked user who had been a collaborator on more than 25 repositories of the blocking owner kept their read, write or admin access to the skipped repositories, including private ones, while the block was reported as successful. Stars, watches and issue assignments were left behind in the same way. Blocking now removes all collaborations, stars, watches and issue assignments between the two accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154986": {
+    "cvss": 3.3,
+    "description": "When a migration or pull mirror was given an LFS endpoint that is a local path, Gitea checked whether the path exists on the server before checking whether the user may import local paths, and reported a missing path differently from an existing one. Any regular user could use this through the migration API or web form (when `LFS_START_SERVER` is enabled, which the web installer sets) or the settings of a pull mirror they administer to learn whether any path the Gitea service account can access exists, for example to confirm guessed names of other users' private repositories. File contents are not disclosed and names can only be confirmed, not listed. The permission check now runs before the endpoint is resolved.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155377": {
+    "cvss": 7.3,
+    "description": "A flaw existed in the linuxkm (wolfSSL Linux kernel module) km_pkcs1_sign() and km_pkcs1pad_sign() implementations that could result in a kernel stack buffer overflow. The linuxkm pkcs1 sign implementations checked the input digest length was bounded by the RSA key size, but not that it matched exactly the specific digest size. If an attacker passed an oversized digest length via the Linux keyctl facility, then linuxkm pkcs1 sign would overwrite a 64-byte stack buffer in wc_EncodeSignature(). Only affects builds with --enable-linuxkm-lkcapi-register=all or --enable-linuxkm-lkcapi-register=rsa. Both the linuxkm pkcs1 implementations and wc_EncodeSignature() were hardened in the fix. The linuxkm code path affected is in wolfSSL versions 5.8.0 through 5.9.4.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155382": {
+    "cvss": 9.8,
+    "description": "Tapflow is a self-hosted platform for streaming iOS and Android simulators. In versions up to and including 0.26.1, the relay's serveStatic handler joins an unnormalized request path to the dashboard directory without verifying that the resolved path remains inside that directory. An unauthenticated client who can reach the relay can read files available to its process, including the database and persisted JWT secret, which can enable account impersonation and token creation. Version 0.27.0 fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155383": {
+    "cvss": 5.0,
+    "description": "Tapflow is a self-hosted platform for streaming iOS and Android simulators. In versions 0.13.0 through 0.26.1, the webhook relay checks a destination's hostname rather than its resolved addresses and follows redirects without reapplying the destination check. A user with webhook-management permission can register a hostname or redirect that reaches loopback, a private service, or a cloud metadata endpoint; a later build status change causes the relay to send the webhook request. Version 0.27.0 fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155384": {
+    "cvss": 7.5,
+    "description": "Tapflow is a self-hosted platform for streaming iOS and Android simulators. In versions before 0.27.1, the relay accepts WebSocket connections without registering an error handler. A WebSocket protocol error can therefore crash the relay before authentication, disconnecting all active sessions. By default, the relay listens on all network interfaces and may also be reachable over the internet if a tunnel is configured. Version 0.27.1 fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155441": {
+    "cvss": 9.9,
+    "description": "In MIT krb5 (aka Kerberos 5) 1.22.4, an authenticated attacker can cause kadmind to free an invalid pointer during a password-change request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155477": {
+    "cvss": 8.1,
+    "description": "The TOTP single-use check compared the passcode as submitted, while passcode validation ignored surrounding whitespace, so an already used passcode was accepted again when whitespace was added around it. An attacker who knows a user's password and has observed a passcode that user just signed in with could replay it with added whitespace while it is still valid (about a minute) and obtain a web session or authenticated API access (Basic auth with the X-Gitea-OTP header) as that user. The passcode is now trimmed before both validation and the replay check.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155485": {
+    "cvss": 5.3,
+    "description": "The package API under `/api/v1/packages/{owner}/{type}/{name}` looked up the requested package or version before checking whether the caller may access the owner's packages, and answered 403 when it existed and 404 when it did not. A signed-in user without access could use this to confirm guessed package names and exact versions in the registry of a private organization or private user, one request per guess. No package content or metadata is returned, nothing can be modified, and anonymous requests are refused before the lookup. The package is now only looked up once the caller has read access to the owner's packages.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155513": {
+    "cvss": 8.8,
+    "description": "Local privilege escalation due to missing authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1040.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155717": {
+    "cvss": 4.9,
+    "description": "A vulnerability in HPE Integrated Lights-Out 7 (iLO 7) Firmware Update Manager (FUM) may allow an authenticated privileged user to disclose sensitive memory information through a specially crafted firmware package.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155718": {
+    "cvss": 8.0,
+    "description": "A vulnerability in HPE Integrated Lights-Out 7 (iLO 7) Firmware Update Manager (FUM) may allow an authenticated privileged user to cause memory corruption, potentially leading to arbitrary code execution or denial of service through a specially crafted firmware package.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155756": {
+    "cvss": 9.8,
+    "description": "A condition in the R1Soft Server Backup and Continuity Backup Manager agent authentication process involving predictable pseudorandom values may allow an unauthenticated remote party to authenticate as a trusted Backup Manager. Successful authentication may allow commands to be executed with the privileges of the affected agent. Partners with publicly exposed clients can mitigate exposure by restricting inbound access to TCP port 1167 to trusted management networks only. This issue is addressed in R1Soft Server Backup version 6.18.8.275 and Continuity Backup Agent versions 6.18.8.275 (Linux) and 6.18.8.274 (Windows).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155962": {
+    "cvss": 6.3,
+    "description": "A vulnerability was determined in IrfanView up to 4.76. This vulnerability affects unknown code of the file i_view64.exe of the component TXT File List Import. This manipulation causes stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. This will be fixed in the next official version that will get released in spring 2027.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155964": {
+    "cvss": 6.3,
+    "description": "A security flaw has been discovered in DataLinkDC dinky up to 1.2.5. Impacted is the function templateParse of the file dinky-function/src/main/java/org/dinky/function/util/UDFUtil.java of the component dinky-admin. Performing a manipulation of the argument templateCode results in code injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks. The patch is named 92d6d5278666c25095b8469fe047be193f248acd. It is recommended to apply a patch to fix this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155965": {
+    "cvss": 6.3,
+    "description": "A weakness has been identified in DataLinkDC dinky up to 1.2.5. The affected element is the function buildSort of the file ProTableUtil.java of the component Dinky-Admin. Executing a manipulation of the argument sorter can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. This patch is called bac1b87697c86abfcb449e9c98828f588f86ffb1. Applying a patch is advised to resolve this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
