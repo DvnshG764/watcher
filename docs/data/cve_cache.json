@@ -134200,7 +134200,7 @@
     "advisory_links": {}
   },
   "CVE-2026-156442": {
-    "cvss": 7.7,
+    "cvss": 8.1,
     "description": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
     "vendor": "Quantum",
     "product": "CatDV",
@@ -143651,5 +143651,1031 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-142001": {
+    "cvss": 7.1,
+    "description": "The legacy TEI import format (dkpro-core-tei, \"TEI P5 XML (legacy)\") parsed uploaded XML without disabling DTDs and external entities. This format is enabled by default. A user who can import documents into a project (a project manager, which includes any user allowed to create projects) could upload a TEI file that references external entities. That gave them: - File disclosure: the server reads local files, including application configuration such as settings.properties, and they can be retrieved by exporting the document in another format. - Server-side request forgery (SSRF): the server fetches attacker-chosen URLs, for example internal services or cloud metadata endpoints. - Denial of service: through entity expansion. Fixed in 42.4. Published as GitHub Security Advisory GHSA-wqjh-66mq-3fwh.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144471": {
+    "cvss": 9.1,
+    "description": "dcm4che through 5.35.2 contains a path traversal vulnerability in the StoreSCP tool (org.dcm4che3.tool.storescp.StoreSCP in dcm4che-tool-storescp) that, when no --filepath format is configured, uses the Affected SOP Instance UID from a C-STORE request as the file name under the storage directory without validating it. Remote unauthenticated attackers who can open a DICOM association to StoreSCP can send a C-STORE request whose Affected SOP Instance UID contains ../ sequences to create or overwrite arbitrary files with the privileges of the StoreSCP process.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-149145": {
+    "cvss": 8.7,
+    "description": "Velociraptor allows a child org's administrator to impersonate any user in their own org. This allows the child org administrator to impersonate an org administrator, and then further escalate access to other orgs which this org administrator has access to.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-151683": {
+    "cvss": 8.7,
+    "description": "In Eclipse Ditto versions 3.2.0 to 3.8.16 and 3.9.0 to 3.9.11, the things service can authorize commands on a Thing against the wrong policy. In versions 3.8.7 to 3.8.16 and 3.9.0 to 3.9.11, the policy ID of a rejected \"create Thing\" command for an already existing Thing stays cached and is used to authorize all subsequent commands on the Thing, and after a command which changes the Thing's policy, subsequent commands can still be authorized against the previous policy. In versions 3.2.0 and later, a rejected \"create Thing\" command can also trigger the rollback of a policy that was created by an earlier, successful creation of the same Thing, which deletes the Thing's policy. An authenticated user who knows a Thing's ID can thereby take full control of the Thing or lock out its legitimate users, and access revoked by changing a Thing's policy can remain in effect.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-151685": {
+    "cvss": 8.4,
+    "description": "In Eclipse Ditto versions 3.1.0 to 3.8.16 and 3.9.0 to 3.9.11, the Ditto Explorer UI inserts untrusted data unescaped into its HTML: in versions 3.5.0 and later, the attribute keys and feature IDs of the selected Thing in a filter dropdown; in versions 3.1.0 and later, the fields of an error response in an error notification, which for a message sent from the UI is the response of the device. A user who may write a single attribute or feature of a Thing, or who controls a device, can execute JavaScript in the Explorer UI of an operator who selects that Thing or sends a message to that device, allowing the attacker to steal the credentials configured in the UI (including DevOps credentials) and act with the operator's permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-151779": {
+    "cvss": 7.8,
+    "description": "Cache::FileCache versions before 2.00 for Perl allow local users to run shell commands as the cache's user via file names planted in the cache directory. Cache::FileCache implements the Cache::Cache interface with entries stored as files. get_keys() lists every file in the namespace directory tree and reads each one with a two-argument open(), so a file name ending in | runs as a shell command. purge() and size() call get_keys(), as does every set() on a Cache::SizeAwareFileCache with a max_size. By default the cache is kept in the system temporary directory, and every directory in it is created world-writable. Any local user who can create a file in the cache tree can run commands as the account that uses the cache.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152212": {
+    "cvss": 7.1,
+    "description": "In Eclipse Ditto versions 0.9.0 to 3.8.16 and 3.9.0 to 3.9.11, the things-search service does not apply the requester's field-level READ permissions to the sort option of a Thing search. An authenticated user who may read only part of a Thing can sort search results, via the HTTP API as well as the search protocol over WebSocket and connections, by a field the policy does not let them read and learn the order of its values. Sorting by a readable field holding an object also reveals fields inside the object that the user may not read. In addition, the paging cursor of an HTTP search, which is only compressed and base64url-encoded, contains the raw sort values of the last Thing of a page, so the user can read the values of such fields directly.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152757": {
+    "cvss": 2.3,
+    "description": "In Eclipse Ditto versions 0.8.0 to 3.8.16 and 3.9.0 to 3.9.11, the things and policies services compute the entity tag (ETag) of a Thing or Policy sub-resource from the hash code of its complete value and evaluate the precondition headers If-Match, If-None-Match and if-equal against that value, also when the requester may not read the sub-resource completely. An authenticated user who may read only some fields of a sub-resource, or who may write but not read a field, can therefore confirm guessed values of fields the policy does not let them read: through the ETag of filtered responses and of PATCH responses, through 304 and 412 responses to conditional requests with a guessed hash, through the current entity tag contained in the 412 response of a failed If-Match, and through the 412 response of if-equal: skip for an equal value. This allows recovering low-entropy values such as PINs, states or small numbers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152786": {
+    "cvss": 7.1,
+    "description": "In Eclipse Ditto versions 0.3.0-M2 to 3.8.16 and 3.9.0 to 3.9.11, retrieved parts of a Thing and, in versions 3.9.0 to 3.9.11, Thing events contain values the requester may not read. Retrieving a part of a Thing only requires READ permission on its path or on any path below it, and the things service filters the response afterwards, but it only filtered values that are JSON objects. Arrays were returned unfiltered, including the fields of JSON objects in them on which READ is revoked or not granted (e.g. \"password\" fields of all objects in an \"users\" array, if READ is granted on the Thing and revoked on \"thing:/attributes/users/password\"), and strings, numbers, booleans and arrays were returned completely to requesters who may only read a path below them. If the memory-optimized policy evaluator is configured instead of the default one, even the view of the whole Thing contained such arrays unfiltered. In addition, fields named like the identity and metadata fields of a Thing (thingId, _namespace, _revision, _modified, _created) were returned from any retrieved part of a Thing to every requester who may read any part of it. In versions 3.9.0 to 3.9.11, Thing events delivered via WebSocket, Server-Sent Events and connections likewise contained the fields of JSON objects in arrays on which READ is revoked for the subscriber, as the revoked paths below arrays were neither calculated by the things service nor applied by the gateway and connectivity services. An authenticated subject with partial READ access to a Thing can thereby read data the policy does not grant it access to, via the HTTP API and the Ditto Protocol, for the twin and the live channel, and by subscribing to events.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154918": {
+    "cvss": 8.8,
+    "description": "In the Eclipse iceoryx-gateway-dds repository (main), DDS->iceoryx data readers access the 4-element [EndianessString[]](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/dds/iox_chunk_datagram_header.hpp#L37) with an index coming from the deserialized [IoxChunkDatagramHeader](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/dds/iox_chunk_datagram_header.hpp#L43) without a range check. This can lead to a crash/minor info leak when the header originates from a corrupted DDS sample.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155137": {
+    "cvss": 2.3,
+    "description": "In Eclipse Ditto versions 3.9.0 to 3.9.11, changes of a policy do not take effect for policies importing it through a \"transitiveImports\" chain of more than three levels (e.g. A imports B, B imports C, C imports D, with the template entries in D). The policy enforcer cache of the things and policies services only invalidates the cached enforcers of the direct importers of a changed policy and of policies listing it in their own \"transitiveImports\". When a subject is removed from (or permissions are revoked in) the template policy D, Things and policies using policy A keep enforcing the old permissions until the cached enforcer expires (by default after one hour). During that time, the removed subject keeps the access the template granted, e.g. READ or WRITE on Things using policy A.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155500": {
+    "cvss": 8.2,
+    "description": "In Eclipse Ditto versions 2.2.0 to 3.8.16 and 3.9.0 to 3.9.11, the CommonJS require() function available to JavaScript payload mapping scripts of the connectivity service loads a module before checking whether it is located in the sandboxed module paths. A user who may create or test connections (by default, a user with DevOps credentials) can therefore make the connectivity service read any file it has access to (e.g. require(\"file:///etc/passwd\"), or absolute paths and \"..\" segments relative to a configured CommonJS module path) and send HTTP GET requests to any URL it can reach, including internal services. The source line of the resulting compile error is returned in the API error response, e.g. of a connection test (POST /api/2/connections?dry-run=true), disclosing the first line of the file or HTTP response - for files without line breaks, such as /proc/self/environ, the complete content. The environment of the connectivity service can contain secrets like database credentials and the key used to encrypt stored connection credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155502": {
+    "cvss": 7.1,
+    "description": "In Eclipse Ditto versions 3.2.0 to 3.8.16 and 3.9.0 to 3.9.11, an authenticated subject with READ permission on any part of a Thing or Policy can stream the persisted modification events (history) of that entity via the Ditto Protocol (WebSocket, connections), including values it may not read. The things and policies services only check READ permission on the resource path chosen by the requester in the subscription and do not filter the streamed events by the policy, so the requester receives all fields of the Thing including those on which READ is revoked, and the complete Policy including all entries and subjects, also their former values. In addition, in versions 3.9.0 to 3.9.11, the policies service does not check READ permission on the imported entries when the explicitly imported entries of an existing policy import are modified (PUT /api/2/policies/{policyId}/imports/{importedPolicyId}/entries), so a subject with WRITE permission on its own Policy can import entries of another Policy it may not read. In versions 3.9.0 to 3.9.11, references to entries of other Policies are validated before the command is authorized and answered with different errors depending on whether the referenced Policy or entry exists, whether the entry may be imported and whether the requester may read it, so any authenticated subject can find out which Policies and entry labels exist.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156124": {
+    "cvss": 5.3,
+    "description": "Laminar before 0.3.5 contains an authorization bypass vulnerability that allows authenticated users to share private traces from other projects by supplying arbitrary trace UUIDs to the trace visibility endpoint. Attackers who know a victim trace UUID can create a shared_traces marker in their own project and read browser session replay events containing page content and user interactions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156182": {
+    "cvss": 5.5,
+    "description": "GNOME libxml2 through 2.15.4 contains a NULL pointer dereference vulnerability in xmlRegExecPushStringInternal() in xmlregexp.c that reads exec->inputStack before it is allocated. Attackers who supply a pattern like a negated Unicode property class with fixed count to xmlRegexpCompile() and push strings via xmlRegExecPushString2() can crash the application, causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156185": {
+    "cvss": 5.3,
+    "description": "VoidAuth before 1.19.4 contains an observable response discrepancy vulnerability in the POST /api/public/send_password_reset handler that allows unauthenticated attackers to enumerate accounts. Attackers can submit candidate usernames or emails and distinguish HTTP 404 from HTTP 200 emailSent responses to identify valid accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156188": {
+    "cvss": 4.0,
+    "description": "Dispatcharr 0.29.0 before 0.34.0 contains a server-side request forgery vulnerability in _fetch_remote_image because validate_outbound_http_url resolves hostnames separately from requests.get. Attackers controlling DNS for artwork URLs supplied via M3U or Xtream Codes providers can rebind to loopback or link-local addresses, reaching internal services like cloud metadata endpoints.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156196": {
+    "cvss": 10.0,
+    "description": "A security vulnerability has been detected in TOTOLINK A720R 4.1.5cu.532_B20210610. The affected element is the function UploadCustomModule of the file /cgi-bin/cstecgi.cgi. Such manipulation of the argument File leads to missing authentication. The attack can be executed remotely. The exploit has been disclosed publicly and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156197": {
+    "cvss": 9.9,
+    "description": "A vulnerability was detected in TOTOLINK N600R 4.3.0cu.7866_B20220506. The impacted element is the function setDiagnosisCfg of the component Validity_check. Performing a manipulation of the argument ipDoamin results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156199": {
+    "cvss": 2.4,
+    "description": "A vulnerability has been found in SourceCodester PawMatch Pet Adoption Management System 1.0. This impacts an unknown function of the file pets.php of the component Pet Management Admin Area. The manipulation of the argument Name leads to cross site scripting. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156200": {
+    "cvss": 4.3,
+    "description": "A vulnerability was found in modified eCommerce Shopsoftware up to 3.3.0. Affected is the function xtc_draw_hidden_field of the file admin/paypal_webhook.php of the component Admin. The manipulation results in cross site scripting. It is possible to launch the attack remotely. The exploit has been made public and could be used. Upgrading to version 3.3.1 is able to address this issue. The patch is identified as a77c1d6b74935bfef818d9d709a6d2b695ff019f. Upgrading the affected component is advised.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156202": {
+    "cvss": 6.3,
+    "description": "A vulnerability was identified in AJenbo AGcms up to 1.1.5. Affected by this issue is the function process of the file application/inc/Services/UploadHandler.php. Such manipulation leads to unrestricted upload. The attack can be launched remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156211": {
+    "cvss": 10.0,
+    "description": "A vulnerability has been found in TOTOLINK X5000R 9.1.0cu.2350_B20230313/9.1.0cu.2415_B20250515. Affected by this vulnerability is an unknown functionality of the file /cgi-bin/cstecgi.cgi. Such manipulation of the argument p leads to improper authentication. The attack may be performed from remote. The exploit has been disclosed to the public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156212": {
+    "cvss": 10.0,
+    "description": "A vulnerability was found in TOTOLINK A7100RU up to 7.4cu.2313_B20191024. Affected by this issue is the function setDiagnosisCfg of the file /cgi-bin/cstecgi.cgi. Performing a manipulation of the argument ip results in stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been made public and could be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156214": {
+    "cvss": 6.3,
+    "description": "A vulnerability was identified in hejunhui DDXJ-CMS up to bdf054e7aeaae9d37395a9f9b2fa0275c267c5be. This vulnerability affects the function cmsUserChangePasswordPOST of the file CmsController.java of the component User Management. The manipulation of the argument userId leads to incorrect authorization. The attack can be initiated remotely. The exploit is publicly available and might be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156215": {
+    "cvss": 9.9,
+    "description": "A security flaw has been discovered in D-Link DIR-1260 up to 4.5.2. This issue affects the function action_ping/action_traceroute of the component anweb. The manipulation of the argument I/s results in os command injection. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156217": {
+    "cvss": 6.5,
+    "description": "A security vulnerability has been detected in D-Link DAP-2310 1.00. The affected element is the function redirect_htm of the component ATP CGI Handler. Such manipulation of the argument SetPath leads to stack-based buffer overflow. The attack may be launched remotely. The exploit has been disclosed publicly and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156218": {
+    "cvss": 9.9,
+    "description": "A vulnerability was detected in Linksys WRT320N 1.0.05.002. The impacted element is the function get_merge_ipaddr of the component httpd. Performing a manipulation results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is now public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156220": {
+    "cvss": 6.5,
+    "description": "A vulnerability has been found in Linksys WRT320N 1.0.05.002. This impacts the function find_proto of the component httpd. The manipulation leads to null pointer dereference. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156221": {
+    "cvss": 7.3,
+    "description": "A vulnerability was found in code-projects Shoes Store In PHP 1.0. Affected is the function getInfoById of the file storeClass.php. The manipulation of the argument storeId results in sql injection. The attack may be performed from remote. The exploit has been made public and could be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156223": {
+    "cvss": 7.3,
+    "description": "A weakness has been identified in rishirajsinghjhelumi Restaurant-Management-Ordering-System up to 807a43068225b963758c5dcf2b2515f57d03be62. This vulnerability affects the function add_menu_items of the file add_menu.php of the component Management Handler. Executing a manipulation of the argument food_category can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156224": {
+    "cvss": 5.3,
+    "description": "A security vulnerability has been detected in qinggan PHPOK up to 6.6. This issue affects the function exec_f of the file task_control.php of the component API. The manipulation of the argument File leads to path traversal. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156226": {
+    "cvss": 10.0,
+    "description": "A flaw has been found in Netis NC63 3.0.0.3327. The affected element is the function FUN_00402f84 of the file netis.cgi. This manipulation causes stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156227": {
+    "cvss": 6.5,
+    "description": "A vulnerability has been found in Netis NC63 3.0.0.3327. The impacted element is the function shm_destroy of the component Shared Memory. Such manipulation of the argument shmid leads to improper privilege management. The attack can be executed remotely. The exploit has been disclosed to the public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156229": {
+    "cvss": 4.3,
+    "description": "A vulnerability was determined in GPAC up to 26.07.0. This impacts the function gf_m2ts_process_ait of the file src/media_tools/ait.c of the component AIT Parser. Executing a manipulation can lead to use after free. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. This patch is called 2d430fd85c37bcc85ded474f9d0042fff0f4eae4. It is best practice to apply a patch to resolve this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156230": {
+    "cvss": 6.3,
+    "description": "A vulnerability was identified in itsourcecode Ticket Reservation System 1.0. Affected is an unknown function of the file event_pref_save.php of the component Event Preferences. The manipulation of the argument event_id leads to sql injection. It is possible to initiate the attack remotely. The exploit is publicly available and might be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156232": {
+    "cvss": 9.8,
+    "description": "A weakness has been identified in TOTOLINK A3700R 6322. Affected by this issue is the function UploadCustomModule of the file /www/cgi-bin/cstecgi.cgi of the component Custom Module Upload. This manipulation of the argument File causes unrestricted upload. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156233": {
+    "cvss": 6.3,
+    "description": "A security vulnerability has been detected in lakernote EasyAdmin up to bafac5afa544f0f6357f7f576bb28ece1b0412d8. This affects the function saveOrUpdate of the file src/main/java/com/laker/admin/module/sys/controller/SysUserController.java of the component System User Management. Such manipulation of the argument userId leads to missing authorization. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156235": {
+    "cvss": 7.3,
+    "description": "A flaw has been found in Seiko Epson L6490 up to 20261121. This issue affects some unknown processing of the component Web Config. Executing a manipulation can lead to use of default credentials. The attack may be launched remotely. The exploit has been published and may be used. There are still doubts about whether this vulnerability truly exists. Vendor disputes the reported vulnerability, claiming the affected L6490 model was not shipped with the device serial number as initial administrator password and that the reported attack chain does not apply to it. Further analysis indicates that the official user documentation lists the device serial number serves as the default administrator password when no password label is present on the product.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156237": {
+    "cvss": 5.0,
+    "description": "A vulnerability has been found in Hangzhou Shandong Information Service Shandong School App up to 8.8.1 on Android. Impacted is an unknown function of the component com.huachenjie.shandong_school. The manipulation of the argument url leads to permissive list of allowed inputs. Remote exploitation of the attack is possible. The attack's complexity is rated as high. The exploitability is considered difficult. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156239": {
+    "cvss": 9.1,
+    "description": "A vulnerability was determined in Linksys Velop LN1100 1.0.9.216616. The impacted element is the function BTRequestGetSmartConnectStatus of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. This manipulation of the argument pin causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156240": {
+    "cvss": 9.1,
+    "description": "A vulnerability was identified in Linksys Velop LN1100 1.0.9.216616. This affects the function BTRequestStartSmartConnectClient of the file /etc/init.d/run_central.sh of the component JNAP Action Handler. Such manipulation of the argument setupAP leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156242": {
+    "cvss": 7.3,
+    "description": "A weakness has been identified in GPAC up to 26.07.0. Affected is the function gf_m2ts_decode_ait of the file media_tools/ait.c of the component AIT Parser. Executing a manipulation can lead to out-of-bounds write. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks. This patch is called 47acae685968abf3e375c145dca792ce440d14a2. A patch should be applied to remediate this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155967": {
+    "cvss": 9.1,
+    "description": "A vulnerability was detected in DrayTek Vigor2960 1.5.1.6. This affects the function delete_map_profile of the file mainfunction.cgi of the component AP Map Deletion Handler. The manipulation of the argument map_number/previous_number results in os command injection. The attack may be launched remotely. The exploit is now public and may be used. Upgrading to version 1.5.1.7 mitigates this issue. Upgrading the affected component is recommended. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many security issues.\"",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155968": {
+    "cvss": 9.1,
+    "description": "A flaw has been found in DrayTek Vigor2960 1.5.1.6. This impacts the function delete_wlan_profile of the file mainfunction.cgi. This manipulation of the argument profile_number/previous_number causes os command injection. Remote exploitation of the attack is possible. The exploit has been published and may be used. Upgrading to version 1.5.1.7 will fix this issue. It is recommended to upgrade the affected component. The vendor explains: \"1.5.1.6 isn't the latest version of 2960, the latest version fixes many security issues.\"",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155970": {
+    "cvss": 9.9,
+    "description": "A vulnerability was found in MitraStar GPT-2741GNAC ES_g8.10_110WVI0b47. Affected by this vulnerability is an unknown functionality of the file mhs_diagnose.cgi of the component minihttpd_root. Performing a manipulation of the argument diagAddr results in os command injection. The attack is possible to be carried out remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155971": {
+    "cvss": 7.5,
+    "description": "A vulnerability was determined in EIPStackGroup OpENer 2.1.0/2.2.0/2.2.1/2.3. Affected by this issue is the function CloseClass3ConnectionBasedOnSession/CloseSessionBySessionHandle/RemoveSocketTimerFromList of the file source/src/enet_encap/encap.c. Executing a manipulation can lead to infinite loop. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155973": {
+    "cvss": 6.3,
+    "description": "A security flaw has been discovered in DevaslanPHP help-desk up to 1.4.8. This vulnerability affects unknown code of the component Administration Livewire Components. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155974": {
+    "cvss": 4.3,
+    "description": "A weakness has been identified in GouGuOpen Studio GouGuOA up to 6.3.2. This issue affects the function getToken of the file app/api/controller/Demo.php. This manipulation of the argument user_id causes authorization bypass. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155976": {
+    "cvss": 6.3,
+    "description": "A vulnerability was detected in ZeroTier One up to 1.16.2. The affected element is the function NetworkConfig::fromDictionary/Membership::pushCredentials of the file node/NetworkConfig.cpp of the component Member Daemon Network Config Parsing. Performing a manipulation results in out-of-bounds write. The attack may be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155979": {
+    "cvss": 7.3,
+    "description": "A vulnerability was found in open-hand hzero up to 1.5.6. This impacts the function renderView of the file hzero-service/hzero-oauth/src/main/java/org/hzero/oauth/domain/service/impl/OauthPageServiceImpl.java of the component hzero-oauth. The manipulation of the argument template results in code injection. The attack can be executed remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155982": {
+    "cvss": 7.3,
+    "description": "A security flaw has been discovered in TRENDnet TEW-921DAP 2.13B02/2.18B03. Affected by this issue is the function do_putquerystring_env of the file /www/cgi/ssi of the component ICP. Performing a manipulation of the argument file_path results in unrestricted upload. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155985": {
+    "cvss": 7.3,
+    "description": "A vulnerability was detected in Siping Jiuzhou Yitong Technology CmsEasy 7.7.7/7.7.8.0. This issue affects the function listscreening_action of the file lib/default/archive_act.php of the component Archive List Screening Handler. The manipulation of the argument Category results in sql injection. The attack can be launched remotely. The patch is identified as 859df648bcb8c406aeaf1f5f8e30fb05c5d6a89e. It is advisable to implement a patch to correct this issue. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155988": {
+    "cvss": 9.9,
+    "description": "A vulnerability was determined in Linksys MR6350 1.1.3.216612/1.1.3.216943. This affects an unknown function of the file /usr/sbin/offline-notifier.cron. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155989": {
+    "cvss": 10.0,
+    "description": "A vulnerability was identified in Linksys MR6350 1.1.3.216612/1.1.3.216943. This impacts an unknown function of the file /usr/sbin/sct_server. The manipulation leads to os command injection. The attack is possible to be carried out remotely. The exploit is publicly available and might be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155991": {
+    "cvss": 10.0,
+    "description": "A weakness has been identified in Linksys MR6350 up to 1.1.3.216943. Affected by this vulnerability is the function verify_linksys_header of the file /usr/sbin/fwcc of the component Firmware Update. This manipulation causes improper verification of cryptographic signature. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155992": {
+    "cvss": 7.3,
+    "description": "A security vulnerability has been detected in Linksys MR6350 1.1.3.216943. Affected by this issue is some unknown functionality of the file usr/sbin/smcdb_auth of the component Credential Registration. Such manipulation of the argument ARG_LOGIN leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155994": {
+    "cvss": 6.3,
+    "description": "A flaw has been found in ExpressLRS ExpressLRS-Configurator up to 1.8.3. This vulnerability affects the function buildFlashFirmware of the file platformio.ini of the component Build Flash Firmware. Executing a manipulation can lead to code injection. The attack can be launched remotely. The exploit has been published and may be used. Upgrading to version 1.8.4 is able to resolve this issue. This patch is called caad381869df74dff005cf8b933dce93e59d9c08. Upgrading the affected component is recommended.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155995": {
+    "cvss": 5.3,
+    "description": "A vulnerability has been found in ExpressLRS ExpressLRS-Configurator up to 1.8.3. This issue affects the function availableMulticastDnsDevicesList of the file src/api/src/graphql/resolvers/MulticastDnsMonitor.resolver.ts of the component Multicast DNS Device-List Api. The manipulation leads to information disclosure. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 1.8.4 is capable of addressing this issue. The identifier of the patch is caad381869df74dff005cf8b933dce93e59d9c08. It is recommended to upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155997": {
+    "cvss": 4.3,
+    "description": "A vulnerability was determined in ExpressLRS ExpressLRS-Configurator up to 1.8.3. The affected element is the function clearPlatformioCoreDir of the file src/api/src/graphql/resolvers/Firmware.resolver.ts of the component Local GraphQL API server. This manipulation causes missing authentication. Remote exploitation of the attack is possible. The exploit has been publicly disclosed and may be utilized. Upgrading to version 1.8.4 is sufficient to fix this issue. Patch name: caad381869df74dff005cf8b933dce93e59d9c08. It is advisable to upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155998": {
+    "cvss": 5.3,
+    "description": "A vulnerability was identified in ExpressLRS ExpressLRS-Configurator up to 1.8.3. The impacted element is the function clearFirmwareFiles of the file src/api/src/graphql/resolvers/Firmware.resolver.ts of the component GraphQL API. Such manipulation leads to missing authentication. The attack can be executed remotely. The exploit is publicly available and might be used. Upgrading to version 1.8.4 is sufficient to resolve this issue. The name of the patch is caad381869df74dff005cf8b933dce93e59d9c08. You should upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156000": {
+    "cvss": 7.2,
+    "description": "A flaw was found in the Policy Controller Operator. A PolicyController custom resource is passed into a Helm-based install that can influence container images, ClusterRole and ClusterRoleBinding creation, and admission-webhook identity and failurePolicy. The operator applies that configuration with its own privileges and does not separately authorize each privileged outcome. A fail-closed validating webhook restricts PolicyController creation to the fixed policy-controller-operator namespace.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156001": {
+    "cvss": 6.4,
+    "description": "A flaw was found in the Red Hat Trusted Artifact Signer (RHTAS) operator. On clusters where OLMv0 role aggregation is enabled, a user with namespace-scoped edit or admin permissions can create RHTAS custom resources that reference components in other namespaces. The controller resolves those references with its own cluster-wide permissions, without checking the requesting user's access to the target namespace, and copies the referenced components' public trust material and identity configuration (certificate chains, public keys, OIDC issuer settings, service addresses) into objects in the user's own namespace, where the user can read them. A Rekor or CTlog resource can also point at a Trillian instance in another namespace, causing the operator to create a new transparency-log tree in that instance's database. Creating a Securesign resource additionally triggers deletion of legacy segment-backup RBAC objects whose names derive from the resource's namespace. Secret references are resolved only in the custom resource's own namespace, so private keys are not disclosed across namespaces. No path to cluster-administrator privileges was identified.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156004": {
+    "cvss": 8.8,
+    "description": "PinePods before 0.9.3 contains an improper authentication vulnerability in the OIDC login callback in rust-api/src/handlers/auth.rs that matches accounts by unverified email without checking email_verified or the OIDC subject. Attackers with an identity provider account can set their email to any PinePods user's address, including the administrator, to obtain the victim's long-lived API key.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156008": {
+    "cvss": 8.8,
+    "description": "Dolibarr ERP CRM through 24.0.4 contains a code injection vulnerability in the updatesource and updatecontent actions of htdocs/website/index.php that allows authenticated users to bypass PHP code checks. Users with only website write permission can submit PAGE_CONTENT where head-section removal joins split fragments into a live PHP tag, executing PHP as the web server user when custom PHP is enabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156012": {
+    "cvss": 6.5,
+    "description": "bknd 0.19.0 through 0.22.0 contains an incorrect authorization vulnerability in the DataController count and exists handlers that bypasses row-level read filter policies. Authenticated users restricted by owner or tenant filters can submit arbitrary where predicates to infer other users' record counts, existence, and field values.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156016": {
+    "cvss": 8.8,
+    "description": "rConfig Core 8.0.0 before 8.3.6 contains a missing authorization vulnerability in the PATCH /api/settings/email/{id} endpoint that allows any authenticated user to change the SMTP server. Attackers can redirect outgoing mail to a controlled SMTP server, then request an administrator password reset and capture the reset link to take over the administrator account.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156020": {
+    "cvss": 8.3,
+    "description": "Birkly CMS before 0.0.3 contains an incorrect authorization vulnerability in the MCP cms_admin_action tool that lets read-only connections perform write and administrative actions. Attackers holding a read-only viewer MCP API key can edit content, install or delete plugins, change Git remotes, run pull and push, and modify site settings.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156024": {
+    "cvss": 7.5,
+    "description": "svgpath before 2.7.3 contains a regular expression denial of service vulnerability in the CMD_SPLIT_RE pattern of lib/transform_parse.js, reached through SvgPath.prototype.transform(). Attackers can supply a transform string with a command name and long whitespace run lacking a closing parenthesis to block the Node.js event loop for seconds.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156028": {
+    "cvss": 6.4,
+    "description": "ELADMIN before 3.2 contains an insufficient session expiration vulnerability in UserServiceImpl.update() that keeps online sessions valid after a username change because sessions and JWT authentication are keyed by username. Authenticated attackers whose username is renamed by an administrator retain their session and act as whichever account later holds the old username, inheriting its permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156043": {
+    "cvss": 9.3,
+    "description": "AVideo before 29.11.0 contains a cross-site scripting vulnerability where socket-callback escaping sanitizers fail to handle arrays and double quotes. Unauthenticated attackers obtain anonymous socket tokens and send forged socketUserNotificationCallback or aiSocketMessage messages to run JavaScript in victims' browsers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156051": {
+    "cvss": 2.7,
+    "description": "WWBN AVideo before 29.11.0 contains an insufficient session expiration vulnerability in the YPTSocket plugin that allows holders of expired admin WebSocket tokens to authenticate because verifyTokenSocket() skips the expiry check for localhost under CLI. Attackers holding an old admin token can join the admin channel after deletion, ban, or demotion to receive online users' IP addresses, browsers, and current pages.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156059": {
+    "cvss": 7.5,
+    "description": "Parse Server from 9.12.0-alpha.9 before 9.12.0-alpha.10 contains an inefficient algorithmic complexity flaw in query condition processing, which records every searched object and array and becomes very slow when conditions contain a very large number of nested objects or arrays. Unauthenticated attackers can send a multi-megabyte REST API query below the default request size limit to block the Node.js event loop for over a minute.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156064": {
+    "cvss": 6.8,
+    "description": "SiYuan before 3.9.0 contains a rate limiting bypass vulnerability that allows attackers to weaken workspace access-code throttling by sharing authentication failure counters across credential types. Attackers can successfully authenticate in another realm, such as publish passwords, API tokens, or OIDC, to clear recorded failures and continue brute-forcing the workspace access code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156067": {
+    "cvss": 4.5,
+    "description": "SiYuan before 3.9.0 contains an insufficient session expiration vulnerability in LogoutAuth that fails to revoke copied authenticated session cookies on the server after logout. Attackers holding a copied session cookie can keep using it after the user signs out to retain authenticated access to the workspace.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156068": {
+    "cvss": 4.5,
+    "description": "SiYuan before 3.9.0 contains an insufficient session expiration vulnerability that allows previously authorized clients to retain access after the lock screen password is changed. Attackers holding an existing main WebSocket connection can keep it open after access-code rotation to continue receiving and interacting with workspace data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156072": {
+    "cvss": 4.3,
+    "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability in the Publish Service searchRefBlock block reference search that exposes editor-only inline memo content to readers. Publish readers can run block reference searches to view hidden inline memo text and editor Markdown returned in search matches and results.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156076": {
+    "cvss": 4.3,
+    "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability in the Publish Service Recent Updates feature that exposes content from individually restricted blocks. Publish readers can view Recent Updates results for an otherwise readable document to obtain child paragraph content that was individually disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156080": {
+    "cvss": 8.6,
+    "description": "SiYuan before 3.9.0 contains a stored cross-site scripting vulnerability that allows attackers to inject HTML through number formatting text in database fields. Attackers can distribute crafted notebooks that, when imported and opened in database views or the block attribute panel, execute code with the user's permissions in the Electron desktop app.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156084": {
+    "cvss": 5.7,
+    "description": "SiYuan before 3.9.0 contains a path traversal vulnerability that allows attackers to copy host files into a notebook by placing symbolic links in Markdown folder imports. Attackers can supply a crafted Markdown folder whose local resources symlink to files outside the source folder, exposing their contents to readers when the document is published.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156088": {
+    "cvss": 4.3,
+    "description": "SiYuan before 3.9.0 contains an information disclosure vulnerability that allows publish readers to view restricted content by requesting block DOM responses containing disabled descendant blocks. Attackers can request parent blocks or query embed expansions to read text from descendant blocks whose publishing access was disabled.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156092": {
+    "cvss": 8.0,
+    "description": "OpenRemote or-dashboard-builder before 1.35.1, as used in OpenRemote Manager, renders the dashboard screenPresets displayName through Lit's unsafeHTML without encoding, causing stored cross-site scripting. A tenant user with write:insights can plant a shared dashboard whose script runs when an admin or superuser opens it in edit mode, hijacking superuser sessions to create Groovy rulesets for code execution.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156096": {
+    "cvss": 4.3,
+    "description": "JupyterLab from 4.0.0 before 4.6.7 contains a UI redressing vulnerability because its HTML sanitizer keeps JupyterLab and Lumino class attributes in Markdown and untrusted HTML outputs. Attackers can craft notebooks using classes like jp-HoverBox and lm-DockPanel-overlay to draw click-through overlays imitating cells and dialogs, redirecting user clicks to underlying cells.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156100": {
+    "cvss": 8.1,
+    "description": "The Settings Editor import in JupyterLab 4.4.0 before 4.6.7 and 4.7.0 pre-releases before 4.7.0rc0, and in Notebook 7.4.0 before 7.6.6, lists only section names, pre-ticks every section, and imports unticked sections anyway. A crafted settings file that a user imports can bind ordinary keys to commands that run code in a server kernel as that user, or disable HTML trust and sanitizer protections so that attacker files run script in the JupyterLab origin.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156101": {
+    "cvss": 8.1,
+    "description": "JupyterLab 4.5.7 before 4.6.7 and 4.7.0a0 before 4.7.0rc0, as bundled in Notebook 7, skips the \"Run Command?\" prompt for Markdown-cell command links once all code cells are trusted, a state that saving, clearing outputs, or adding a cell reaches without the user granting trust. Attackers can share notebooks whose disguised button runs arbitrary commands, such as executing cells in the user's kernel, on one click.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156104": {
+    "cvss": 6.8,
+    "description": "JupyterLab from 0.19.0 before 4.6.7 and Jupyter Notebook from 7.0.0 before 7.6.6 contain a path traversal vulnerability in contents requests that lets a document path escape the contents API into the raw file handler, bypassing notebook trust. Attackers who plant a crafted notebook under the server root and lure a logged-in user to a link naming it can run scripts that read and write files and start kernels and terminals as the user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156105": {
+    "cvss": 6.4,
+    "description": "JupyterLab 4.5.7 before 4.6.7 and 4.7.0 pre-releases before 4.7.0rc0, including Notebook 7.5.6 before 7.6.6, do not withdraw Markdown preview trust granted via the \"Run Command?\" prompt when the preview renders new content. A user with write access to a shared Markdown file can replace it so that, after the victim reloads the trusted preview, one button click runs an attacker-chosen command, such as executing kernel code with the victim's privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156108": {
+    "cvss": 3.7,
+    "description": "Guzzle 7.3.0 before 7.17.1 and 8.0.0 before 8.6.1 contains an information disclosure vulnerability in StreamHandler, which appends the generated Proxy-Authorization header after the request headers, so PHP's stream wrapper fails to strip it from https requests tunneled through a proxy. Attackers controlling a fetched https origin can set a cookie or use redirects (with referer enabled) to place the text proxy-authorization: in a request header, causing the proxy credentials to be sent to the origin.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156112": {
+    "cvss": 9.3,
+    "description": "ToolJet before 4.0.6-LTS contains a server-side request forgery denylist bypass in validateUrlForSSRF that allows attackers to reach internal addresses using bracketed IPv6 literals. Data-source authors, or anonymous visitors via public apps with client-resolved URLs, can request [::1] or [::ffff:169.254.169.254] to reach loopback services and cloud metadata credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156116": {
+    "cvss": 6.8,
+    "description": "Snipe-IT from 8.8.0 before 8.8.1 contains a stored cross-site scripting vulnerability that allows root users on Fleet-enrolled Linux hosts to inject markup through unescaped sync-adapter fields in AssetsTransformer. Attackers can place a script payload in the NAME line of /etc/os-release, which executes when a superuser views the asset list with the OS version column, enabling creation of new superuser accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156120": {
+    "cvss": 4.3,
+    "description": "Snipe-IT before 8.8.1 contains a mass assignment vulnerability that allows users with assets.edit permission to forge the completed_by audit field on maintenance records. Attackers can supply any user id in the PATCH request body to falsely attribute maintenance completion to other users, such as administrators, undermining audit trail integrity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156125": {
+    "cvss": 9.8,
+    "description": "Grokability Snipe-IT before 8.8.1 contains an authentication bypass vulnerability in LoginController::loginViaRemoteUser that allows unauthenticated attackers to log in as any user by spoofing HTTP headers. When login_remote_user_header_name is set to an HTTP_-prefixed value, attackers can send the matching header on GET /login to hijack superuser sessions without MFA or audit logging.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156129": {
+    "cvss": 4.3,
+    "description": "Snipe-IT before 8.8.1 contains a resource exhaustion vulnerability that allows authenticated users to leave orphaned files in the system temp directory via ConvertsBase64ToFiles and ImportController. Attackers can repeatedly submit invalid base64 image fields or non-UTF-8 CSV imports to accumulate tempfiles, consuming inodes and disk space on the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156133": {
+    "cvss": 4.3,
+    "description": "Snipe-IT before 8.8.1 contains a resource exhaustion vulnerability in Api\\ImportController::store that allows users with import permission to orphan uploaded files by reusing a single Import model across multi-file uploads. Attackers can repeatedly submit multi-file files[] requests to accumulate unreferenced files under private_uploads/imports, consuming disk, inode, and backup capacity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156137": {
+    "cvss": 4.3,
+    "description": "Snipe-IT 8.7.0 before 8.8.1 contains a missing authorization vulnerability in UserItemTransferController::show() that loads and renders a user's accessory checkouts and license seats without checking accessories.view or licenses.view. Authenticated users holding users.view, assets.checkin, and assets.checkout can request GET /users/{user}/transfer to read the names, categories, and identifiers of accessories and licenses assigned to that user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156141": {
+    "cvss": 4.3,
+    "description": "Snipe-IT from 8.7.0 before 8.8.1 contains a missing authorization vulnerability in the AlertMenu Livewire component, whose render method returns low-stock inventory data without the per-category view checks enforced by the low-stock API. Low-privileged users holding a valid signed AlertMenu snapshot from an admin session can replay it against /livewire/update to read item names, quantities, minimum thresholds, and webhook deprecation state.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156146": {
+    "cvss": 4.8,
+    "description": "GROWI 8.0.0 before 8.0.11 contains an improper access control vulnerability in GROWI Vault, which maps \"Only me\" pages to the creator's namespace instead of the granted user's and does not remove pages from namespaces they leave after grant changes. Users who lost access, such as a creator after another user restricts the page, can read later revisions via git pull despite web UI and API denial.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156150": {
+    "cvss": 3.7,
+    "description": "Tornado before 6.6.2 contains an information disclosure vulnerability in SimpleAsyncHTTPClient that resends a streamed body_producer body, unframed, when a redirect changes the method to GET. Attackers controlling a 303, 301, or 302 redirect Location can read the request body or have lenient servers parse it as a smuggled pipelined request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156154": {
+    "cvss": 3.7,
+    "description": "Vyper through 0.5.0b2 contains a gas griefing vulnerability that allows malicious callees to bypass explicit gas caps because bounded ABI decoding loads dynamic offsets before bounds checks. Attackers can return a small payload with a huge offset word to trigger caller memory expansion, burning remaining gas and aborting outer transactions with OutOfGas.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156158": {
+    "cvss": 5.4,
+    "description": "Coder before 2.34.9, 2.35.x before 2.35.7, and 2.36.x before 2.36.4 contains an authorization bypass because the workspace agent middleware in coderd/httpmw/workspaceagent.go does not check the workspace owner's account status. A suspended user with a shell in a running workspace can keep calling the agent API to fetch their Git SSH private key and refreshed external auth tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156162": {
+    "cvss": 3.7,
+    "description": "Wasmtime before 36.0.24, 37.0.0 before 48.0.11, 49.0.0 before 50.0.4, and 51.0.0 before 51.0.1 lets guests fill an http::HeaderMap in wasmtime-wasi-http, which hyper then extends with infallible inserts that panic when it runs out of space. With WasiHttpCtx::set_field_size_limit raised to 524288 or higher, a malicious guest can add about 6553 header names whose FNV-1a hashes form a contiguous run, crashing the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156166": {
+    "cvss": 3.1,
+    "description": "Wasmtime 47.0.0 before 48.0.11, 49.0.0 before 50.0.4, and 51.0.0 before 51.0.1 lets guest code resume in a trapped store when a host resource destructor handles an error from a nested component call. A malicious guest can then make a synchronous component-to-component call into a host function, triggering a stale-task index mismatch that panics the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156167": {
+    "cvss": 3.1,
+    "description": "Wasmtime 47.0.0 before 48.0.11, 49.0.0 before 50.0.4, and 51.0.0 leave non-nullable tables holding nulls when a CallHook::ReturningFromHost hook returns an error, or an async call hook is cancelled, during table.grow, because the table is resized before its new slots are initialized. Untrusted Wasm can then call_indirect or call_ref through those slots to crash the host with a null-pointer segmentation fault, and host reads of the slots panic.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156170": {
+    "cvss": 5.3,
+    "description": "Wasmtime 47.0.2 before 48.0.11, 49.0.0 before 50.0.4, and 51.0.0 before 51.0.1 leaves a stale exit frame pointer in the component model resource.drop trampoline when a resource destructor calls into the host. A malicious guest component can drop such a resource so that call hooks capturing backtraces or returning errors walk a popped stack frame, crashing the host via segfault, panic, or abort.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156174": {
+    "cvss": 5.3,
+    "description": "Wasmtime before 36.0.24, 37.0.0 before 48.0.11, 49.0.0 before 50.0.4, and 51.0.0 before 51.0.1 copies resource translation state into nested component instantiations, compiling a component exported from a nested instance with an abstract instead of concrete resource type. A malicious component can instantiate that exported component, pass it a resource, and transfer an own handle to trigger an assertion panic that crashes the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156178": {
+    "cvss": 5.3,
+    "description": "Wasmtime from 50.0.0 before 50.0.4 contains a denial-of-service vulnerability that allows untrusted guest components to abort the host process by triggering internal errors in the component-model async scheduler. Attackers can return blocking synchronous calls out of order or exhaust the store's internal table with immediately-completing async calls, dropping suspended fibers improperly and crashing the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156191": {
+    "cvss": 10.0,
+    "description": "A vulnerability was identified in Symetrix Edge Audio DSP 1.26. This vulnerability affects the function IsUserAuthenticated of the component arc_mix_cgi. The manipulation of the argument Instance leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156195": {
+    "cvss": 5.9,
+    "description": "### Summary Routes that define multiple parameters in a single path segment (such as `/date/{year}-{month}-{day}` or `/files/{page}.{lang}.html`) or consecutive `path` parameters allowed polynomial regex backtracking on crafted non-matching request paths. ### Impact An unauthenticated attacker sending a short non-matching URL to an application exposing a compound-parameter route could consume excessive CPU synchronously on the event loop and stall the worker ([CWE-1333](https://cwe.mitre.org/data/definitions/1333.html), [CWE-400](https://cwe.mitre.org/data/definitions/400.html)). Frameworks built on Starlette, such as FastAPI, are also affected when defining such routes. Applications whose routes have at most one parameter per path segment (such as `/users/{user_id}` or `/items/{id:int}`) are not affected. ### Mitigation Upgrade to Starlette `1.11.2` or later, which prevents subsequent parameters in the same segment from matching their preceding separator.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156263": {
+    "cvss": 7.3,
+    "description": "DigitalOcean do-agent before 3.18.18 does not keep root-executed files owned by root.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156266": {
+    "cvss": 6.8,
+    "description": "Distribution before 3.1.5 sends headers such as Authorization to cross-origin redirect targets. This occurs in notifications/http.go.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-18138": {
+    "cvss": 6.5,
+    "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 - 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 - 4.0.11.2 could allow a remote authenticated attacker to obtain sensitive information due to SQL injection.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21179": {
+    "cvss": 6.9,
+    "description": "Improper export of android application components in SecXRControllerService prior to SMR Dec-2026 Release 1 allows local attackers to connect or disconnect the Galaxy XR controller.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21180": {
+    "cvss": 2.4,
+    "description": "Improper authorization in Smart View prior to SMR Dec-2026 Release 1 allows physical attackers to access video data across multiple user profiles.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21182": {
+    "cvss": 6.9,
+    "description": "Improper authorization in ApplicationPolicy prior to SMR Dec-2026 Release 1 allows local attackers to change container policies.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21183": {
+    "cvss": 6.7,
+    "description": "Use of implicit intent for sensitive communication in Settings prior to SMR Dec-2026 Release 1 allows local attackers to bypass biometric authentication. User interaction is required for triggering this vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21184": {
+    "cvss": 4.8,
+    "description": "Heap-based buffer overflow in libimagecodec.quram.so prior to SMR Dec-2026 Release 1 allows local attackers to execute arbitrary code. User interaction is required for triggering this vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21185": {
+    "cvss": 6.7,
+    "description": "Double free in shub prior to SMR Dec-2026 Release 1 allows local privileged attackers to cause memory corruption.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21187": {
+    "cvss": 7.0,
+    "description": "Improper input validation in Voyager prior to SMR Dec-2026 Release 1 allows local attackers to execute arbitrary code with system privilege.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21188": {
+    "cvss": 4.6,
+    "description": "Improper intent redirection in Voyager prior to SMR Dec-2026 Release 1 allows local attackers to launch arbitrary activities with system privilege.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21189": {
+    "cvss": 6.8,
+    "description": "Improper validation of array index in FilterProvider prior to SMR Dec-2026 Release 1 allows local attackers to write out-of-bounds memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21190": {
+    "cvss": 8.5,
+    "description": "Heap-based buffer overflow in libimagecodec.quram.so prior to SMR Dec-2026 Release 1 allows local attackers to execute arbitrary code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21191": {
+    "cvss": 7.0,
+    "description": "Improper privilege management in SetupWizard prior to SMR Dec-2026 Release 1 allows local attackers to trigger various functions by spoofing protected-broadcast.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21192": {
+    "cvss": 5.3,
+    "description": "Improper authorization in Samsung Contacts prior to SMR Dec-2026 Release 1 allows local attackers to inject arbitrary contacts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21193": {
+    "cvss": 5.3,
+    "description": "Improper enforcement of behavioral workflow in Samsung Contacts prior to SMR Dec-2026 Release 1 allows local attackers to inject arbitrary contacts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21194": {
+    "cvss": 5.1,
+    "description": "Use of out-of-range pointer offset in bootloader prior to SMR Dec-2026 Release 1 allows physical attackers to access out-of-bounds memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21197": {
+    "cvss": 6.9,
+    "description": "Improper handling of insufficient permission in Samsung Dialer prior to SMR Dec-2026 Release 1 allows local attackers to trigger backup and restore.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21198": {
+    "cvss": 8.4,
+    "description": "Stack-based buffer overflow in SCameraService prior to SMR Dec-2026 Release 1 allows local attackers to execute arbitrary code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21199": {
+    "cvss": 8.4,
+    "description": "Time-of-check time-of-use (TOCTOU) race condition in Fingerprint trustlet prior to SMR Dec-2026 Release 1 allows local privileged attackers to potentially execute arbitrary code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21201": {
+    "cvss": 6.9,
+    "description": "Improper verification of intent by broadcast receiver in Settings prior to SMR Dec-2026 Release 1 allows local privileged attackers to launch arbitrary activity with system privilege.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21202": {
+    "cvss": 6.9,
+    "description": "Improper validation of array index in CameraXService prior to SMR Dec-2026 Release 1 allows local attackers to write out-of-bounds memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21204": {
+    "cvss": 7.3,
+    "description": "Improper privilege management in Bootloader prior to SMR Dec-2026 Release 1 allows physical privileged attackers to bypass secure boot.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21208": {
+    "cvss": 6.9,
+    "description": "Improper privilege management in Samsung Email prior to version 6.2.16.5 allows remote attackers to obtain the email data of users who have integrated the target email service provider.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21209": {
+    "cvss": 5.1,
+    "description": "Improper authorization in Bixby prior to Chinese version 4.1.20 allows physical attackers to access data across multiple user profiles.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21212": {
+    "cvss": 6.9,
+    "description": "Inadequate encryption strength in Smart Switch prior to version 3.7.73.4 allows local attackers to access backup data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21213": {
+    "cvss": 6.9,
+    "description": "Improper export of android application components in Samsung Cloud prior to version 5.7.09.5 allows local attackers to inject arbitrary script.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21214": {
+    "cvss": 6.9,
+    "description": "Improper authorization in KnoxPluginUEM prior to version 1.5.74 allows local attackers to modify certain policies.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-21390": {
+    "cvss": 7.1,
+    "description": "Gitea accepted mirror and migration addresses that have a scheme but no host name, such as `http:/path`, as remote URLs, while later steps used them as local filesystem paths, although importing local paths is refused to regular users by default. On instances with the LFS server enabled, a registered user who can create repositories could use a push mirror sync to write files with chosen content into directories the Gitea service account can write to, and could then migrate from such an address to copy repositories from the server's disk, including other users' private repositories. Without LFS, the same addresses could still make git open SSH connections to hosts that the migration egress policy refuses. Mirror and migration addresses now require a host name, and an LFS endpoint that is a local path requires permission to import local paths.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-72504": {
+    "cvss": 6.3,
+    "description": "Gitea accepted a push mirror address with an `http:` scheme and no host name as a remote URL, but the LFS step of the mirror sync treated that address as a local filesystem path. On instances with the LFS server and push mirrors enabled, a registered user who owns a repository could point a push mirror at the temporary checkout created while a repository is generated from their own template, so that the LFS write followed a symbolic link in the template and overwrote the server-side `pre-receive` hook of their repository. Their next push then ran the replaced hook as the Gitea system user, giving command execution on the server; the attack depends on timing. Mirror and migration addresses now require a host name, and an LFS endpoint that is a local path requires permission to import local paths.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-78035": {
+    "cvss": 7.5,
+    "description": "The Gitea Terraform state registry granted read access to a state to anyone who could see the state's owner. For public users and organizations, which is the default for new organizations, anonymous visitors could download the current and earlier Terraform states, which commonly contain credentials such as cloud access keys and database passwords; for owners with limited visibility, any signed-in user could. Writing and deleting states was not affected. Reading Terraform state now requires actual package access to the owner, and neither owner visibility nor `public-only` tokens grant it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85461": {
+    "cvss": 7.5,
+    "description": "A flaw was found in quay-builder where a registration JSON Web Token (JWT), used for authenticating the builder, is logged at an informational level during startup. This sensitive token is printed verbatim in container logs, which can be accessed by users with namespace view permissions or log-platform operators. An attacker with such access could read the JWT from the logs and use it to impersonate the builder, potentially gaining unauthorized access to push and pull tokens, and SSH deploy keys. This could lead to unauthorized registry operations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-85755": {
+    "cvss": 7.5,
+    "description": "Appcircle Cache Pull downloads cache from Appcircle and extracts files and folders to source locations. Prior to version 1.0.7, the cache push component interpolates `AC_CACHE_LABEL` into shell command strings (`zip`, filesystem ops, `curl`) executed via `system` / `run_command_with_log`. A cache label containing shell metacharacters results in OS command execution in the runner context. Version 1.0.7 contains a patch. As a workaround, Restrict cache labels to `[A-Za-z0-9._/-]`.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-91975": {
+    "cvss": 8.8,
+    "description": "xoa-updater before 0.53.0 in Xen Orchestra Appliance uses the vm-data/system-account-xoa-password XenStore entry to set the xoa SSH password, leaving it in cleartext in XenStore, which is accessible outside the guest and logged unmasked. Low-privileged users can retrieve it via the xo.getAllObjects JSON-RPC method, the web interface, or xenstored-access.log, then gain SSH access to the appliance and take over managed pools.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92292": {
+    "cvss": 9.1,
+    "description": "Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket. When a proxy is configured with $Net::SSLeay::proxyhost, make_socket interpolates the host name into the CONNECT request line without rejecting carriage return or line feed characters. An attacker who controls the host name can make the proxy connect to arbitrary hosts and ports and send arbitrary data to them.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-97700": {
+    "cvss": 7.9,
+    "description": "delight-rhino-sandbox is a sandbox to execute JavaScript code with Rhino in Java. Prior to version 0.2.5, when an embedding application enables safe standard objects in delight-rhino-sandbox, scope initialization returns before installing the class access filter and safe wrapper factory. An attacker who can provide JavaScript for that sandbox to execute can access Java classes on the application's classpath and escape the intended restrictions. Version 0.2.5 patches the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-0124": {
+    "cvss": 10.0,
+    "description": "There is a possible out of bounds write due to a missing bounds check. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
+    "vendor": "Google",
+    "product": "Android",
+    "advisory_links": {
+      "https://source.android.com/docs/security/bulletin/pixel/2026/2026-03-01": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-127584": {
+    "cvss": 5.5,
+    "description": "Vulnerability in the Oracle VM VirtualBox product of Oracle Virtualization (component: Core). The supported version that is affected is 7.2.22. Easily exploitable vulnerability allows unauthenticated attacker with logon to the infrastructure where Oracle VM VirtualBox executes to compromise Oracle VM VirtualBox. Successful attacks require human interaction from a person other than the attacker. Successful attacks of this vulnerability can result in unauthorized ability to cause a hang or frequently repeatable crash (complete DOS) of Oracle VM VirtualBox. CVSS 3.1 Base Score 5.5 (Availability impacts). CVSS Vector: (CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H).",
+    "vendor": "Oracle Corporation",
+    "product": "Oracle VM VirtualBox",
+    "advisory_links": {
+      "https://www.oracle.com/security-alerts/cspudec2026.html": "Vendor Advisory"
+    }
   }
 }
