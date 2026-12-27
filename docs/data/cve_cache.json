@@ -151744,5 +151744,68 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-157422": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: arm64: module: Use text-poke for late PLT/veneer emission module_emit_plt_entry() and module_emit_veneer_for_adrp() write PLT entries into the .plt section by direct assignment. Once a module is fully formed its .plt is read-only/executable, so a late (livepatch) relocation that falls back to PLT emission -- an out-of-range R_AARCH64_CALL26/JUMP26, or an ADRP under CONFIG_ARM64_ERRATUM_843419 -- triggers a synchronous Data Abort and panics. This is the same ROX premise that commit 91b89a634487 (\"arm64/module: Use text-poke API for late relocations.\") handled for the relocation writes through WRITE_PLACE(); the PLT/veneer emitters were left using direct assignment. The late path is reachable without remapping: klp_write_section_relocs() applies .klp.rela.* sections through apply_relocate_add() with the patch module already MODULE_STATE_LIVE, so .plt is ROX. Route the emitters through the same text-poke write path the relocation code already uses. Replace WRITE_PLACE() with an out-of-line module_write_place() helper in module.c and declare it in asm/module.h so both relocation code and the PLT and veneer emitters can use it. Once late writes go through text-poke they no longer fault on the ROX mapping, so PLT slot exhaustion -- e.g. when livepatch relocations are reapplied without resetting plt_num_entries -- would silently overwrite memory beyond .plt instead of faulting. Add a bounds check before each write so exhaustion fails cleanly with -ENOEXEC instead of corrupting memory. [catalin.marinas@arm.com: keep the spare .plt slot for the duplicate check] [catalin.marinas@arm.com: declare module_write_place() in asm/module.h]",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157423": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: iommu/vsi: Unlink the IOMMU from its old domain under that domain's lock Attaching a paging domain moves iommu->node to the new domain's list holding only the new domain's lock. A concurrent map or unmap on the old domain walks the old list in vsi_iommu_flush_tlb() and can follow the moved node into the new list. Unlink the IOMMU under the old domain's lock first.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157424": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: iommu/vsi: Don't use the identity domain as a paging domain vsi_identity_domain is a bare struct iommu_domain, but identity attach and resume pass it to to_vsi_domain() and take the lock of that vsi_iommu_domain, which is memory past the static domain. Identity attach also unlinks the IOMMU from its old domain's list without that domain's lock. Take the old paging domain's lock to unlink the IOMMU, and only the IOMMU lock otherwise. Resume touches neither the page tables nor the domain's list, so it needs only the IOMMU lock.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157425": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: scsi: target: iscsi: Queue login_work under sk_callback_lock iscsi_target_sk_state_change() drops sk_callback_lock before queueing conn->login_work: write_unlock_bh(&sk->sk_callback_lock); orig_state_change(sk); if (!state) schedule_delayed_work(&conn->login_work, 0); Racing this, iscsi_target_do_login_rx() can take its err: path, which restores the socket callbacks, calls cancel_delayed_work() and then frees conn. The cancel does not help: the callback read conn from sk->sk_user_data before the unlock, so clearing it changes nothing, and cancel_delayed_work() cannot cancel a queueing that has not happened yet. Nor can the err: path wait for it, being itself login_work. The callback can therefore queue login_work after the cancel has run, and conn is freed with that work still linked on a worker pool's list. The core then unlinks it, reading the list pointers out of the freed object and writing through them: BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32 Call Trace: move_linked_works+0xa7/0x2a0 assign_work+0x168/0x3c0 worker_thread+0x3f2/0xd10 Freed by task 32: kfree+0x179/0x530 iscsi_target_do_login_rx+0x3b7/0x7e0 Last potentially related work creation: queue_delayed_work_on+0x80/0x90 tcp_fin+0x238/0x470 CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds. The window is a couple of microseconds against an idle target, but it widens to milliseconds while many logins are in flight. An unauthenticated initiator looping logins against 64 portals faulted an unmodified 6.12.117 once in 19577 attempts, on a stock config with no sanitizers, that time inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local user reaching the portal on loopback hits it far more often, about once per 258 attempts. Either path oopses in a kworker. With panic_on_oops set the machine goes down with it. No credentials are needed: the race is in login negotiation, so any host able to reach the portal can trigger it. iscsi_target_sk_data_ready() already queues login_work while holding sk_callback_lock. Doing the same here makes the read of conn and the queueing atomic against iscsi_target_restore_sock_callbacks(), which clears sk->sk_user_data under the same lock. Either the work is queued first and the following cancel_delayed_work() finds it, or the clear happens first and the callback returns at the !conn check without queueing. orig_state_change() is still called after the unlock. With the patch applied that local reproducer makes 11212 attempts without a fault.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157426": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: scsi: core: Clear cmd->flags for terminal queuing error If a request can't be queued in scsi_queue_rq(), then we error out with a blk_status_t code. Such a scenario may be the scsi_device has its transport offline. For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued in the block layer. For other errors, the block layer ends the request and so we won't see it again (until recycled). Normally when a request completes scmd->flags is cleared in scsi_end_request(). However for the error scenario mentioned above, scsi_end_request() is not called and so scmd->flags is not cleared. As such, when the request is recycled we see the old value in scmd->flags. Fix this issue by clearing scmd->flags in the error scenario mentioned by calling scsi_cleanup_rq().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157427": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: scsi: target: core: Reject emulated data-in commands with a data-out buffer Some SCSI commands are answered by the target core itself, for example INQUIRY, MODE SENSE and READ CAPACITY. Their handlers copy the reply into the command's data buffer. They do not check whether that buffer was submitted as data-in or data-out. With vhost-scsi, the guest chooses the direction, and the host takes the pages of a data-out buffer for reading only (no FOLL_WRITE). A guest can therefore send INQUIRY with a data-out buffer, and the host writes the reply into pages it was only allowed to read. Fail such a command before the handler touches the buffer. The check is added to every handler that writes a reply. pscsi_complete_cmd() cannot return an error, so it skips its MODE SENSE fix-up instead. Handlers that only read the buffer (MODE SELECT, UNMAP, ...) are not changed. This is analogous to CVE-2026-99587, which was fixed for libata by commit a4845f077415 (\"ata: libata-scsi: reject data-in commands with a data-out buffer\"). Tested on v7.4-rc3 with a vhost-scsi LUN. Before the patch, the INQUIRY succeeds and the buffer is overwritten. After the patch, it fails with CHECK CONDITION and the buffer is unchanged. Normal use of the LUN still works.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157428": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: scsi: ufs: core: Disable exception work before removing hwmon ufshcd_remove() unregisters the hwmon device while hba->eeh_work can still be running. A SCSI completion can also queue hba->eeh_work later during scsi_remove_host(). When the worker runs ufs_hwmon_notify_event(), it can access the freed hwmon device and trigger a use-after-free. Disable and drain hba->eeh_work in ufshcd_remove() before removing hwmon. This ensures any running handler finishes while hwmon is still present and prevents later SCSI completions during removal from requeuing the work.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157429": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: scsi: leapraid: Bound the phy index used to update card links SAS device page 0 provides phy_num, which leapraid passes straight into leapraid_transport_update_links() as the index into topo_node->card_phy[]. That array holds phys_num entries from the IO-unit or expander page, and nothing compares the two. A controller that reports a larger phy_num in the device page than the parent topology node has makes the driver write past the card_phy[] array: attached_hdl and the fields filled by leapraid_transport_set_identify() land in unrelated slab memory. Reject the update when the index does not fit the target topology node.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157430": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: scsi: mpt3sas: Fix out-of-bounds cpu_msix_table read on CPU hotplug mpt3sas_base_attach() allocates cpu_msix_table based on the highest CPU online at probe time, but _base_get_msix_index() indexes it with raw_smp_processor_id() without a bounds check. Once a CPU with a higher id comes online, I/O submitted from it causes an out-of-bounds read of the table. The value read is sent to the firmware as the reply queue index. When it is not a valid queue, the IOC faults and I/O fails. On a SAS3224 (FW 16.00.01.00) running v7.4-rc3 with KASAN, booted with maxcpus=1 and CPUs 1-95 onlined later, read-only fio pinned to each CPU in turn triggers, on CPU 1: BUG: KASAN: slab-out-of-bounds in _base_get_msix_index+0x1de/0x230 [mpt3sas] Read of size 1 at addr ffff88812fdf51c1 by task kworker/1:1H/1528 and, on CPU 16: mpt3sas_cm0: fault_state(0x1500)! mpt3sas_cm0: sending diag reset !! I/O error, dev sda, sector 3873068048 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2 mpt3sas_cm0: removing unresponding devices: start sd 0:0:0:0: [sda] Synchronizing SCSI cache Allocate the table based on nr_cpu_ids instead, and map every CPU in each reply queue's affinity mask, including offline ones. Managed IRQ affinity already spreads the vectors over all possible CPUs, so a CPU onlined later uses the queue whose affinity mask contains it. The online-mask restriction and the bounds check added by commit 4a8842de8db4 (\"scsi: mpt3sas: fix an out of bound write\") are no longer needed, since the table now has an entry for every possible CPU. When smp_affinity_enable=0 or a reply queue has no affinity mask, the fallback path still sets only the entries of the CPUs online at probe time. A CPU onlined later then reads 0 from the zeroed table, and queue 0 is always a valid queue. With the change, the same fio test runs without errors, also while CPUs 1-95 are taken offline and back online in a loop. With maxcpus=12 (12 reply queues), I/O from each of the 96 CPUs completes on the vector whose affinity mask contains that CPU.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
