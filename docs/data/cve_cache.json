@@ -158135,5 +158135,866 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-13124": {
+    "cvss": 6.5,
+    "description": "In keras-team/keras version 3.15.0, the `keras.saving.load_model()` function is vulnerable to a decompression bomb attack. When loading a `.keras` file, the function reads the `config.json` file using `zf.open(name).read()`, which allocates memory for the file's declared uncompressed size. A maliciously crafted `.keras` file with a highly compressed `config.json` can cause excessive memory allocation, leading to an out-of-memory (OOM) crash. Additionally, if the bomb is stored as `model.weights.h5`, it can result in disk exhaustion by extracting the decompressed payload to a temporary file. This vulnerability can be exploited to crash services or pipelines that load untrusted `.keras` models, including model inference servers, batch pipelines, CI systems, and multi-tenant platforms. The issue occurs before model construction and is independent of `safe_mode`, requiring no authentication or special privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13263": {
+    "cvss": 7.0,
+    "description": "In keras-team/keras version 3.15.0, the dataset loaders `keras.datasets.imdb.load_data` and `keras.datasets.reuters.load_data` use `np.load` with `allow_pickle=True`, which can lead to arbitrary code execution when loading maliciously crafted `.npz` files. This issue arises because these loaders rely on object-dtype arrays, which are serialized as pickle blobs. While similar vulnerabilities were addressed in other dataset loaders (e.g., mnist, boston_housing, california_housing) by setting `allow_pickle=False`, this fix cannot be directly applied to imdb and reuters due to their reliance on pickled object arrays. The vulnerability is classified as Low to Moderate severity, as the default configuration includes a pinned SHA256 hash that mitigates straightforward substitution attacks. However, the exposure remains in scenarios where the hash does not protect, such as compromised upstream artifacts or downstream wrappers that bypass the hash gate.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14284": {
+    "cvss": 9.8,
+    "description": "A vulnerability in keras-team/keras versions prior to 3.12.3 and 3.15.0 allows for arbitrary code execution when deserializing attacker-controlled configurations using keras.Model.from_config() or keras.Sequential.from_config(). Specifically, a Lambda layer configuration that omits the 'module' key is routed to a legacy deserializer, which fails to enforce safe-mode protections. This results in the execution of marshalled Python bytecode during model graph construction. The issue arises because the safe_mode parameter defaults to None, which is treated as falsy, allowing the deserialization to proceed without safeguards. Other deserialization methods, such as keras.saving.load_model() and keras.models.model_from_json(), are not affected as they establish a SafeModeScope(True).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14576": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a vulnerability in its first-order theorem provers, specifically in the `prove` method of the resolution and tableau provers. The `prove` method lacks iteration caps, clause or branch limits, and timeouts, allowing attacker-supplied formulas to drive unbounded proof searches. This results in a denial-of-service condition: the resolution prover saturates an ever-growing clause list, pinning a CPU core indefinitely, while the tableau prover either crashes with an uncaught recursion error or hangs indefinitely depending on the stack size. This vulnerability can be exploited in services that process untrusted logical input, such as natural-language-inference back-ends or semantic search systems, where a single malicious request can stall or crash the worker. No authentication or user interaction is required to exploit this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14577": {
+    "cvss": 7.5,
+    "description": "A vulnerability in the phonetic alignment function of nltk/nltk version 3.10.0-rc1 allows for a denial of service (DoS) attack. The function uses a similarity matrix with quadratic complexity relative to the input length and a recursive helper function without a depth bound. An attacker can exploit this by providing long input strings, causing excessive CPU consumption and eventually triggering an uncaught recursion error that crashes the application. This issue requires no authentication or user interaction and is classified as a secondary-severity vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14578": {
+    "cvss": 7.5,
+    "description": "A vulnerability in NLTK version 3.10.0-rc1 allows a denial of service (DoS) condition in the CHILDESCorpusReader.convert_age method. The issue arises from a NULL pointer dereference caused by an uncaught NoneType dereference when the method processes malformed age strings. Specifically, the method matches input strings against a rigid pattern and immediately dereferences the match result without verifying its success. If the match fails, an uncaught attribute error is raised, leading to a crash. This vulnerability can be exploited if an application calls the helper method on attacker-controlled strings. No authentication or user interaction is required to exploit this issue. The internal corpus walk is unaffected and does not crash.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14579": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 is vulnerable to a Denial of Service (DoS) issue in its CoNLL and CMUdict corpus readers. These readers fail to validate the shape of a corpus line before splitting or indexing it, leading to an uncaught exception when encountering a malformed line. This exception propagates out of the standard public reader method, aborting iteration over the entire corpus. The vulnerability can be triggered by a single malformed line in a corpus file, provided the application reads user-supplied or third-party data in these formats. No authentication or user interaction is required to exploit this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14588": {
+    "cvss": 7.5,
+    "description": "In NLTK version 3.10.0-rc1, the LEPOR word aligner contains two vulnerabilities. First, an uncaught error occurs when a hypothesis token appears two or more times in the reference, leading to an out-of-range error due to improper initialization of a match-flag list. Second, the aligner exhibits quadratic complexity, as it counts occurrences of each hypothesis token in the reference in a manner that scales poorly with input length. These issues can result in a denial of service (DoS) when processing untrusted hypothesis text. No authentication or user interaction is required to exploit these vulnerabilities.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14589": {
+    "cvss": 7.5,
+    "description": "In nltk/nltk version 3.10.0-rc1, the PropBank instance parser fails to validate the sentence-number and word-number fields, as well as arguments split on a separator. This results in an uncaught exception when processing malformed corpus lines. The issue causes the entire corpus iteration to abort if a single malformed line is encountered. This vulnerability can be exploited when an application processes user-supplied or third-party data in the PropBank format, requiring no authentication or user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14590": {
+    "cvss": 7.5,
+    "description": "In nltk/nltk version 3.10.0-rc1, the NomBank instance parser fails to validate the sentence-number, word-number, and predicate fields in corpus lines. This results in an uncaught exception when processing malformed lines, causing the parser to abort iteration over the entire corpus. This vulnerability can be exploited by providing a single malformed line in a NomBank file, leading to a denial of service. No authentication or user interaction is required to trigger this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14591": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a divide-by-zero vulnerability in the pk segmentation metric. When the window size is not supplied, the metric calculates it by dividing the length by twice the count of the boundary symbol in the reference. If the reference contains no boundary symbol, this results in a zero divisor, causing an uncaught divide-by-zero error. This issue can lead to a denial of service when processing segmentation output derived from untrusted text. No authentication or user interaction is required to exploit this vulnerability.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14593": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a vulnerability in its segmentation metrics, specifically in the window-difference and pk metrics. The implementation involves sliding a window across the segmentation and counting boundary symbols over the window slice, which is linear in the window size and runs once per position. With the window size proportional to half the segmentation length, the total computational complexity becomes quadratic in the segmentation length. Additionally, the per-position slice count is recomputed from scratch each time rather than being maintained incrementally, leading to inefficiency. This vulnerability can result in a denial of service, as processing large segmentations (e.g., about a megabyte) can consume significant CPU resources, potentially pinning a worker. The issue arises when these metrics are computed on segmentation output derived from untrusted text, without requiring authentication or user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14594": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a vulnerability in the `Tree.un_chomsky_normal_form` method. The un-binarization process involves recursive structural comparisons for removing artificial Chomsky-normal-form nodes, leading to quadratic time complexity. This inefficiency can be exploited by an attacker supplying a small normal-form tree, causing the un-binarization pass to consume excessive CPU resources. This results in a denial of service (DoS) condition, where a worker core can be pinned for seconds or minutes depending on the input size. The vulnerability requires the application to un-binarize a parse tree or normal-form treebank entry derived from untrusted input, with no authentication or user interaction required.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14595": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a vulnerability in the skip-gram generator where the number of skip-grams per window grows polynomially in the skip distance and combinatorially in the gram size. This behavior, combined with the lack of parameter bounds or validation against sequence length, allows a tiny token list with a modest gram size and skip distance to produce an excessive number of tuples, leading to CPU and memory exhaustion. This vulnerability can be exploited by passing user-influenced skip parameters or a fixed large skip distance with attacker-controlled text into the generator, resulting in a denial-of-service condition. No authentication or user interaction is required to exploit this issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14597": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a vulnerability in the Hungarian Snowball stemmer where an uncaught index error occurs when processing an empty string. This issue arises because the Hungarian Snowball stemmer does not include an empty-string guard, unlike other Snowball languages. An attacker could exploit this vulnerability to crash an application stemming Hungarian text derived from untrusted input, where an empty token can result from tokenization. This vulnerability does not require authentication or user interaction and is considered a low-severity edge-case robustness issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14598": {
+    "cvss": 7.5,
+    "description": "A vulnerability in NLTK version 3.10.0-rc1 allows for a Regular Expression Denial of Service (ReDoS) attack in the `Text.findall` token search functionality. The issue arises from the transformation of token-regex queries into regular expressions with quantified groups, which are applied multi-position over a corpus. When processing a crafted input with a long run of quantified tokens and no following match, the engine performs quadratic rescans, leading to excessive CPU consumption. This vulnerability can be exploited to cause a denial of service in applications that expose the token-regex search or concordance over user-supplied text or queries. No authentication or user interaction is required for exploitation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-14599": {
+    "cvss": 7.5,
+    "description": "A vulnerability in the `Expression.simplify` function of the semantic module in nltk/nltk version 3.10.0-rc1 allows for uncontrolled resource consumption. The issue arises during the simplification of logic and lambda-calculus expressions by beta reduction. When the lambda body references its bound variable more than once, the argument is duplicated, leading to an exponentially large normal form. This results in exponential CPU and memory consumption, potentially causing a denial of service (DoS) by exhausting system resources. The vulnerability can be exploited via the public parse-and-simplify interface without requiring authentication or user interaction.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158534": {
+    "cvss": 9.9,
+    "description": "A security flaw has been discovered in TOTOLINK N350RT 9.3.5u.6466_B20250825. This issue affects the function getNtpCfg of the file /cgi-bin/cstecgi.cgi of the component NTP Configuration. Performing a manipulation of the argument server results in out-of-bounds write. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158535": {
+    "cvss": 10.0,
+    "description": "A weakness has been identified in TOTOLINK N350RT 9.3.5u.6466_B20250825/9.3.5u.6468_84ad6c0_B20250827. Impacted is an unknown function of the file cstecgi.cgi. Executing a manipulation of the argument topicurl can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158760": {
+    "cvss": 8.8,
+    "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows PHP Local File Inclusion.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.25.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158794": {
+    "cvss": 4.3,
+    "description": "SOGo before 5.12.13 contains an incomplete input sanitization vulnerability that allows remote attackers to bypass the remote content consent mechanism by crafting HTML email messages using attributes not included in the server-side rename list, such as srcset, video poster, SVG href/xlink:href, and quoted-string image-set() style values. Attackers can send an HTML mail containing these missed attributes to load remote content without triggering the consent banner, disclosing the recipient's open time and connection metadata while leaving the recipient unaware that remote content was loaded.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15224": {
+    "cvss": 5.3,
+    "description": "huggingface/transformers versions 5.11.0 through 5.12.0 are vulnerable to arbitrary file read due to improper handling of `tokenizer_config.json` in the `AutoTokenizer.from_pretrained` method. An attacker can inject malicious file paths into the `tokenizer_config.json` file, causing the library to read arbitrary local files when loading a tokenizer. This vulnerability can be exploited without requiring `trust_remote_code=True`, allowing attackers to probe file existence, disclose sensitive file contents, or cause denial of service by targeting large or special files. The issue is resolved in version 5.13.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15225": {
+    "cvss": 2.5,
+    "description": "A vulnerability in huggingface/transformers v5.12.1 allows path traversal via the `transformers_weights` configuration field in the `from_pretrained` method. The issue arises when a model configuration specifies a weights-filename field, which is joined onto the model directory and opened without proper validation. This allows a malicious local model directory to cause the loader to open checkpoint-format files outside the model directory. The vulnerability can lead to cross-tenant weight disclosure in multi-tenant model hosting scenarios, weight-source confusion, out-of-directory checkpoint reads, and filesystem reconnaissance through a file-existence oracle for arbitrary checkpoint-format paths.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15363": {
+    "cvss": 7.5,
+    "description": "NLTK version 3.10.0-rc1 contains a vulnerability in its categorized Markdown corpus reader, specifically in the blockquote and list readers. These readers perform quadratic-time operations when processing Markdown documents due to inefficient algorithmic complexity (CWE-407). For each top-level block in a document, the readers perform two full-list scans of the token list, which grows with the document size. This makes the processing time proportional to the square of the document size. A service that uses these readers to process untrusted or user-supplied Markdown can be subjected to a denial-of-service (DoS) attack, where crafted documents cause significant CPU usage, potentially taking the service offline. This vulnerability is exploitable without authentication, special configuration, or large payloads, making it a realistic threat for services handling user-generated Markdown content.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-15364": {
+    "cvss": 7.5,
+    "description": "NLTK versions up to 3.10.0-rc1 are affected by a vulnerability in the GDFA symmetrization routine for word alignments. The routine rescans the entire source-length-by-target-length grid on every growth round, and performs another full grid scan during a second pass. The grid dimensions are independent integer parameters that are not validated against the actual alignment contents, allowing attackers to supply large integers and trivial alignment data to force quadratic-time iterations. This can result in seconds to minutes of CPU usage per request, potentially blocking concurrent requests and taking the service offline. The vulnerability is classified under CWE-407: Inefficient Algorithmic Complexity.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-18339": {
+    "cvss": 7.5,
+    "description": "A vulnerability in keras-team/keras version 3.14.1 allows an attacker to cause memory exhaustion in the KerasFileEditor by opening a maliciously crafted weights or model file. The vulnerability arises due to the file editor's unbounded memory allocation when processing untrusted files. The issue stems from the absence of decompression-ratio checks, lack of cumulative memory budget enforcement, and an integer overflow in size computation. This can lead to the allocation of gigabytes of memory from a small malicious file, potentially causing a denial-of-service (DoS) condition. This vulnerability impacts workflows that involve inspecting untrusted model files before loading them, as well as any tooling or continuous integration systems that process uploaded models.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-19235": {
+    "cvss": 9.8,
+    "description": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Mysoft Dijital Dönüşüm A.Ş. Kargo CRM allows SQL Injection. This issue affects Kargo CRM: from 03.045 before 04.0268.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141298": {
+    "cvss": 5.5,
+    "description": "Use of GET Request Method With Sensitive Query Strings vulnerability in Bimser Çözüm Yazılım Ticaret A.Ş. eBA Mobil Uygulama on Android and iOS allows attackers to collect data from common resource locations. This issue affects eBA Mobil Uygulama before 1.17.18 on Android and before 1.17.16 on iOS.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154968": {
+    "cvss": 6.3,
+    "description": "Joomla Extension - themexpert.com - Unauthenticated file manager endpoint in bundled JMedia library in Quix Page Builder extension 4.1.0-6.5.1 - The bundled JMedia library installed a standalone file manager script that did not load Joomla and performed no authentication check. If its storage folder exists, unauthenticated users can list it and create files and folders in it. The script is removed in version 6.5.2.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158536": {
+    "cvss": 9.9,
+    "description": "A security vulnerability has been detected in TOTOLINK N300RT V3.4.0-B20201026.2033/V3.4.0-B20250430.1049. The affected element is the function formSiteSurveyProfile of the component Boa Web Server. The manipulation of the argument ssid0 leads to os command injection. The attack can be initiated remotely. The exploit has been disclosed publicly and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158766": {
+    "cvss": 6.5,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows Stored XSS.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.25.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158799": {
+    "cvss": 6.5,
+    "description": "MantraBrain MagazineNP 1.0.4 before 1.3.0 contains a missing authorization vulnerability in MagazineNP_About::admin_init() that allows unauthenticated attackers to copy theme_mods_* options without capability or nonce checks. Attackers can send copy_from and copy_to POST parameters to admin-ajax.php or admin-post.php to create theme_mods_* options and overwrite or wipe the active theme's Customizer settings and menu locations.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158800": {
+    "cvss": 6.1,
+    "description": "Poppler pdftohtml through 26.12.0 contains a cross-site scripting vulnerability in HtmlFontAccu::CSStyle() that writes unescaped PDF /BaseFont names into generated style elements. Attackers can craft a PDF whose font name uses #xx escapes to inject and HTML markup, executing script in browsers viewing complex or single-page HTML output.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158801": {
+    "cvss": 6.1,
+    "description": "Poppler pdftohtml through 26.12.0 contains a cross-site scripting vulnerability because getInfoDate() returns unparseable ModDate or CreationDate strings written unescaped into the meta date tag. Attackers can craft a PDF whose date field contains a double quote followed by HTML markup to execute script in browsers viewing the converted HTML.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158802": {
+    "cvss": 3.3,
+    "description": "less 669 before 715, when built with stdckdint.h, contains an integer overflow vulnerability in ansi_step2() in line.c that allows attackers to bypass OSC sequence filtering by supplying oversized OSC type numbers. Attackers controlling files or command output viewed with less -R, as git does by default, can supply a type number that wraps to an allowed value to pass disallowed OSC sequences for clipboard writes or window title changes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158803": {
+    "cvss": 8.1,
+    "description": "Gitolite 3.0 before 3.6.16 contains an improper path equivalence vulnerability in access() and sanity() in src/lib/Gitolite/Conf/Load.pm that allows authenticated users to bypass deny rules. Attackers can request a denied repository using '//' or '/./' sequences to push to it, and read it when deny-rules is set. Only repositories in subdirectories are affected. Top-level repositories, including gitolite-admin, are not.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158804": {
+    "cvss": 5.5,
+    "description": "Chatwoot before 4.21.0 contains an authorization bypass vulnerability that allows authenticated account administrators to access other accounts' Help Center portals by spoofing the Host header. Attackers can set the Host header to another account's portal custom domain, which SwitchLocale resolves without account scoping, to read, create, modify, and delete articles and categories including drafts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158805": {
+    "cvss": 5.4,
+    "description": "Windmill 1.509.0 before 1.902.4 contains an incorrect authorization vulnerability in folder write handlers that allows token holders to bypass folder path scope restrictions. Attackers with a token restricted to one folder path can call create_folder, update_folder, delete_folder, add_owner or remove_owner to modify other folders and their owners.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158806": {
+    "cvss": 7.1,
+    "description": "Windmill 1.733.1 before 1.899.0 contains a missing authorization vulnerability in the get_approval_info and resume_suspended handlers that lets authenticated workspace members access other users' suspended flow runs. Attackers can use the returned view_token to read arguments, results and logs of private flow runs, and approve or reject suspended steps.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158807": {
+    "cvss": 7.5,
+    "description": "Outline before 1.14.0 contains an inefficient algorithmic complexity vulnerability in the Postgres search provider that removes URLs with repeated String.replace calls before truncating queries. Unauthenticated attackers holding a public share link can send documents.search queries containing many URLs to block the Node.js event loop and stall the server for all users.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158808": {
+    "cvss": 4.3,
+    "description": "Uptime Kuma 2.1.0 before 2.5.9 contains a web cache poisoning vulnerability in the GET /status/:slug/rss endpoint that builds feed links from the Host header. Unauthenticated attackers can send a forged Host header so apicache serves every client feed links to an attacker-controlled domain, renewable indefinitely.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158809": {
+    "cvss": 6.1,
+    "description": "GNU cpio 2.14 through 2.15 contains a link following vulnerability in copy-in mode with --no-absolute-filenames that allows attackers to modify files outside the extraction directory. Attackers can supply a crafted newc archive with a directory or deferred hard link followed by a same-named symlink to change permissions, ownership, and timestamps or create empty files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158810": {
+    "cvss": 5.3,
+    "description": "@arcjet/redact 1.0.0-alpha.23 before 1.12.0 contains an incomplete redaction vulnerability in redact() because Wasm-returned UTF-8 byte offsets are applied as UTF-16 code unit positions. Attackers controlling text before another user's data can insert multi-byte characters or percent-escapes to shift replacements, leaving card numbers unredacted in logs or AI provider inputs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158811": {
+    "cvss": 6.5,
+    "description": "Archestra Platform 1.0.48 before 1.3.73 contains an incorrect authorization vulnerability in ToolInvocationPolicyModel.checkApprovalRequired() that skips require_approval policies due to unordered policy evaluation. Users or prompts triggering a tool call matching both an allow_when_context_is_untrusted and require_approval policy can run the tool without operator-configured human approval.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158812": {
+    "cvss": 7.8,
+    "description": "mcp-workspace before 0.1.13 contains a path traversal vulnerability in normalize_path() that allows attackers to escape the project directory by supplying absolute paths with .. segments or symlinks. Attackers controlling the file_path argument of read_file, save_file or delete_this_file can read, create, overwrite and delete files outside the project directory with server process privileges.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158813": {
+    "cvss": 9.8,
+    "description": "Milvus 2.6.16 before 2.6.25 and 3.0.0 before 3.0.3 contains a missing authentication vulnerability in HandleAlterConfig() that allows unauthenticated attackers to write arbitrary etcd configuration keys via /management/config/alter. Attackers reaching management port 9091 can disable authorizationEnabled to read, modify or delete data, change superUsers, and redirect access logs to write files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158814": {
+    "cvss": 7.8,
+    "description": "Colibri before 1.3.0 contains a heap out-of-bounds write vulnerability in the safetensors loader that allows attackers to corrupt memory via crafted tensor metadata. Attackers can supply a model file whose dtype, shape, and data_offsets mismatch, causing st_read_f32() to overflow heap buffers, crashing the engine or executing code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158815": {
+    "cvss": 6.8,
+    "description": "Telo before 0.18.2 contains a missing authorization vulnerability in the PATCH /api/system/storage/path handler that allows any authenticated user to change the server data directory. Attackers can point dataDir at an empty location so a restart seeds the default admin account with password admin123, granting administrator access.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158816": {
+    "cvss": 5.3,
+    "description": "FUXA before 1.3.4 contains an improper restriction of excessive authentication attempts because server/api/index.js registers the rate limiter after mounting API sub-applications. Unauthenticated remote attackers can send unthrottled requests to /api/signin to brute-force passwords for operator and administrator accounts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158817": {
+    "cvss": 5.3,
+    "description": "FUXA before 1.3.4 contains an insufficient verification of data authenticity vulnerability in the DEVICE_STATUS Socket.IO handler that allows unauthenticated attackers to spoof device status. Attackers can emit forged status events, which updateDeviceStatus() rebroadcasts to all clients, causing operator HMIs to display false device states.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158818": {
+    "cvss": 5.8,
+    "description": "HaschekSolutions http2pic through 2.2.0 contains a server-side request forgery vulnerability in the api route of web/index.php that passes the url parameter to Selenium WebDriver after only syntax validation. Unauthenticated remote attackers can make the headless browser request loopback, internal-network, or cloud metadata addresses and read responses from returned screenshots, since BLOCK_PRIVATE_IPS and API_KEY are disabled by default.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158819": {
+    "cvss": 8.1,
+    "description": "W (wcms) before 3.21.0 contains a missing authorization vulnerability in Controllerpage::upload() that allows unauthenticated attackers to import pages by uploading JSON files to the POST /upload route. Attackers can create pages with arbitrary HTML, JavaScript and author lists that execute when an administrator views them, creating administrator accounts through /!user/add.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158820": {
+    "cvss": 5.4,
+    "description": "Emlog Pro before 2.6.27 contains a path traversal vulnerability in admin/plugin_user.php that allows authenticated writer or editor users to include unintended files through the unvalidated plugin parameter. Attackers with a self-registered writer account can supply ../ sequences to include *_user.php files outside the plugins directory or run inactive plugin user pages.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158821": {
+    "cvss": 7.5,
+    "description": "web2Project before 5.0.0 contains an sql injection vulnerability in the do_user_aed.php sign-up handler that allows unauthenticated attackers to inject SQL through the contact_email POST parameter. When self-registration is enabled, attackers can perform boolean-based injection by observing sign-up redirects to extract database contents including user password hashes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158822": {
+    "cvss": 6.5,
+    "description": "MediKeep 0.20.0 before 0.73.0 contains a path traversal vulnerability that allows authenticated attackers to read arbitrary files by supplying unvalidated actual_file_path values. Attackers can send PUT requests to the entity-files status endpoint to repoint their file record, then download any file readable by the application process.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158823": {
+    "cvss": 6.4,
+    "description": "Teable before 2026-09-02T03-16-51Z.2899 contains a server-side request forgery vulnerability in DataDbPreflightService.validateNetwork() because its isPrivateIp() denylist only blocks the literal 127.0.0.1 address. Authenticated attackers can submit PostgreSQL URLs targeting 127.0.0.2 or 0.0.0.0 to the POST /api/space/data-db/preflight endpoint, reaching loopback databases to read version and database lists and run schema creation probes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158824": {
+    "cvss": 5.0,
+    "description": "Simple Machines Forum (SMF) 2.1.0 before 2.1.8 contains a server-side request forgery vulnerability in profileSaveAvatarData() that allows authenticated members to reach internal hosts via the userpicpersonal URL. Attackers holding the default profile_remote_avatar permission can make the server request loopback, private, or cloud metadata endpoints, probe internal services, and store image-typed internal responses as avatars.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158825": {
+    "cvss": 8.8,
+    "description": "TanStack devtools-vite through 0.8.8 contains a cross-site request forgery vulnerability in the ServerEventBus that accepts unauthenticated POST requests to /__devtools/send without Host or Origin checks. Attackers can lure a developer running the Vite dev server to submit a cross-origin install-devtools event, installing an attacker-chosen npm package and running its install scripts.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158826": {
+    "cvss": 5.4,
+    "description": "Flextype CMS through 1.0.0-alpha.3 contains an incorrect authorization vulnerability in the Entries REST API that allows API token holders to access the tokens collection. Attackers can fetch tokens entries to read hashed access tokens, or PATCH another token's hashed_access_token to authenticate as that token, bypassing the Tokens API.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158827": {
+    "cvss": 7.4,
+    "description": "Komodo 2.0.0 before 2.4.0 contains an authentication bypass vulnerability that allows unauthenticated attackers to act as an API key owner by supplying any X-API-SECRET value. Attackers knowing a key value can call UpdatePassword or CreateApiKey on /auth/manage because the secret, expiry, and enabled state are not verified, enabling account takeover.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158828": {
+    "cvss": 6.5,
+    "description": "Blackboard LMS from commit bb385c2 through commit 9fe7d64 contains an authorization bypass vulnerability in ReportsController#show that allows privileged users to access other tenants' reports by supplying a foreign report id. A manager, owner or support user of one learning partner can request another tenant's report id to download its team report document via the ActiveStorage link.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158829": {
+    "cvss": 6.5,
+    "description": "Blackboard LMS through 0.1.15 contains a missing authorization vulnerability in TeamsController#all_users and UserSearchesController#load_users that allows authenticated users to view other tenants' team members. Any authenticated user, including a learner, can request the all_users or user_searches endpoints with another learning partner's team ID to read member names, phone numbers and roles.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158830": {
+    "cvss": 4.3,
+    "description": "Blackboard LMS from commit 97596fe through commit 9fe7d64 contains a missing authorization vulnerability in MaterialsController#index that allows authenticated users to view course materials. Attackers can request the materials listing for any course ID, bypassing policy, tenant and enrollment checks, to obtain ActiveStorage download links to other partners' files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158831": {
+    "cvss": 4.3,
+    "description": "Blackboard LMS 0.1.8 through 0.1.15 contains an authorization bypass vulnerability in Embeds::VideosController#show that allows token holders to access other courses' videos by supplying arbitrary content ids. Attackers can use any valid SCORM token from an exported SCORM package and enumerate the id parameter to retrieve video content belonging to other courses and tenants.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158832": {
+    "cvss": 6.1,
+    "description": "Blackboard LMS 0.1.7 through 0.1.15 contains a reflected cross-site scripting vulnerability in Commons::AlertModalController#show that renders the description parameter unescaped via html_safe. Attackers can send authenticated users a crafted alert_modal link with a malicious description payload to execute JavaScript in the victim's session.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158833": {
+    "cvss": 5.3,
+    "description": "Blackboard LMS from commit e5caf2c through commit 9fe7d64 contains a missing authentication vulnerability in the Chatwoot webhook endpoint that skips authentication, CSRF, and signature checks. Remote attackers can guess the numeric account id and POST forged payloads to /webhooks/chatwoot, triggering OpenAI vector search and posting results into attacker-chosen conversations via the stored API key.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158838": {
+    "cvss": 6.5,
+    "description": "Arcjet JavaScript SDK packages arcjet, @arcjet/analyze and @arcjet/redact before 1.12.0 contain an uncontrolled recursion vulnerability in the WebAssembly sensitive information tokenizer that recurses once per separator-only token. Remote unauthenticated attackers can submit request bodies with a few kilobytes of separator characters to exhaust the call stack, causing sensitiveInfo rules to return errors and redact() calls to throw.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158876": {
+    "cvss": 7.5,
+    "description": "Goccy go-json 0.10.0 before 0.12.0 contains a NULL pointer dereference vulnerability in the JSON Path Get methods in internal/decoder/path.go that allows attackers to crash applications. Attackers can supply a null value at a queried path position, causing (*json.Path).Get to panic without recovery and terminate the process.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158877": {
+    "cvss": 5.5,
+    "description": "Graphify before 0.9.70 contains a local file read vulnerability in _cpp_preprocess() that allows attackers to read victim files via crafted Fortran #include directives. Attackers can supply a repository with capital-F Fortran sources including absolute or ../ paths, inlining files like SSH keys into graph.json, reports, exports, and LLM context.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158878": {
+    "cvss": 5.3,
+    "description": "Plannotator before 0.28.21 contains a cross-site request forgery vulnerability in its local plan review server, which accepts /api/approve and /api/deny POST requests without origin or session checks. Attackers luring a user to a malicious page can send preflight-free POSTs to approve plans and set permissionMode to bypassPermissions, letting the agent run tools unprompted.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158879": {
+    "cvss": 9.1,
+    "description": "InsForge through 2.3.5 contains an authentication bypass vulnerability in findOrCreateThirdPartyUser() that links OAuth identities to existing accounts by unverified provider email. Unauthenticated attackers can register a victim's email on Discord or GitHub without verification, sign in, and obtain a persistent session for the victim's account.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158880": {
+    "cvss": 6.5,
+    "description": "code-review-graph before 2.4.0 contains a path traversal vulnerability in get_review_context() that allows attackers to read arbitrary files by supplying traversal sequences or absolute paths in changed_files. Attackers can steer the MCP tool call through instructions planted in a reviewed repository to read SSH keys, tokens and configuration files returned in source_snippets.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158881": {
+    "cvss": 7.8,
+    "description": "ngboost 0.5.10 before 0.7.0 contains a deserialization of untrusted data vulnerability in load_ngboost_model() in ngboost/helpers.py that passes file paths to joblib.load(). Attackers can supply a crafted pickled model file that, when loaded by a user, executes arbitrary code with the privileges of the user's Python process.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158882": {
+    "cvss": 4.3,
+    "description": "Aimeos 2026.10.1 before 2026.10.4 contains an incorrect authorization vulnerability that allows unverified sellers to access the admin MCP server because the admin/{site}/mcp route omits the verified middleware. In multishop installations with seller self-registration, newly registered sellers granted the admin group can obtain MCP tokens and manage their site without confirming their email address.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158883": {
+    "cvss": 8.7,
+    "description": "Gravitee API Management through 4.9.42, 4.10.x before 4.10.48, 4.11.x before 4.11.45, 4.12.x before 4.12.39, 4.13.x before 4.13.18, and 4.14.x before 4.14.7 contains a stored cross-site scripting vulnerability in application and V2 API descriptions rendered by the legacy Developer Portal. Authenticated users can bypass HtmlSanitizer.sanitize(), whose unSanitizeAllowedChars() restores encoded angle brackets, to run script in administrators' browsers and change their email, create Management API tokens, or grant organization ADMIN.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158884": {
+    "cvss": 6.8,
+    "description": "Gravitee API Management 4.9.0 before 4.9.38, 4.10.0 before 4.10.34, 4.11.0 before 4.11.31, and 4.12.0 before 4.12.24 contains an authorization bypass vulnerability in the Automation API application import that allows authenticated users to take over other applications. Attackers with the default environment USER role can send a PUT request to the automation applications endpoint with hridContainsUUID=true and a known application UUID as the hrid, becoming PRIMARY_OWNER and reading or regenerating subscription API keys.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158885": {
+    "cvss": 7.5,
+    "description": "Osmocom libosmo-sigtran through 2.3.0 contains a denial of service vulnerability in xua_to_msg() that allocates a fixed 2048-octet buffer and appends parameters without checking tailroom. Remote attackers registering dynamically as an ASP can route an M3UA DATA message with a large valid SCCP payload to abort osmo-stp and deny signalling transfer.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158886": {
+    "cvss": 7.5,
+    "description": "Osmocom libosmocore 1.13.0 through 1.14.2 contains a NULL pointer dereference vulnerability in iofd_handle_segmented_read() in src/core/osmo_io.c that passes a NULL message buffer to read callbacks. Remote unauthenticated attackers can crash osmo-bsc by sending a 3-octet IPA header declaring an oversized payload to its Abis/IP OML or RSL port.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158887": {
+    "cvss": 7.5,
+    "description": "Osmocom libosmo-netif 1.4.0 through 1.8.0 contains a denial of service vulnerability in osmo_ipa_segmentation_cb() in src/ipa.c that fails to validate IPA OSMO frame payload length. Remote unauthenticated attackers can send a 3-octet IPA frame with length 0 and protocol 0xEE, triggering an out-of-bounds read and msgb_pull() underflow that aborts the process via osmo_panic().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158888": {
+    "cvss": 8.8,
+    "description": "Mirage before 0.0.2 contains an origin validation error in its local daemon that allows remote attackers to access the daemon API by exploiting missing Host header checks, CORS policy, and server-side authentication. Attackers can lure a user to a malicious page and use DNS rebinding to list, download, or delete workspaces and run commands via the /v1/workspaces/{id}/execute endpoint.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158889": {
+    "cvss": 7.5,
+    "description": "Ruflo before 3.7.0-alpha.70 contains an improper signature verification vulnerability in PluginDiscoveryService where verifyRegistrySignature() never checks the Ed25519 signature and discoverRegistry() keeps using unverified registries. Attackers controlling a malicious IPFS gateway or the network path can serve a forged registry pointing to attacker-controlled tarballs that users install with default network, filesystem, memory and hooks permissions.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158890": {
+    "cvss": 4.3,
+    "description": "files-sdk 1.0.0 before 1.5.0 contains a metadata sidecar overwrite vulnerability in the fs adapter because resolveKeyPath() does not reject keys ending in the reserved .meta.json suffix. Attackers who choose object keys under a shared adapter root can upload K.meta.json to overwrite contentType to text/html for stored cross-site scripting, delete metadata, or hide uploads from list() and walk().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158891": {
+    "cvss": 8.8,
+    "description": "Atlas before alpha-0.3.1 contains a cross-site scripting vulnerability in the reader view because sanitize_html in knowledge.rs strips script elements but keeps on* event-handler attributes. Attackers controlling a page opened in the reader view can run JavaScript in the CSP-less Tauri webview and invoke IPC commands like read_file_content and byok_env_reveal to access local files and stored API keys.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158892": {
+    "cvss": 5.3,
+    "description": "Presenton 0.4.7-beta before 0.8.7-beta contains a path traversal vulnerability that allows unauthenticated attackers to read files by exploiting a misconfigured nginx /static alias lacking a trailing slash. Attackers can request paths like /static../server.py to escape into /app/servers/fastapi/ and read FastAPI backend source, including authentication and environment helper modules.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158897": {
+    "cvss": 9.8,
+    "description": "tick-stock-panel before 0.1.86 contains a code injection vulnerability that allows unauthenticated attackers to bypass strategy code safety checks by sending a client-controlled strict flag set to false. Attackers can save Python strategies through POST /api/strategies/code/save, or use dunder attribute chains to evade the AST denylist, and the code runs via exec_module on the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158898": {
+    "cvss": 6.1,
+    "description": "infinite-canvas before 0.2.1 contains an open redirect vulnerability in post-login redirect handling that only checks whether redirect values begin with a slash. Attackers can supply protocol-relative or backslash values in the ?redirect= parameter or Linux.do OAuth state to forward victims to attacker-controlled sites after authentication.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158899": {
+    "cvss": 4.7,
+    "description": "Smallcode before 1.1.0 contains a server-side request forgery vulnerability that allows attackers to bypass the SSRF guard in ssrf_guard.js using IPv4-mapped IPv6 addresses or unvalidated redirects in web_browse.js. Attackers can inject URLs through prompt-injected content to reach the cloud instance metadata service and retrieve sensitive responses such as IAM credentials.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158900": {
+    "cvss": 5.9,
+    "description": "dlt through 1.34.0 contains a server-side request forgery vulnerability in BaseNextUrlPaginator.update_request() that allows attackers to redirect paginated requests by supplying unvalidated next-page URLs. Attackers controlling API responses can point next links to their own host to steal re-applied bearer, API key, or basic credentials, or target internal metadata services.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158901": {
+    "cvss": 8.8,
+    "description": "DeepTutor through 1.7.7 contains a permissive CORS policy vulnerability that allows any origin with credentials when authentication is disabled by default, while require_admin() treats every caller as an administrator. Malicious web pages visited by users can send cross-origin requests to the admin API to read and change settings and invoke /api/settings/mcp/test to execute attacker-supplied MCP server commands on the host.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158902": {
+    "cvss": 7.1,
+    "description": "Earendil-works Absurd through 0.5.1 contains a missing authentication vulnerability in the Habitat dashboard that allows unauthenticated attackers to access API routes registered in server.go. Attackers can reach the API on the default all-interfaces listener or via DNS rebinding to read task secrets and re-enqueue tasks through POST /api/tasks/retry.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-19180": {
+    "cvss": 9.4,
+    "description": "Missing authentication for critical function vulnerability in XONA CSG. This issue affects CSG: 5.3.0.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-11924": {
+    "cvss": 8.1,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 contains a input validation vulnerability in the management interface that allows already privileged attackers to read and delete some arbitrary files.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-11935": {
+    "cvss": 3.8,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 IBM Security Verify Identity Access contains a format string injection vulnerability in the management interface that allows attackers to cause denial of service and information disclosure by crafting a malicious HTTP request.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-125351": {
+    "cvss": 9.8,
+    "description": "IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 and IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 could allow a remote unauthenticated attacker to execute arbitrary systems commands due to an improper neutralization of special elements used in a template engine.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12006": {
+    "cvss": 5.5,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 IBM Security Verify Identity Access local management interface could allow a remote attacker to traverse directories on the system. An attacker could send a specially crafted URL request containing \"dot dot\" sequences (/../) to view arbitrary files on the system.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12096": {
+    "cvss": 8.1,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote attacker to bypass security restrictions due to improper validation of tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12125": {
+    "cvss": 4.2,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could be vulnerable to a timing side-channel vulnerability validation of tokens.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12132": {
+    "cvss": 3.5,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote authenticated attacker to perform an open redirect due to improper validation of the target URL.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12140": {
+    "cvss": 7.1,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Appliance could allow a remote attacker to execute arbitrary code due to unsafe deserialization of Java objects.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-12146": {
+    "cvss": 6.4,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 in certain configurations may provide weaker than expected validation of incoming data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13195": {
+    "cvss": 2.9,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Federation Runtime may be vulnerable to an information disclosure attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13254": {
+    "cvss": 7.4,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 in certain configurations may provide weaker than expected cryptographic validation of user supplied data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13255": {
+    "cvss": 7.4,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 in certain configurations may provide weaker than expected cryptographic validation of user supplied data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13259": {
+    "cvss": 4.3,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Federation Runtime may be vulnerable to an information disclosure attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13261": {
+    "cvss": 9.1,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 in certain configurations may provide weaker than expected cryptographic validation of user supplied data.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13274": {
+    "cvss": 7.1,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 is vulnerable to an XML external entity injection (XXE) attack when processing XML data. A remote attacker could exploit this vulnerability to expose sensitive information or consume memory resources.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-13296": {
+    "cvss": 8.1,
+    "description": "IBM Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001 and IBM Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 Federation Runtime may be vulnerable to an authentication bypass attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-144143": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in mdempfle Advanced iFrame advanced-iframe allows Reflected XSS.This issue affects Advanced iFrame: from n/a through 2026.5.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-151656": {
+    "cvss": 7.8,
+    "description": "A flaw was found in rsyslog. A local user can exploit this vulnerability to achieve privilege escalation and gain full administrative control of the system. By redirecting their session terminal path to point to an arbitrary file, an attacker causes the root-privileged logging service to overwrite that file when emergency messages are issued. This unauthorized file modification allows the local user to execute arbitrary code as the root user.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152362": {
+    "cvss": 7.1,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Oleksandr Lysyi Debug Log Viewer debug-log-viewer allows Stored XSS.This issue affects Debug Log Viewer: from n/a through 2.5.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154967": {
+    "cvss": 9.3,
+    "description": "Joomla Extension - yootheme.com - Unauthenticated remote code execution via GraphQL directives in YOOtheme Pro 4.5.0-4.5.36, 5.0.0-5.0.59 - Insufficient validation of directives in GraphQL queries of the page builder allowed an internal directive to be used in layout queries. In combination with the customizer preview handling, an unauthenticated attacker can execute arbitrary PHP functions. The issue is fixed in versions 4.5.37 and 5.0.60.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154989": {
+    "cvss": 9.3,
+    "description": "Joomla Extension - storejextensions.org - Unauthenticated SQL injection in heatmap view in JRealtime Analytics extension 1.0.0-3.16.5 - The search filter of the frontend heatmap view was used in an SQL query without escaping. The view performs no login or permission check and is reachable without a menu item. The issue is fixed in version 3.17.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-154990": {
+    "cvss": 5.1,
+    "description": "Joomla Extension - storejextensions.org - Multiple reflected and stored XSS in heatmap and report views in JRealtime Analytics extension 1.0.0-3.16.5 - Request values such as the search text, period dates and identifiers were output in the frontend heatmap page, the visitor details and several report views without escaping. The issues are fixed in version 3.17.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-155572": {
+    "cvss": 6.9,
+    "description": "Joomla Extension - yootheme.com - Improper access check when saving builder modules in YOOtheme Pro 5.0.0-5.0.59 - The permission check when saving a builder module was performed on the module ID of the request, while the ID and further fields of the saved record were taken from the submitted module data. A backend user with edit permission for one module can modify other modules. The issue is fixed in version 5.0.60.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158317": {
+    "cvss": 8.1,
+    "description": "Karakeep is a self-hostable bookmarking app. Before 0.35.0, avatar cleanup can pass an unvalidated image value stored during email signup to the local filesystem asset store. On installations with self-registration enabled, a low-privileged user can cause deletion outside the user’s asset directory, including other users’ files and the application’s SQLite database. S3-backed installations are not affected by this filesystem traversal. Version 0.35.0 fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158321": {
+    "cvss": 6.5,
+    "description": "Mealie is a self-hosted recipe manager and meal planner. Before 3.31.0, partial recipe updates resolve an ingredient’s referencedRecipe without checking group membership. An authenticated user with permission to edit a recipe can receive the contents of a private recipe from another group in the update response, including ingredients and instructions, even though direct access to that recipe is denied. Version 3.31.0 fixes the issue.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158537": {
+    "cvss": 10.0,
+    "description": "A vulnerability was detected in Tenda FH1201 1.2.0.19(946). The impacted element is the function getwebuserpwd of the file /bin/httpd of the component Web Server. The manipulation of the argument mitPASSWORD results in improper authentication. The attack can be launched remotely. The exploit is now public and may be used.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158538": {
+    "cvss": 7.5,
+    "description": "A flaw has been found in Intelbras iMX C, iM4 C, iM5 SC, iME 360 C and iM7+ FC R.260610. This affects an unknown function of the file /firmwareUpgrade_service/Demo of the component Firmware Upgrade Endpoint. This manipulation causes missing authentication. The attack may be initiated remotely. The exploit has been published and may be used. Upgrading to version R.260804 mitigates this issue. You should upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158769": {
+    "cvss": 6.5,
+    "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Codepeople Appointment Hour Booking appointment-hour-booking allows Stored XSS.This issue affects Appointment Hour Booking: from n/a before 1.6.19.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158908": {
+    "cvss": 8.8,
+    "description": "A flaw was found in GNU Emacs Gnus. The X-Draft-From header stores the group name without escaping. Sending the draft parses that header and evaluates the result, so a group name supplied by an NNTP or IMAP server can run as Lisp in the user's Emacs session.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-158912": {
+    "cvss": 10.0,
+    "description": "A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "advisory_links": {}
+  },
+  "CVE-2026-158921": {
+    "cvss": 10.0,
+    "description": "A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands within the context of the system.",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "advisory_links": {}
+  },
+  "CVE-2026-158924": {
+    "cvss": 9.8,
+    "description": "A command injection vulnerability, MTLVULN-1694, has been identified in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated attacker to conduct a command injection attack due to insufficient parameter sanitization. A successful exploit of this vulnerability could allow an attacker to execute arbitrary commands and potentially gain control of the system.",
+    "vendor": "Mitel",
+    "product": "MiCollab",
+    "advisory_links": {}
   }
 }
