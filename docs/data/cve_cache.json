@@ -151723,5 +151723,26 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-157419": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: efi: efivars: Don't dereference NULL __efivars in efivar_lock() efivar_lock() and efivar_trylock() check __efivars->ops after taking efivars_lock, but __efivars itself is NULL whenever no efivars implementation is registered. That happens at runtime, not only before efivars is set up. For example, tee_stmm_efi_probe() unregisters the generic efivars ops before registering its own, and qcom_uefisecapp_remove() and gsmi_exit() unregister efivars outright. A concurrent or subsequent efivarfs access, or a write from a pstore backend that is still registered, then dereferences a NULL pointer instead of failing with -ENODEV. Check __efivars itself as well as __efivars->ops.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157420": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: efi: Don't destroy runtime workqueue on efisubsys_init() failure Commit 98086df8b70c (\"efi: add missed destroy_workqueue when efisubsys_init fails\") added a destroy_workqueue(efi_rts_wq) call to the error cleanup path of efisubsys_init() without clearing EFI_RUNTIME_SERVICES in efi.flags, leaving __efi_queue_work() passing a freed workqueue pointer to queue_work() on any subsequent runtime service call (for instance via the rtc-efi device registered right before efi_kobj is created). Furthermore, since commit 13c6da02e767 (\"efi: Allocate runtime workqueue before ACPI init\"), efi_rts_wq is no longer allocated by efisubsys_init() at all, as efipostcore_init() allocates it earlier for consumers such as ACPI PRM that do not depend on /sys/firmware/efi. Drop the bogus destroy_workqueue() cleanup from efisubsys_init().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157421": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: arm64: tegra: Make the NVDEC power domain a subdomain of NVJPG on Tegra210 According to the TRM, on Tegra210 the NVDEC unit is split into the NVJPG and NVDEC power domains, and the NVJPG domain has to be powered on whenever the NVDEC domain is powered on. Fix this by modeling the NVDEC domain as a subdomain of NVJPG. This fixes the system resetting when attempting to boot NVDEC. This commit also requires a change to the PMC driver: \"soc/tegra: pmc: Support nested PMC power domains\". Without it, the PMC driver fails to find the parent while still registering powergates and defers its probe indefinitely.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
