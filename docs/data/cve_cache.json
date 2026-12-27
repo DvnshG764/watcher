@@ -151492,5 +151492,173 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-157387": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdkfd: Fix a race issue at svm_migrate_copy_to_ram() error path The destination pages were freed while SDMA copies queued earlier could still be writing into them, and while they were still DMA mapped. The mappings were only removed later by the caller's svm_range_dma_unmap_dev(). With swiotlb, the BIDIRECTIONAL unmap copies the bounce buffer back into a page that may already be reused. With an IOMMU, the GPU still has a valid bus address that points at a page now maybe owned by another user. Any SDMA write still in flight, corrupts that page. So, wait on the fence first, then dma unmap before release buffer. (cherry picked from commit bb85fb52e8a0dba2483dc57d61e6c2789c43f2c0)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157388": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: wait for queued user submissions at suspend amdgpu_device_suspend() doesn't wait on user jobs that are still queued in a scheduler entity. Those jobs can reach the rings after the fence wait, while the device is already being put to sleep. This can lead to a GPU hang or panic on S3 suspend. Add amdgpu_vm_flush_entities(), which walks all open DRM files and waits for each VM to become idle before suspend continues. (cherry picked from commit cf687ae9c658a5f59ee883857e70136e93c5964b)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157389": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: unlink userptr bo_vas under the notifier_lock The userptr MMU notifier walks bo->vm_bo under notifier_lock, but amdgpu_vm_bo_del() removes and frees entries with only the BO and VM reservations held. Concurrent invalidation can access a freed bo_va. On Navi48, racing userptr BO close with MADV_DONTNEED triggers: BUG: KASAN: slab-use-after-free in amdgpu_vm_bo_needs_update amdgpu_vm_bo_invalidate amdgpu_hmm_invalidate_gfx __mmu_notifier_invalidate_range_start zap_vma_range_batched madvise_vma_behavior Freed by: kfree amdgpu_vm_bo_del amdgpu_gem_object_close drm_gem_close_ioctl Take notifier_lock when unlinking userptr bo_vas to serialize with the notifier. (cherry picked from commit 2d5be782e120de8ab47542492d0a6d079dd45d0d)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157390": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: skip PCI slot reset and resume if the device was not prepared amdgpu_pci_error_detected() takes the reset domain lock and halts the device only when it votes PCI_ERS_RESULT_NEED_RESET. For a frozen error on an XGMI hive member without link reset support it logs \"No support for XGMI hive yet...\" and returns PCI_ERS_RESULT_DISCONNECT without doing either. The PCI core merges a DISCONNECT and a NEED_RESET vote into NEED_RESET and then calls slot_reset() on every device below the port, including the one that voted DISCONNECT: amdgpu 0000:90:00.0: amdgpu: PCI error: detected callback!! amdgpu 0000:90:00.0: amdgpu: pci_channel_io_frozen: state(2)!! amdgpu 0000:90:00.0: amdgpu: No support for XGMI hive yet... amdgpu 0000:90:00.0: amdgpu: PCI error: slot reset callback!! amdgpu 0000:90:00.0: amdgpu: PCIe error recovery failed, err:-62 amdgpu_pci_slot_reset() tries to recover the hive although nothing was halted. When that fails it calls amdgpu_device_recovery_put_reset_lock(), which is an up_write() on a reset domain rwsem that nobody holds. This corrupts the rwsem count, and every later down_read() or down_write() on the reset domain blocks forever. That affects GPU recovery after a job timeout, AMDGPU_INFO_READ_MMR_REG, RAS EEPROM access and other users, on all devices of the hive. amdgpu_pci_resume() releases the lock in the same unconditional way. Record in the PCIe reset context that error_detected() prepared the device, which means the PCI error path holds the reset lock for it. Without that, slot_reset() returns PCI_ERS_RESULT_DISCONNECT before it touches the device or the lock, and resume() does nothing. Devices which vote NEED_RESET take the lock as before, their flow is unchanged. (cherry picked from commit 253a8315594e0fd11e80ac2104838d892a2c77e6)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157391": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: reject userptr BOs at address 0 amdgpu_gem_userptr_ioctl() accepts a userptr at address 0 and registers the MMU notifier for it, but the rest of the driver treats gtt->userptr == 0 as no userptr. amdgpu_vm_bo_del() then frees its bo_vas without the notifier_lock: BUG: KASAN: slab-use-after-free in amdgpu_vm_bo_needs_update+0x5d9/0x6a0 [amdgpu] amdgpu_vm_bo_invalidate amdgpu_hmm_invalidate_gfx __mmu_notifier_invalidate_range_start madvise_vma_behavior Freed by: kfree amdgpu_vm_bo_del amdgpu_gem_object_close drm_gem_close_ioctl Reject address 0, as KFD already does. (cherry picked from commit e0bbd4360522b17a66251789d1d158ece22325ac)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157392": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: Fix potential stale ACP domain on initialization failure The ACP initialization error paths free acp_genpd without removing its generic power domain. The global domain list can then reference freed storage. Remove the initialized domain before freeing it, and handle domain initialization failure without attempting to remove an unregistered domain. This issue was found by our static analysis tool under development. (cherry picked from commit 4c036dbef799a4bb1e9b10e994ae967edc94a40f)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157393": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: keep the commit padding when re-emitting submissions Re-emitted submissions are written back to back without the padding amdgpu_ring_commit() added. Pad each one again, as commit did, since some IPs like VCN require every submission to keep that alignment. (cherry picked from commit 4d5b42281bf89f334c640e0d7edbb3313d44bb8c)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157394": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: initialize r in amdgpu_vm_bo_update() Commit bc566781845b (\"drm/amdgpu: stop syncing PRT map operations\") added an 'else if (!bo)' branch in amdgpu_vm_bo_update() that does not assign 'r'. Because fpriv->prt_va has bo == NULL and is updated on every command submission, userqueue validation, and KFD VM restore, calling amdgpu_vm_bo_update(adev, fpriv->prt_va, false) when bo_va->invalids is empty skips the mapping loop and returns uninitialized stack variable 'r'. Set 'r = 0' in the 'else if (!bo)' branch. Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with -Wconditional-uninitialized enabled; fix and changelog drafted with an AI coding assistant. Build-tested under LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized; not runtime-tested on AMD GPU hardware. (cherry picked from commit 8c0cb48e0ce27462d84532112cc88c9a5b08b536)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157395": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: initialize r in amdgpu_ttm_clear_buffer() In amdgpu_ttm_clear_buffer(), 'r' is declared uninitialized. When consider_clear_status is true (such as AMDGPU_GEM_CREATE_VRAM_CLEARED allocations) and all backing buddy blocks already have DRM_BUDDY_CLEARED set, every iteration of the cursor loop hits 'continue' without assigning 'r', returning uninitialized stack memory to amdgpu_bo_create(). Set 'r = 0' after the cursor loop directly before the 'error:' label. Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with -Wconditional-uninitialized enabled; fix and changelog drafted with an AI coding assistant. Build-tested under LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized; not runtime-tested on AMD GPU hardware. (cherry picked from commit 6002dd69992103cd006ef8066ae8ef44531bfb42)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157396": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: fix NULL deref in error path If we hit the \"error_free_root\" error path, amdgpu_vm_pt_free_root is called which will clear vm->root.bo so calling amdgpu_bo_unreserve will crash. Since root_bo is a reference to the BO previously installed as vm->root.bo, use it. (cherry picked from commit b03a5b1e3cce7733467d198570e79a4fcfa4cf61)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157397": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu/mes: keep the RS64 context slot bitmaps across MES re-init mes_v11_0_hw_init() queries the MES context array sizes on every hardware init, including after a GPU reset or a resume, and amdgpu_mes_rs64mem_setup_bitmaps() then allocates new, empty process and gang context slot bitmaps. The old bitmaps leak, and with them the record of which slots live processes and queues still hold, so the next allocation can hand out a slot that is in use, and two processes or queues end up sharing a MES context. Keep the existing bitmaps when MES is re-initialized. The array sizes come from the firmware and don't change. (cherry picked from commit ef985c229d415b250ffdeed05d15c6e98c07e06f)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157398": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu/gfx9: deactivate all compute HQDs before MODE2 on APUs MODE2 does not reset the CP HQD registers on gfx9 APUs. Commit c3988a7ad479 (\"drm/amdgpu/gfx9: Fix Ring and IB test fail after mode2\") deactivates the HQDs of the kernel compute queues before MODE2, but the HQDs owned by KFD stay active as well: - the HIQ is never destroyed during a GPU reset, because kq_uninitialize() skips destroy_mqd() when it cannot take the reset domain semaphore, which amdgpu_device_gpu_recover() holds for write before calling amdgpu_amdkfd_pre_reset(), and kgd_gfx_v9_hqd_destroy() bails out with -EIO while amdgpu_in_reset() anyway; - user queues mapped by the HWS stay active when the preceding unmap failed (which is the usual reason for the reset). After MODE2 the MEC is unhalted with the stale HIQ. The reset reports success and graphics/KCQs work again, but the HWS no longer answers: the next KFD queue creation runs into amdgpu: qcm fence wait loop timeout expired amdgpu: The cp might be in an unrecoverable state due to an unsuccessful queues preemption amdgpu: process pid ... DQM create queue type 0 failed. ret -62 which triggers another reset, and KFD stays unusable until reboot. Deactivate every active HQD of all MECs before MODE2 instead of only the KCQs, except the KIQ, which gfx_v9_0_kiq_init_register() reprograms on resume. The KIQ is also identified by its MQD address, because at least on Renoir the HQD registers of MEC2 pipes 2/3 read back as those of pipes 0/1 and the KIQ would otherwise get a dequeue request through the alias. amdgpu_gfx_kiq_acquire() already avoids MEC2 pipes 2/3 for the KIQ, so this is likely not Renoir specific. While at it, fix the timeout check of the dequeue loop: it polled for adev->usec_timeout iterations but compared the counter against AMDGPU_MAX_USEC_TIMEOUT. Both are equal by default, but with amdgpu_emu_mode usec_timeout is 10x larger and the manual CP_HQD_ACTIVE=0 fallback was never reached. Tested on Ryzen 5 5600G (Cezanne, gfx90c, GC 9.3.0), MEC firmware 0x1e3, HWS enabled, amdgpu.noretry=1. An instrumented build used the old path for the first MODE2 and the new one afterwards (same boot): with the old path the HIQ was still ACTIVE with its old MQD/PQ after the reset and the next HIP program hung the GPU; with the new path only the KIQ was active at resume and HIP/rocBLAS tests passed. Loaded at boot, a requested reset deactivated 9 HQDs (8 KCQs + HIQ), skipped the KIQ seen through the pipe alias, and HIP/rocBLAS tests passed before and after the reset. Not tested on other gfx9 APUs. (cherry picked from commit af33373b09502de5f736ff91d6fde24a974d9f89)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157399": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/imagination: Fix the value of ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP The firmware takes \"prevent all overlap\" from bit 1 of a compute command's flags; bit 2 is FORCE_TPU_CLK. The kernel has used bit 2 since the FWIF headers were added, so the firmware has never seen DRM_PVR_SUBMIT_JOB_COMPUTE_CMD_PREVENT_ALL_OVERLAP. On a GX6250 (MT8173), a compute job overlapping fragment work from another context hangs both data masters. With every compute job submitted with bit 1 set, a test that hit the hang on every run no longer does; with bit 2 set instead it still hangs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157400": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: drm/v3d: Fix double free of query arrays on parse failure On a parse error the timestamp and performance parsers free the query array, and the job release path then frees it again: query_info->count had not been set yet, so no syncobj was put twice, but the stale array was handed to kvfree() a second time. Make the job the only owner: the parsers just fill the array and record how far they got. count is set before the parse loop, the arrays are zero allocated, and the free helpers stop at the first entry that was never set up, which keeps put-count equal to find-count. That also removes the inline kvfree() of kperfmon_ids and the count arguments of the free helpers. Tested on Raspberry Pi 5 (v3d).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157401": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpio: mpsse: return -ENODEV when the USB interface is gone gpio_mpsse_disconnect() clears priv->intf and the interface drvdata, but the GPIO callbacks keep dereferencing priv->intf. A line request issued while the device is being unplugged reaches gpio_mpsse_set_bank() after priv->intf has been cleared, and mpsse_bulk_xfer() calls usb_get_intfdata(NULL), which faults on &intf->dev.driver_data. Return -ENODEV when the interface or its drvdata is gone, and check the same before mpsse_read() dereferences the private data. This covers both the direction input and direction output paths. The checks on their own are not enough: a callback that has just read a non-NULL priv->intf can still submit a transfer after disconnect() returns. Take io_mutex, which the callbacks already hold around all bulk I/O, while clearing priv->intf and the interface drvdata, so an in-flight transfer completes first and later callbacks observe the cleared state.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157402": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpio: cadence: Restore irqsave locking for the generic chip lock Commit 76045e90400b (\"gpio: cadence: use lock guards\") replaced raw_spin_lock_irqsave() with guard(raw_spinlock), and commit 47ecff3839ca (\"gpio: cadence: use new generic GPIO chip API\") carried this over as guard(gpio_generic_lock). The plain guard leaves local interrupts unchanged while cdns_gpio_request() and cdns_gpio_free() hold the generic GPIO chip lock. cdns_gpio_irq_set_type() takes the same lock, and the IRQ core calls it with the interrupt descriptor lock held. The GPIO interrupt flow handler (handle_level_irq()) takes the descriptor lock in hard interrupt context. If a GPIO interrupt arrives on a CPU that holds the chip lock in cdns_gpio_request() or cdns_gpio_free(), while another CPU holds the descriptor lock of that interrupt in irq_set_irq_type() and waits for the chip lock, the two CPUs deadlock: CPU0 CPU1 ---- ---- lock(&chip->lock) lock(&desc->lock) lock(&chip->lock) lock(&desc->lock) Use guard(gpio_generic_lock_irqsave) to restore the original locking. cdns_gpio_irq_set_type() already runs with interrupts disabled, but it is converted as well for consistency.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157403": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range() gpiochip_dup_line_label() returns ERR_PTR(-ENOMEM) when kstrdup() fails to allocate memory for a line label. In for_each_hwgpio_in_range(), the loop increment unconditionally passes _label to kfree(). When an allocation fails, _label holds an error pointer, resulting in a crash as the iterator advances. Because for_each_hwgpio() and for_each_requested_gpio*() are both implemented on top of this helper, callers of both macro families are affected. This was reproduced by forcing the kstrdup() to fail with CONFIG_FAILSLAB while a pinctrl driver using for_each_hwgpio() dumped its GPIO lines. Commit dae739137441 (\"gpiolib: don't report -ENOMEM for a requested line without a label\") fixed the case where unlabelled lines returned an error pointer, but a genuine kstrdup() failure under memory pressure can still return -ENOMEM. Don't pass an error pointer to kfree() in the loop increment.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157404": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpio: cdev: fix memory leak in lineinfo_changed_notify Commit 1feb5d39b05a (\"gpio: cdev: fix kernel stack leak to user-space in error path\") made gpio_desc_to_lineinfo() return an error when the GPIO chip guard cannot be acquired, introducing a new error path in lineinfo_changed_notify(). This error path can be reached when a watched line changes state while its GPIO chip is being removed. The state-change path may decide to emit a notification while the chip is still present, but before gpio_desc_to_lineinfo() enters its own SRCU read-side critical section, gpiochip_remove() may clear gdev->chip. The newly acquired chip guard then observes a NULL chip and gpio_desc_to_lineinfo() returns -ENODEV. Driver unbind, hot-unplug, or device-tree overlay removal can create this race with line request, release, or configuration changes. At this point lineinfo_changed_notify() drops the file reference and returns, but it neither frees the newly allocated notification context nor queues the work that normally takes ownership of and frees it. Free the context before returning to avoid leaking it whenever the race is hit.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157405": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpio: virtuser: fix one-byte overflow in lookup entry key show The key attribute of a lookup entry is a configfs simple attribute, so its store callback accepts up to 4095 bytes and keeps them in entry->key. The show callback then prints it with sprintf(page, \"%s\\n\", entry->key ?: \"\"); With a 4095-byte key this writes 4095 characters, the newline and the terminating NUL, 4097 bytes in total, into the 4096-byte page buffer. KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the attribute is read back. Use sysfs_emit(), which is bounded by PAGE_SIZE. A key of that length is truncated in the output instead of overflowing the buffer. Tested in an arm64 QEMU/KVM guest with KASAN: before this change, writing a 4095-byte key and reading it back triggers the KASAN report; with it, the read returns 4095 bytes and there is no report. Normal keys and the other entry attributes read back unchanged.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157406": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpio: sysfs: free the chip attribute group name on unexport gpiod_export() allocates chip_attr_group.name but gpiod_unexport() never frees it, leaking it on every unexport.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157407": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpiolib: let the character device free its IRQs first on chip removal gpiochip_remove() force-frees the remaining IRQs, removes the irqchip, and only then calls the notifier on which the character device frees its IRQs. It may then free an IRQ it no longer owns, after its mapping was disposed of and the number reused, or from a release racing gpiod_free_irqs() and gpiochip_irqchip_remove(). free_irq() then warns \"Trying to free already-free IRQ\" or uses a disposed descriptor. Herve Codina first proposed calling the notifier earlier [1]. Call it after the chip pointer is cleared and SRCU synchronized, when no ioctl can request IRQs, then free the rest. The release paths now free their IRQs before unregistering, under the lock the callback takes (config_mutex, or a new mutex for v1 line events). Initialise config_mutex on allocation: linereq_free() takes it, also on linereq_create()'s error returns. IRQs left requested by in-kernel users are now freed after the chip pointer is cleared, when gpiod_*() calls fail. Reproduced with a test chip on the hierarchical irqchip: both races warned in 30 of 30 cycles; with this change, none.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157408": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpiolib: cdev: don't leak the IRQ name when the chip is removed The character device requests line IRQs with a copy of the consumer label as the name, and frees the name that free_irq() returns. When gpiochip_remove() frees the IRQ first, it drops that name and the copy leaks: unreferenced object (size 8): comm \"gpio-hold\" backtrace (crc dc8eac94): kstrdup kstrdup_and_replace edge_detector_setup linereq_create gpio_ioctl Keep the name with the line or v1 line event, and free it there, whoever freed the IRQ. Reproduced with gpio-sim: remove the chip under an open request with edge detection and a consumer label. kmemleak reports up to 23 such objects after 30 cycles; with this change, none after 100.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157409": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpiolib: cdev: do not free line IRQs again after the chip is removed Since commit ec8b6f55b981 (\"gpio: free irqs that are still requested when the chip is being removed\"), gpiochip_remove() frees the IRQs still installed on the chip's lines. A line request or v1 line event kept open across the removal frees its IRQ again on release. If the mapping is gone, that can touch freed memory, as reported with virtio-gpio; if the number was reused, free_irq() warns: Trying to free already-free IRQ 28 WARNING: kernel/irq/manage.c:1881 at free_irq+0x193/0x2d0, CPU#2: gpio-hold/111 Call Trace: linereq_free linereq_release __fput Stop edge detection from the device notifier that gpiochip_remove() calls, under config_mutex so that it does not race a reconfiguration. Free the IRQ there only if it still has an action, as gpiochip_remove() frees only those on lines flagged as used for IRQs. The release path then finds nothing left to free. Reproduced with gpio-sim: remove the chip under an open request with edge detection, set it up again and request the same line, then close the first request. Every cycle warns; with this change, 100 cycles pass.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157410": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: gpiolib: cdev: don't sleep in the SRCU read section in read() linereq_read(), lineevent_read() and lineinfo_watch_read() stay in the gdev->srcu read section while they sleep waiting for an event, so gpiochip_remove() blocks in synchronize_srcu() until an event arrives or the reader is signalled. The device lock is held meanwhile, which also blocks device_shutdown(): task:init state:D stack:0 pid:1 tgid:1 ppid:0 Call Trace: __synchronize_srcu gpiochip_remove devres_release_all device_release_driver_internal platform_device_unregister gpio_sim_device_deactivate Check the chip in a scoped SRCU section only; nothing after the check dereferences it. End the wait once the chip is gone, and return -ENODEV if there is no event to report. Reproduced with gpio-sim: setting \"live\" to 0 hangs while a reader is blocked in read() on a line request; with this change, the write returns at once and read() fails with -ENODEV.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
