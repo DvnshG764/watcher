@@ -150083,5 +150083,565 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-146381": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: PCI/sysfs: Fix pci_write_legacy_io() lockdown checking Comparing the posting with the commit: https://patch.msgid.link/20260720211541.1509744-1-kwilczynski@kernel.org https://git.kernel.org/linus/747b9bbbbdfd it's obvious that the hunks of 747b9bbbbdfd (\"PCI/sysfs: Add lockdown checks to legacy I/O and memory handlers\") got applied to the wrong functions. This resulted in this warning: Attribute legacy_io: Invalid permissions 0157777 and legacy I/O accesses would succeed when they should not. Move the security_locked_down() check from __pci_legacy_is_visible() to pci_write_legacy_io() so writes to legacy I/O ports fail while the kernel is locked down and sysfs creates only the applicable legacy attributes with mode 0600. [bhelgaas: trim commit log]",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146382": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: power: supply: core: fix use-after-free of supplier names A consumer's psy->supplied_from[] array keeps pointing at the supplier's desc->name after the supplier is unregistered. That pointer dangles once the name is freed or when the name lives in the supplier's module .rodata and the module is unloaded. Every subsequent power_supply_changed() passes that freed pointer to strcmp() in __power_supply_is_supplied_by(), triggering a use-after-free. If the freed memory is poisoned or reused, consumers also fail to match the supplier when it is bound again: BUG: KASAN: slab-use-after-free in strcmp+0x40/0x80 Read of size 1 at addr ffff0008039e8840 by task kworker/4:2/173 Workqueue: events power_supply_changed_work Call trace: kasan_report+0xb0/0x108 __asan_load1+0x98/0xa0 strcmp+0x40/0x80 __power_supply_is_supplied_by+0x98/0x160 __power_supply_changed_work+0x2c/0x68 psy_for_each_psy_cb+0x44/0x60 class_for_each_device+0x178/0x1c0 power_supply_changed_work+0x100/0x238 process_one_work+0x4a0/0x960 Allocated by task 60: devm_kmalloc+0x6c/0x180 tcpm_register_port+0x840/0xd30 [tcpm] tcpci_register_port+0x2a8/0x400 [tcpci] max_tcpci_probe+0x224/0x430 [tcpci_maxim] i2c_device_probe+0x254/0x4c0 Freed by task 238: kfree+0x228/0x5f0 dr_node_free+0x18/0x38 release_nodes+0xb4/0xe8 devres_release_group+0x1ec/0x248 i2c_device_remove+0x70/0x138 device_remove+0x74/0xc0 device_release_driver_internal+0x2b0/0x330 driver_detach+0x78/0x100 bus_remove_driver+0xa4/0x160 driver_unregister+0x4c/0x88 i2c_del_driver+0x5c/0xb0 max_tcpci_i2c_driver_exit+0x18/0x5a8 [tcpci_maxim] __power_supply_populate_supplied_from() stores epsy->desc->name directly in psy->supplied_from[] without duplicating the string, so the consumer borrows memory tied to the supplier's device or module lifetime. Make psy->supplied_from const char ** (removing the now-redundant cast in power_supply_check_supplies_by_name()), duplicate the supplier name with devm_kstrdup_const() on the consumer device, and return -ENOMEM (releasing the fwnode reference) on allocation failure.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146383": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: seg6: check segments_left in the pulled SRH to fix an out-of-bounds read get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH to ignore a routing header whose segments_left is 0. ipv6_find_hdr() reads the field where the packet data is, which can be a page fragment. seg6_get_srh() then pulls the header into the linear area, and nothing checks the field in that copy. A sender that can still write to the fragment, as with an AF_PACKET TX ring, can change the field from 1 to 0 between the two reads. advance_nextseg() then decrements it to 255 and copies srh->segments[255] into the IPv6 destination address, an out-of-bounds read 4088 bytes past the start of the SRH: BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0 Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289 An unprivileged user can trigger this from a user and network namespace, with a seg6local End route and a TX ring on loopback. The 16 bytes are returned in the ICMPv6 error sent for the new destination address: a kernel heap memory disclosure. get_and_validate_srh() used to check the pulled header. Commit fbbc5bc2ab8c (\"seg6: ignore routing header with segments left equal to 0\") replaced that check with the lookup flag. Fix this by checking segments_left in the pulled header again. The other SRH fields are already validated there, by seg6_validate_srh(). A header that the lookup skips is still skipped, so a packet with a second SRH is handled as before.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146384": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: sctp: preserve the peer transport during INIT error cleanup sctp_process_init() removes non-ACTIVE peer transports when INIT processing fails. The transport matching peer_addr may itself be UNCONFIRMED, because sctp_assoc_add_peer() only promotes an existing UNKNOWN transport to ACTIVE. If no ACTIVE transport remains, the cleanup can remove the last transport. sctp_assoc_rm_peer() then interprets the empty list head as a transport and passes the invalid replacement to sctp_assoc_set_primary(). KASAN reports a null-ptr-deref in sctp_ulpevent_notify_peer_addr_change() through sctp_assoc_rm_peer() and sctp_process_init(). Keep the transport matching peer_addr while removing the other non-ACTIVE transports. This preserves a valid replacement path without retaining an arbitrary UNCONFIRMED address from failed INIT processing. On a live COOKIE_WAIT association, T1-init remains armed and can continue using the retained transport until association teardown. Successful INIT processing is unchanged.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146385": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set install_breakpoint() only inserts a breakpoint via set_swbp() after prepare_uprobe() populates uprobe->arch and sets UPROBE_COPY_INSN in uprobe->flags. If prepare_uprobe() fails (for example in copy_insn() or arch_uprobe_analyze_insn()) or was never called (for example when no matching VMA was present at registration time or consumers were filtered out), UPROBE_COPY_INSN stays unset and uprobe->arch.insn remains zero-initialized or unvalidated. During uprobe_register() error cleanup, unregistration, or uprobe_apply(..., false), register_for_each_vma() still calls remove_breakpoint() for any mm with MMF_HAS_UPROBES set (such as when other uprobes are active in the same process). Because remove_breakpoint() calls set_orig_insn() without checking UPROBE_COPY_INSN, if a third-party software breakpoint (such as GDB) is present in an anonymous COW page at that address, verify_opcode() allows the write and overwrites the process text with zeroes from uprobe->arch.insn (and decrements ref_ctr if configured). Check UPROBE_COPY_INSN with test_bit_acquire() in remove_breakpoint() and return 0 early if it is not set, so stores to uprobe->arch from prepare_uprobe() are visible before set_orig_insn() reads them. Keep mm_flags_set(MMF_RECALC_UPROBES, mm) before the early return because a filtered-out uprobe in uprobes_tree can keep MMF_HAS_UPROBES set across an earlier mmf_recalc_uprobes(), and still needs to trigger recalculation when unregistered. Keep the check in remove_breakpoint() under mmap_write_lock(mm) so it serializes against concurrent uprobe_mmap() and covers uprobe_apply(..., false).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146386": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tracing: Sync and disable fsnotify_work before removing trace instance Dynamic tracefs instances create a \"tracing_max_latency\" file via trace_create_maxlat_file(), which initializes tr->fsnotify_irqwork and tr->fsnotify_work. Whenever a snapshot or max latency update triggers latency_fsnotify(tr), it queues tr->fsnotify_irqwork, whose handler queues tr->fsnotify_work onto fsnotify_wq to call fsnotify_inode(tr->d_max_latency->d_inode, FS_MODIFY). However, __remove_instance() never synchronizes tr->fsnotify_irqwork or cancels tr->fsnotify_work before calling tracefs_remove(tr->dir) and kfree(tr). When an instance is removed shortly after a snapshot or latency update (for example, mkdir + echo 1 > snapshot + rmdir), kfree(tr) frees an active work_struct and latency_fsnotify_workfn() subsequently runs on the freed trace_array / removed dentry: [ 3.687019] ODEBUG: free active (active state 0) object: 00000000d52f4277 object type: work_struct hint: latency_fsnotify_workfn+0x0/0x170 [ 3.994370] kfree+0x2e0/0x530 [ 4.000631] __remove_instance+0x6d4/0x960 [ 4.007053] instance_rmdir+0x94/0xd0 [ 4.014144] tracefs_syscall_rmdir+0xe4/0x1a0 ... [ 4.983120] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI [ 5.055845] Workqueue: tr_max_lat_wq latency_fsnotify_workfn [ 5.065508] RIP: 0010:latency_fsnotify_workfn+0x66/0x170 Add trace_destroy_maxlat_file() to wait for tr->fsnotify_irqwork via irq_work_sync() and disable/wait for tr->fsnotify_work via disable_work_sync() before clearing tr->d_max_latency. Call it after stopping tracers and event triggers and before tracefs_remove(tr->dir) in __remove_instance() and in the trace_array_create_dir() error path. Also guard latency_fsnotify() against a NULL tr->d_max_latency in case trace_create_file() fails or an early trace_array has not created its tracefs files yet.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146387": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tracing: Do not cache the event across trace_pipe splice calls tracing_fill_pipe_page() leaves iter->ent set when an event does not fit, and the next splice prints it without looking it up again. The reader page it points into can be freed in between, for instance by a write to buffer_subbuf_size_kb. Look the event up on every call under the reader locks and clear iter->ent before dropping them.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146388": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tun: clear the socket file pointer on release to fix a struct file UAF tun_chr_open() stores the file in the socket embedded in the tun_file, and nothing clears it when the file is released. A packet written to the fd is charged to that socket and keeps it alive, so the socket can outlive the file. For a packet that is still in the stack after close(), sk->sk_socket->file points to a freed struct file. xt_owner, nft_meta, nfnetlink_log, nfnetlink_queue, nf_log_syslog and cls_flow follow that pointer to read file->f_cred, a use-after-free: BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0 Read of size 8 at addr ff11000010d09930 by task tun_nfqueue_uaf/270 An unprivileged user can trigger this from a user and network namespace, by queueing the frames of a bridged tun device (IFF_TAP) to nfnetlink_queue with NFQA_CFG_F_UID_GID, closing the fd and requeueing a frame with NF_REPEAT. nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so once the freed memory has been reused for data the user controls, f_cred is an address of the user's choosing and the eight bytes stored there are returned: an arbitrary kernel memory read. __tun_detach() used to clear the pointer. Commit 66d1b9263a37 (\"tun: don't zeroize sock->file on detach\") removed that in favour of sock_release(), which already skipped the tun socket by then and which tun no longer calls. Fix this by clearing the pointer in tun_chr_close(), as __sock_release() does for other sockets. vhost-net also uses the pointer, but only while it holds a reference to the file. Trees before v7.1 need the clear to be done under sk_callback_lock, which the netfilter readers still take there.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146389": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tcp: Skip congestion control updates for the same instance bpf_struct_ops_map_link_update() invokes the subsystem update callback even when the link already uses the new map. For TCP congestion control, tcp_update_congestion_control() then adds and removes the same list entry, which can corrupt tcp_cong_list. Return success without changing the list when the old and new congestion control ops are identical.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146390": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tcp: avoid table_perturb overflow on single node hosts Since commit e67b72b90b7e (\"tcp: use alloc_large_system_hash() to allocate table_perturb\"), table_perturb comes from alloc_large_system_hash(). On 64-bit hosts with more than one node with memory, hashdist is set and the table comes from vmalloc_huge(). Everywhere else it needs one contiguous 256KB block. When that block isn't there, for example after many HugeTLB pages were reserved at boot, alloc_large_system_hash() retries with smaller sizes and ignores low_limit. The caller is never told. __inet_hash_connect() still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect() writes past the end of the table. I hit this on a single node QEMU guest with KASAN, using fail_page_alloc to fail just this allocation. The table was halved to 32768 entries and the kernel crashed on the first connect(). Switch to kvmalloc_array(). If a contiguous block is free, the table comes from the linear map. If not, kvmalloc_array() falls back to vmalloc(). Either way the table keeps its full size. kvmalloc_array() was also proposed in 2022, but alloc_large_system_hash() was picked because it spread the table across NUMA nodes. That changed with commit a06157804399 (\"mm/vmalloc: request large order pages from buddy allocator\"). Now vmalloc() takes the whole table as one block from one node when it can, and only spreads the pages when there is no such block. That is the same case where kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146391": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tap: clear the socket file pointer on release to fix a struct file UAF tap_open() stores the file in the socket embedded in the tap_queue, and nothing has ever cleared it when the file is released. As in tun, a frame written to the fd keeps the socket alive after close(), and sk->sk_socket->file then points to a freed struct file. A frame written to a macvtap device on top of a bridge reaches nfnetlink_queue with the tap socket attached, and NFQA_CFG_F_UID_GID makes it read file->f_cred through that pointer, a use-after-free: BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0 Read of size 8 at addr ff1100000ff59a30 by task tap_nfqueue_uaf/272 nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so once the freed memory has been reused for data the user controls, f_cred is an address of the user's choosing and the eight bytes stored there are returned: an arbitrary kernel memory read. This takes CAP_NET_ADMIN in the network namespace of the device and access to its /dev/tapN node, which is not world-accessible the way /dev/net/tun usually is. Fix this by clearing the pointer in tap_release(), as __sock_release() does for other sockets. vhost-net also uses the pointer, but only while it holds a reference to the file. Trees before v7.1 need the clear to be done under sk_callback_lock, which the netfilter readers still take there.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146392": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: mac802154: validate pinned interface before beacon transmission mac802154_beacon_worker() selects a beacon request under RCU and pins the corresponding netdev before dropping the read lock. The transmit helper used to read the request again, so a concurrent interface switch could make it dereference an unpinned netdev. Use the pinned wpan_dev throughout transmission. Under RTNL, verify that the request still belongs to that interface and that the interface is running. Build the beacon from the protected template while still holding RTNL, then hand it to the locked MLME transmit helper. Free the skb only on errors before that handoff. This closes the interface-switch use-after-free without transmitting through a stopped interface or leaking the skb on the stopped-device path.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146393": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: mac802154: fix uninit-value in ieee802154_header_create() During fuzz testing, the following issue was discovered: BUG: KMSAN: uninit-value in ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline] BUG: KMSAN: uninit-value in ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108 ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline] ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108 ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396 wpan_dev_hard_header include/net/cfg802154.h:525 [inline] dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677 ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96 sock_sendmsg_nosec net/socket.c:711 [inline] __sock_sendmsg+0x2f3/0x360 net/socket.c:726 ____sys_sendmsg+0x960/0xc30 net/socket.c:2581 ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635 __sys_sendmmsg+0x33c/0x950 net/socket.c:2724 __do_sys_sendmmsg net/socket.c:2751 [inline] __se_sys_sendmmsg net/socket.c:2748 [inline] __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748 x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:308 do_syscall_x64 arch/x86/entry/common.c:47 [inline] do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78 entry_SYSCALL_64_after_hwframe+0x77/0x7f Uninit was stored to memory at: ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:51 [inline] ieee802154_hdr_push+0xa5b/0xb20 net/ieee802154/header_ops.c:108 ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396 wpan_dev_hard_header include/net/cfg802154.h:525 [inline] dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677 ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96 sock_sendmsg_nosec net/socket.c:711 [inline] __sock_sendmsg+0x2f3/0x360 net/socket.c:726 ____sys_sendmsg+0x960/0xc30 net/socket.c:2581 ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635 __sys_sendmmsg+0x33c/0x950 net/socket.c:2724 __do_sys_sendmmsg net/socket.c:2751 [inline] __se_sys_sendmmsg net/socket.c:2748 [inline] __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748 x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:310 do_syscall_x64 arch/x86/entry/common.c:47 [inline] do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78 entry_SYSCALL_64_after_hwframe+0x77/0x7f Both ieee802154_header_create() and mac802154_header_create() declare struct ieee802154_hdr hdr on the stack and clear only hdr.fc via memset. This leaves hdr.sec uninitialized. There are two ways uninitialized hdr.sec fields can be read: 1. ieee802154_header_create() had a pre-existing assignment: hdr.fc.security_enabled = cb->secen; This could set security_enabled = 1 from a stale cb->secen (e.g., after WPAN_SECURITY_ON followed by WPAN_SECURITY_DEFAULT), even when mac802154_set_header_security() returns without initializing hdr.sec. ieee802154_hdr_push_sechdr() would then read uninitialized hdr.sec. 2. mac802154_set_header_security() never writes sec.frame_counter. ieee802154_hdr_push_sechdr() copies it from the stack into the skb before mac802154_llsec_encrypt() sets the real value. If encryption fails, or via AF_PACKET taps in dev_queue_xmit_nit(), the uninitialized bytes are exposed to userspace. Fix both issues by replacing memset(&hdr.fc, ...) with memset(&hdr, ...) in both functions, which zeros hdr.sec entirely before mac802154_set_header_security() is called. The stale hdr.fc.security_enabled assignment is also removed as it is now superseded by the full zero-initialization. Found by Linux Verification Center (linuxtesting.org) with Syzkaller.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146394": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: mac802154: avoid extra skb references in RX queues __ieee802154_rx_handle_packet() passes each cloned skb to ieee802154_subif_frame() and does not release it after the call. The callee consumes the skb on every path: it either frees it, hands it to the networking stack, or stores it in a queued RX descriptor. The beacon and MAC command paths nevertheless call skb_get() before storing the skb. The worker drops only that additional reference, leaving the original clone reference without an owner and leaking every queued skb. kmemleak report: unreferenced object 0xffff0000c1fcd480 (size 232): comm \"softirq\", pid 0, jiffies 4295683396 hex dump (first 32 bytes): 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ................ 00 60 fd d4 00 00 ff ff 00 00 00 00 00 00 00 00 .`.............. backtrace (crc ee03f6a1): kmemleak_alloc+0xcc/0xf8 kmem_cache_alloc_noprof+0x240/0x418 skb_clone+0x60/0xe0 ieee802154_rx+0x19c/0x280 [mac802154] ieee802154_tasklet_handler+0xa8/0xb8 [mac802154] tasklet_action_common+0x148/0x528 tasklet_action+0x38/0x50 handle_softirqs+0x10c/0x450 __do_softirq+0x1c/0x28 Transfer the existing skb reference to the descriptor instead of taking another one.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146395": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ipc/msg: serialize receive permission checks with IPC_SET do_msgrcv() checks read permission before taking the queue lock. IPC_SET can revoke access after that check and before the receiver joins q_receivers. It then misses the IPC_SET wakeup and can receive a later message despite losing access. Take the queue lock before the receive loop so the permission check, message lookup and insertion into q_receivers are serialized with IPC_SET. The receiver releases the lock before sleeping. On an -EAGAIN wakeup it reacquires the lock, removes itself from q_receivers, and keeps the lock for the next permission check. The earlier revision [1] unlocked at the bottom of the loop only to lock again at the top. ipc/msg.c | 7 ++----- 1 file changed, 2 insertions(+), 5 deletions(-)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-152851": {
+    "cvss": null,
+    "description": "Rejected reason: ** REJECT ** DO NOT USE THIS CANDIDATE NUMBER. ConsultIDs: CVE-2026-150940. Reason: This candidate is a reservation duplicate of CVE-2026-150940. Notes: All CVE users should reference CVE-2026-150940 instead of this candidate. All references and descriptions in this candidate have been removed to prevent accidental usage.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156251": {
+    "cvss": 6.3,
+    "description": "A vulnerability was determined in lakernote EasyAdmin up to bafac5afa544f0f6357f7f576bb28ece1b0412d8. Impacted is the function onlineUsers of the file src/main/java/com/laker/admin/module/sys/controller/LoginController.java of the component Online Users Function. Executing a manipulation can lead to missing authorization. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized. This product implements a rolling release for ongoing delivery, which means version information for affected or updated releases is unavailable. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156254": {
+    "cvss": 9.1,
+    "description": "A weakness has been identified in Linksys Velop LN1100 1.0.9.216616. This affects the function ExecSysCommand of the component JNAP Diagnostics. This manipulation of the argument cmd/param causes os command injection. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156708": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ipc/msg: keep expelled receivers from taking new messages Patch series \"ipc/msg: prevent reads after queue permission revocation\". A process whose read access to a SysV message queue was revoked by IPC_SET can receive a message sent afterward. A blocked receiver needs no capability and can have a different UID from the queue owner. Patch 1 prevents delivery to a receiver awakened by IPC_SET. Patch 2 closes the window between the read permission check and waiter insertion. IPC_SET wakes all blocked receivers, including those whose read access is unchanged. Each leaves q_receivers when it runs; a receiver that must wait again rejoins at the tail, so IPC_SET can change their FIFO order. Until they run, a sender queues a message instead of handing it to one of them. An authorized receiver may then take it from the queue. Waking only receivers whose access was revoked is not a small change. IPC_SET runs in the setter's context, but ipcperms() checks current's credentials and invokes the security hook. Deciding which waiters lost access would need a way to check each receiver's credentials and security policy, with appropriate audit behavior. Leave that separate from this fix; IPC_SET is infrequent, and the existing wake-all behavior remains. This patch (of 2): IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read permission check. expunge_all() leaves the receiver on q_receivers; a sender can hand it a new message before it wakes. If IPC_SET revoked its read access, it receives data that was sent after the revocation. Mark every receiver that expunge_all() touched and skip it in pipelined_send(). Keep it linked until it wakes so IPC_RMID can still find it and change its result to -EIDRM. The sender queues the message instead. On retry, a receiver with read access can take it from the queue; a receiver whose read access was revoked gets -EACCES. ipc/msg.c | 7 +++++++ 1 file changed, 7 insertions(+)",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156709": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ieee802154: look up the wpan_phy dump ifindex in the caller's netns nl802154_dump_wpan_phy_parse() looks up NL802154_ATTR_IFINDEX in init_net, while the dump only returns phys in the caller's netns. For a caller outside init_net, the result depends on what the ifindex is in init_net. If no device there has it, the dump returns -ENODEV, even when the ifindex is one of the caller's own 802.15.4 interfaces. If an 802.15.4 interface there has it, the dump is empty. If any other device there has it, the filter is ignored and the dump returns every phy in the caller's netns. GET_WPAN_PHY needs no privilege, so an unprivileged process outside init_net can use this to tell which ifindexes exist in init_net. Look the ifindex up in sock_net(skb->sk), as nl80211_dump_wiphy_parse() does. Commit 66e5c2672cd1 (\"ieee802154: add netns support\") added the netns check to the dump loop. It also removed the \"TODO netns\" comment above this lookup but kept init_net.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156710": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ice: Fix page fault on XDP_PASS skb allocation failure In the XDP_PASS receive path, xdp_build_skb_from_buff() can return NULL when it cannot allocate an skb head. ICE currently clears xdp->data before checking for that failure, then passes the buffer to libeth_xdp_return_buff_slow(). The return helper needs xdp->data to find and recycle the page-pool buffer, so the NULL pointer can cause a page fault instead. Leave xdp->data intact on the failure path so the helper can recycle the buffer; it clears the pointer afterward. On success, clear the pointer only after the skb has taken ownership of the buffer. Observed on a real machine. Patch not yet tested on a real machine. BUG: unable to handle page fault for address: ffc0e085fa000010 PGD 0 Oops: Oops: 0000 [#1] SMP NOPTI RIP: 0010:libeth_xdp_return_buff_slow+0x33/0x50 [libeth_xdp] Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 d7 fd ff ff 48 8b 3b e8 bf ed ff ff 31 d2 <48> 8b 78 10 48 89 c6 e8 61 fd ff ff 31 c0 48 89 03 5b e9 a1 3e 5b RSP: 0018:ff80ef514ccb7ba0 EFLAGS: 00010246 RAX: ffc0e085fa000000 RBX: ff80ef514ccb7c20 RCX: 0000000000000000 RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000080000000 RBP: ff80ef514ccb7ca0 R08: 0000000000000246 R09: 0000000000000000 R10: ffbe1c5fb6497e01 R11: 0000000000000003 R12: ff4ef6240d34a6a0 R13: 0000000000000000 R14: ff4ef62bd9abe400 R15: 0000000000000536 FS: 0000000000000000(0000) GS:ff4ef629f203f000(0000) knlGS:0000000000000000 CS: 0010 DS: 0000 ES: 0000 CR0: 0000000080050033 CR2: ffc0e085fa000010 CR3: 00000034082dd004 CR4: 0000000000771ef0 PKRU: 55555554 Call Trace: ice_napi_poll+0xd6f/0xf10 [ice] __napi_poll+0xbf/0x200 bpf_trampoline_6442499332+0x79/0x123 __napi_poll+0x5/0x200 net_rx_action+0x325/0x7c0 handle_softirqs+0xd3/0x270 run_ksoftirqd+0x25/0x30 smpboot_thread_fn+0xf3/0x220 kthread+0xfd/0x240 ret_from_fork+0x12e/0x190 ret_from_fork_asm+0x1a/0x30",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156711": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: fuse: make readdir requests big enough for the largest dirent Since commit 27992ef80770 (\"fuse: Increase FUSE_NAME_MAX to PATH_MAX\") a dirent can be larger than a page. But the readdir request can still be a single page, for a small getdents() buffer or when alloc_pages_bulk() didn't give us more. The server can't fit the dirent and sends an empty reply which we take as end of directory. So the long name and all entries after it silently disappear. Make the request big enough for the largest dirent the server may send.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156712": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: fuse: don't truncate under a shared inode lock in fuse_direct_IO() On a failed write fuse_direct_IO() rolls back the i_size extension done by a partially completed extending write. /* For extending writes we already hold exclusive lock */ if (ret < 0 && offset + count > i_size) fuse_do_truncate(file); The comment states the safety argument: if the write extends past EOF, then fuse_dio_lock() must have taken the inode lock exclusively, so fuse_do_truncate() -> fuse_do_setattr() -> fuse_set_nowrite() is serialized against other truncates. That argument does not hold, because the two sides test different snapshots of i_size. fuse_dio_wr_exclusive_lock() decides on the lock mode using fuse_io_past_eof(), and fuse_direct_IO() re-reads i_size_read() afterwards. i_size is not protected by the inode lock in fuse, only by fi->lock, so it can shrink in between. Fix this by only rolling back when the inode lock is held exclusively, which is what fuse_do_truncate() requires. Pass that down from fuse_direct_write_iter(), which already knows; the ->direct_IO instance is only reached for writes through generic_file_direct_write() from fuse_cache_write_iter(), which always holds the lock exclusively. It is also reached for reads from generic_file_read_iter() with no inode lock held at all, but the rollback is write-only, so the flag is ignored there. Skipping the rollback in the shared case is correct: the write was non-extending when the lock mode was decided, so there is nothing to roll back. Should a concurrent shrink have left i_size larger than the server's size, fuse_invalidate_attr_mask(FUSE_STATX_MODSIZE) has already been called and the next getattr resyncs it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156713": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: fprobe: Use unique IDs to tell fprobes apart fprobe_return() can call the wrong fprobe's exit_handler, or a NULL pointer, if an fprobe is unregistered while the traced function sleeps. fprobe_fgraph_entry() stores a pointer to the fprobe on the shadow stack. If that fprobe is freed and a new one reuses the memory, fprobe_return() can't tell them apart: traced function tracefs =============== ======= fprobe_fgraph_entry() write_fprobe_header(old) schedule() unregister_fprobe(old) register_fprobe(new) /* same memory */ fprobe_return() /* other fprobes still need it */ fprobe_registered(old) /* true, finds new */ new->exit_handler() /* NULL if new is entry-only */ The fix used here is to store an ID instead of the pointer. Each registration gets a new one. fprobe_return() can find an earlier tracer's timestamp where it expects an ID. To tell them apart, IDs are stored with the top bit set. If an fprobe is registered again while the traced function sleeps, it no longer sees that function return.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156714": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: crypto: aes - Flush dcache in CBC-CTS and XTS linear fast paths The linear fast paths in crypto_aes_cbc_cts_{en,de}crypt() and crypto_aes_xts_{en,de}crypt() write directly to sg_virt(req->dst) without going through scatterwalk_done_dst(), so they fail to flush the dcache on architectures where ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE is true. Add a small __always_inline helper sg_flush_dcache() and call it from those fast paths. When !ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE, the helper compiles out completely.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156715": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: cgroup: don't lose a task in css_task_iter when a migration fails A cgroup.procs reader can miss a process that never left the cgroup. With processes 148, 150 and 151 in src: read one byte of src/cgroup.procs echo 151 > empty/cgroup.procs fails with ENOSPC read the rest \"148 150\", 151 is missing Since commit 5ee01f1a7343 (\"cgroup: fix race between task migration and iteration\"), cgroup_migrate_add_task() skips an iterator past a task before it moves the task to mg_tasks. If the task was the last one on ->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks next. If the migration then fails, out_release_tset splices mg_tasks back onto the tail of ->tasks. The iterator finds mg_tasks empty and moves on to the next css_set, so it never returns the task. Any task walk that doesn't hold cgroup_mutex can miss a task this way. cgroup.procs reads are the easiest case, because they keep the iterator between reads. A ->can_attach() callback can fail the migration, for example cpuset's for a cgroup without CPUs. Point such an iterator at the first task that is moved back. The iterator can then return a task twice, which a migration to a css_set it hasn't walked yet can already cause. The selftest added later in this series fails without this patch.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156716": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: cgroup/freezer: check own tasks and descendants for the frozen state A cgroup with its own tasks and child cgroups can report frozen=1 while part of its subtree still runs. cgroup2 allows this layout in threaded cgroups, and in domain cgroups that don't enable a domain controller for their children. cgroup_update_frozen() only looks at the cgroup's own tasks, and cgroup_propagate_frozen() only looks at its descendants. So a parent can become frozen when only one of the two is frozen. The wrong state can also stay after a thaw: cgroup_do_freeze() skips the update while a descendant is unfrozen, and a stopped task is not woken to fix it. Use one test everywhere: CGRP_FREEZE is set, all own tasks are frozen and all descendants are frozen. Merge cgroup_propagate_frozen() into cgroup_update_frozen() and always call it from cgroup_do_freeze(). Reproduced in a VM with a task stuck in D state, writing to an fsfreeze'd filesystem. With the stuck task in the child or in the parent, the parent reported frozen=1. With a stopped task moved into the parent, the parent still reported frozen=1 after the thaw. With this patch it reports frozen=0 in all three cases.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156717": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: 6lowpan: fix netdev_priv() type confusion in lowpan_event() lowpan_event() assumes any netdevice with dev->type == ARPHRD_6LOWPAN has a struct lowpan_dev in netdev_priv(dev). However, non-6LoWPAN devices can also have ARPHRD_6LOWPAN, e.g. a TUN device via TUNSETLINK or a bonding device inheriting dev->type from its lower device. Bringing such a device up or down causes lowpan_event() to read and overwrite unrelated netdev_priv() memory. Since unprivileged users can create TUN and bonding devices in a user and network namespace, they can corrupt struct bonding and trigger a slab use-after-free. Also check dev->ndisc_ops == &lowpan_ndisc_ops, which is set only by lowpan_register_netdevice() on genuine 6LoWPAN devices.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156718": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tty: reset ldisc to N_TTY on reopen after hangup Line disciplines should not call into a TTY driver for a device that has been hung up as the underlying hardware may have been powered down or resources may have been freed. Since commit 638b9648ab51 (\"tty: Fix the ldisc hangup race\") the line discipline is however reinitialised on hangup which means that ldiscs that register class devices on initialisation (e.g. N_SLIP) can call back into a TTY driver after hangup. Commit 892d1fa7eaae (\"tty: Destroy ldisc instance on hangup\") later moved reinitialisation to open() but that still leaves a small window where an ldisc could call into the TTY driver before the device has been opened. For hotpluggable devices, open() can also race with disconnect, reinitialise the ldisc and leave a class device registered indefinitely after the underlying device and its resources are gone. Fix this by restoring the pre-2004 behaviour of always resetting the ldisc to N_TTY when a tty is reopened after hangup. Note that console ldiscs are still reinitialised on hangup but consoles are special in that they are not shut down on hangup. Also note the line disciplines currently affected by this require CAP_NET_ADMIN.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156719": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: ring-buffer: Let the reader spin on head page update When a writer hits the head page, it needs to move it. The update happens in two steps: first it swaps the HEAD link for UPDATE and then swaps the following from NORMAL to HEAD. However, if a stale cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will find HEAD directly and allow swapping. This is where things get hairy. If an outer update is interrupted before setting HEAD, a nested writer finishes the update first. Another CPU running trace_pipe can swap that newly installed head page with its reader page. Now back to the outer writer. It resumes and tries to swap the following link from NORMAL to HEAD. It sees PAGE_MOVED which is fatal for the ring buffer. To prevent the race, mark the newly moved head links with HEAD_UPDATE (HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the outer writer exits rb_handle_head_page(). This effectively keeps the reader spinning.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156720": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: safesetid: use real GID for GID policy lookup SafeSetID policies constrain the ID transitions available to a task for each source ID. id_permitted_for_cred() always builds that source key from the old real UID, even when it is checking a GID transition. If the real UID and real GID differ, the policy attached to the real GID is therefore missed and the lookup can return the unconstrained default. On current mainline, a test task with real UID 1000, real GID 2000 and only CAP_SETGID obtained non-allowlisted GID 2002 despite a 2000:2001 GID policy. The bypass reproduced for setgid(), setegid(), setregid(), setresgid(), setfsgid() and setgroups() across three clean QEMU boots, and enabled access to a synthetic group-protected resource. This shows a SafeSetID GID policy bypass and group privilege expansion; it does not show direct UID 0 elevation or a universal local privilege escalation. Build the source key from the old real UID for UID policy checks and the old real GID for GID policy checks. In three fixed-kernel boots, all tested non-allowlisted transitions were blocked while the allowed target, existing-ID, no-policy and UID-policy controls, and the existing SafeSetID selftest continued to pass. [PM: corrected the subject line]",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156721": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: spi: omap2-mcspi: lock the DMA request bit updates omap2_mcspi_set_dma_req() does an unlocked read-modify-write of the cached CHCONF value to set or clear DMAR/DMAW. On full-duplex DMA transfers the RX and TX completion callbacks both call it to clear their own bit. The callbacks are invoked from the per-channel dmaengine tasklets, which can run concurrently on different CPUs. One of them can then write back a stale copy that still has the other's bit set. DMAR or DMAW then stays set in the cached value and is written back by every later CHCONF update. With a stale DMAR, the next PIO transfer times out waiting for RXS and the next RX DMA completes early. Protect the read-modify-write in omap2_mcspi_set_dma_req() with a spinlock. All other CHCONF updates run in the transfer thread while no DMA callback is pending, so only this helper needs the lock. Tested on a TI AM625 with linux-stable 6.18 PREEMPT_RT, a device on McSPI2 CS1 at 50 MHz and four spidev transfers per cycle, the larger ones via DMA. An instrumented kernel that flags stale DMAR/DMAW on PIO entry reported more than 720 stale bit events and DMA transfer errors in 15 minutes without this change, and none over an 11.5 hour soak with it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156722": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: thunderbolt: Keep the USB4 port when component_add() fails When component_add() fails, usb4_port_device_add() unregisters the device but doesn't return: ret = component_add(&usb4->dev, &connector_ops); if (ret) { dev_err(&usb4->dev, \"failed to add component\\n\"); device_unregister(&usb4->dev); } The port was registered just before, so device_unregister() normally drops the last reference and usb4_port_device_release() frees usb4. The function still goes on to set up runtime PM on usb4->dev and returns usb4 to usb4_switch_add_ports(), which stores the stale pointer in port->usb4. When the router is removed later, usb4_switch_remove_ports() calls component_del() and device_unregister() on that pointer again. component_add() can fail on allocation, or when binding the aggregate driver fails. It isn't common, but when it happens the result is a use-after-free and a double unregister. The USB4 port can keep working without the component link. Keep the port registered when component_add() fails, and track whether the component was added, so that usb4_port_device_remove() only calls component_del() for a registered component. Otherwise component_del() would hit its WARN_ON(). Found with a static analysis tool and checked by hand.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156723": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: thunderbolt: Return -ETIMEDOUT if XDomain peer returns ERROR_NOT_READY The XDomain protocol retries the message when it gets -EAGAIN from the handler. However, this also happens if the remote peer replies with ERROR_NOT_READY as tb_xdp_handle_error() also returns -EAGAIN. This can lead to infinite retry loop. Fix this by returning -ETIMEDOUT in that case.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156724": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: phy: rockchip: inno-hdmi: Fix potential stale clock provider The clock provider remains registered if PHY provider registration fails. Device-managed cleanup then frees the clock hardware and PHY private data still referenced by the provider. Use a device-managed clock provider so both probe failure and removal unregister it before the clock hardware is released. This issue was found by our static analysis tool under development.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156725": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: thermal: intel: hfi: Guard against uninitialised hfi_instance on allocation failure intel_hfi_online() links per-CPU hfi_cpu_info to the package's hfi_instance before allocating hw_table and local_table, and fails to clear hfi_instance->hw_table after free_pages_exact() when local_table allocation fails. Because the thermal LVT is still unmasked, intel_hfi_process_event() and hfi_syscore_resume() can then dereference NULL or freed pointers or operate on uninitialised locks. Keep info->hfi_instance linked so a DPTI handler CPU can still service events if a sibling CPU later succeeds in initialising the package instance, initialise the work item and spinlocks before publishing hfi_instance->hdr with smp_store_release(), clear hfi_instance->hw_table after freeing it on error, and check hfi_instance->hdr in intel_hfi_process_event() and hfi_syscore_resume().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156726": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: thermal: intel: hfi: Pass byte size to alloc_pages_exact() and free_pages_exact() intel_hfi_online() passes hfi_features.nr_table_pages (a page count) to alloc_pages_exact() and free_pages_exact() instead of the table size in bytes. When CPUID leaf 6 enumerates more than one HFI table page, only a single page is allocated, allowing hardware writes via MSR_IA32_HW_FEEDBACK_PTR to corrupt adjacent physical memory and intel_hfi_process_event() to read out of bounds. Convert the page count to bytes using hfi_features.nr_table_pages << PAGE_SHIFT, matching the local_table allocation.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156727": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: thermal: int3400: Clean up ODVP attributes after unregistering thermal zone int3400_thermal_remove() calls cleanup_odvp() before thermal_zone_device_unregister(). A concurrent sysfs mode write can still invoke int3400_thermal_change_mode() -> evaluate_odvp(), recreating the odvpN sysfs attributes before priv is freed and leaving dangling attributes that trigger a use-after-free in odvp_show(). Move cleanup_odvp() after thermal_zone_device_unregister(), matching the probe error path.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156728": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xhci: sideband: check virt device under xhci lock when stopping endpoints Start work to protect sideband API functions against the xhci driver freeing or reallocating the virt device (vdev) in the middle of an API call. Make the following sideband API calls hold xhci->lock while validating the vdev and its endpoint, and while queueing the stop endpoint command: xhci_sideband_unregister() xhci_sideband_stop_endpoint() xhci_sideband_remove_endpoint() Locking changes are still needed in several xhci 'core' driver vdev free paths before the above calls are fully serialized against vdev free. Cases involve xHC reset in resume, enumeration retry, and reset-resume. Move the stop endpoint code from xhci_stop_endpoint_sync() in xhci.c to a new sideband_stop_endpoint_sync() helper in xhci-sideband.c. xhci_stop_endpoint_sync() has no other users, so remove it. Also take sb->mutex in xhci_sideband_stop_endpoint(), and keep holding it in xhci_sideband_unregister() until the sideband is detached from the vdev.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156729": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xhci: sideband: avoid use-after-free of stale virt device pointer The sideband structure caches vdev, an xhci_virt_device pointer that the xhci driver may free and reallocate while the sideband is still registered, leaving the sideband with a dangling sb->vdev pointer. This can happen during resume, either when the xhci driver detects xHC power loss and resets the xHC, freeing all virt devices without informing class drivers, or during reset-resume when usb core re-enumerates the device and xhci frees and allocates a new virt device. Store the usb_device pointer (udev) instead. It stays valid across reset-resume and xHC reset. Look up the current virt device and ensure it still points to this sideband before using and dereferencing it in sideband API calls. Make sure xhci_sideband_unregister() works properly when called with an invalid vdev. Don't dereference it, or ask the xHC to stop non-existing endpoints, but make sure the sideband is properly freed. Fail other relevant sideband API calls that would access an invalid vdev. This solution isn't airtight. It only validates vdev when entering sideband API functions. It does not serialize the sideband API functions against the code in the xhci driver that reallocates vdev, so vdev may still be freed in the middle of a sideband call. It's still a big improvement and a first step in resolving this. The following patch starts working on the serialization.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156730": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xhci: fix use-after-free for errors mid TD on empty halted rings If a TD with an error mid TD is followed by an event that doesn't point to that TD, handle_tx_event() gives back the TD with xhci_dequeue_td(). If this was the last TD of the URB, the URB is given back and the TD, part of the freed urb_priv, is freed with it. If the TD list is then empty and the endpoint is halted, handle_tx_event() jumps to check_endpoint_halted and passes the now dangling td pointer to xhci_handle_halted_endpoint(), which adds it to the endpoint's cancelled TD list. This causes a use-after-free and corrupts the cancelled TD list. Set td to NULL after giving it back. xhci_handle_halted_endpoint() handles a NULL td, and td is reassigned if there are more TDs on the ring.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156731": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue() xhci_urb_enqueue() checks vdev->rhub_port->link_inactive before queueing a URB, but rhub_port is only set in xhci_setup_addressable_virt_dev() when the device is enabled or addressed. If the virt device is freed and reallocated for an existing usb device, the new virt device has no rhub_port until usb core enables or addresses the device again. This happens for example when the xHC is reset during resume, and xhci_discover_or_reset_device() reallocates the virt device during reset-resume. usb core does not send URBs to the device in this window, but a driver that keeps submitting I/O across system suspend does. This was reported with hid-steelseries-arctis, whose status polling work sends a control request during reset-resume after the xHC failed to restore its state: BUG: kernel NULL pointer dereference, address: 0000000000000020 Workqueue: events steelseries_status_timer_work_handler [hid_steelseries_arctis] RIP: 0010:xhci_urb_enqueue+0x1c8/0x350 Call Trace: usb_hcd_submit_urb+0x91/0x190 usb_start_wait_urb+0x8f/0x1d0 usb_control_msg+0xdd/0x150 usbhid_raw_request+0x11e/0x140 steelseries_arctis_9_request_status+0x63/0xb0 [hid_steelseries_arctis] Refuse to queue URBs to a device that has no root hub port yet. This also ensures no TDs are queued for a device without rhub_port, which the transfer event and halted endpoint handling code dereference as well.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156732": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: xhci: Demote isoch buffer overrun message to debug level An isochronous Buffer Overrun event means the device sent more data than the TD could hold. This is triggered by the device, not by a driver bug, and the error is already reported to the class driver as -EOVERFLOW in iso_frame_desc[].status. Logging it with xhci_warn() can flood the kernel log. A USB S/PDIF adapter (262a:9123) whose S/PDIF input loses its signal produces this event on nearly every microframe, about 7,200 messages per second, keeping systemd-journald busy at 100% of a CPU. Use xhci_dbg() like the other device-triggerable completion codes. [mn: remove the \"WARN\" part of the debug message as well]",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156733": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: xhci: Fix ep0 maxpacket update on enabled slots A slot in Enabled state has uninitialized output contexts; it doesn't need and cannot accept Evaluate Context command. Attempting the command only results in a (harmless) warning, observed when core uses \"old scheme\" on a full-speed device: WARN: invalid context state for evaluate context command. This problem doesn't seem to have existed before ep0 update was moved from urb_enqueue() to endpoint_reset(). USB core doesn't use URBs before enable_device() or address_device(), but it may call endpoint_reset() on ep0. A more serious bug has been identified by Sashiko review bot. Transaction Error of Address Device may cause the slot to be reallocated and left in Enabled state, but the input context is (needlessly) regenerated before actually being needed by the next Address Device. xhci_check_ep0_maxpacket() corrupts this context by copying uninitialized ep0 output context. This matters when core resets a device and doesn't reallocate udev after address_device() errors. Some HCs reject the next Address Device with Parameter Error, some break. ASMedia HCs write a Setup Stage TRB to the event ring and stop working: ERROR unknown event type 2 INFO: task usbreset:4071 blocked for more than 122 seconds. This exact case is a relatively recent regression, but even if xhci_setup_device() didn't regenerate the input context on Transaction Error, next iteration could regenerate it and keep it there when command timeout leaves the slot Enabled. We can kill both bugs with one stone by checking slot state. If it's Enabled, do nothing and let next xhci_setup_device() configure ep0 later. It will actually ignore the packet size requested by core, but its defaults match core expectations at the time of address_device() and enable_device() calls.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156734": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xhci: Give back URB under lock in xhci_urb_dequeue() Before commit 36dc01657b49 (\"usb: host: xhci: Support running urb giveback in tasklet context\") set HCD_BH, usb_hcd_giveback_urb() ran urb->complete() synchronously, so xHCI had to drop xhci->lock before giving back an URB. That commit updated xhci_giveback_urb_in_irq() to keep xhci->lock held across usb_hcd_giveback_urb(), covering normal completions, xhci_process_cancelled_tds(), and xhci_hc_died(), while the open-coded err_giveback path in xhci_urb_dequeue() was missed. Dropping xhci->lock between usb_hcd_unlink_urb_from_ep() and usb_hcd_giveback_urb() breaks per-endpoint giveback serialization: a concurrent xhci_urb_dequeue() or xhci_hc_died() can acquire xhci->lock and queue a later URB onto bh->head ahead of this one, completing URBs out of order. When spinlocks disable interrupts, unlocking first also causes a redundant IRQ restore/save bounce into bh->lock, and without an IRQ-safe bh->lock it exposed task-context unlinks to a same-CPU deadlock. Move usb_hcd_giveback_urb() before spin_unlock_irqrestore(&xhci->lock, flags) in err_giveback to match xhci_giveback_urb_in_irq().",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156735": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_printer: clamp GET_DEVICE_ID pnp_string to ep0 buffer The GET_DEVICE_ID request handler in printer_func_setup() copies the configfs-provided pnp_string into the EP0 request buffer. The pnp_string length is bounded by the configfs page size, but is not limited by the size of the EP0 buffer. Since the first two bytes of the buffer are used for the length field, a pnp_string longer than USB_COMP_EP0_BUFSIZ - 2 causes memcpy() to write beyond the end of the EP0 buffer. Limit the copied string length to USB_COMP_EP0_BUFSIZ - 2, ensuring that both the length field and the string fit within the EP0 buffer.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156736": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_printer: fix pnp_string use-after-free on reconfigure f_printer_opts_pnp_string_store() replaces opts->pnp_string with kfree(old) + kstrndup(new) under opts->lock only, with no opts->refcnt guard, so the IEEE-1284 ID string can be changed while the function is bound and the gadget is enumerated. printer_func_setup() answers the host GET_DEVICE_ID class request from (soft)irq context and reads the string with no lock: value = strlen(*dev->pnp_string); ... memcpy(buf + 2, *dev->pnp_string, value); dev->pnp_string points at &opts->pnp_string, so a concurrent configfs write that frees the old string races the setup read -> use-after-free. KASAN, a configfs writer racing a host GET_DEVICE_ID (reproduced over dummy_hcd): BUG: KASAN: slab-use-after-free in strlen+0xe/0x40 Read of size 1 at addr ffff888005036000 by task swapper/1/0 Call Trace: strlen+0xe/0x40 printer_func_setup+0x410/0x890 composite_setup+0x67e/0x4690 configfs_composite_setup+0xbb/0xd0 dummy_timer+0x1934/0x1e40 __hrtimer_run_queues+0x1b6/0x410 hrtimer_run_softirq+0x13a/0x260 Allocated by task 3486: kstrndup+0xb2/0x130 f_printer_opts_pnp_string_store+0x3f/0xf0 configfs_write_iter+0x1a7/0x250 vfs_write+0x5df/0x940 ksys_write+0xfd/0x1e0 The setup path runs in atomic context and cannot take opts->lock, so serialize by refusing to change pnp_string while the function is instantiated, exactly as the sibling f_printer_opts_q_len_store() already does for q_len. While the function is bound the string is then stable for the lifetime of the live reader; it can still be changed when the function is not linked into a gadget.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156737": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_fs: Fix mmgrab()/mmdrop() balance. This fixes commit 5eb5c72c72fe (\"USB: gadget: ffs: fix mm lifetime handling\"). The problem is that the previous patch calls mmgrab() for reads and writes, but it only calls mmdrop() for reads. So with each completed async IO write (via an USB IN endpoint) the number of mm_count increases.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156738": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_ncm: prevent double-free of OS descriptor table ncm_bind() allocates an OS descriptor table only when cdev->use_os_string is enabled. However, ncm_unbind() frees the table and resets f->os_desc_n without clearing f->os_desc_table, leaving a dangling pointer. When a ConfigFS gadget is unbound, the function object can be reused for a subsequent bind. The OS descriptor support can be toggled through the ConfigFS os_desc/use attribute, which determines cdev->use_os_string on the next bind. If this flag changes from true to false between binds, ncm_bind() skips the allocation and leaves f->os_desc_table pointing to the previously freed memory. A subsequent unbind may therefore free the stale pointer again, resulting in a double-free. Set f->os_desc_table to NULL after freeing it to prevent the stale pointer from being reused across bind/unbind cycles.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156739": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_ncm: Fix use-after-free in ncm_wrap_ntb() The err: path of ncm_wrap_ntb() frees ncm->skb_tx_data and ncm->skb_tx_ndp but never clears the pointers. The rest of the file treats NULL as \"no aggregation in progress\", and the other release site, package_for_tx(), clears them after freeing. When the NTH skb allocation succeeds but the NDP skb allocation fails -- both GFP_ATOMIC, so this happens under memory pressure -- the err: path frees both skbs and leaves stale pointers. The next transmit passes the guard on the freed skb_tx_data, reads ->len from the freed skb, and package_for_tx() may then write the NTB header through the freed skb's ->data: BUG: KASAN: slab-use-after-free in ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044) Read of size 4 at addr ffff888108582930 by task kworker/1:2/1623 Call Trace: ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044) eth_start_xmit (drivers/usb/gadget/function/u_ether.c:543) __dev_queue_xmit (net/core/dev.c:4884) Freed by task 4999: napi_skb_cache_put (net/core/skbuff.c:1471) /* deferred dev_kfree_skb_any() from err: */ net_tx_action (net/core/dev.c:5854) The buggy address belongs to the object at ffff8881085828c0 which belongs to the cache skbuff_head_cache of size 240 Clear both pointers after freeing so the next transmit re-enters the allocation branch on a clean state instead of dereferencing freed skbs.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156740": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_hid: avoid copy_from_user() under get_report_spinlock f_hidg_get_report() copies the userspace report into a freshly allocated 'entry' before taking get_report_spinlock. When the report id is already present in the list it then copies the same userspace buffer a second time into the existing entry, this time while holding get_report_spinlock (acquired with spin_lock_irqsave()): spin_lock_irqsave(&hidg->get_report_spinlock, flags); ptr = f_hidg_search_for_report(hidg, report_id); if (ptr) { if (copy_from_user(&ptr->report_data, buffer, sizeof(struct usb_hidg_report))) { copy_from_user() may fault and sleep, which is not allowed while holding a spinlock with interrupts disabled: BUG: sleeping function called from invalid context at ./include/linux/uaccess.h:169 in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 3481, name: hidg_getreport __might_fault+0x4d/0x60 f_hidg_get_report+0x155/0x310 f_hidg_ioctl+0xbd/0xe0 __x64_sys_ioctl+0x120/0x170 do_syscall_64+0xf9/0x540 This is reached by issuing GADGET_HID_WRITE_GET_REPORT twice for the same report id (the first call inserts the entry, the second takes the update path). On a non-debug kernel a userspace buffer crafted to fault (e.g. via userfaultfd) would sleep with the spinlock held and interrupts disabled. The data has already been copied into 'entry' before the lock is taken, so reuse it instead of copying from userspace again under the lock. This also drops a redundant second read of the user buffer.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156741": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_hid: keep GET_REPORT request across disable hidg_disable() frees hidg->get_req when a GET_REPORT is waiting for userspace. A USB reset disables and re-enables the existing function without calling hidg_bind(), so the request remains NULL. Every later GET_REPORT then times out until the gadget is unbound and bound again. Keep the request allocated for the lifetime of the bound function and free it from hidg_unbind(). Cancel and wake a pending operation during disable, and use a request generation counter to stop work from an old configuration from replying to a newer control request. A pending get_req leak fix also adds cleanup at unbind, but it leaves the early free in hidg_disable() and therefore does not address this reset failure. The failure was reproduced on usb-testing with dummy_hcd: the interrupted request failed with ESHUTDOWN and subsequent requests timed out. It was also reproduced with a Linux xHCI host issuing a USB reset to a Raspberry Pi 4 using DWC2. The change passed eight reset timings under KASAN and the same physical Linux-host test.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156742": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: r8a66597: fix NULL dereference for unmapped endpoints The epaddr2ep[] table is initialized with EP0 at probe time and populated for other endpoints when the gadget driver successfully enables them. Entries for endpoint numbers that have never been enabled remain NULL. The table is indexed by endpoint number and the lookup mask is USB_ENDPOINT_NUMBER_MASK, so the access itself stays in bounds; what is missing is the check for the NULL entry. get_status(), clear_feature() and set_feature() index this table using the host-controlled wIndex and immediately dereference the result without checking it. A malicious host can send a standard endpoint-recipient GET_STATUS, CLEAR_FEATURE or SET_FEATURE request for an unmapped endpoint number, triggering a NULL pointer dereference and crashing the kernel. Check the looked-up endpoint before using it. If the entry is NULL, stall the control pipe (pipe_stall(r8a66597, 0)) and abort the request, matching the existing handling of unsupported recipients.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156743": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: pch_udc: Disable VBUS work before removing the gadget The GPIO IRQ can queue irq_work_fall and irq_work_rise, and the PCI IRQ can also queue irq_work_fall. Neither work is drained during removal, so its callback can access the gadget driver or controller state after teardown has started, or the device structure after it has been freed. Disable and drain both works before unregistering the gadget. Disabling also prevents the IRQ handlers from requeuing them while their IRQs are still registered. Initialize both works unconditionally before requesting the GPIO IRQ so removal can disable them even without a GPIO IRQ. This issue was identified during our ongoing static-analysis research while reviewing kernel code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156744": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: ncm: validate the NDP chain before parsing The (d)wNextNdpIndex fields form a linked chain supplied entirely by the USB host. ncm_unwrap_ntb() follows this chain in a do-while loop without cycle detection, so a malicious host can force the gadget to repeatedly parse the same NDP and allocate datagram skbs until a GFP_ATOMIC allocation fails. This causes avoidable memory pressure and allows a malicious host to deny service to the gadget receive path. Example: a 64-byte NTB16 from the host with a single NDP whose wNextNdpIndex points back to its own offset: Offset 0: NTH16 dwSignature = \"NCMH\" wHeaderLength = 12 wBlockLength = 64 wNdpIndex = 12 <- first NDP at byte 12 Offset 12: NDP16 dwSignature = \"NCM0\" wLength = 16 wNextNdpIndex = 12 <- points to itself Offset 20: DPE16[0] wDatagramIndex = 32 wDatagramLength = 14 Offset 24: DPE16[1] wDatagramIndex = 0 <- terminator wDatagramLength = 0 Offset 32: 14-byte Ethernet frame (payload) The existing do-while loop reads this NDP, processes the datagram entry, reads wNextNdpIndex (12), and jumps back to the same NDP indefinitely. Fix this by prewalking the NDP chain using only bounded header reads before parsing any NDP. NDP offsets must be four-byte aligned, so following more than block_len / 4 valid offsets proves that the chain contains a cycle. This terminates cyclic chains without imposing an arbitrary limit on valid NTBs or allocating skbs before the chain is known to terminate. The prewalk is safe for both NDP16 and NDP32.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156745": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: midi2: copy configfs strings for live functions f_midi2_alloc() shallow-copies the card, endpoint, and block string pointers from configfs. Dynamic ep.* and block.* groups may be removed after the function has been allocated. Their release callbacks then free strings still used by live USB string descriptors and UMP discovery replies. Copy the optional strings while opts->lock is held, so configfs release cannot free the source strings during the copy. Free the private copies with the live function and build the USB string table from those copies. On x86_64 with KASAN and dummy_hcd, USB string descriptor requests made after removing a dynamic block and endpoint trigger two slab-use-after-free reports on the unpatched kernel. With this change, the same requests complete without a KASAN report.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156746": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: m66592-udc: Free the IRQ before unmapping registers m66592_remove() unmaps the controller registers before removing its shared IRQ handler. Another device on the same IRQ can invoke m66592_irq() in that interval, and the handler reads and writes registers even when the controller has no enabled interrupt pending. CONFIG_DEBUG_SHIRQ can also invoke the handler from free_irq() after the mapping has gone away. Shut down the sampling timer and mask the controller interrupt sources before unregistering the gadget. The timer can enable interrupts and invoke the gadget driver's disconnect callback, while gadget teardown clears the driver pointer and disables the controller's internal clocks. Then free the IRQ before unmapping the registers so the handler finishes while its MMIO mapping and private data are still valid. This issue was identified during our ongoing static-analysis research while reviewing kernel code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156747": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_uac2: prevent invalid bInterval auto-selection When p_hs_bint or c_hs_bint is 0, the driver selects the largest bInterval from 4 down to 1 for which the required bandwidth fits the maximum packet size. The original implementation intends to keep bInterval at 1 when required bandwidth exceeds the single-packet maximum, but the search loop instead decrements bInterval to 0 in that case. A bInterval of 0 is invalid for an isochronous endpoint. A Linux host reports it and substitutes a default: usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7 Stop the search at bInterval=1. Maintain existing clamping of wMaxPacketSize and warning about possible data loss when the required bandwidth cannot be accommodated.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156748": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_phonet: don't call gether_get_ifname() on a non-u_ether netdev The f_phonet_ifname_show() function incorrectly used gether_get_ifname(), which casts the net_device private data to 'struct eth_dev'. Since the Phonet gadget only allocates a small 'struct phonet_port' for its private data, this resulted in a KASAN slab-out-of-bounds read when accessing dev->ifname_set. BUG: KASAN: slab-out-of-bounds in gether_get_ifname+0xda/0x100 Read of size 1 at addr ffff8880091feaea by task cat/190 Call Trace: dump_stack_lvl+0x4d/0x70 print_report+0x153/0x4c6 kasan_report+0xda/0x110 gether_get_ifname+0xda/0x100 f_phonet_ifname_show+0x3a/0x60 configfs_read_iter+0x2ea/0x600 vfs_read+0x6da/0xa40 ksys_read+0xfd/0x200 do_syscall_64+0xe0/0x5a0 entry_SYSCALL_64_after_hwframe+0x77/0x7f Allocated by task 189: kasan_save_stack+0x30/0x50 kasan_save_track+0x14/0x30 __kasan_kmalloc+0x7f/0x90 __kvmalloc_node_noprof+0x1c2/0x5b0 alloc_netdev_mqs+0x78/0x12d0 phonet_alloc_inst+0x9e/0x1d0 try_get_usb_function_instance+0xf9/0x1a0 usb_get_function_instance+0xd/0x50 function_make+0x163/0x340 configfs_mkdir+0x47d/0xfc0 The buggy address is located 154 bytes to the right of allocated 2640-byte region [ffff8880091fe000, ffff8880091fea50) Fix this by reading the network device name directly with sysfs_emit(), avoiding the invalid struct cast. The u_ether.h include is no longer needed and is dropped. No locking is needed: opts->net is established before the config group is initialised, so the attribute cannot exist without a valid netdev, and holding rtnl_lock() across the read would not prevent a rename from taking effect before userspace sees the buffer. It went unnoticed because the helper function is reached only through USB_ETHERNET_CONFIGFS_ITEM_ATTR_IFNAME(), which is used exclusively by u_ether functions, so phonet was the only caller passing a netdev u_ether did not create.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156749": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: f_loopback: fix descriptor leak on unbind loopback_bind() allocates descriptor copies through usb_assign_descriptors(), but f_loopback does not release them during the unbind path. On every bind/unbind cycle of the gadget (for example by repeatedly writing the UDC attribute through configfs) a new set of descriptors is allocated while the previous ones are leaked. syzbot reported this via kmemleak: BUG: memory leak unreferenced object 0xffff888016b8f180 (size 64): comm \"repro\", pid 5613 backtrace: __kmalloc_noprof+0x3bf/0x550 usb_copy_descriptors+0x6c/0x160 usb_assign_descriptors+0x48/0x180 loopback_bind+0xff/0x120 usb_add_function+0xca/0x270 configfs_composite_bind+0x667/0x9b0 gadget_bind_driver+0xed/0x390 Move descriptor cleanup to a new loopback_unbind() callback that frees them with usb_free_all_descriptors(), matching the lifecycle used by other gadget functions such as f_acm. With descriptors released during unbind, the usb_free_all_descriptors() call in lb_free_func() becomes redundant and can be removed. Tested with CONFIG_DEBUG_KMEMLEAK=y, CONFIG_USB_CONFIGFS_F_LB_SS=y and CONFIG_USBIP_VUDC=y by running the syzbot reproducer in QEMU with kmemleak=on. The patched and unpatched kernels were built from the same tree, config and compiler, so this patch is the only difference between them. Without it, five reproducer iterations produce three leak reports, every one of them through loopback_bind(). With it applied, 25 iterations produce none and kmemleak stays silent.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156750": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: configfs: zero-terminate Unicode property data Unicode extended properties account for a trailing UTF-16 NUL in data_len. The show and descriptor paths consequently consume one more source byte than ext_prop_data_store() allocates, exposing the byte immediately after the allocation. Allocate an additional zeroed byte for the source string. This preserves the descriptor length, supplies the terminator expected by both consumers, and prevents the one-byte out-of-bounds read.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156751": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: core: hcd: Skip PHY rollback on failed autoresume hcd_bus_resume() resumes the root-hub PHYs only for non-automatic PM events, but its failure path suspends them unconditionally. A failed autoresume therefore drops PHY power references without a matching acquisition. If wakeup is disabled for the controller, it can also drop PHY initialization references. Subsequent cleanup can then report unbalanced regulator disables. Guard the failure-path PHY suspend with !PMSG_IS_AUTO(msg), matching the condition used for PHY resume.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156752": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: hcd: Cancel BH giveback works on removal Turns out, we do actually need to flush them, because workers use the 'high_prio_bh' and 'low_prio_bh' members of 'usb_hcd' for a brief time after all URBs are completed, to track pending completions and possibly reschedule themselves - see usb_giveback_urb_bh() implementation. Flushing would suffice if the works don't reschedule themselves, but cancel_work_sync() is more robust against stray completions. Syzbot hit this issues twice, but not reproducibly yet. I needed a 3ms delay in usb_giveback_urb_bh() to get reliable UAF after unbinding an HCD. The works run in soft IRQ, so they can be preempted by hard IRQs, on PREEMPT_RT, or in a VM. The latter in particular seems to offer an opportunity for \"unlimited\" delays and may have affected syzbot. HCD unbinding can occur on hot removal of Thunderbolt peripherals like docks and monitors which contain xHCI controllers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156753": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: tegra-xudc: Disable reset delayed works The devm port-status IRQ stays registered through remove() and can queue port_reset_war_work and plc_reset_work after cancel_delayed_work_sync() returns. remove() never stops the first. disable_delayed_work_sync() drains both and rejects a later queue. usb_role_sw_work stays on cancel_work_sync(). The PHY notifier is its producer and is unregistered before this cancel. This issue was identified during our ongoing static-analysis research while reviewing kernel code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156754": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: tegra-xudc: Unregister VBUS notifier tegra_xudc_vbus_notify() queues usb_role_sw_work. The notifier is registered with usb_register_notifier(), while devm_usb_get_phy_by_node() is passed NULL, so devres never unregisters it. vbus_nb lives in the devm allocation, so a later PHY event calls it after xudc is freed. Unregister the notifier before cancel_work_sync(). That waits for in-flight callbacks, and the existing cancel drains the last work. This issue was identified during our ongoing static-analysis research while reviewing kernel code.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156755": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: u_audio: call period elapsed under the stream lock u_audio_iso_complete() drops the substream stream lock before calling snd_pcm_period_elapsed(), which re-acquires it internally. Between the unlock and the re-acquire, a concurrent close can run through snd_pcm_drop(), finish the PCM release and free the runtime, leaving the period notification to dereference a freed runtime (runtime->fasync in snd_pcm_period_elapsed()). Keep the stream lock across the period notification and use snd_pcm_period_elapsed_under_stream_lock(), the API for exactly this caller-held-lock case, so the callback's runtime access happens inside a single locked section. On final PCM release, snd_pcm_drop() takes the stream lock before runtime detachment: an in-flight completion holding that lock finishes before STOP can proceed. The STOP trigger clears prm->ss, so subsequent callbacks do not enter the running PCM path. Runtime detachment happens later and is not itself protected by the stream lock. On the gadget side, u_audio_stop_*() dequeues the requests before the endpoint is freed. KASAN reported the use-after-free in u_audio_iso_complete() on the unmodified kernel. With the callback stalled inside the locked section while a concurrent close ran, no use-after-free was reported after this change. This issue was investigated and the fix was developed with AI assistance (ZCode/GLM-4).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156756": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: u_audio: don't exceed maxpacket when adding a residue frame u_audio_iso_complete() clamps the base packet size to ep->maxpacket and accumulates fractional-frame residue in p_residue_mil. Once a whole frame has accumulated, it is appended to the packet without checking whether it fits within ep->maxpacket. Only append the extra frame if it fits. Consume the accumulated residue whether or not the frame is sent, preventing it from growing when the additional frame cannot fit. When the frame fits, behavior is unchanged. Otherwise, the stream cannot sustain the requested sample rate. For example, with 27 channels of 32-bit samples at 19200 Hz on a high-speed link with p_hs_bint=3, the required packet size of 1080 bytes is capped at 1024. The base packet is 972 bytes, but appending a residue frame increases it to 1080 bytes, exceeding the allocated request buffer by 56 bytes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156757": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: gadget: uvc: fix oops on a premature STREAMON VIDIOC_STREAMON ends in uvc_video_prep_requests(), which looks at the descriptor of the streaming endpoint. video->ep->desc is NULL after usb_ep_autoconfig(). It is set by config_ep_by_speed() when the host selects alternate setting 1 of the streaming interface, and UDC drivers such as dwc3 clear it again when the endpoint is disabled. An application which allocates buffers and calls STREAMON without waiting for the UVC_EVENT_STREAMON event dereferences a NULL pointer. Return -ENODEV, as for a function which is not bound.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156897": {
+    "cvss": 6.3,
+    "description": "A vulnerability was determined in usmannasir CyberPanel up to 3.0.22. Affected by this issue is some unknown functionality of the file emailDelivery/views.py. Executing a manipulation can lead to missing authorization. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156898": {
+    "cvss": 8.5,
+    "description": "A vulnerability was identified in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL-AP1300, RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE and RMQ1. This affects an unknown part of the component EMQX MQTT Message Handler. The manipulation leads to incorrect authorization. The attack is possible to be carried out remotely. The attack is considered to have high complexity. It is indicated that the exploitability is difficult. Upgrading to version 3.19.14 is able to mitigate this issue. It is advisable to upgrade the affected component.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-156900": {
+    "cvss": 3.7,
+    "description": "A security flaw has been discovered in GL.iNet GL-MT3000, GL-MT6000, GL-MG1300, GL-E5800, GL-BE3600, GL-BE9300, GL-BE14000, GL-BE6500, GL-MT3600BE, GL-MT5000, GL-BE10000, GL-AX1800, GL-SFT1200, GL-X3000, GL-XE3000, GL-AXT1800, GL-X2000, GL-MT2500, GL-MT2500A, GL-A1300, GL-X300B, GL-AR750, GL-AR300M, GL-AR300M16, GL-E750, GL-E750V2, GL-MT300N-V2, GL-XE300, GL-AR750S-EXT, GL-B1300, GL-MT1300, GL-X750, GL-AP1300, RM1, RM1V2, RM10, RM10RC, RM1PE, RM4PE and RMQ1. This vulnerability affects unknown code of the component RTTY Client. The manipulation results in improper certificate validation. The attack may be performed from remote. The attack requires a high level of complexity. It is stated that the exploitability is difficult. The exploit has been released to the public and may be used for attacks. You should upgrade the affected component. The vendor was contacted early about this disclosure.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157263": {
+    "cvss": 5.5,
+    "description": "GNU LibreDWG 0.14 before 0.15 contains a use-after-free vulnerability in src/dwg_api.c that allows attackers to crash programs by triggering stale Dwg_Object pointer dereferences in dwg_add_VIEWPORT, dwg_add_LEADER, dwg_add_DIMENSION_*, dwg_add_ATTRIB and dwg_add_Attribute. Attackers can supply a DWG file whose object count forces realloc of the dwg->object array during nested additions, causing freed heap memory reads and crashes in dwgadd or add API consumers.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157264": {
+    "cvss": 4.3,
+    "description": "GLPI DataInjection plugin through 2.17.0 contains a missing authorization vulnerability in front/clientinjection.form.php that ignores the result of PluginDatainjectionModel::can() on the POST id parameter. Authenticated users with the plugin's use right can upload a CSV against another user's private injection model and run ajax/inject_batch.php to create or update items.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157265": {
+    "cvss": 5.5,
+    "description": "libical through 4.0.9 contains a NULL pointer dereference vulnerability in get_alarm_properties() that allows attackers to crash applications by supplying crafted vCalendar data to icalvcal_convert(). Attackers can provide a vCalendar file with an email alarm (MALARM) carrying an attendee but no summary or description, dereferencing a NULL defaults structure and causing denial of service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157266": {
+    "cvss": 7.7,
+    "description": "Helicone through v2025.08.21-1 contains an authorization bypass vulnerability that allows authenticated users to bind another organization's provider key via providerKeyId in /api/proxy_keys/create. Attackers knowing a victim's provider key ID can create a proxy key that forwards their requests upstream using the victim's decrypted credentials and budget.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157267": {
+    "cvss": 6.5,
+    "description": "rConfig Core 8.0.0 before 8.3.7 contains an information disclosure vulnerability that allows authenticated users to read decrypted credentials through settings API show actions. Attackers with a non-administrative User role can request /api/settings/email/1 or /api/settings/banner/1 to obtain SMTP and default device and enable passwords in cleartext.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157268": {
+    "cvss": 8.8,
+    "description": "rConfig Core 8.0.0 before 8.3.7 and Pro 8.0.0 before 8.5.1 contain an improper authentication vulnerability in SSO register() handlers that links new SSO identities to existing accounts by email. Attackers who sign in at the configured identity provider with an unverified victim email can take over SSO-approved accounts, including administrators, persisting after password changes.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157269": {
+    "cvss": 6.5,
+    "description": "rConfig Core 8.0.0 before 8.3.7 and rConfig Pro 8.0.0 before 8.5.1 contain an information disclosure vulnerability because MASK_DEVICE_CREDENTIALS is applied only in DeviceController. Attackers with a non-administrative User role can query CategoryController, TaskController, or DeviceCredentialsController endpoints to read decrypted credentials for managed routers, switches and firewalls.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157270": {
+    "cvss": 5.3,
+    "description": "AlchemyCMS before 8.4.9 contains a missing authorization vulnerability in the Elements API that allows unauthenticated attackers to read elements from other sites and non-public languages. Attackers can send GET requests to /api/elements endpoints on one site's host in a multi-site installation to read published elements and ingredient data from non-public sites.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-56813": {
+    "cvss": 2.1,
+    "description": "Improper Neutralization of Parameter/Argument Delimiters vulnerability in elixir-plug plug allows an attacker to inject or override HTTP cookie attributes. The Plug.Conn.Cookies.encode/2 function in lib/plug/conn/cookies.ex builds the Set-Cookie response header by interpolating the cookie value and its path, domain, same_site, and extra attributes directly into the header without neutralizing the ; delimiter that separates cookie attributes. An application that places attacker-controlled data into a cookie value or attribute (for example via Plug.Conn.put_resp_cookie/4 when reflecting a username or preference) lets an attacker inject a ; to append or override cookie attributes (such as Domain and Path scope, or dropping the Secure and HttpOnly flags), enabling cookie tossing and session fixation. Carriage return, line feed, and null bytes are rejected by Plug.Conn header validation, so HTTP response splitting is not possible, but attribute injection through ; is not prevented. This issue affects plug: from 0.1.0 before 1.16.6, from 1.17.0 before 1.17.4, from 1.18.0 before 1.18.5, from 1.19.0 before 1.19.5, and from 1.20.0 before 1.20.3.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
   }
 }
