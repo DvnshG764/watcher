@@ -151660,5 +151660,47 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-157411": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: usb: phy: gpio-vbus: free the interrupt before cancelling the work gpio_vbus_remove() cancels gpio_vbus->work while the VBUS sensing GPIO interrupt is still live: it is devm-managed and freed only at detach, and gpio_vbus_irq() schedules the work with a 100 ms debounce delay. A plug event landing after the cancel re-arms the work, and its timer then fires on the freed gpio_vbus_data. Free the interrupt first, which also waits for any running handler, so nothing can re-arm the work past the cancel. Found by static analysis and confirmed with a KASAN reproducer: slab-use-after-free write in __run_timer_base() within one debounce interval of unregistering the device while its VBUS GPIO is toggled (object allocated by gpio_vbus_probe() via devm_kmalloc(), freed by devres_release_all() at unbind).",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157412": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tee: fix page count in register_shm_helper() error path iov_iter_extract_pages() returns the number of bytes extracted and sets off to the offset into the first page. For the iterator, the number of pages pinned is therefore DIV_ROUND_UP(len + off, PAGE_SIZE). The partial-extraction error path instead records len / PAGE_SIZE. For an unaligned buffer this can undercount by one, causing unpin_user_pages() to leave a page pinned.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157413": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tee: shm: don't warn on an oversized page array in register_shm_helper() register_shm_helper() sizes shm->pages from the length passed to TEE_IOC_SHM_REGISTER and allocates it with kzalloc_objs(). A length above 2 GiB makes the array larger than the page allocator can serve in one block (MAX_PAGE_ORDER), so it trips its order warning; on a panic_on_warn kernel that is a panic. The size comes from userspace and the request fails with -ENOMEM anyway, so pass __GFP_NOWARN. kvzalloc_objs() would not help since kvmalloc warns above INT_MAX as well.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157414": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tee: shm: sync DMA memory for the device before it is lent tee_shm_alloc_dma_mem() returns dma_alloc_pages() memory without the dma_sync_single_for_device() that the DMA API requires before a device uses it. dma_alloc_pages() zeroes the pages through the cacheable linear map, so the zeroes can still be dirty in the cache when the optee protected memory pool lends the pages and a Secure Data Path TA writes them through its secure mapping. A later eviction of those lines overwrites the TA's data. On an Eliza EVK with OP-TEE as the FF-A SPMC, a TA decrypts into a protected buffer, a read of all RAM through /proc/kcore evicts the lines, and the TA's digest of the buffer no longer matches: frame 0: 0e534d8c..., reference d98ddba1... Sync the allocation for the device before returning it.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157415": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tee: avoid accessing dma-buf shared memory after put param_from_user_memref() obtains a temporary reference to the dma-buf tee_shm wrapper by ID. If closing the shared-memory file descriptor races with the ioctl, this temporary reference can be the wrapper's last one. tee_shm_put() then frees the enclosing tee_shm_dmabuf_ref, but the function still reads ref->parent_shm and ref->offset afterwards. Save the parent pointer and offset before dropping the wrapper reference. The additional parent reference keeps the parent shared memory alive for the parameter list as before.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-115547": {
+    "cvss": 9.1,
+    "description": "An input validation issue in the Okta Access Gateway (OAG) Admin Console allows the processing of specially formatted configuration values. An authenticated administrator can leverage this to execute system commands within the context of the OAG service account.",
+    "vendor": "Okta",
+    "product": "Okta Access Gateway",
+    "advisory_links": {}
   }
 }
