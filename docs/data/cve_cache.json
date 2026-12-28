@@ -157804,8 +157804,8 @@
     "advisory_links": {}
   },
   "CVE-2026-76065": {
-    "cvss": 5.9,
-    "description": "NASA CryptoLib 1.2.2 through 1.5.2 contains an improper null termination vulnerability in the KMC crypto service client that allows out-of-bounds stack reads. Attackers controlling the KMC encrypt response can supply a metadata entry of 256 bytes or longer to leave the strncpy buffer unterminated and crash the process.",
+    "cvss": 4.8,
+    "description": "NASA CryptoLib 1.2.2 through 1.5.2 contains an improper null termination vulnerability in the KMC crypto service client that allows out-of-bounds stack reads. cryptography_encrypt() and cryptography_aead_encrypt() copy each metadata entry of the KMC encrypt response into a 256-byte stack buffer with strncpy(), which leaves the buffer unterminated when the entry is 256 bytes or longer. Attackers controlling the KMC encrypt response can supply such an entry, for example one starting with initialVector:, to cause reads past the end of the stack buffer.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -160562,14 +160562,14 @@
     "advisory_links": {}
   },
   "CVE-2026-128528": {
-    "cvss": null,
+    "cvss": 7.5,
     "description": "SQL injection in SQLAlchemyDataLayer.get_all_user_threads in Chainlit through 2.12.0 allows any authenticated user to read other users' chat history.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-128529": {
-    "cvss": null,
+    "cvss": 9.1,
     "description": "ShareOwnerGuard in Pingvin Share through 1.13.0 (backend/src/share/guard/shareOwner.guard.ts) returns owner-level authorization for any share whose creatorId is null. A remote attacker — without authentication for most of the sub-chains — can read owner-only share metadata and the full file list while bypassing the share password, un-complete a share to lock out its recipients, and delete a victim's files.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -163611,21 +163611,21 @@
     "advisory_links": {}
   },
   "CVE-2026-141466": {
-    "cvss": null,
+    "cvss": 6.8,
     "description": "The Ultimate Addons for WPBakery Page Builder WordPress plugin before 3.21.7 does not sanitise and escape the responsive typography attributes of its shortcodes before they are turned into a style block on the page, which could allow users with the contributor role and above to perform Stored Cross-Site Scripting attacks.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-141467": {
-    "cvss": null,
+    "cvss": 6.8,
     "description": "The Ultimate Addons for WPBakery Page Builder WordPress plugin before 3.21.7 does not sanitise and escape the title and description values decoded from an attribute of its range slider shortcode before outputting them in the page, which could allow users with the contributor role and above to perform Stored Cross-Site Scripting attacks.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-141473": {
-    "cvss": null,
+    "cvss": 6.8,
     "description": "The Ultimate Addons for WPBakery Page Builder WordPress plugin before 3.21.7 does not validate and escape an attribute of its Google Map shortcode after decoding it, before outputting it inside an inline script, which could allow users with the contributor role and above to perform Stored Cross-Site Scripting attacks.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -163646,7 +163646,7 @@
     "advisory_links": {}
   },
   "CVE-2026-152202": {
-    "cvss": null,
+    "cvss": 3.5,
     "description": "The Kadence Blocks — Page Builder Toolkit for Gutenberg Editor WordPress plugin before 3.9.5 does not sanitise and escape the messages of its Advanced Form block, which could allow high privilege users such as editors to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed (for example in multisite setup).",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -165979,6 +165979,468 @@
   "CVE-2024-28575": {
     "cvss": 6.2,
     "description": "Buffer Overflow vulnerability in open source FreeImage v.3.19.0 [r1909] allows a local attacker to cause a denial of service (DoS) via the opj_j2k_read_mct() function when reading images in J2K format.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-157519": {
+    "cvss": null,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: tracing: Restrict perf filters that read kernel strings A task-bound, counting-only syscall tracepoint can be opened without permission to read raw kernel tracepoint data. Setting exclude_kernel does not prevent its filter from running: perf_syscall_enter() submits the saved user-mode registers. Pointer-string filters use FILTER_PRED_FN_PCHAR by default, which reads through strncpy_from_kernel_nofault(). For sys_enter_openat, for example, the filename field comes directly from a syscall argument. An unprivileged caller can pass a kernel address, install a filter such as 'filename ~ \"Linux version*\"', and use the event count to test the contents of kernel memory, even with perf_event_paranoid=2. Check the compiled filter before installing it and require the same kernel and raw-tracepoint permissions as access to raw kernel tracepoint data for FILTER_PRED_FN_PCHAR. Inspect every predicate so that other events, operators, and boolean expressions cannot bypass the check. Return the permission error through the existing cleanup path before publishing the filter. Keep user-pointer (.ustring) and record-local predicates available under the existing policy. This leaves tracefs filtering and authorized kernel string filtering unchanged.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113882": {
+    "cvss": 4.3,
+    "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted image may lead to unexpected app termination.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113931": {
+    "cvss": 6.5,
+    "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted network packet may result in disclosure of process memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113973": {
+    "cvss": 8.8,
+    "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted 3D model may lead to memory corruption.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113975": {
+    "cvss": 4.3,
+    "description": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113977": {
+    "cvss": 8.8,
+    "description": "An integer overflow was addressed with improved input validation. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted 3D model may lead to memory corruption.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114001": {
+    "cvss": 4.3,
+    "description": "An integer overflow was addressed with improved input validation. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted file may lead to unexpected app termination.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132313": {
+    "cvss": 4.3,
+    "description": "An integer overflow was addressed with improved input validation. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted file may lead to unexpected app termination or corrupt process memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132330": {
+    "cvss": 3.3,
+    "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing maliciously crafted web content may lead to an unexpected process termination.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-132386": {
+    "cvss": 5.5,
+    "description": "A buffer overflow was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. An app may be able to cause a denial-of-service.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-146718": {
+    "cvss": 5.3,
+    "description": "A flaw was found in rsyslog. When using the GnuTLS stream driver configured for certificate name authentication, rsyslog incorrectly verifies peer identities by searching the entire certificate subject text for a name pattern rather than properly parsing the Common Name (CN) attribute. A remote attacker holding a certificate issued by a trusted Certificate Authority (CA) can insert expected hostname patterns into other subject attributes to bypass peer validation. This flaw allows an unauthorized system to impersonate a trusted log sender and submit log messages to the server.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133285": {
+    "cvss": 7.5,
+    "description": "Improper handling of length parameter inconsistency in .NET allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133289": {
+    "cvss": 7.5,
+    "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133291": {
+    "cvss": 5.3,
+    "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133293": {
+    "cvss": 8.1,
+    "description": "Use after free in .NET allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133296": {
+    "cvss": 3.7,
+    "description": "Uncontrolled resource consumption in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133298": {
+    "cvss": 7.5,
+    "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133299": {
+    "cvss": 5.3,
+    "description": "Deadlock in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-133302": {
+    "cvss": 5.3,
+    "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136563": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136564": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136565": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136566": {
+    "cvss": 5.5,
+    "description": "Improper access control in Visual Studio allows an authorized attacker to disclose information locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136569": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136571": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136573": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136574": {
+    "cvss": 7.0,
+    "description": "Double free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136575": {
+    "cvss": 7.0,
+    "description": "Time-of-check time-of-use (toctou) race condition in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136577": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136578": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-136579": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-137206": {
+    "cvss": 6.8,
+    "description": "Out-of-bounds read in Windows RNDIS allows an unauthorized attacker to elevate privileges with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-137209": {
+    "cvss": 7.5,
+    "description": "Buffer over-read in Windows Server for NFS allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-137213": {
+    "cvss": 7.8,
+    "description": "Double free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-137215": {
+    "cvss": 6.8,
+    "description": "Out-of-bounds read in Windows RNDIS allows an unauthorized attacker to elevate privileges with a physical attack.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-139922": {
+    "cvss": 8.1,
+    "description": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-139924": {
+    "cvss": 7.8,
+    "description": "Heap-based buffer overflow in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-139926": {
+    "cvss": 7.8,
+    "description": "Stack-based buffer overflow in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-139927": {
+    "cvss": 7.8,
+    "description": "Stack-based buffer overflow in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141566": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141567": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141568": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141569": {
+    "cvss": 7.0,
+    "description": "Use after free in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-141673": {
+    "cvss": 6.5,
+    "description": "Use of uninitialized resource in Windows Virtual Filtering Platform (VFP) allows an authorized attacker to deny service locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-142760": {
+    "cvss": 7.0,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in Visual Studio allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-48742": {
+    "cvss": 9.9,
+    "description": "Coolify is an open-source and self-hostable tool for managing servers, applications, and databases. From 4.0.0 until 4.1.1, app/Livewire/Project/Service/Index.php, app/Livewire/Project/Service/DatabaseBackups.php, and app/Livewire/Project/Database/Import.php load service resources without current-team scoping, while app/Livewire/Project/Service/Heading.php performs service actions without effective authorization. An authenticated user with another team's service_uuid and stack_service_uuid can read or alter service application and database settings, regenerate deployment configuration, start or stop services, delete resources, or deploy an attacker-controlled container image on the victim's server. This issue is fixed in version 4.1.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109476": {
+    "cvss": 6.1,
+    "description": "Improper encoding or escaping of output in ASP.NET Core allows an unauthorized attacker to disclose information over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109478": {
+    "cvss": 7.5,
+    "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-109481": {
+    "cvss": 7.5,
+    "description": "Cross-site request forgery (csrf) in ASP.NET Core allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114146": {
+    "cvss": 9.0,
+    "description": "Incorrect authorization in ASP.NET Core allows an authorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114147": {
+    "cvss": 7.5,
+    "description": "Missing release of memory after effective lifetime in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114149": {
+    "cvss": 7.5,
+    "description": "Uncontrolled resource consumption in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114156": {
+    "cvss": 6.5,
+    "description": "Improper input validation in ASP.NET Core allows an unauthorized attacker to bypass a security feature over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-114157": {
+    "cvss": 7.5,
+    "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in ASP.NET Core allows an authorized attacker to elevate privileges locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120783": {
+    "cvss": 6.4,
+    "description": "Weak authentication in Azure DevOps Server allows an authorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-113730": {
+    "cvss": 5.6,
+    "description": "OGNL is an Object Graph Navigation Library for Java. Prior to 3.4.13 and 3.3.6, the optional stricter-invocation mode in OgnlRuntime.invokeMethod checks the declaring class of the method that OGNL invokes but does not block java.lang.reflect.Method, java.lang.reflect.Constructor, or java.lang.reflect.Field. An attacker-controlled expression can invoke one of these reflection objects as a proxy for a method on a blocked class, causing the real operation to execute inside JDK reflection without passing through the stricter-invocation check again. Exploitation requires an application to evaluate untrusted OGNL expressions, use the default or an equivalently permissive MemberAccess that permits reflection, and rely on stricter invocation as a sandbox. Applications using a restrictive MemberAccess, including Apache Struts with SecurityMemberAccess, are not affected by this bypass. This issue is fixed in 3.4.13 and 3.3.6.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-102870": {
+    "cvss": 8.8,
+    "description": "Improper control of generation of code ('code injection') in ASP.NET Core allows an unauthorized attacker to execute code over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-83797": {
+    "cvss": 8.8,
+    "description": "Out-of-bounds read in Windows Partition Management Driver allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-96995": {
+    "cvss": 7.8,
+    "description": "Stack-based buffer overflow in Microsoft Office Word allows an authorized attacker to execute code locally.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-97805": {
+    "cvss": 9.8,
+    "description": "Out-of-bounds read in Windows Partition Management Driver allows an unauthorized attacker to elevate privileges over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-108899": {
+    "cvss": 7.3,
+    "description": "A flaw has been found in tobychui zoraxy. This impacts the function handleBasicAuth of the file mod/dynamicproxy/authProviders.go of the component Path Exception Matcher. This manipulation of the argument PathPrefix causes improper authorization. It is possible to initiate the attack remotely. The exploit has been published and may be used. Upgrading to version 3.3.5-rc1 will fix this issue. Patch name: 37cd0f27b17cd15cfa4af409bfec943146f5fdfe. Upgrading the affected component is advised.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-92752": {
+    "cvss": 8.3,
+    "description": "In metasfresh through 5.175, the DocumentAttachmentsRestController and CommentsRestController endpoints check only that callers are logged in without enforcing record-level permissions. Attackers can enumerate sequential document identifiers to read and add attachments and comments on records their role cannot access, and to delete attachments when their role permits attachment deletion.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-10716": {
+    "cvss": 7.5,
+    "description": "Directus 11.17.4 contains an authenticated SQL injection vulnerability in collection creation when PostgreSQL with PostGIS is enabled. An administrator can supply a geometry fields[].type value containing SQL after the subtype. Directus interpolates the derived subtype into a raw geometry DDL fragment passed to Knex specificType(), allowing appended SQL to execute with the configured database role. Directus 12.1.0 restricts geometry subtypes to known values.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-11944": {
+    "cvss": 6.5,
+    "description": "openSIS Classic 9.3 contains an authenticated path traversal vulnerability in the legacy Messaging SentMail attachment download flow. An authenticated user with Messaging access can place crafted traversal sequences in the POST-body filename parameter. SentMail prepends ./assets/ but does not reject ../ sequences, then opens the resolved path and returns readable server files in the download response. No vendor patch is currently available.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-11230": {
+    "cvss": 7.5,
+    "description": "Inefficient algorithm complexity in mjson in HAProxy allows remote attackers to cause a denial of service via specially crafted JSON requests.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2024-52702": {
+    "cvss": 5.4,
+    "description": "A stored cross-site scripting (XSS) vulnerability in the component install\\index.php of MyBB v1.8.38 allows attackers to execute arbitrary web scripts or HTML via a crafted payload injected into the Website Name parameter. NOTE: this is disputed by the Supplier because Website Name can only be set by an administrator, who may use JavaScript if they wish.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
