@@ -162515,7 +162515,7 @@
   },
   "CVE-2026-147464": {
     "cvss": 5.9,
-    "description": "### Summary An untrusted server can cause excessive memory and CPU use in a client streaming a `gzip` or `deflate` response, even when the application discards each decoded chunk. ### Details HTTPX2 continued passing chunks to the decompressor after the compressed stream ended. The decompressor retained the trailing bytes in `unused_data` and copied the accumulated bytes each time another chunk arrived. ### Impact Memory use grows with the trailing data. Across successive chunks, the total copying work can grow quadratically. Both synchronous and asynchronous clients are affected. ### Patches Upgrade to `httpx2` 2.18.2 or later.",
+    "description": "An untrusted server can cause excessive memory and CPU use in an HTTPX2 client streaming a gzip or deflate response, even when the application discards each decoded chunk. HTTPX2 through 2.18.1 continued passing chunks to the decompressor after the compressed stream ended. The decompressor retained the trailing bytes and copied the accumulated bytes each time another chunk arrived. Memory use grows with the trailing data, and the total copying work can grow quadratically across successive chunks. Both synchronous and asynchronous clients are affected. The issue is fixed in httpx2 2.18.2.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -162538,7 +162538,7 @@
   },
   "CVE-2026-157059": {
     "cvss": 5.9,
-    "description": "### Summary An untrusted server can exhaust client resources when an application accepts the response charset and streams lines or server-sent events (SSE). ### Details The incremental UTF-7 decoder can retain input without emitting text. The `max_line_length` and `max_event_size` checks run on decoded text, so neither limit bounds the bytes retained by the decoder. ### Impact A response can consume excessive memory and CPU before the line or event size check can reject it. HTTPX2 2.18.2 requires explicit opt-in for UTF-7 response decoding. ### Patches Upgrade to `httpx2` 2.18.2 or later.",
+    "description": "An untrusted server can exhaust the resources of an HTTPX2 client when an application accepts the response charset and streams lines or server-sent events (SSE). In HTTPX2 through 2.18.1, the incremental UTF-7 decoder can retain input without emitting text. The max_line_length and max_event_size checks run on decoded text, so neither limit bounds the bytes retained by the decoder. A response can consume excessive memory and CPU before the line or event size check can reject it. The issue is fixed in httpx2 2.18.2, which requires explicit opt-in for UTF-7 response decoding.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -169571,6 +169571,13 @@
     "description": "startServer.ts in the mcp-http-server package of UI-TARS-desktop defaulted its listen address to '::' when no host was given, so startSseAndStreamableHttpMcpServer bound the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional: middlewares are applied only when a caller supplies them. The @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem entry points call startSseAndStreamableHttpMcpServer with a host and port alone and pass no middleware, so neither server required a credential. The commands server exposes a run_command tool that hands its caller-supplied command string to promisify(child_process.exec), so any unauthenticated client able to reach the port could run arbitrary commands as the user running the server, and the filesystem server exposed its file read and write tools on the same terms. The listen default became 127.0.0.1 in commit c2ad42e3eb9b27830db41a3e6f51ca7179d9b168; the package version stayed at 1.2.4 across that change, so the boundary is the commit rather than a release.",
     "vendor": "bytedance",
     "product": "UI-TARS-desktop",
+    "advisory_links": {}
+  },
+  "CVE-2026-133161": {
+    "cvss": 7.5,
+    "description": "With strip_ansi=True, Pydantic AI Harness's ToolOutputLimits capability removes ANSI escape sequences from tool output with a pattern that takes time quadratic in the length of a line. A tool result of a few hundred kilobytes, crafted with many unterminated escape sequences, can occupy the event loop for tens of seconds to minutes, delaying every other request and agent run in the process. This affects applications that set strip_ansi=True on ToolOutputLimits (named OverflowingToolOutput before 0.13.0) and run tools whose output an attacker can influence, such as shell commands, file reads, fetched pages or MCP servers. Stripping runs on the event loop before the capability reduces the output, so its own size limits do not bound it. The issue is fixed in pydantic-ai-harness 0.70.0. Until upgrading, leave strip_ansi at its default, False. On Pydantic AI v1, the harness cannot be upgraded past 0.4.0, so upgrade to Pydantic AI v2 and pydantic-ai-harness 0.70.0, or leave strip_ansi off.",
+    "vendor": "Unknown",
+    "product": "Unknown",
     "advisory_links": {}
   }
 }
