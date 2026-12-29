@@ -166632,7 +166632,7 @@
     "advisory_links": {}
   },
   "CVE-2026-118507": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "MIME::Lite versions before 3.039 for Perl allow header injection via line breaks in MIME attributes such as Filename and Type. MIME::Lite is a low-calorie MIME generator. The CR and LF strip in fields is `tr/\\r\\n//` without the d modifier, which counts the characters and removes none. A line break in the Filename, Type, Id or Disposition of a message or part starts a new header line, and a blank line ends the header. An attacker who chooses one of these values, such as the name of an uploaded file, can add headers to the message. With sendmail -t, the default on Unix, an injected Bcc header adds a recipient.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -167528,84 +167528,84 @@
     "advisory_links": {}
   },
   "CVE-2026-120363": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions from 1.943 before 1.955 for Perl return extra addresses from header_str for an encoded display name that contains \"=?\". Email::MIME parses, builds and modifies MIME messages. For an address header, header_str decodes the display names and formats the addresses again with Email::Address::XS. Versions of that module before 1.06 do not quote a name that contains \"=?\", so a decoded name such as \"=? , x\" becomes part of the address list. An attacker who sends a message can add a recipient to a reply or forwarded message that an application addresses with the returned value.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120603": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions before 1.955 for Perl collapse whitespace in folded Content-Type and Content-Disposition headers, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. When a header value continues on a new line, the line break and the whitespace after it are replaced with one space. Only the line break should be removed, so a quoted boundary folded at several spaces is read differently by other mail software. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software shows.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120604": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions before 1.955 for Perl do not return the content of message parts without headers, hiding it from filters. Email::MIME parses, builds and modifies MIME messages. A part that has no headers begins with a blank line. That line is removed before the part is parsed, so its content is taken for a header and the body is empty. as_string still returns the original text of the message. An attacker can send a message with text that a filter using walk_parts does not see and that is still passed on to the recipient.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120605": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions from 1.943 before 1.955 for Perl report malformed addresses as valid when the display name is encoded. Email::MIME parses, builds and modifies MIME messages. Email::Address::XS marks an address that it could not parse cleanly as invalid. When Email::MIME decodes the display name or comment of the address and stores the result, the mark is cleared. An attacker can encode the display name in a malformed From header, such as one with two addresses, to pass an application's is_valid check.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120606": {
-    "cvss": null,
+    "cvss": 7.5,
     "description": "Email::MIME versions before 1.955 for Perl allow CPU exhaustion via long runs of whitespace in header values. Email::MIME parses, builds and modifies MIME messages. Values passed to header_str_set, or to create as header_str, are checked for trailing whitespace with a pattern that is tried again from every position in a run of whitespace, in time quadratic in the length of the run. An attacker who controls a header value, such as the subject of a message an application sends or forwards, can keep the process busy for seconds with tens of kilobytes of spaces.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120607": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions before 1.955 for Perl return a file name invented for an earlier message part from the filename method. Email::MIME parses, builds and modifies MIME messages. Names invented by filename(1) are cached under the memory address of the part and never removed. A later part allocated at the same address gets the cached name, even if its own headers give a different one. An attacker can send messages to a long-running filter so that an attachment is reported with a harmless name instead of its own, for example with the extension .txt instead of .exe.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120608": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions before 1.955 for Perl decode RFC 2047 encoded words in Content-Type and Content-Transfer-Encoding headers, allowing hidden content to pass filters. Email::MIME parses, builds and modifies MIME messages. Encoded words are not allowed in these headers. A message is split with the boundary as written, but when a part is modified the message is rebuilt with the decoded boundary, and text that was not a delimiter before can become one. An encoded transfer encoding is also applied to the body, which other mail software does not do. An attacker can send a message that contains an additional part after a filter using walk_parts has modified it.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120609": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions before 1.955 for Perl accept any whitespace after a multipart boundary, hiding the content of message parts from filters. Email::MIME parses, builds and modifies MIME messages. Only spaces and tabs may follow the boundary on a delimiter line. Email::MIME also accepts characters such as form feed and vertical tab, and splits a part at a line that other mail software treats as content. An attacker can send a message in which a filter based on Email::MIME does not see the content of an attachment that the recipient's mail software shows.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120610": {
-    "cvss": null,
+    "cvss": 7.5,
     "description": "Email::MIME versions before 1.955 for Perl allow memory exhaustion via large message parts in nested multipart messages. Email::MIME parses, builds and modifies MIME messages. While a multipart message is parsed, several copies of the text of each part are kept at every level of nesting. The memory used grows with the size of the message multiplied by the nesting depth. An attacker can make an application that parses a message use more than 50 times the size of the message in memory.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120614": {
-    "cvss": null,
+    "cvss": 7.5,
     "description": "Email::MIME::ContentType versions from 1.023 before 1.029 for Perl allow CPU exhaustion via long parameter values when building headers. Email::MIME::ContentType parses and builds MIME Content-Type and Content-Disposition headers. Values are checked for characters that need quoting with a pattern that has nested repetition. For a long value with such a character at the end, the check takes time quadratic in its length. An attacker who controls the name of a file that an application attaches to a message can keep the process busy for seconds with a name of tens of kilobytes.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120615": {
-    "cvss": null,
+    "cvss": 5.3,
     "description": "Email::MIME versions before 1.955 for Perl do not recognise multipart delimiters after a bare carriage return, hiding message parts from filters. Email::MIME parses, builds and modifies MIME messages. A bare carriage return is accepted as a line ending in headers, but a multipart delimiter is only found after a line feed. Other mail software may split a message at a delimiter that follows a bare carriage return. An attacker can send a message in which a filter based on Email::MIME does not see an attachment that the recipient's mail software may show.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
   },
   "CVE-2026-120616": {
-    "cvss": null,
+    "cvss": 7.3,
     "description": "Email::MIME versions from 1.954 before 1.955 for Perl do not apply the MAX_PARTS limit to the whole message, allowing memory exhaustion via nested multipart messages. Email::MIME parses, builds and modifies MIME messages. The number of parts is counted separately for each branch of nested parts, so a message with several parts at every level can have far more parts in total than the limit allows. This is an incomplete fix for CVE-2024-4140. An attacker can exhaust the memory and CPU time of an application with a message of about 1 MB.",
     "vendor": "Unknown",
     "product": "Unknown",
@@ -171050,5 +171050,95 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-123216": {
+    "cvss": 9.6,
+    "description": "Copeland XWEB Pro contains an OS command injection vulnerability that allows a remote, authenticated attacker to execute arbitrary commands as the root user. Fixed in 1.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-123217": {
+    "cvss": 4.2,
+    "description": "Copeland XWEB Pro allows a remote, authenticated attacker to inject additional arguments into the wireless interface configuration command. Impact is limited to modification of the wireless interface state. Fixed in 1.16.1.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-76533": {
+    "cvss": 4.2,
+    "description": "In Splunk Enterprise versions below 10.4.5, 10.2.9, 10.0.12, and 9.4.17 on Ubuntu and AlmaLinux, an unauthenticated user who obtains a valid Splunk Web session cookie before the affected user logs out could continue using the cookie after logout to access data and perform actions available to that user. The vulnerability is possible because the logout flow does not invalidate the associated session token on affected deployments. The attacker must obtain the valid session cookie before the affected user logs out of Splunk Web. The issue was reproduced in Splunk Enterprise installations on Ubuntu and AlmaLinux.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2024-20853": {
+    "cvss": 5.1,
+    "description": "Improper verification of intent by broadcast receiver vulnerability in ThemeStore prior to 5.3.05.2 allows local attackers to write arbitrary files to sandbox of ThemeStore.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2021-21480": {
+    "cvss": 8.8,
+    "description": "SAP MII allows users to create dashboards and save them as JSP through the SSCE (Self Service Composition Environment). An attacker can intercept a request to the server, inject malicious JSP code in the request and forward to server. When this dashboard is opened by users having at least SAP_XMII Developer role, malicious content in the dashboard gets executed, leading to remote code execution in the server, which allows privilege escalation. The malicious JSP code can contain certain OS commands, through which an attacker can read sensitive files in the server, modify files or even delete contents in the server thus compromising the confidentiality, integrity and availability of the server hosting the SAP MII application. Also, an attacker authenticated as a developer can use the application to upload and execute a file which will permit them to execute operating systems commands completely compromising the server hosting the application.",
+    "vendor": "SAP SE",
+    "product": "SAP Manufacturing Integration and Intelligence",
+    "advisory_links": {}
+  },
+  "CVE-2025-9491": {
+    "cvss": 7.8,
+    "description": "Microsoft Windows LNK File UI Misrepresentation Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Microsoft Windows. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The specific flaw exists within the handling of .LNK files. Crafted data in an .LNK file can cause hazardous content in the file to be invisible to a user who inspects the file via the Windows-provided user interface. An attacker can leverage this vulnerability to execute code in the context of the current user. Was ZDI-CAN-25373.",
+    "vendor": "Microsoft",
+    "product": "Windows",
+    "advisory_links": {
+      "https://msrc.microsoft.com/update-guide/advisory/ADV25258226": "Vendor Advisory"
+    }
+  },
+  "CVE-2026-43284": {
+    "cvss": 8.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: xfrm: esp: avoid in-place decrypt on shared skb frags MSG_SPLICE_PAGES can attach pages from a pipe directly to an skb. TCP marks such skbs with SKBFL_SHARED_FRAG after skb_splice_from_iter(), so later paths that may modify packet data can first make a private copy. The IPv4/IPv6 datagram append paths did not set this flag when splicing pages into UDP skbs. That leaves an ESP-in-UDP packet made from shared pipe pages looking like an ordinary uncloned nonlinear skb. ESP input then takes the no-COW fast path for uncloned skbs without a frag_list and decrypts in place over data that is not owned privately by the skb. Mark IPv4/IPv6 datagram splice frags with SKBFL_SHARED_FRAG, matching TCP. Also make ESP input fall back to skb_cow_data() when the flag is present, so ESP does not decrypt externally backed frags in place. Private nonlinear skb frags still use the existing fast path. This intentionally does not change ESP output. In esp_output_head(), the path that appends the ESP trailer to existing skb tailroom without calling skb_cow_data() is not reachable for nonlinear skbs: skb_tailroom() returns zero when skb->data_len is nonzero, while ESP tailen is positive. Thus ESP output will either use the separate destination-frag path or fall back to skb_cow_data().",
+    "vendor": "Linux",
+    "product": "Linux",
+    "advisory_links": {
+      "https://access.redhat.com/errata/RHSA-2026:17795": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:33486": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16180": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:21695": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:26542": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16176": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:23233": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16171": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:34098": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16160": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16161": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16157": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16155": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16314": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16062": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19569": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19074": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16202": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16328": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16100": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16312": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16206": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19568": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19225": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16195": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19574": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16201": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16204": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19564": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16061": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19572": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19575": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19573": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:19577": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:18025": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16196": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16203": "Vendor Advisory",
+      "https://access.redhat.com/errata/RHSA-2026:16254": "Vendor Advisory"
+    }
   }
 }
