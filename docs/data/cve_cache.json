@@ -168546,5 +168546,33 @@
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
+  },
+  "CVE-2026-160560": {
+    "cvss": 8.8,
+    "description": "iot-master 0.7.0 contains a missing authorization vulnerability in the userPassword handler that allows authenticated low-privilege users to reset any account's password via POST /api/password/:id. Attackers can supply an administrator's id with a new password to replace the stored credential, then log in as admin to take over the platform.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-160561": {
+    "cvss": 6.5,
+    "description": "iot-master 0.7.0 contains a missing authentication vulnerability in the fileUpload handler in apis/file.go that allows unauthenticated attackers to upload files via POST /api/upload. Attackers can store files of any type and size, served back through /api/download, to host malicious HTML with script on the application origin or exhaust disk space.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-120029": {
+    "cvss": 8.8,
+    "description": "The k_pipe_init() system call verifier z_vrfy_k_pipe_init() in kernel/pipe.c checks only that the calling thread can write the supplied buffer. It does not limit buffer_size to RING_BUFFER_MAX_SIZE. The value goes to ring_buf_init(), whose only size check is an __ASSERT that is compiled out in production builds. In the header-only ring buffer introduced for v4.5.0, read and write indices are 16-bit by default (without CONFIG_RING_BUFFER_LARGE) and run over [0, 2N). A pipe capacity N between 32769 and 65535 therefore makes the index arithmetic wrap. A user-mode thread on a CONFIG_USERSPACE system can trigger this if it has access to an uninitialized k_pipe object (granted to it, or allocated with k_object_alloc()) and at least 32 KiB of its own writable memory. It initializes the pipe with an oversized buffer, then issues a short sequence of k_pipe_write() and k_pipe_read() calls. After the wrap, ring_buf_put_ptr() and ring_buf_get_ptr() return available lengths that reach past the end of the pipe buffer. The kernel then runs memcpy() beyond the buffer in supervisor mode. The write path copies attacker-controlled data past the end of the user-supplied buffer, which the attacker can place at the edge of its memory domain. This corrupts kernel or other-domain memory and can lead to privilege escalation out of the userspace sandbox. The read path copies memory beyond the buffer into the caller's buffer, disclosing kernel memory. The fix rejects buffer_size values above RING_BUFFER_MAX_SIZE in the verifier.",
+    "vendor": "zephyrproject",
+    "product": "zephyr",
+    "advisory_links": {}
+  },
+  "CVE-2026-120028": {
+    "cvss": 7.0,
+    "description": "The eSPI syscall verification handlers in drivers/espi/espi_handlers.c copied the caller's packet structure into a kernel-side snapshot but range-checked the buf/data and len fields by re-reading them from the live user-space structure. In addition, z_vrfy_espi_read_flash() passed the original user pointer, not the validated snapshot, to z_impl_espi_read_flash(), so the driver dereferenced a structure still under user-mode control. With CONFIG_USERSPACE enabled, a user-mode thread that has been granted access to an eSPI device can race a second thread against the syscall. In espi_read_flash(), drivers such as espi_xec_flash_read() and espi_npcx_flash_read() block waiting for the flash completion, then re-read pckt->buf (and, for Microchip XEC, pckt->len) from user memory before copying the received data. Rewriting those fields during the sleep redirects the kernel-mode write to an arbitrary address and length. The remaining verifiers (espi_receive_oob(), espi_send_oob(), espi_write_flash(), espi_flash_erase(), espi_write_request()) have a narrower double-fetch window between the snapshot and the check. Successful exploitation lets an unprivileged user thread write attacker-chosen kernel memory, or for the read-direction calls disclose kernel memory over the eSPI bus. This defeats the userspace isolation boundary and can lead to full kernel compromise. Builds without CONFIG_USERSPACE are not affected.",
+    "vendor": "zephyrproject",
+    "product": "zephyr",
+    "advisory_links": {}
   }
 }
