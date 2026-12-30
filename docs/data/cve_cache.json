@@ -73552,8 +73552,8 @@
     "advisory_links": {}
   },
   "CVE-2026-93584": {
-    "cvss": 8.7,
-    "description": "An SQL injection vulnerability in OTRS versions 2024.3.1 through 2026.8.1 allows unauthenticated remote attackers to inject arbitrary SQL expressions through the Survey endpoint. The vulnerability exists in the Kernel::System::Survey::Request::RequestGet() method, which directly incorporates an attacker-controlled survey key into a SQL query without using parameterized statements. Successful exploitation allows attackers to retrieve ticket information and perform boolean-based or time-based blind SQL injection to extract potentially sensitive data accessible to the OTRS database account. Exploitation does not require authentication, a valid survey key, or an existing survey request. The external frontend must be accessible.",
+    "cvss": 9.1,
+    "description": "An SQL injection vulnerability in OTRS versions 2024.3.1 through 2026.8.1 allows unauthenticated remote attackers to execute malicious SQL expressions through the PublicSurveyKey parameter of the /api/frontend/external/survey/{key} endpoint. The vulnerability also affects OTRS instances using OTRS 8.0.x or 2024.1.x - 2024.2.x with Survey module installed The vulnerability exists in the Kernel::System::Survey::Request::RequestGet() method, which directly incorporates an attacker-controlled survey key into a SQL query without using parameterized statements. Successful exploitation allows attackers to read and modify data within the permissions of the OTRS database account. This may lead to the unauthorized disclosure of sensitive information, including ticket contents, customer and user records, and configuration data, as well as unauthorized modification of database records, compromising the confidentiality and integrity of the affected OTRS installation. The vulnerability can be exploited without authentication, a valid survey key, or an existing survey request. The only prerequisite is network access to the external frontend.",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
@@ -170998,9 +170998,11 @@
   "CVE-2018-8578": {
     "cvss": 4.3,
     "description": "An information disclosure vulnerability exists when Microsoft SharePoint Server improperly discloses its folder structure when rendering specific web pages. An attacker who took advantage of this information disclosure could view the folder path of scripts loaded on the page. To take advantage of the vulnerability, an attacker would require access to the specific SharePoint page affected by this vulnerability. The security update addresses the vulnerability by correcting how scripts are referenced on some SharePoint pages.",
-    "vendor": "Unknown",
-    "product": "Unknown",
-    "advisory_links": {}
+    "vendor": "Microsoft",
+    "product": "Microsoft SharePoint Enterprise Server 2013 Service Pack 1",
+    "advisory_links": {
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2018-8578": "Vendor Advisory"
+    }
   },
   "CVE-2018-8584": {
     "cvss": 7.8,
@@ -176118,6 +176120,20 @@
   "CVE-2026-145196": {
     "cvss": 7.1,
     "description": "A flaw was found in GStreamer's H.264 NAL unit parser. Undersized prefix or slice extension NAL units can cause an integer underflow and a subsequent out-of-bounds read. Processing a crafted H.264 bitstream may crash the process or disclose adjacent heap memory.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2026-116697": {
+    "cvss": 7.5,
+    "description": "Null pointer dereference in Reliable Multicast Transport Driver (RMCAST) allows an unauthorized attacker to deny service over a network.",
+    "vendor": "Unknown",
+    "product": "Unknown",
+    "advisory_links": {}
+  },
+  "CVE-2025-68304": {
+    "cvss": 8.8,
+    "description": "In the Linux kernel, the following vulnerability has been resolved: Bluetooth: hci_core: lookup hci_conn on RX path on protocol side The hdev lock/lookup/unlock/use pattern in the packet RX path doesn't ensure hci_conn* is not concurrently modified/deleted. This locking appears to be leftover from before conn_hash started using RCU commit bf4c63252490b (\"Bluetooth: convert conn hash to RCU\") and not clear if it had purpose since then. Currently, there are code paths that delete hci_conn* from elsewhere than the ordered hdev->workqueue where the RX work runs in. E.g. commit 5af1f84ed13a (\"Bluetooth: hci_sync: Fix UAF on hci_abort_conn_sync\") introduced some of these, and there probably were a few others before it. It's better to do the locking so that even if these run concurrently no UAF is possible. Move the lookup of hci_conn and associated socket-specific conn to protocol recv handlers, and do them within a single critical section to cover hci_conn* usage and lookup. syzkaller has reported a crash that appears to be this issue: [Task hdev->workqueue] [Task 2] hci_disconnect_all_sync l2cap_recv_acldata(hcon) hci_conn_get(hcon) hci_abort_conn_sync(hcon) hci_dev_lock hci_dev_lock hci_conn_del(hcon) v-------------------------------- hci_dev_unlock hci_conn_put(hcon) conn = hcon->l2cap_data (UAF)",
     "vendor": "Unknown",
     "product": "Unknown",
     "advisory_links": {}
